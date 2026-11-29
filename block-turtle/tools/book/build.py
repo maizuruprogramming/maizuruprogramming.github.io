@@ -21,10 +21,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 import content as C  # noqa: E402
 import content as C_MAZE  # noqa: E402
 import content_draw, content_space, content_craft, content_farm  # noqa: E402
-<<<<<<< HEAD
 import curriculum  # noqa: E402  学習指導要領と プログラミング教育（すべての 本に きょうつう）
-=======
->>>>>>> ac6cef2099d4540df8321c8996dcfcc50337a564
 BOOKS = {'maze': C_MAZE, 'draw': content_draw, 'space': content_space, 'farm': content_farm, 'craft': content_craft}
 BOARDS = Path(__file__).parent / 'boards'
 

@@ -311,8 +311,8 @@
   };
 
   // 📝 リリースノート：あたらしい バージョンを だしたら、ここと releases.html の いちばん うえを そろえる
-  var RELEASE_VERSION = '1.21';
-  var RELEASE_DATE = '2026-11-28';   // リリースノートの ひづけ（「この アプリに ついて」に だす）
+  var RELEASE_VERSION = '1.22';
+  var RELEASE_DATE = '2026-11-30';   // リリースノートの ひづけ（「この アプリに ついて」に だす）
   window.RELEASE_DATE = RELEASE_DATE;
   window.RELEASE_VERSION = RELEASE_VERSION;
   function releaseSeen() { try { return localStorage.getItem('block-release-seen') === RELEASE_VERSION; } catch (e) { return true; } }
@@ -371,6 +371,14 @@
     } catch (e) {}
   }
   applyLook();
+  // ゴミばこ・かくだい・しゅくしょう の え（sprites.png）と こうかおん：Blockly の きまりの おき場所
+  // （blockly-demo.appspot.com）からは よめなく なったので、Blockly 本体と おなじ unpkg から よむ
+  if (window.Blockly && Blockly.inject) {
+    var inject = Blockly.inject;
+    Blockly.inject = function (container, opts) {
+      return inject.call(Blockly, container, Object.assign({ media: 'https://unpkg.com/blockly@11/media/' }, opts || {}));
+    };
+  }
   // ブロックの もじも おなじ フォントに する（Blockly は テーマの フォントで もじの はばを はかるため）
   if (window.Blockly && Blockly.Theme && Blockly.Theme.defineTheme) {
     var defineTheme = Blockly.Theme.defineTheme;
