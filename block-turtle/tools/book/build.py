@@ -304,6 +304,7 @@ def teacher_chapters():
     tl = list(C.TEACHER)
     tl.insert(len(tl) - 1, curriculum.CHAPTER)
     tl.insert(len(tl) - 1, curriculum.GRADES_CHAPTER)
+    tl.insert(len(tl) - 1, curriculum.MODEL_CHAPTER)
     return tl
 
 

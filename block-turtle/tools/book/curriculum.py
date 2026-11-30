@@ -215,3 +215,156 @@ GRADES_EN = '''<p class="note">The grade-by-grade content below was shown as <b>
 <p style="font-size:9.5pt">Main sources (Japanese): Information and Technology WG draft summary (4 Aug 2026) https://www.mext.go.jp/content/20260804-mxt_kyoiku01-000051425-20.pdf / Integrated Studies WG draft summary (3 Jul 2026) https://www.mext.go.jp/content/20260703-mxt_kyoiku01-000050836_4-1.pdf / Report on improving information literacy (18 Aug 2026) https://www.mext.go.jp/content/202600818-mxt_kyokasyo01-000051650_6.pdf / Draft summary of deliberations https://www.mext.go.jp/content/20260831-mxt_kyoiku01-000051893-3.pdf</p>'''
 
 GRADES_CHAPTER = (GRADES_TITLE, GRADES_JA.replace('{SVG}', _ladder_svg(0)), GRADES_EN.replace('{SVG}', _ladder_svg(1)))
+
+
+# ── 学会・学術会議の 指針と モデルカリキュラム（2026年5月・11月）──────────────
+def _model_svg(L):
+    J = L == 0
+    W, H = 690, 318
+    F = "font-family:'Noto Sans CJK JP',sans-serif"
+    o = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="100%" style="{F}">',
+         '<defs><marker id="mca" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#777"/></marker></defs>']
+    def box(x, y, w, h, fill, stroke='#999', rx=6):
+        o.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}" fill="{fill}" stroke="{stroke}"/>')
+    def tx(x, y, t, s=11, b=False, c='#222', a='middle'):
+        o.append(f'<text x="{x}" y="{y}" font-size="{s}" text-anchor="{a}" fill="{c}"{" font-weight=\"bold\"" if b else ""}>{t}</text>')
+    # 1だんめ：もとに した 資料
+    src = ((('情報学分野の参照基準', '日本学術会議・2016年') if J else ('Reference standard: informatics', 'Science Council of Japan, 2016')),
+           (('設計指針（第2版）', '日本学術会議・2026年5月') if J else ('Design guideline, 2nd ed.', 'Science Council of Japan, May 2026')),
+           (('情報教育モデルカリキュラム', '情報処理学会・2026年11月') if J else ('Model curriculum', 'IPSJ, Nov 2026')))
+    for i, (a, b) in enumerate(src):
+        x = 4 + i * 230
+        box(x, 4, 222, 40, '#e2ecf8' if i == 2 else '#fff', '#2f6db0' if i == 2 else '#999')
+        tx(x + 111, 21, a, 11.5, True); tx(x + 111, 37, b, 9.5, c='#555')
+        if i < 2:
+            o.append(f'<line x1="{x+222}" y1="24" x2="{x+230}" y2="24" stroke="#777" marker-end="url(#mca)"/>')
+    # 2だんめ ひだり：校種ごとの 目標（かいだん）
+    tx(4, 66, '校種ごとの目標' if J else 'Goals by school level', 10.5, True, a='start')
+    steps = ((('高等学校', '社会課題を解決する・新たな価値を創造する') if J else ('High school', 'solve social issues, create new value')),
+             (('中学校', '社会や生活の課題を解決する・価値を創る') if J else ('Junior high', 'solve issues in life and society')),
+             (('小学校', '生活をより良くする工夫を生み出す') if J else ('Elementary', 'create ideas that make life better')))
+    for i, (a, b) in enumerate(steps):
+        x, y = 4 + (2 - i) * 22, 76 + i * 50
+        box(x, y, 250 - (2 - i) * 22, 42, ('#f6e6f0', '#e2ecf8', '#e8f3e0')[i], 'none')
+        tx(x + 8, y + 17, a, 11, True, a='start'); tx(x + 8, y + 33, b, 9.6, a='start')
+    tx(4, 240, ('全体の目標：情報によって社会的価値を創造する' if J else 'Overall goal: create social value with information'), 10.2, True, '#a0467a', 'start')
+    tx(4, 256, ('「社会」は身近なことから社会課題へ広がる' if J else '“Society” widens from daily life to social issues'), 9.2, c='#555', a='start')
+    # 2だんめ みぎ：3つの柱
+    tx(282, 66, '3つの学びの柱と主なカテゴリ' if J else 'Three pillars and main categories', 10.5, True, a='start')
+    pil = ((('情報社会と', '個人のあり方', 'B・G・H') if J else ('Information', 'society & self', 'B, G, H')),
+           (('プログラミング', '', 'A・E・F・J') if J else ('Programming', '', 'A, E, F, J')),
+           (('AI', '（人工知能）', 'C・D・X') if J else ('AI', '', 'C, D, X')))
+    for i, (a, b, c) in enumerate(pil):
+        x = 282 + i * 136
+        box(x, 76, 128, 112, '#fff', '#2f6db0' if i == 1 else '#999')
+        tx(x + 64, 102, a, 12, True); tx(x + 64, 118, b, 12, True)
+        tx(x + 64, 150, c, 13, True, '#2f6db0')
+        tx(x + 64, 170, ('設計指針のカテゴリ' if J else 'guideline categories'), 9, c='#666')
+    box(282, 196, 400, 30, '#fff7dd', '#d9b44a')
+    tx(482, 216, ('制作（つくりながら考える）：3つの柱に共通' if J else 'Making (think while making): shared by all three'), 11, True)
+    tx(282, 246, ('I・Kは校種により位置付けが異なる' if J else 'I and K are placed differently by school level'), 9.2, c='#555', a='start')
+    # 3だんめ：まなびかた
+    box(4, 268, 678, 42, '#f4f4f4', 'none')
+    tx(343, 285, ('学び方：児童生徒が自ら情報と情報の関連を調べ、新たな意味や秩序（きまり・まとまり・順番など）を見出す探究的な学習' if J
+                  else 'How: inquiry in which students explore links between pieces of information and find new meaning and order'), 10.2)
+    tx(343, 301, ('小学校は低・中・高学年、中学校は学年ごと、高校は必履修相当・選択相当の8段階 × 3つの柱でテーマを示す' if J
+                  else 'Themes are given for 8 stages (E1–2, E3–4, E5–6, J1, J2, J3, HS required, HS elective) × 3 pillars'), 9.6, c='#444')
+    o.append('</svg>')
+    return ''.join(o)
+
+
+MODEL_TITLE = ('情報教育課程の設計指針（第2版）と情報教育モデルカリキュラム', 'Design guideline (2nd ed.) and the IPSJ model curriculum')
+
+MODEL_JA = '''<p class="note">この章は、日本学術会議の報告「情報教育課程の設計指針（第2版）」（2026年5月12日）と、それに基づく情報処理学会「初等中等教育における情報教育モデルカリキュラム」（2026年11月24日）をまとめたものです。どちらも学習指導要領のように内容を定めるものではなく、授業や年間計画を考えるときの<b>ものさし・例示</b>です。</p>
+<figure style="margin:2mm 0 3mm">{SVG}<figcaption class="cap">図　モデルカリキュラムの成り立ちと構成（モデルカリキュラム本文をもとに作成）</figcaption></figure>
+
+<h3>1. 情報教育課程の設計指針（第2版）</h3>
+<p>小学校から大学までの情報教育で「何を、どの段階で学ぶか」を整理した指針です。大学学部の到達点を決め、そこからさかのぼって高校・中学・小学校の内容を定めています。情報学の内容を12カテゴリ（51サブカテゴリ）に分け、各サブカテゴリを易しいものから順にレベル（L1、L2…）で示し、どの学校段階で扱うかを記号（小情＝小学校の情報の学習、中情、高必＝高校必履修、高選＝高校選択 など）で付けています。</p>
+<table class="t" style="font-size:9.4pt;break-inside:avoid"><tr><th style="width:8mm">記号</th><th style="width:62mm">カテゴリ</th><th style="width:8mm">記号</th><th>カテゴリ</th></tr>
+<tr><td>A</td><td>情報およびコンピュータの原理</td><td>G</td><td>コミュニケーションとメディアおよび協調作業</td></tr>
+<tr><td>B</td><td>情報の創造とデザイン（B6 デザイン思考を新設）</td><td>H</td><td>情報社会/メディアと倫理/法/制度（H4・H5を新設）</td></tr>
+<tr><td>C</td><td>モデル化とシミュレーション/最適化</td><td>I</td><td>論理性と客観性</td></tr>
+<tr><td>D</td><td>データとその扱い（D5 実際のデータ処理を新設）</td><td>J</td><td>システムとその設計（J1に「意図」を追加）</td></tr>
+<tr><td>E</td><td>計算モデル的思考</td><td>K</td><td>問題発見/問題解決</td></tr>
+<tr><td>F</td><td><b>プログラムの活用と構築</b>（コメント・テスト・仕様を強化）</td><td>X</td><td><b>人工知能（AI）</b>（新設）</td></tr></table>
+<p>改訂の最大の理由は生成AIと大規模言語モデルへの対応です。ただし技術の変化が速いため「生成AI」という語は使わず、一般的なAI技術として書いています。プログラミング（F）では、小学校のF2L1で「一連の動作をそのまま追える形のプログラムを<b>コメントつき</b>で作る」、中学校のF3L1で「ステップを<b>模擬実行</b>して確かめながら作り、直す」、高校のF2L3・F3L2で「手続きで構造化し<b>テストつき</b>で作る」「要件や仕様を明確にしてから作る」ことが示されています。AIを使って自分では書けないコードに取り組む場合も、動作を理解して手直しできるべきだとしています。</p>
+<table class="t" style="font-size:9.4pt;break-inside:avoid"><tr><th style="width:30mm">サブカテゴリ</th><th>小学校</th><th>中学校</th><th>高校（必履修）</th></tr>
+<tr><td>X2 生成・対話とAI</td><td>L1 AIの生成物は人の創作と区別しにくい場合があると知る</td><td>L2 文章や画像を生成・改良させ、使ってよいかを考える</td><td>L3 生成物を自分の意思で制御し、偏見などの問題を避ける</td></tr>
+<tr><td>X3 AIの倫理と社会</td><td>L1 人とプログラム（AI）が行うことの違いと理由を考える</td><td>—</td><td>L2・L3 信頼性・公平性・透明性・責任、法規制</td></tr>
+<tr><td>H4 情報と個人/社会</td><td colspan="3">L1 生活時間とメディア時間のバランス、L2 傍観者にならない・デジタルの足あと、L3 真偽を確かめ責任ある発信、L4 多様性・共感・信頼（小学校で初出、中・高でもくり返し扱う）</td></tr></table>
+
+<h3 style="break-before: page">2. 情報教育モデルカリキュラム（情報処理学会）</h3>
+<p>設計指針で小学校〜高校に示された事項を、単元などのまとまりとして学べるように整理したものです（情報科教員・研修委員会のタスクフォース：リーダー 田﨑丈晴）。目標・学び方・関連教科を示す「目標と学び方のイメージ」と、使う知識・技能（設計指針の記号つき）を示す「スキルセット」の2枚組で、8段階×3つの柱、合わせて65のテーマが示されています。</p>
+<table class="t" style="font-size:8.7pt"><tr><th style="width:17mm">段階</th><th>1. 情報社会と個人のあり方</th><th>2. プログラミング</th><th>3. AI（人工知能）</th></tr>
+<tr><td>小1・2</td><td>安全にコンピュータとネットワークをつかう／分かりやすい情報の表現／コミュニケーションと他者との関わり</td><td>コンピュータでできることを踏まえた活用／ネットワークにコンピュータをつなぐ／情報の扱い方</td><td>データの活用／AIの特徴</td></tr>
+<tr><td>小3・4</td><td>「情報」とはなんだろう／メディアを介したコミュニケーションの基本／情報社会の変化をとらえよう／分かりやすく情報をまとめる</td><td>安全にコンピュータやネットワークを使う基本をマスターしよう／コンピュータやリモコンで機器を制御しよう／<b>プログラムを作って動かそう</b></td><td>身の回りにあるデータで問題解決／マルチメディアデータの主体的な活用／人間がやることとプログラムやAIがやることの違い</td></tr>
+<tr><td>小5・6</td><td>これからの情報社会をつくる自分自身として何ができるか／情報をつくろう</td><td>自分でできる情報セキュリティ対策／<b>プログラム開発で価値創造に挑戦</b></td><td>身の回りや地域の課題の解決策をデータをもとに提案しよう／個人としてAIとどう向き合うか</td></tr>
+<tr><td>中1</td><td>サイバースペースでのコミュニケーションスキルを高めよう／価値創造にチャレンジ！情報デザイン</td><td>コンピュータは何ができて何ができないか？／身近にある小規模ネットワークを見つけよう／<b>プログラミングによる制作を楽しもう</b></td><td>自分のクリエイティブな一面に気付こう／モデルでシミュレーションしながら最適解を見つけよう／データを活用して社会課題を発見しよう／AIの使い方をみつけよう</td></tr>
+<tr><td>中2</td><td>コミュニケーションが個人/集団/社会に持つ影響や役割／「より良い」をデザインで実現しよう</td><td>身近なシステムを分析しよう／スマート技術のモデルを構築しよう</td><td>スマート技術が動く最適な値を探そう／データベースを設計してWebアプリで動かそう／AIができること（予測・認識）が役に立つ何かをつくろう</td></tr>
+<tr><td>中3</td><td>使いやすいUIをつくろう／ジレンマと向き合って課題解決しよう</td><td>システム制作にAIを活用しよう／制作したシステムの構造を理解した上で改善しよう</td><td>データを活用して身近なことや社会の課題を発見・解決しよう／機械学習にチャレンジしよう</td></tr>
+<tr><td>高校<br>必履修相当</td><td>情報の創造とデザイン／コミュニケーションとメディア／情報社会における情報の倫理と活用／論理性と客観性／問題の発見と解決</td><td>情報およびコンピュータの原理／計算モデル的思考／<b>プログラムの活用と構築</b>／システムとその設計</td><td>データとその扱い／モデル化とシミュレーション/最適化／人工知能（AI）</td></tr>
+<tr><td>高校<br>選択相当</td><td>情報の創造とデザイン</td><td>計算モデル的思考／プログラムの活用と構築／システムとその設計</td><td>データとその扱い／モデル化とシミュレーション/最適化／人工知能（AI）</td></tr></table>
+<p>プログラミングの柱では、小3・4でドリトルやScratchなどでキャラクターを動かすプログラムを<b>コメントつき</b>で作る、小5・6でロボットなどを自分のプログラムで動かし身近な人に喜ばれるものを作る、中1で楽しいテーマ（Minecraftなど）で場合により生成AIの助けも得て短いプログラムを作る、といった活動が例示されています。各テーマの時数や実施順は示されていません。</p>
+
+<div style="break-inside: avoid"><h3>3. この教材との対応</h3>
+<table class="t"><tr><th style="width:42mm">この教材</th><th style="width:48mm">モデルカリキュラムのテーマ</th><th>設計指針の事項</th></tr>
+<tr><td>やじるし・めいろ・おえかき（ブロック）</td><td>小3・4「プログラムを作って動かそう」</td><td>A2L1（コンピュータは自動的に情報を処理する装置）、F2L1（動きをそのまま追える形のプログラム）、I1L1（筋道を立てて判断）。ブロックの意味を言葉で書き添えると「コメントつき」に近づく</td></tr>
+<tr><td>かぎ・てき・うちゅう・はたけ・こわす おく（条件・くり返し・自分のブロック）</td><td>小5・6「プログラム開発で価値創造に挑戦」</td><td>F1L1、F2L1、I1L1。はたけの「⭐ じぶんの ブロック」は、高校のF2L3（手続きによる構造化）の入り口になる</td></tr>
+<tr><td>Python版（8つ）</td><td>中1「プログラミングによる制作を楽しもう」</td><td>F2L2（変数など汎用的な動作を読みやすく）、F3L1（模擬実行で確かめながら作り直す）、F4L1（想定した動作と実際の動作を照合して直す）</td></tr>
+<tr><td>ワークシート（よそう → 実行 → なおす）</td><td>全段階の「制作（つくりながら考える）」</td><td>F3L1・F4L1、K2L1（問題発見・解決のプロセスを段階を踏んで実行）</td></tr></table>
+<p>この教材はAI（柱3）やネットワーク・データは扱っていません。それらのテーマは、他の教材や教科と組み合わせて計画してください。</p></div>
+
+<h3>参考資料</h3>
+<ul style="font-size:9.5pt">
+<li>日本学術会議 情報学委員会 情報学教育分科会「報告 情報教育課程の設計指針 − 初等教育から高等教育まで（第２版）」（2026年5月12日）https://www.scj.go.jp/ja/info/kohyo/pdf2/kohyo-26-h260512.pdf</li>
+<li>中山泰一・久野靖「『情報教育課程の設計指針（第2版）』解説」情報処理 Vol.67 No.11（2026年10月）https://note.com/ipsj/n/n68f1e26bcedb</li>
+<li>情報処理学会 情報科教員・研修委員会「情報教育課程の設計指針（第２版）に基づく初等中等教育における情報教育モデルカリキュラム」（2026年11月24日）https://sites.google.com/td.ipsj.or.jp/ipsj-td/home/td-activities</li>
+<li>情報処理学会 プレスリリース（2026年11月25日）https://www.ipsj.or.jp/release/20261125.html</li></ul>'''
+
+MODEL_EN = '''<p class="note">This chapter summarizes the Science Council of Japan report “Design Guideline for Information Education Curricula, 2nd ed.” (12 May 2026) and the Information Processing Society of Japan (IPSJ) “Model curriculum for information education in primary and secondary schools” based on it (24 Nov 2026). Neither sets content the way the Course of Study does; they are <b>yardsticks and examples</b> for planning lessons and yearly schemes.</p>
+<figure style="margin:2mm 0 3mm">{SVG}<figcaption class="cap">Figure: origin and structure of the model curriculum (based on the model curriculum)</figcaption></figure>
+
+<h3>1. Design guideline, 2nd edition</h3>
+<p>The guideline organizes what to learn, and when, from elementary school to university. It sets the end point of an undergraduate course first and works backwards to high school, junior high and elementary school. Informatics is divided into 12 categories (51 subcategories); each subcategory is graded in levels (L1, L2 …) from easy to advanced, with a mark showing the school level that handles it.</p>
+<table class="t" style="font-size:9.4pt;break-inside:avoid"><tr><th style="width:8mm">ID</th><th style="width:62mm">Category</th><th style="width:8mm">ID</th><th>Category</th></tr>
+<tr><td>A</td><td>Principles of information and computers</td><td>G</td><td>Communication, media and collaboration</td></tr>
+<tr><td>B</td><td>Creating and designing information (B6 design thinking: new)</td><td>H</td><td>Information society, ethics, law (H4, H5: new)</td></tr>
+<tr><td>C</td><td>Modeling, simulation and optimization</td><td>I</td><td>Logic and objectivity</td></tr>
+<tr><td>D</td><td>Data (D5 real data processing: new)</td><td>J</td><td>Systems and their design (“intent” added to J1)</td></tr>
+<tr><td>E</td><td>Computational thinking</td><td>K</td><td>Problem finding and solving</td></tr>
+<tr><td>F</td><td><b>Using and building programs</b> (comments, tests, specifications strengthened)</td><td>X</td><td><b>Artificial intelligence</b> (new)</td></tr></table>
+<p>The main reason for the revision is generative AI and large language models; because the technology changes fast, the guideline speaks of AI technology in general rather than “generative AI”. For programming (F), elementary F2L1 is “build a program that can be followed step by step, <b>with comments</b>”, junior high F3L1 is “build and fix while <b>tracing</b> the steps”, and high school F2L3/F3L2 are “structure with procedures and build <b>with tests</b>” and “clarify requirements and specifications first”. Even when students use AI for code they could not write alone, they should understand how it works and be able to fix it.</p>
+<table class="t" style="font-size:9.4pt;break-inside:avoid"><tr><th style="width:30mm">Subcategory</th><th>Elementary</th><th>Junior high</th><th>High school (required)</th></tr>
+<tr><td>X2 Generation and AI</td><td>L1 know that AI output can be hard to tell from human work</td><td>L2 have AI generate and refine text or images; judge whether to use them</td><td>L3 control the output by one’s own intent; avoid bias</td></tr>
+<tr><td>X3 AI ethics and society</td><td>L1 think about what people and programs (AI) each do, and why</td><td>—</td><td>L2/L3 reliability, fairness, transparency, responsibility; regulation</td></tr>
+<tr><td>H4 Information and self/society</td><td colspan="3">L1 balance screen time; L2 not being a bystander, digital footprint; L3 checking truth, responsible posting; L4 diversity, empathy, trust (first in elementary, repeated later)</td></tr></table>
+
+<h3 style="break-before: page">2. The IPSJ model curriculum</h3>
+<p>The model curriculum turns the guideline’s elementary-to-high-school items into units (a task force of the IPSJ teacher training committee, led by Takeharu Tasaki). Each unit has two sheets — goals and how to learn, and the skill set with guideline codes — for 8 stages × 3 pillars, 65 themes in all.</p>
+<table class="t" style="font-size:8.7pt"><tr><th style="width:17mm">Stage</th><th>1. Information society and self</th><th>2. Programming</th><th>3. AI</th></tr>
+<tr><td>E1–2</td><td>Use computers and networks safely / clear expression / communication with others</td><td>Using what computers can do / connecting to a network / handling information</td><td>Using data / features of AI</td></tr>
+<tr><td>E3–4</td><td>What is “information”? / communication through media / changes in the information society / summarizing clearly</td><td>Basics of safe use / controlling devices with computers and remotes / <b>make and run programs</b></td><td>Solving problems with everyday data / using multimedia / what people do vs what programs and AI do</td></tr>
+<tr><td>E5–6</td><td>What can I do for the information society? / creating information</td><td>Security I can do myself / <b>create value by developing programs</b></td><td>Propose solutions to local issues with data / how I face AI</td></tr>
+<tr><td>J1</td><td>Communication skills in cyberspace / information design</td><td>What computers can and cannot do / find small networks / <b>enjoy making with programming</b></td><td>Discover my creative side / simulate to find the best answer / find social issues with data / find uses of AI</td></tr>
+<tr><td>J2</td><td>Effects of communication on people and society / “better” through design</td><td>Analyze everyday systems / build a model of smart technology</td><td>Find the best values for smart technology / design a database web app / make something useful with AI prediction and recognition</td></tr>
+<tr><td>J3</td><td>Make an easy-to-use UI / solve problems facing dilemmas</td><td>Use AI in making a system / improve it by understanding its structure</td><td>Find and solve issues with data / try machine learning</td></tr>
+<tr><td>HS required</td><td>Creating and designing information / communication and media / ethics / logic and objectivity / problem solving</td><td>Principles of information and computers / computational thinking / <b>using and building programs</b> / systems and design</td><td>Data / modeling and simulation / AI</td></tr>
+<tr><td>HS elective</td><td>Creating and designing information</td><td>Computational thinking / using and building programs / systems and design</td><td>Data / modeling and simulation / AI</td></tr></table>
+<p>Programming examples include making characters move in Dolittle or Scratch <b>with comments</b> (E3–4), moving robots with one’s own programs to make something that pleases others (E5–6), and short programs on a fun theme such as Minecraft, sometimes with help from generative AI (J1). Hours and order are not specified.</p>
+
+<div style="break-inside: avoid"><h3>3. How this curriculum fits</h3>
+<table class="t"><tr><th style="width:42mm">This curriculum</th><th style="width:48mm">Model curriculum theme</th><th>Guideline items</th></tr>
+<tr><td>Arrow, Maze, Drawing (blocks)</td><td>E3–4 “make and run programs”</td><td>A2L1, F2L1 (programs that can be followed step by step), I1L1. Writing what each block does in words brings it close to “with comments”.</td></tr>
+<tr><td>Keys, Slime, Space, Farm, Break &amp; Build (conditions, loops, my blocks)</td><td>E5–6 “create value by developing programs”</td><td>F1L1, F2L1, I1L1. Farm’s “⭐ my block” is a first step toward high school F2L3 (structuring with procedures).</td></tr>
+<tr><td>Python versions (8)</td><td>J1 “enjoy making with programming”</td><td>F2L2 (readable programs with variables), F3L1 (tracing while building), F4L1 (compare expected and actual behavior, then fix)</td></tr>
+<tr><td>Worksheets (predict → run → fix)</td><td>“Making (think while making)” at every stage</td><td>F3L1, F4L1, K2L1 (follow the problem-solving process step by step)</td></tr></table>
+<p>This curriculum does not cover AI (pillar 3), networks or data; plan those themes with other materials and subjects.</p></div>
+
+<h3>References (Japanese)</h3>
+<ul style="font-size:9.5pt">
+<li>Science Council of Japan, Design Guideline for Information Education Curricula, 2nd ed. (12 May 2026) https://www.scj.go.jp/ja/info/kohyo/pdf2/kohyo-26-h260512.pdf</li>
+<li>Y. Nakayama, Y. Kuno, Commentary on the Design Guideline (2nd ed.), IPSJ Magazine 67(11), Oct 2026 https://note.com/ipsj/n/n68f1e26bcedb</li>
+<li>IPSJ teacher training committee, Model curriculum (24 Nov 2026) https://sites.google.com/td.ipsj.or.jp/ipsj-td/home/td-activities</li>
+<li>IPSJ press release (25 Nov 2026) https://www.ipsj.or.jp/release/20261125.html</li></ul>'''
+
+MODEL_CHAPTER = (MODEL_TITLE, MODEL_JA.replace('{SVG}', _model_svg(0)), MODEL_EN.replace('{SVG}', _model_svg(1)))
