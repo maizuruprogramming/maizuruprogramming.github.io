@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>電流と磁界・電磁誘導ラボ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 理科室の実験台。方位磁針と磁石を並べて、目に見えない磁界をのぞく
+IDEA: 5つの実験台を順にめぐる（導線・コイル・ブランコ・モーター・電磁誘導）
+PICTURE: 各実験の大きな図。磁界の線が流れ、方位磁針が向きを変え、針がふれる
+COLOUR/TYPE: 白い方眼、銅色の帯と導線（シリーズ共通）、N極は赤・S極は青、磁界の線は青紫ではなく深い青。M PLUS Rounded 1c + Noto Sans JP
+LAYOUT: タブ → 図（左・大）＋操作と説明（右、せまい画面では下） */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#12161c);--ink:light-dark(#1b1d22,#eef1f5);--sub:light-dark(#596170,#a5aebb);--grid:light-dark(#e9eef4,#1c242e);--panel:light-dark(#f4f5f7,#1a2029);--line:light-dark(#d6dbe3,#2f3846);--band:light-dark(#c45a1c,#8a3a12);--copper:light-dark(#c8631f,#e0884a);--N:#e03131;--S:light-dark(#1c5fd6,#4c8dff);--fld:light-dark(#1864ab,#74c0fc);--iron:light-dark(#adb5bd,#5c6672)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+header{background:var(--band);color:#fff;padding:22px max(5vw,16px) 0}
+.hw{max-width:1240px;margin:0 auto}
+h1{font:800 clamp(24px,4vw,40px)/1.15 "M PLUS Rounded 1c",sans-serif;margin:0 0 6px;text-wrap:balance}
+header p{margin:0 0 16px;opacity:.95;font-size:15px}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav a{color:#fff;text-decoration:none;padding:10px 16px;border-radius:12px 12px 0 0;font-weight:700;background:rgba(255,255,255,.16);min-height:44px;display:flex;align-items:center}
+nav a.on{background:var(--bg);color:var(--ink)}
+@media(max-width:560px){nav a{padding:8px 11px;font-size:14px}}
+main{padding:24px max(5vw,16px) 56px;max-width:1240px;margin:0 auto}
+h2{font:800 22px/1.35 "M PLUS Rounded 1c",sans-serif;margin:0 0 10px;text-wrap:balance}
+h3{font:800 15px "M PLUS Rounded 1c",sans-serif;margin:0 0 8px;color:var(--sub)}
+.lab{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:22px;align-items:start}
+@media(max-width:900px){.lab{grid-template-columns:minmax(0,1fr)}}
+.board{background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:20px 20px;border:1px solid var(--line);border-radius:16px;padding:6px}
+.board svg{width:100%;height:auto;display:block;touch-action:none}
+.ctrl{background:var(--panel);border-radius:16px;padding:18px;display:grid;gap:16px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button,.btn{flex:1 1 auto;min-height:44px;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:700 15px "Noto Sans JP",sans-serif;cursor:pointer}
+.seg button.on{background:var(--band);border-color:var(--band);color:#fff}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--S);outline-offset:2px}
+input[type=range]{width:100%;accent-color:var(--band);height:32px}
+.vrow{display:flex;justify-content:space-between;align-items:baseline}.vrow output{font:800 20px "M PLUS Rounded 1c",sans-serif}
+.chk{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}.chk input{width:22px;height:22px;accent-color:var(--band);flex:none}
+.rule{background:var(--bg);border-radius:12px;padding:12px 14px;font-size:15px}
+.rule b{color:var(--band)}
+.say{background:var(--panel);border-radius:14px;padding:14px 18px;margin-top:14px;font-size:16px}
+.say b{color:var(--band)}
+.fl{fill:none;stroke:var(--fld);stroke-width:2.2}
+.anim{stroke-dasharray:10 8;animation:flow 1s linear infinite}.anim.rev{animation-direction:reverse}
+@keyframes flow{to{stroke-dashoffset:-18}}
+.ar{fill:var(--fld)}
+.wire{fill:var(--bg);stroke:var(--copper);stroke-width:5}.sym{stroke:var(--ink);stroke-width:3;fill:var(--ink)}
+.cb{fill:var(--bg);stroke:var(--ink);stroke-width:1.6}.ct{fill:light-dark(#ced4da,#6b7380)}
+.t{fill:var(--ink);font:700 15px "Noto Sans JP",sans-serif}.ts{fill:var(--sub);font:13px "Noto Sans JP",sans-serif}
+.pole{font:800 30px "M PLUS Rounded 1c",sans-serif;paint-order:stroke;stroke:var(--bg);stroke-width:5}
+.wf{fill:none;stroke:var(--copper);stroke-width:4;stroke-linecap:round}.wb{fill:none;stroke:var(--copper);stroke-width:2.5;opacity:.45;stroke-dasharray:4 4}
+.core{fill:var(--iron)}
+.mN{fill:var(--N)}.mS{fill:var(--S)}.mt{fill:#fff;font:800 22px "M PLUS Rounded 1c",sans-serif;pointer-events:none}
+.arm{stroke:var(--sub);stroke-width:3}
+.farr{stroke:#e8590c;stroke-width:5;fill:none;stroke-linecap:round}.fhead{fill:#e8590c}
+.gface{fill:light-dark(#fbfaf4,#1d232c);stroke:var(--ink);stroke-width:2}.tk{stroke:var(--ink);stroke-width:1.4}
+.ndl{stroke:#d6336c;stroke-width:3;stroke-linecap:round}
+.mag{cursor:grab}.mag:active{cursor:grabbing}
+.flash{fill:#e8590c;font:800 17px "Noto Sans JP",sans-serif}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{font-size:13px;color:var(--sub)}
+.bar{display:inline-block;height:10px;border-radius:5px;background:#d6336c;vertical-align:middle}
+.empty{color:var(--sub);font-size:14px;padding:10px 0}
+@media(prefers-reduced-motion:reduce){.anim{animation:none}}
+
+/* ---- シリーズ共通（全ページ同一） ---- */
+.crumb{display:inline-block;margin:0 0 8px;color:#fff;opacity:.92;font:700 13px/1.4 "Noto Sans JP",sans-serif;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.5)}
+.crumb:hover{opacity:1}
+.sf{background:var(--panel);border-top:1px solid var(--line);padding:28px max(5vw,16px) 36px;margin:0}
+.sf-in{max-width:1240px;margin:0 auto}
+.sf-h{margin:0 0 14px;font:800 18px/1.4 "M PLUS Rounded 1c",sans-serif;color:var(--ink)}
+.sf-g{display:grid;gap:16px}
+.sf-l{margin:0 0 8px;font:700 13px/1.4 "Noto Sans JP",sans-serif;color:var(--sub)}
+.sf-u{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.sf-a{display:flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);text-decoration:none;font:700 15px/1.3 "Noto Sans JP",sans-serif}
+.sf-a:hover{border-color:var(--band)}
+.sf-a[aria-current]{background:var(--band);border-color:var(--band);color:#fff}
+.sf-c{margin:16px 0 0;font:13px/1.6 "Noto Sans JP",sans-serif;color:var(--sub)}
+</style></head><body>
+<header><div class="hw">
+<a class="crumb" href="../index.html">中学理科「電気」シリーズ</a>
+<h1>電流と磁界・電磁誘導ラボ</h1>
+<p>中学2年 理科「電流と磁界」　目に見えない磁界を、方位磁針と磁界の線で見てみよう</p>
+<nav><a id="t-wire" href="#wire">導線の磁界</a><a id="t-coil" href="#coil">コイルの磁界</a><a id="t-force" href="#force">電流が受ける力</a><a id="t-motor" href="#motor">モーター</a><a id="t-induct" href="#induct">電磁誘導</a></nav>
+</div></header>
+<main>
+
+<section id="v-wire"><div class="lab">
+ <div><h2>まっすぐな導線のまわりの磁界</h2><div class="board"><svg id="sWire" viewBox="0 0 520 420" role="img" aria-label="導線を上から見た図と方位磁針"></svg></div>
+  <div class="say" id="wSay"></div></div>
+ <aside class="ctrl">
+  <div><h3>電流の向き（上から見た図）</h3><div class="seg" id="wDir"><button data-v="1">⊙ 手前（上）向き</button><button data-v="-1">⊗ 奥（下）向き</button></div></div>
+  <div><div class="vrow"><h3>電流の大きさ</h3><output id="wIo">3.0 A</output></div><input type="range" id="wI" min="0" max="5" step="0.5" value="3" aria-label="電流の大きさ"></div>
+  <label class="chk"><input type="checkbox" id="wEarth" checked><span>地球の磁界（北向き）も入れる</span></label>
+  <div class="rule"><b>右ねじの法則</b><br>電流の向きに右ねじを進めるとき、ねじを回す向きが磁界の向き。<br>⊙ は矢の先（手前に向かってくる）、⊗ は矢の羽（奥へ向かう）を表します。</div>
+ </aside>
+</div></section>
+
+<section id="v-coil" hidden><div class="lab">
+ <div><h2>コイルのまわりの磁界</h2><div class="board"><svg id="sCoil" viewBox="0 0 640 380" role="img" aria-label="コイルと磁界の線"></svg></div>
+  <div class="say" id="cSay"></div></div>
+ <aside class="ctrl">
+  <div><h3>手前側の導線を流れる電流</h3><div class="seg" id="cDir"><button data-v="down">↓ 下向き</button><button data-v="up">↑ 上向き</button></div></div>
+  <div><div class="vrow"><h3>電流の大きさ</h3><output id="cIo">1.5 A</output></div><input type="range" id="cI" min="0" max="3" step="0.5" value="1.5" aria-label="電流の大きさ"></div>
+  <div><h3>巻数</h3><div class="seg" id="cT"><button data-v="50">50回</button><button data-v="100">100回</button><button data-v="200">200回</button></div></div>
+  <label class="chk"><input type="checkbox" id="cCore"><span>鉄しんを入れる</span></label>
+  <div class="rule"><b>右手でにぎる</b><br>右手の4本の指を電流の向きに合わせてコイルをにぎると、<b>親指の向き</b>がコイルの内側の磁界の向き。親指の側がN極になります。</div>
+ </aside>
+</div></section>
+
+<section id="v-force" hidden><div class="lab">
+ <div><h2>磁界の中の電流が受ける力（ブランコの実験）</h2><div class="board"><svg id="sForce" viewBox="0 0 560 400" role="img" aria-label="U字形磁石とブランコを導線の向きから見た図"></svg></div>
+  <div class="say" id="fSay"></div></div>
+ <aside class="ctrl">
+  <div><h3>電流の向き（導線を正面から見る）</h3><div class="seg" id="fDir"><button data-v="1">⊙ 手前向き</button><button data-v="-1">⊗ 奥向き</button></div></div>
+  <div><h3>磁石の向き</h3><div class="seg" id="fMag"><button data-v="1">N極が上</button><button data-v="-1">S極が上</button></div></div>
+  <div><div class="vrow"><h3>電流の大きさ</h3><output id="fIo">2.0 A</output></div><input type="range" id="fI" min="0" max="3" step="0.5" value="2" aria-label="電流の大きさ"></div>
+  <div class="rule"><b>フレミングの左手の法則</b><br>左手の<b>中指＝電流</b>、<b>人差し指＝磁界</b>、<b>親指＝力</b>（「電・磁・力」）。3本の指をたがいに直角に開いて使います。
+   <svg id="flem" viewBox="0 0 300 110" style="width:100%;height:auto;margin-top:8px" role="img" aria-label="電流・磁界・力の向き"></svg></div>
+ </aside>
+</div></section>
+
+<section id="v-motor" hidden><div class="lab">
+ <div><h2>モーターが回るしくみ（上から見た図）</h2><div class="board"><svg id="sMotor" viewBox="0 0 640 400" role="img" aria-label="磁石の間で回るコイルを上から見た図"></svg></div>
+  <div class="say" id="mSay"></div></div>
+ <aside class="ctrl">
+  <div><h3>電源</h3><div class="seg" id="mOn"><button data-v="1">流す</button><button data-v="0">止める</button></div></div>
+  <div><h3>電流の向き</h3><div class="seg" id="mDir"><button data-v="1">向き ア</button><button data-v="-1">向き イ（逆）</button></div></div>
+  <div><div class="vrow"><h3>電流の大きさ</h3><output id="mIo">2.0 A</output></div><input type="range" id="mI" min="0.5" max="3" step="0.5" value="2" aria-label="電流の大きさ"></div>
+  <div class="rule"><b>整流子のはたらき</b><br>コイルが半回転するごとに、整流子とブラシがコイルに流れる電流の向きを切りかえます。だから左側の導線はいつも同じ向きの力を受け、コイルは同じ向きに回りつづけます。</div>
+ </aside>
+</div></section>
+
+<section id="v-induct" hidden><div class="lab">
+ <div><h2>電磁誘導：磁石を動かすと電流が流れる</h2><div class="board"><svg id="sInd" viewBox="0 0 640 360" role="img" aria-label="コイル、検流計、棒磁石"></svg></div>
+  <p class="ts" style="margin:6px 0 0;color:var(--sub);font-size:14px">棒磁石をドラッグ（指でスライド）して、コイルに近づけたり遠ざけたりしてみよう。</p>
+  <div class="say" id="iSay"></div>
+  <h3 style="margin-top:18px">実験の記録（新しい順）</h3>
+  <div class="scroll"><table><thead><tr><th>動かし方</th><th>コイルに向けた極</th><th>巻数</th><th>針のふれ</th></tr></thead><tbody id="iTb"></tbody></table></div>
+  <div class="empty" id="iEmpty">磁石を動かすと、ここに記録されます。</div>
+ </div>
+ <aside class="ctrl">
+  <div><h3>自動で動かす</h3><div class="seg" id="iAuto"><button data-v="in">近づける</button><button data-v="out">遠ざける</button></div></div>
+  <div><h3>動かす速さ（自動）</h3><div class="seg" id="iSp"><button data-v="120">ゆっくり</button><button data-v="420">速く</button></div></div>
+  <div><h3>コイルに向ける極</h3><div class="seg" id="iPole"><button data-v="1">N極</button><button data-v="-1">S極</button></div></div>
+  <div><h3>コイルの巻数</h3><div class="seg" id="iT"><button data-v="1">100回</button><button data-v="2">200回</button></div></div>
+  <div class="rule"><b>見つけよう</b><br>① 近づけるときと遠ざけるときで、針のふれる向きは？<br>② 極を変えると？　③ 速く動かすと？<br>④ 巻数を多くすると？　⑤ 磁石を止めると？</div>
+ </aside>
+</div></section>
+</main>
+<footer class="sf"><div class="sf-in"><p class="sf-h">中学理科「電気」シリーズ</p><div class="sf-g"><div><p class="sf-l">学習アプリ</p><ul class="sf-u"><li><a class="sf-a" href="../apps/circuit.html">1. 回路シミュレーター＋計器練習</a></li><li><a class="sf-a" href="../apps/ohm.html">2. オームの法則「水流モデル」</a></li><li><a class="sf-a" href="../apps/predict.html">3. 予想→実験→説明クイズ</a></li><li><a class="sf-a" href="../apps/magnet.html" aria-current="page">4. 電流と磁界・電磁誘導ラボ</a></li></ul></div><div><p class="sf-l">先生向け・使い方</p><ul class="sf-u"><li><a class="sf-a" href="../index.html">トップページ</a></li><li><a class="sf-a" href="../guide/usage.html">使い方</a></li><li><a class="sf-a" href="../guide/curriculum.html">学習指導要領との対応</a></li><li><a class="sf-a" href="../guide/lesson.html">学習指導案（例）</a></li><li><a class="sf-a" href="../guide/videos.html">使い方動画</a></li></ul></div></div><p class="sf-c">中学校理科 第2学年「電流とその利用」の学習用教材。ブラウザだけで動きます。</p></div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),R2D=180/Math.PI;
+const VIEWS=['wire','coil','force','motor','induct'];
+let view='wire';
+function route(){const h=location.hash.slice(1);view=VIEWS.includes(h)?h:'wire';for(const x of VIEWS){$('#v-'+x).hidden=x!==view;$('#t-'+x).classList.toggle('on',x===view)}}
+addEventListener('hashchange',route);route();
+const seg=(id,get,set)=>{const el=$(id);const upd=()=>{for(const b of el.querySelectorAll('button'))b.classList.toggle('on',b.dataset.v===String(get()))};el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;set(b.dataset.v);upd()});upd();return upd};
+const compass=(x,y,bx,by,r=15)=>{const d=(bx===0&&by===0)?0:Math.atan2(bx,-by)*R2D;return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${d.toFixed(1)})"><circle class="cb" r="${r}"/><path d="M0 ${-r+3}L4.5 0L-4.5 0Z" fill="var(--N)"/><path class="ct" d="M0 ${r-3}L4.5 0L-4.5 0Z"/><circle r="2" fill="var(--ink)"/></g>`};
+const chev=(x,y,deg,c='ar')=>`<path class="${c}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${deg.toFixed(1)})" d="M-7 5L0 -7L7 5Z"/>`;
+const symb=(x,y,d,r=18)=>(x=+x,y=+y,d>0)?`<circle cx="${x}" cy="${y}" r="5" class="sym"/>`:`<path class="sym" d="M${x-r*.5} ${y-r*.5}L${x+r*.5} ${y+r*.5}M${x+r*.5} ${y-r*.5}L${x-r*.5} ${y+r*.5}"/>`;
+
+/* ---------- 導線 ---------- */
+const W={d:1,I:3,earth:true};
+function drawWire(){const cx=260,cy=210;let s='';
+ if(W.I>0)for(const [r,o] of [[60,1],[110,.75],[165,.5]]){const op=Math.min(1,W.I/4)*o;s+=`<g style="opacity:${op.toFixed(2)}"><circle class="fl" cx="${cx}" cy="${cy}" r="${r}"/>`;
+  for(const a of [45,135,225,315]){const t=a/R2D,x=cx+r*Math.cos(t),y=cy-r*Math.sin(t),tx=-Math.sin(t)*W.d,ty=-Math.cos(t)*W.d;s+=chev(x,y,Math.atan2(tx,-ty)*R2D)}s+='</g>'}
+ s+=`<circle class="wire" cx="${cx}" cy="${cy}" r="20"/>${symb(cx,cy,W.d,20)}`;
+ for(const [r,off] of [[85,0],[140,22.5]])for(let k=0;k<8;k++){const t=(k*45+off)/R2D,x=cx+r*Math.cos(t),y=cy-r*Math.sin(t),m=W.I*64/r;s+=compass(x,y,-Math.sin(t)*W.d*m,-Math.cos(t)*W.d*m-(W.earth?1:0))}
+ s+=`<g transform="translate(470 40)"><path d="M0 -14L7 4H-7Z" fill="var(--ink)"/><text class="t" x="0" y="24" text-anchor="middle">北</text></g>`;
+ s+=`<text class="ts" x="16" y="404">上から見た図。青い円が磁界の線（矢印が磁界の向き）</text>`;
+ $('#sWire').innerHTML=s;$('#wIo').textContent=W.I.toFixed(1)+' A';
+ $('#wSay').innerHTML=W.I===0?'電流を流していないので、方位磁針はすべて<b>北</b>を向いています（地球の磁界）。':`電流が${W.d>0?'手前向き（⊙）':'奥向き（⊗）'}なので、磁界は導線を中心に<b>${W.d>0?'反時計回り':'時計回り'}</b>の同心円になります。導線に<b>近いほど</b>、電流が<b>大きいほど</b>磁界は強く、方位磁針が円にそってそろいます。`}
+seg('#wDir',()=>W.d,v=>{W.d=+v;drawWire()});
+$('#wI').addEventListener('input',e=>{W.I=+e.target.value;drawWire()});
+$('#wEarth').addEventListener('change',e=>{W.earth=e.target.checked;drawWire()});
+drawWire();
+
+/* ---------- コイル ---------- */
+const C={dir:'down',I:1.5,T:100,core:false};
+function drawCoil(){const xL=220,xR=420,cx=320,cy=190,h=50,d=C.dir==='down'?1:-1,s0=C.I*(C.T/100)*(C.core?2:1),m=s0<=0?0:Math.min(4,Math.ceil(s0/0.75));let s='';
+ const N=10,xs=[...Array(N)].map((_,i)=>xL+(i+.5)*(xR-xL)/N);
+ for(const x of xs)s+=`<path class="wb" d="M${x} ${cy-h}A10 ${h} 0 0 0 ${x} ${cy+h}"/>`;
+ if(C.core)s+=`<rect class="core" x="${xL-24}" y="${cy-30}" width="${xR-xL+48}" height="60" rx="6"/>`;
+ const op=(0.45+0.55*Math.min(1,s0/6)).toFixed(2);
+ for(let j=1;j<=m;j++)for(const sg of [-1,1]){const dd=10+12*(j-1),H=h+35*j,R1=40+30*j,y0=cy+sg*dd,yH=cy+sg*H;
+  const p=d>0?`M${xL} ${y0}L${xR} ${y0}C${xR+R1} ${y0} ${xR+R1} ${yH} ${cx} ${yH}C${xL-R1} ${yH} ${xL-R1} ${y0} ${xL} ${y0}`:`M${xR} ${y0}L${xL} ${y0}C${xL-R1} ${y0} ${xL-R1} ${yH} ${cx} ${yH}C${xR+R1} ${yH} ${xR+R1} ${y0} ${xR} ${y0}`;
+  s+=`<path class="fl anim" style="opacity:${op}" d="${p}"/>${chev(cx,yH,d>0?-90:90)}`}
+ for(const x of xs)s+=`<path class="wf" d="M${x} ${cy-h}A10 ${h} 0 0 1 ${x} ${cy+h}"/>`;
+ if(C.I>0)for(const i of [1,8]){const x=xs[i]+10;s+=`<path fill="var(--band)" transform="translate(${x} ${cy}) rotate(${d>0?180:0})" d="M-8 6L0 -8L8 6Z"/>`}
+ if(m){s+=`<text class="pole" x="${d>0?xR+34:xL-34}" y="${cy+10}" text-anchor="middle" fill="var(--N)">N</text><text class="pole" x="${d>0?xL-34:xR+34}" y="${cy+10}" text-anchor="middle" fill="var(--S)">S</text>`}
+ const B=Math.min(5,s0*0.9);
+ s+=compass(110,cy,d*B,-1)+compass(530,cy,d*B,-1)+compass(cx,40,-d*B*0.6,-1)+compass(cx,340,-d*B*0.6,-1);
+ s+=`<text class="ts" x="16" y="372">横から見た図。茶色の太い線が手前側の導線、点線が奥側</text>`;
+ $('#sCoil').innerHTML=s;$('#cIo').textContent=C.I.toFixed(1)+' A';
+ $('#cSay').innerHTML=C.I===0?'電流が流れていないので磁界はできません。方位磁針は北を向いています。':`コイルの内側では磁界が<b>${d>0?'右':'左'}向き</b>にそろい、${d>0?'右':'左'}はしが<b>N極</b>、${d>0?'左':'右'}はしがS極の棒磁石のようになります。電流を<b>大きく</b>、巻数を<b>多く</b>、<b>鉄しん</b>を入れると磁界は強くなります（線の数に注目）。`}
+seg('#cDir',()=>C.dir,v=>{C.dir=v;drawCoil()});
+seg('#cT',()=>C.T,v=>{C.T=+v;drawCoil()});
+$('#cI').addEventListener('input',e=>{C.I=+e.target.value;drawCoil()});
+$('#cCore').addEventListener('change',e=>{C.core=e.target.checked;drawCoil()});
+drawCoil();
+
+/* ---------- ブランコ ---------- */
+const F={d:1,mg:1,I:2,phi:0};
+const fTarget=()=>F.d*F.mg*Math.min(22,F.I*8)/R2D;
+function drawForce(){const px=280,py=36,L=200,wx=px+L*Math.sin(F.phi),wy=py+L*Math.cos(F.phi),top=F.mg>0?'N':'S',bot=F.mg>0?'S':'N';let s='';
+ s+=`<path d="M200 120H420V355H200V300H370V175H200Z" fill="var(--iron)" opacity=".55"/>`;
+ s+=`<rect class="m${top}" x="190" y="120" width="160" height="55" rx="6"/><text class="mt" x="270" y="156" text-anchor="middle">${top}</text>`;
+ s+=`<rect class="m${bot}" x="190" y="300" width="160" height="55" rx="6"/><text class="mt" x="270" y="336" text-anchor="middle">${bot}</text>`;
+ for(const x of [215,250,290,325]){s+=`<line class="fl" x1="${x}" y1="182" x2="${x}" y2="292"/>`+chev(x,F.mg>0?268:206,F.mg>0?180:0)}
+ s+=`<line x1="${px-60}" y1="${py}" x2="${px+60}" y2="${py}" stroke="var(--ink)" stroke-width="5"/><line class="arm" x1="${px}" y1="${py}" x2="${wx.toFixed(1)}" y2="${wy.toFixed(1)}"/>`;
+ s+=`<circle class="wire" cx="${wx.toFixed(1)}" cy="${wy.toFixed(1)}" r="16"/>${F.I>0?symb(wx.toFixed(1),wy.toFixed(1),F.d,16):''}`;
+ if(F.I>0){const dir=F.d*F.mg,len=24+F.I*14,x0=wx+dir*22,x1=x0+dir*len;s+=`<line class="farr" x1="${x0.toFixed(1)}" y1="${wy.toFixed(1)}" x2="${x1.toFixed(1)}" y2="${wy.toFixed(1)}"/><path class="fhead" transform="translate(${(x1+dir*6).toFixed(1)} ${wy.toFixed(1)}) rotate(${dir*90})" d="M-9 7L0 -9L9 7Z"/><text class="t" x="${x1.toFixed(1)}" y="${(wy-16).toFixed(1)}" text-anchor="middle" fill="#e8590c" style="fill:#e8590c">力</text>`}
+ s+=`<text class="ts" x="16" y="390">導線（ブランコの横棒）を、はしから見た図。青い線が磁界</text>`;
+ $('#sForce').innerHTML=s}
+function fInfo(){const dir=F.d*F.mg;$('#fIo').textContent=F.I.toFixed(1)+' A';
+ let g=`<text class="ts" x="50" y="104" text-anchor="middle">人差し指＝磁界</text><text class="ts" x="150" y="104" text-anchor="middle">中指＝電流</text><text class="ts" x="250" y="104" text-anchor="middle">親指＝力</text>`;
+ g+=`<line class="fl" x1="50" y1="${F.mg>0?18:70}" x2="50" y2="${F.mg>0?64:24}" stroke-width="4"/>${chev(50,F.mg>0?72:16,F.mg>0?180:0)}`;
+ g+=`<circle class="wire" cx="150" cy="44" r="18"/>${symb(150,44,F.d,18)}`;
+ g+=F.I>0?`<line class="farr" x1="${250-dir*30}" y1="44" x2="${250+dir*22}" y2="44"/><path class="fhead" transform="translate(${250+dir*30} 44) rotate(${dir*90})" d="M-9 7L0 -9L9 7Z"/>`:`<text class="t" x="250" y="50" text-anchor="middle">なし</text>`;
+ $('#flem').innerHTML=g;
+ $('#fSay').innerHTML=F.I===0?'電流が流れていないので、導線は力を受けません。':`磁界は<b>${F.mg>0?'下':'上'}向き</b>（N極からS極へ）、電流は<b>${F.d>0?'手前':'奥'}向き</b>。導線は<b>${dir>0?'右':'左'}向き</b>の力を受けてブランコがふれます。電流か磁界の<b>どちらか一方</b>を逆にすると力は逆向き、<b>両方</b>逆にすると同じ向きになります。電流を大きくすると力も大きくなります。`}
+seg('#fDir',()=>F.d,v=>{F.d=+v;fInfo()});seg('#fMag',()=>F.mg,v=>{F.mg=+v;fInfo()});
+$('#fI').addEventListener('input',e=>{F.I=+e.target.value;fInfo()});
+F.phi=fTarget();fInfo();drawForce();
+
+/* ---------- モーター ---------- */
+const M={on:1,d:1,I:2,th:0.35,w:0,flash:0,lastSide:null};
+function drawMotor(){const cx=320,cy=200,Rr=110,c=Math.cos(M.th),sn=Math.sin(M.th);let s='';
+ s+=`<rect class="mN" x="40" y="70" width="90" height="260" rx="8"/><text class="mt" x="85" y="208" text-anchor="middle">N</text><rect class="mS" x="510" y="70" width="90" height="260" rx="8"/><text class="mt" x="555" y="208" text-anchor="middle">S</text>`;
+ for(const y of [100,150,250,300])s+=`<line class="fl" x1="140" y1="${y}" x2="500" y2="${y}" opacity=".55"/>`+chev(470,y,90);
+ const p1=[cx+Rr*c,cy-Rr*sn],p2=[cx-Rr*c,cy+Rr*sn];
+ s+=`<line x1="${p1[0].toFixed(1)}" y1="${p1[1].toFixed(1)}" x2="${p2[0].toFixed(1)}" y2="${p2[1].toFixed(1)}" stroke="var(--copper)" stroke-width="7" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="8" fill="var(--ink)"/>`;
+ const curOn=M.on&&M.I>0;
+ for(const [p,which] of [[p1,0],[p2,1]]){const right=p[0]>=cx;const sym=M.d*(right?1:-1);
+  s+=`<circle class="wire" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="17"/>${curOn?symb(p[0].toFixed(1),p[1].toFixed(1),sym,17):''}`;
+  if(curOn){const up=sym>0?-1:1,len=34+M.I*10,y0=p[1]+up*22,y1=y0+up*len;s+=`<line class="farr" x1="${p[0].toFixed(1)}" y1="${y0.toFixed(1)}" x2="${p[0].toFixed(1)}" y2="${y1.toFixed(1)}"/><path class="fhead" transform="translate(${p[0].toFixed(1)} ${(y1+up*6).toFixed(1)}) rotate(${up>0?180:0})" d="M-9 7L0 -9L9 7Z"/>`}}
+ if(M.flash>0)s+=`<text class="flash" x="${cx}" y="362" text-anchor="middle" opacity="${Math.min(1,M.flash).toFixed(2)}">整流子で電流の向きが切りかわった！</text>`;
+ s+=`<text class="ts" x="16" y="390">上から見た図。⊙⊗はコイルの導線を流れる電流、オレンジの矢印が力</text>`;
+ $('#sMotor').innerHTML=s}
+function mSay(){$('#mIo').textContent=M.I.toFixed(1)+' A';$('#mSay').innerHTML=!M.on?'電流を止めると、力がはたらかなくなり、コイルはだんだん止まります。':`磁界の中のコイルの導線は、右側と左側で<b>反対向きの力</b>を受けるので、コイルが${M.d>0?'反時計回り':'時計回り'}に回ります。電流の向きを逆にすると<b>回る向きも逆</b>、電流を大きくすると<b>速く</b>回ります。`}
+seg('#mOn',()=>M.on,v=>{M.on=+v;mSay()});seg('#mDir',()=>M.d,v=>{M.d=+v;mSay()});
+$('#mI').addEventListener('input',e=>{M.I=+e.target.value;mSay()});
+mSay();drawMotor();
+
+/* ---------- 電磁誘導 ---------- */
+const I={mx:440,pole:1,T:1,sp:420,auto:null,v:0,ndl:0,prev:440,peak:0,start:440,still:0,moving:false,log:[]};
+const XC=240,SC=70,xMin=250,xMax=460;
+const dPhi=x=>{const u=(x-XC)/SC;return -2*u/(SC*(1+u*u)**2)};
+function drawInd(){const cy=130,xL=130,xR=300,h=44;let s='';
+ const N=9,xs=[...Array(N)].map((_,i)=>xL+(i+.5)*(xR-xL)/N);
+ for(const x of xs)s+=`<path class="wb" d="M${x} ${cy-h}A9 ${h} 0 0 0 ${x} ${cy+h}"/>`;
+ // magnet
+ const mx=I.mx,lp=I.pole>0?'N':'S',rp=I.pole>0?'S':'N';
+ s+=`<g class="mag" id="magG"><rect class="m${lp}" x="${mx.toFixed(1)}" y="${cy-22}" width="80" height="44" rx="4"/><rect class="m${rp}" x="${(mx+80).toFixed(1)}" y="${cy-22}" width="80" height="44" rx="4"/><text class="mt" x="${(mx+40).toFixed(1)}" y="${cy+8}" text-anchor="middle">${lp}</text><text class="mt" x="${(mx+120).toFixed(1)}" y="${cy+8}" text-anchor="middle">${rp}</text></g>`;
+ for(const x of xs)s+=`<path class="wf" d="M${x} ${cy-h}A9 ${h} 0 0 1 ${x} ${cy+h}"/>`;
+ // leads to galvanometer
+ s+=`<polyline class="wf" points="${xs[0]},${cy+h} ${xs[0]},300 170,300"/><polyline class="wf" points="${xs[N-1]},${cy+h} ${xs[N-1]},300 270,300"/>`;
+ // galvanometer
+ const gx=220,gy=318,P=(r,a)=>[gx+r*Math.sin(a/R2D),gy-r*Math.cos(a/R2D)];
+ s+=`<path class="gface" d="M${gx-62} ${gy}A62 62 0 0 1 ${gx+62} ${gy}Z"/>`;
+ for(let a=-50;a<=50;a+=10){const [x1,y1]=P(56,a),[x2,y2]=P(a===0?42:48,a);s+=`<line class="tk" x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}"/>`}
+ const [nx,ny]=P(54,I.ndl*50);s+=`<line class="ndl" x1="${gx}" y1="${gy}" x2="${nx.toFixed(1)}" y2="${ny.toFixed(1)}"/><circle cx="${gx}" cy="${gy}" r="6" fill="var(--ink)"/><text class="t" x="${gx}" y="${gy-18}" text-anchor="middle" style="font-size:13px">G</text><text class="ts" x="${gx}" y="${gy+22}" text-anchor="middle">検流計</text>`;
+ s+=`<text class="ts" x="${xL}" y="${cy-h-12}">コイル（${I.T*100}回巻き）</text>`;
+ if(Math.abs(I.ndl)>0.03)s+=`<text class="flash" x="460" y="300" text-anchor="middle">電流が流れている！</text>`;
+ $('#sInd').innerHTML=s}
+const svgX=(svg,e)=>{const pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;return pt.matrixTransform(svg.getScreenCTM().inverse()).x};
+let drag=null;
+$('#sInd').addEventListener('pointerdown',e=>{if(!e.target.closest('#magG'))return;drag=svgX($('#sInd'),e)-I.mx;I.auto=null;$('#sInd').setPointerCapture(e.pointerId);e.preventDefault()});
+$('#sInd').addEventListener('pointermove',e=>{if(drag==null)return;I.mx=Math.max(xMin,Math.min(xMax,svgX($('#sInd'),e)-drag))});
+const endDrag=()=>{drag=null};$('#sInd').addEventListener('pointerup',endDrag);$('#sInd').addEventListener('pointercancel',endDrag);
+seg('#iAuto',()=>'',v=>{I.auto=v});seg('#iSp',()=>I.sp,v=>{I.sp=+v});
+seg('#iPole',()=>I.pole,v=>{I.pole=+v});seg('#iT',()=>I.T,v=>{I.T=+v});
+function iLog(){const s=I.mx<I.start?'近づけた':'遠ざけた',p=I.peak;
+ I.log.unshift({s,pole:I.pole>0?'N極':'S極',T:I.T*100,p});I.log=I.log.slice(0,8);
+ $('#iTb').innerHTML=I.log.map(r=>`<tr><td>${r.s}</td><td>${r.pole}</td><td>${r.T}回</td><td>${r.p<0?'左':'右'}に <span class="bar" style="width:${Math.round(Math.abs(r.p)*80)}px"></span> ${Math.abs(r.p)>0.6?'大':Math.abs(r.p)>0.25?'中':'小'}</td></tr>`).join('');
+ $('#iEmpty').hidden=true;
+ $('#iSay').innerHTML=`コイルの中の磁界が<b>変化</b>すると、コイルに電圧が生じて電流が流れます（<b>電磁誘導</b>、流れる電流は<b>誘導電流</b>）。いまは磁石を<b>${s}</b>ので、針は<b>${p<0?'左':'右'}</b>にふれました。磁石を止めると、磁界が変化しないので電流は流れません。`}
+$('#iSay').innerHTML='棒磁石を動かして、検流計の針のようすを見てみよう。磁石をコイルの中で<b>止めたまま</b>だとどうなるかも確かめよう。';
+
+/* ---------- アニメーション ---------- */
+let last=performance.now();
+function tick(now){const dt=Math.min(.05,(now-last)/1000);last=now;
+ if(view==='force'){const t=fTarget();if(Math.abs(t-F.phi)>1e-4){F.phi+=(t-F.phi)*Math.min(1,dt*5);drawForce()}}
+ if(view==='motor'){const drive=M.on?M.d*M.I*9*Math.abs(Math.cos(M.th)):0;M.w+=(drive-M.w*1.6)*dt;const before=Math.cos(M.th)>=0;M.th+=M.w*dt;const after=Math.cos(M.th)>=0;if(before!==after&&M.on)M.flash=1.6;M.flash=Math.max(0,M.flash-dt);drawMotor()}
+ if(view==='induct'){
+  if(I.auto){const tgt=I.auto==='in'?xMin:xMax,step=I.sp*dt;if(Math.abs(tgt-I.mx)<=step){I.mx=tgt;I.auto=null}else I.mx+=Math.sign(tgt-I.mx)*step}
+  const v=(I.mx-I.prev)/dt;I.prev=I.mx;I.v+=(v-I.v)*Math.min(1,dt*20);
+  const target=Math.max(-1,Math.min(1,-0.22*I.T*I.pole*dPhi(I.mx)*I.v));I.ndl+=(target-I.ndl)*Math.min(1,dt*10);
+  if(Math.abs(v)>5){if(!I.moving){I.moving=true;I.start=I.mx-v*dt;I.peak=0}I.still=0}
+  if(I.moving){if(Math.abs(I.ndl)>Math.abs(I.peak))I.peak=I.ndl;if(Math.abs(v)<=5){I.still+=dt;if(I.still>0.35){I.moving=false;if(Math.abs(I.peak)>0.03&&Math.abs(I.mx-I.start)>20)iLog()}}}
+  drawInd()}
+ requestAnimationFrame(tick)}
+drawInd();requestAnimationFrame(tick);
+}
+</script>
+</body></html>

@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>オームの法則 水流モデル</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 理科室の実験ノート。たとえで「見えない電気」を見えるようにする
+IDEA: 水そうとポンプとパイプの模型が、電気回路の代わりに動く
+PICTURE: 高さが変わる水そう、細くなるパイプ、流れる水の粒。結果の式を大きく
+COLOUR/TYPE: 白い方眼、銅色の帯（シリーズ共通）、水は青。M PLUS Rounded 1c + Noto Sans JP
+LAYOUT: 模型と大きな結果 → 操作 → グラフと記録表 → 計算練習 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#12161c);--ink:light-dark(#1b1d22,#eef1f5);--sub:light-dark(#596170,#a5aebb);--grid:light-dark(#e9eef4,#1c242e);--panel:light-dark(#f4f5f7,#1a2029);--line:light-dark(#d6dbe3,#2f3846);--band:light-dark(#c45a1c,#8a3a12);--copper:light-dark(#c8631f,#e0884a);--water:light-dark(#4da3ff,#2f80d8);--waterd:light-dark(#1c6fd1,#7ab8ff);--pipe:light-dark(#8d96a3,#5d6776);--ok:light-dark(#18864b,#2f9e64);--ng:light-dark(#c92a2a,#d9483b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+header{background:var(--band);color:#fff;padding:22px max(5vw,16px) 20px}
+.hw{max-width:1240px;margin:0 auto}
+h1{font:800 clamp(24px,4vw,40px)/1.15 "M PLUS Rounded 1c",sans-serif;margin:0 0 6px;text-wrap:balance}
+header p{margin:0;opacity:.95;font-size:15px}
+main{padding:24px max(5vw,16px) 56px;max-width:1240px;margin:0 auto}
+h2{font:800 22px/1.35 "M PLUS Rounded 1c",sans-serif;margin:0 0 12px;text-wrap:balance}
+h3{font:800 15px "M PLUS Rounded 1c",sans-serif;margin:0 0 8px;color:var(--sub)}
+section{margin-bottom:40px}
+.top{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:22px;align-items:start}
+@media(max-width:900px){.top{grid-template-columns:minmax(0,1fr)}}
+.board{background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:20px 20px;border:1px solid var(--line);border-radius:16px;padding:6px}
+#water{width:100%;height:auto;display:block}
+.pipeo{fill:none;stroke:var(--pipe);stroke-width:22;stroke-linejoin:round;stroke-linecap:round}
+.pipei{fill:none;stroke:var(--water);stroke-width:13;stroke-linejoin:round;stroke-linecap:round}
+.wall{fill:none;stroke:var(--pipe);stroke-width:6;stroke-linejoin:round}
+.wt{fill:var(--water);opacity:.85}.clamp{fill:var(--pipe)}
+.pump{fill:var(--copper);stroke:var(--ink);stroke-width:2}.imp{stroke:#fff;stroke-width:4;stroke-linecap:round}
+.dim{stroke:var(--ink);stroke-width:1.5;stroke-dasharray:5 5}.arr{stroke:var(--ink);stroke-width:2.5;fill:none}
+.t{fill:var(--ink);font:700 15px "Noto Sans JP",sans-serif}.ts{fill:var(--sub);font:14px "Noto Sans JP",sans-serif}
+#drops circle{fill:#e7f3ff;stroke:var(--waterd);stroke-width:1.3}
+.side{display:grid;gap:16px}
+.result{background:var(--band);color:#fff;border-radius:16px;padding:18px 20px}
+.result .lbl{font-size:14px;opacity:.9}
+.result .big{font:800 clamp(34px,5vw,48px)/1.1 "M PLUS Rounded 1c",sans-serif;white-space:nowrap}
+.result .eq{font:700 17px "Noto Sans JP",sans-serif;margin-top:6px}
+.ctrl{background:var(--panel);border-radius:16px;padding:18px;display:grid;gap:14px}
+.vrow{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.vrow output{font:800 22px "M PLUS Rounded 1c",sans-serif;white-space:nowrap}
+.vrow small{color:var(--sub);font-size:13px}
+input[type=range]{width:100%;accent-color:var(--band);height:32px}
+.btn,.primary{min-height:44px;padding:8px 16px;border-radius:10px;font:700 15px "Noto Sans JP",sans-serif;cursor:pointer}
+.btn{border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.primary{border:0;background:var(--band);color:#fff}
+button:focus-visible,input:focus-visible{outline:3px solid var(--waterd);outline-offset:2px}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.map{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+@media(max-width:700px){.map{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.map div{background:var(--panel);border-radius:12px;padding:10px 12px;font-size:14px}
+.map b{display:block;font:800 16px "M PLUS Rounded 1c",sans-serif}
+.map .w{color:var(--waterd)}.map .e{color:var(--copper)}
+.exp{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:900px){.exp{grid-template-columns:minmax(0,1fr)}}
+.fig{position:relative;min-height:340px;background:var(--panel);border-radius:16px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.ax{stroke:var(--sub);stroke-width:1}.gl{stroke:var(--line);stroke-width:1}.at{fill:var(--sub);font:12px "Noto Sans JP",sans-serif}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{font-size:13px;color:var(--sub)}
+.sw{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.empty{color:var(--sub);font-size:14px;padding:12px 0}
+.hint{background:var(--panel);border-radius:12px;padding:12px 16px;font-size:15px;margin-bottom:14px}
+.calc{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;align-items:start;background:var(--panel);border-radius:18px;padding:clamp(16px,3vw,28px)}
+@media(max-width:640px){.calc{grid-template-columns:minmax(0,1fr)}}
+#tri{width:100%;max-width:220px;height:auto;display:block;margin:0 auto}
+.tri{fill:var(--bg);stroke:var(--ink);stroke-width:3}.tl{font:800 34px "M PLUS Rounded 1c",sans-serif;fill:var(--ink)}.tl.q{fill:var(--band)}
+.pq{font:700 19px/1.6 "Noto Sans JP",sans-serif;margin:0 0 12px}
+.inrow{display:flex;align-items:center;gap:10px;margin:4px 0 14px;font:800 22px "M PLUS Rounded 1c",sans-serif}
+.inrow input{font:800 24px "M PLUS Rounded 1c",sans-serif;width:8ch;text-align:right;padding:6px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:48px}
+.good{color:var(--ok);font-weight:800;font-size:19px;margin:12px 0 0}.bad{color:var(--ng);font-weight:800;font-size:19px;margin:12px 0 0}
+.prog{color:var(--sub);font-size:14px}
+@media(max-width:600px){#water .t{font-size:22px}#water .ts{font-size:20px}#water .hm{display:none}}
+
+/* ---- シリーズ共通（全ページ同一） ---- */
+.crumb{display:inline-block;margin:0 0 8px;color:#fff;opacity:.92;font:700 13px/1.4 "Noto Sans JP",sans-serif;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.5)}
+.crumb:hover{opacity:1}
+.sf{background:var(--panel);border-top:1px solid var(--line);padding:28px max(5vw,16px) 36px;margin:0}
+.sf-in{max-width:1240px;margin:0 auto}
+.sf-h{margin:0 0 14px;font:800 18px/1.4 "M PLUS Rounded 1c",sans-serif;color:var(--ink)}
+.sf-g{display:grid;gap:16px}
+.sf-l{margin:0 0 8px;font:700 13px/1.4 "Noto Sans JP",sans-serif;color:var(--sub)}
+.sf-u{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.sf-a{display:flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);text-decoration:none;font:700 15px/1.3 "Noto Sans JP",sans-serif}
+.sf-a:hover{border-color:var(--band)}
+.sf-a[aria-current]{background:var(--band);border-color:var(--band);color:#fff}
+.sf-c{margin:16px 0 0;font:13px/1.6 "Noto Sans JP",sans-serif;color:var(--sub)}
+</style></head><body>
+<header><div class="hw">
+<a class="crumb" href="../index.html">中学理科「電気」シリーズ</a>
+<h1>オームの法則「水流モデル」</h1>
+<p>中学2年 理科「電流と電圧」　水の流れにたとえて、電圧・電流・抵抗の関係を見てみよう</p>
+</div></header>
+<main>
+<section>
+ <div class="top">
+  <div>
+   <div class="board"><svg id="water" viewBox="0 0 640 400" role="img" aria-label="水流モデルの図"><g id="wl"></g><g id="drops"></g><g id="wp"></g></svg></div>
+   <div class="map">
+    <div><b class="e">電源（電池）</b>↔ ポンプ：水を高いところへ持ち上げる</div>
+    <div><b class="e">電圧 V</b>↔ 水の高さの差：流そうとする「いきおい」</div>
+    <div><b class="e">電流 I</b>↔ 流れる水の量：1秒間に流れる量</div>
+    <div><b class="e">抵抗 R</b>↔ パイプの細さ：流れにくさ</div>
+   </div>
+  </div>
+  <div class="side">
+   <div class="result"><div class="lbl">流れる電流</div><div class="big" id="ibig">0.60 A</div><div class="eq" id="ieq">I = V ÷ R = 6.0 ÷ 10</div></div>
+   <div class="ctrl">
+    <div><div class="vrow"><h3>電圧 V（高さの差）</h3><output id="vo">6.0 V</output></div><input type="range" id="vs" min="0" max="12" step="0.5" value="6" aria-label="電圧"></div>
+    <div><div class="vrow"><h3>抵抗 R（パイプの細さ）</h3><output id="ro">10 Ω</output></div><input type="range" id="rsl" min="2" max="50" step="1" value="10" aria-label="抵抗"></div>
+    <div class="btns"><button class="primary" id="rec">この結果を記録する</button><button class="btn" id="auto">記録を自動で5つ</button></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <h2>電圧と電流のグラフ</h2>
+ <div class="hint">抵抗をひとつに決めて、電圧を 2V、4V、6V… と変えながら「記録する」を押そう。点が<b>原点を通る直線</b>にならんだら、電流は電圧に<b>比例</b>しています。次に抵抗を変えて、直線のかたむきをくらべよう。</div>
+ <div class="exp">
+  <div class="fig" id="gfig"><svg id="graph" role="img" aria-label="電圧と電流のグラフ"></svg></div>
+  <div><h3>記録表</h3><div class="scroll"><table><thead><tr><th style="text-align:left">抵抗</th><th>電圧 V</th><th>電流 I</th><th>V ÷ I</th></tr></thead><tbody id="tb"></tbody></table></div>
+   <div id="empty" class="empty">まだ記録がありません。</div>
+   <div class="btns" style="margin-top:10px"><button class="btn" id="undo">1つ消す</button><button class="btn" id="clr">ぜんぶ消す</button></div>
+   <p class="prog">V ÷ I がいつも同じ値になることに注目。それが抵抗 R です。</p>
+  </div>
+ </div>
+</section>
+
+<section>
+ <h2>計算練習</h2>
+ <div class="calc">
+  <div><svg id="tri" viewBox="0 0 220 200" role="img" aria-label="V、R、Iの三角形"></svg><p class="prog" style="text-align:center;margin:6px 0 0">求めたいものを指でかくすと、式が見える</p></div>
+  <div>
+   <p class="prog" id="pscore">0問中 0問 正解</p>
+   <p class="pq" id="pq"></p>
+   <div class="inrow"><input type="text" id="pin" inputmode="decimal" autocomplete="off" aria-label="答え"><span id="pu">A</span></div>
+   <div class="btns"><button class="primary" id="pchk">答え合わせ</button><button class="btn" id="phint">ヒント</button></div>
+   <div id="pfb"></div>
+  </div>
+ </div>
+</section>
+</main>
+<footer class="sf"><div class="sf-in"><p class="sf-h">中学理科「電気」シリーズ</p><div class="sf-g"><div><p class="sf-l">学習アプリ</p><ul class="sf-u"><li><a class="sf-a" href="../apps/circuit.html">1. 回路シミュレーター＋計器練習</a></li><li><a class="sf-a" href="../apps/ohm.html" aria-current="page">2. オームの法則「水流モデル」</a></li><li><a class="sf-a" href="../apps/predict.html">3. 予想→実験→説明クイズ</a></li><li><a class="sf-a" href="../apps/magnet.html">4. 電流と磁界・電磁誘導ラボ</a></li></ul></div><div><p class="sf-l">先生向け・使い方</p><ul class="sf-u"><li><a class="sf-a" href="../index.html">トップページ</a></li><li><a class="sf-a" href="../guide/usage.html">使い方</a></li><li><a class="sf-a" href="../guide/curriculum.html">学習指導要領との対応</a></li><li><a class="sf-a" href="../guide/lesson.html">学習指導案（例）</a></li><li><a class="sf-a" href="../guide/videos.html">使い方動画</a></li></ul></div></div><p class="sf-c">中学校理科 第2学年「電流とその利用」の学習用教材。ブラウザだけで動きます。</p></div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),NS='http://www.w3.org/2000/svg';
+const S={V:6,R:10,rec:[]};
+const COL=['#c8631f','#1c7ed6','#d6336c','#0c8599','#7048e8','#e67700'];
+const cur=()=>S.R>0?S.V/S.R:0;
+const fI=x=>x.toFixed(x<1?3:2);
+
+/* ---------- 水流モデル ---------- */
+let path=null,ph=0,dots=[],rot=0;
+function build(){
+ const Sy=322-S.V*20,a=Sy+15,wN=Math.max(2.5,13*Math.sqrt(2/S.R));
+ let l='';
+ // pool
+ l+=`<rect class="wt" x="420" y="322" width="200" height="56"/><path class="wall" d="M420 300V378H620V300"/>`;
+ // pipes
+ const pts=[[220,a],[470,a],[470,330]],ret=[[420,362],[60,362],[60,Sy-26],[120,Sy-26],[120,Sy-6]];
+ const pl=p=>p.map(q=>q.join(',')).join(' ');
+ l+=`<polyline class="pipeo" points="${pl(pts)}"/><polyline class="pipeo" points="${pl(ret)}"/><polyline class="pipei" points="${pl(pts)}"/><polyline class="pipei" points="${pl(ret)}"/>`;
+ // tank
+ l+=`<rect class="wt" x="92" y="${Sy}" width="126" height="30"/><path class="wall" d="M90 ${Sy-14}V${Sy+33}H220V${Sy-14}"/>`;
+ // narrow section
+ l+=`<rect class="clamp" x="290" y="${a-14}" width="110" height="28" rx="4"/><rect fill="var(--water)" x="290" y="${a-wN/2}" width="110" height="${wN}"/>`;
+ $('#wl').innerHTML=l;
+ let p='';
+ p+=`<circle class="pump" cx="60" cy="362" r="22"/><g id="imp">${[0,120,240].map(d=>`<path class="imp" fill="none" d="M60 362Q70 352 74 344" transform="rotate(${d} 60 362)"/>`).join('')}<circle cx="60" cy="362" r="4" fill="#fff"/></g>`;
+ p+=`<text class="ts" x="60" y="396" text-anchor="middle">ポンプ＝電源</text>`;
+ p+=`<text class="t" x="345" y="${a-24}" text-anchor="middle">細いパイプ＝抵抗 ${S.R}Ω</text>`;
+ p+=`<text class="ts hm" x="250" y="392" text-anchor="middle">流れる水の量＝電流 ${fI(cur())} A</text>`;
+ if(S.V>=0.5){p+=`<line class="dim" x1="222" y1="${Sy}" x2="624" y2="${Sy}"/><path class="arr" d="M612 ${Sy+2}V320M605 ${Sy+10}L612 ${Sy+2}L619 ${Sy+10}M605 312L612 320L619 312"/>`;
+  const my=(Sy+322)/2;p+=`<text class="t" x="602" y="${my-4}" text-anchor="end">高さの差</text><text class="t" x="602" y="${my+16}" text-anchor="end">＝電圧 ${S.V.toFixed(1)}V</text>`}
+ $('#wp').innerHTML=p;
+ const P=[[220,a],[470,a],[470,345],[420,362],[60,362],[60,Sy-26],[120,Sy-26],[120,Sy+8],[220,a]];
+ const cum=[0];for(let i=1;i<P.length;i++)cum.push(cum[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]));
+ path={P,cum,len:cum[cum.length-1]};
+ const n=Math.round(path.len/30);
+ $('#drops').innerHTML='';dots=[];
+ for(let i=0;i<n;i++){const c=document.createElementNS(NS,'circle');c.setAttribute('r','3.6');$('#drops').append(c);dots.push(c)}
+}
+function at(s){const {P,cum,len}=path;s=((s%len)+len)%len;let i=1;while(i<cum.length-1&&cum[i]<s)i++;const t=(s-cum[i-1])/((cum[i]-cum[i-1])||1);return [P[i-1][0]+(P[i][0]-P[i-1][0])*t,P[i-1][1]+(P[i][1]-P[i-1][1])*t]}
+let last=performance.now();
+function tick(now){const dt=Math.min(.05,(now-last)/1000);last=now;const I=cur(),sp=Math.min(420,I*70);ph+=sp*dt;rot+=sp*dt*1.4;
+ const gap=path.len/dots.length;dots.forEach((c,i)=>{const q=at(ph+i*gap);c.setAttribute('cx',q[0].toFixed(1));c.setAttribute('cy',q[1].toFixed(1));c.setAttribute('visibility',I>0?'visible':'hidden')});
+ const g=$('#imp');if(g)g.setAttribute('transform',`rotate(${(rot%360).toFixed(1)} 60 362)`);
+ requestAnimationFrame(tick)}
+
+function update(){
+ const I=cur();
+ $('#vo').textContent=S.V.toFixed(1)+' V';$('#ro').textContent=S.R+' Ω';
+ $('#ibig').textContent=fI(I)+' A';
+ $('#ieq').textContent=`I = V ÷ R = ${S.V.toFixed(1)} ÷ ${S.R}`;
+ build();draw();
+}
+$('#vs').addEventListener('input',e=>{S.V=+e.target.value;update()});
+$('#rsl').addEventListener('input',e=>{S.R=+e.target.value;update()});
+
+/* ---------- グラフと記録 ---------- */
+const Rlist=()=>[...new Set(S.rec.map(r=>r.R))];
+const colOf=R=>COL[Rlist().indexOf(R)%COL.length];
+function addRec(V,R){if(S.rec.some(r=>r.V===V&&r.R===R))return;S.rec.push({V,R,I:V/R})}
+$('#rec').addEventListener('click',()=>{if(S.V>0)addRec(S.V,S.R);table();draw()});
+$('#auto').addEventListener('click',()=>{for(const V of [2,4,6,8,10])addRec(V,S.R);table();draw()});
+$('#undo').addEventListener('click',()=>{S.rec.pop();table();draw()});
+$('#clr').addEventListener('click',()=>{S.rec=[];table();draw()});
+function table(){
+ $('#tb').innerHTML=S.rec.map(r=>`<tr><td style="text-align:left"><span class="sw" style="background:${colOf(r.R)}"></span>${r.R} Ω</td><td>${r.V.toFixed(1)}</td><td>${fI(r.I)}</td><td>${(r.V/r.I).toFixed(1)}</td></tr>`).join('');
+ $('#empty').hidden=S.rec.length>0;
+}
+const SC=[[0.25,0.05],[0.5,0.1],[1,0.2],[1.5,0.3],[2,0.5],[3,0.5],[4,1],[6,1]];
+function draw(){
+ const s=$('#graph'),W=s.clientWidth,H=s.clientHeight;if(!W)return;
+ const Rs=[...Rlist(),S.R],need=Math.max(...Rs.map(R=>12/R),S.rec.length?0:0.25);
+ const [ymax,yst]=SC.find(x=>x[0]>=need-1e-9)||SC[SC.length-1];
+ const L=56,Rm=18,T=18,B=46,pw=W-L-Rm,phh=H-T-B,X=v=>L+v/12*pw,Y=i=>T+phh-i/ymax*phh,narrow=W<520;
+ let h='';
+ for(let v=0;v<=12;v+=2)h+=`<line class="gl" x1="${X(v)}" y1="${T}" x2="${X(v)}" y2="${T+phh}"/><text class="at" x="${X(v)}" y="${T+phh+18}" text-anchor="middle">${v}</text>`;
+ for(let k=0;k<=Math.round(ymax/yst);k++){const i=k*yst;h+=`<line class="gl" x1="${L}" y1="${Y(i)}" x2="${L+pw}" y2="${Y(i)}"/><text class="at" x="${L-8}" y="${Y(i)+4}" text-anchor="end">${+i.toFixed(2)}</text>`}
+ h+=`<line class="ax" x1="${L}" y1="${T+phh}" x2="${L+pw}" y2="${T+phh}"/><line class="ax" x1="${L}" y1="${T}" x2="${L}" y2="${T+phh}"/>`;
+ h+=`<text class="at" x="${L+pw}" y="${H-6}" text-anchor="end">電圧〔V〕</text><text class="at" x="${L+6}" y="${T+12}">電流〔A〕</text>`;
+ for(const R of Rlist()){const pts=S.rec.filter(r=>r.R===R),c=colOf(R);
+  if(pts.length>=2){const ve=Math.min(12,ymax*R),ie=ve/R;h+=`<line x1="${X(0)}" y1="${Y(0)}" x2="${X(ve)}" y2="${Y(ie)}" stroke="${c}" stroke-width="2.5"/><text x="${X(ve)-6}" y="${Y(ie)+(ve<12?16:-8)}" text-anchor="end" fill="${c}" style="font:700 13px 'Noto Sans JP',sans-serif">R=${R}Ω</text>`}
+  for(const p of pts)h+=`<circle cx="${X(p.V)}" cy="${Y(p.I)}" r="6" fill="${c}"/>`}
+ const I=cur();if(I<=ymax+1e-9)h+=`<circle cx="${X(S.V)}" cy="${Y(I)}" r="9" fill="none" stroke="var(--ink)" stroke-width="2.5"/><text class="at" x="${X(S.V)+12}" y="${Y(I)-10}">いま</text>`;
+ s.innerHTML=h;
+}
+const ro=new ResizeObserver(draw);ro.observe($('#graph'));
+
+/* ---------- 計算練習 ---------- */
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const Rp=[2,4,5,10,15,20,25,30,50],Ip=[0.1,0.2,0.3,0.4,0.5,0.6,0.8,1,1.2,1.5,2];
+const P={n:0,ok:0,done:false,cur:null};
+function tri(q,show){const lab=(k,x,y)=>`<text class="tl${q===k?' q':''}" x="${x}" y="${y}" text-anchor="middle">${q===k&&!show?'？':k}</text>`;
+ $('#tri').innerHTML=`<path class="tri" d="M110 10L210 190H10Z"/><line x1="48" y1="112" x2="172" y2="112" stroke="var(--ink)" stroke-width="3"/><line x1="110" y1="112" x2="110" y2="190" stroke="var(--ink)" stroke-width="3"/>${lab('V',110,92)}${lab('R',72,166)}${lab('I',148,166)}<text x="110" y="162" text-anchor="middle" style="font:800 20px sans-serif;fill:var(--sub)">×</text>`}
+function newP(){const R=pick(Rp),I=pick(Ip),V=+(R*I).toFixed(2),ask=pick(['I','V','R']),mA=ask!=='I'&&Math.random()<.4;
+ const It=mA?`${Math.round(I*1000)}mA`:`${I}A`;
+ let q,ans,u,f;
+ if(ask==='I'){q=`抵抗 ${R}Ω の電熱線に ${V}V の電圧をかけた。流れる電流は何A？`;ans=I;u='A';f=`I = V ÷ R = ${V} ÷ ${R} = ${I} A`}
+ if(ask==='V'){q=`抵抗 ${R}Ω の電熱線に ${It} の電流が流れた。電熱線にかかる電圧は何V？`;ans=V;u='V';f=`V = R × I = ${R} × ${I} = ${V} V`}
+ if(ask==='R'){q=`ある電熱線に ${V}V の電圧をかけたら、${It} の電流が流れた。電熱線の抵抗は何Ω？`;ans=R;u='Ω';f=`R = V ÷ I = ${V} ÷ ${I} = ${R} Ω`}
+ P.cur={ask,ans,u,f,mA,I};P.done=false;
+ $('#pq').textContent=q;$('#pu').textContent=u;$('#pin').value='';$('#pfb').innerHTML='';$('#pchk').textContent='答え合わせ';tri(ask,false)}
+function hintText(){const c=P.cur;return (c.mA?`まず mA を A になおそう（1000mA = 1A なので ${Math.round(c.I*1000)}mA = ${c.I}A）。`:'')+({I:'I をかくすと V ÷ R',V:'V をかくすと R × I',R:'R をかくすと V ÷ I'})[c.ask]+' が見えるね。'}
+$('#phint').addEventListener('click',()=>{if(!P.done)$('#pfb').innerHTML=`<p class="prog" style="font-size:16px;margin-top:12px">${hintText()}</p>`});
+function pcheck(){if(P.done){newP();$('#pin').focus();return}
+ const raw=$('#pin').value.replace(/[０-９．]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0)).replace(/[^\d.]/g,'');
+ if(raw===''||isNaN(parseFloat(raw))){$('#pfb').innerHTML='<p class="bad">数字を入れてね</p>';return}
+ const x=parseFloat(raw),c=P.cur,ok=Math.abs(x-c.ans)<=Math.abs(c.ans)*0.01+1e-9;P.n++;if(ok)P.ok++;P.done=true;tri(c.ask,true);
+ $('#pfb').innerHTML=`<p class="${ok?'good':'bad'}">${ok?'正解！':'ざんねん…'}　答えは ${c.ans} ${c.u}</p><p>${c.mA?`${Math.round(c.I*1000)}mA = ${c.I}A。`:''}${c.f}</p>`;
+ $('#pscore').textContent=`${P.n}問中 ${P.ok}問 正解`;$('#pchk').textContent='次の問題'}
+$('#pchk').addEventListener('click',pcheck);
+$('#pin').addEventListener('keydown',e=>{if(e.key==='Enter')pcheck()});
+
+table();update();newP();requestAnimationFrame(tick);
+}
+</script>
+</body></html>

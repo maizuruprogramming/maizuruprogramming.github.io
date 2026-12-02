@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>使い方動画｜中学理科「電気」</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#12161c);--ink:light-dark(#1b1d22,#eef1f5);--sub:light-dark(#596170,#a5aebb);--grid:light-dark(#e9eef4,#1c242e);--panel:light-dark(#f4f5f7,#1a2029);--line:light-dark(#d6dbe3,#2f3846);--band:light-dark(#c45a1c,#8a3a12);--copper:light-dark(#c8631f,#e0884a);--N:#e03131;--S:light-dark(#1c5fd6,#6a9cff);--ok:light-dark(#18864b,#2f9e64)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+header{background:var(--band);color:#fff;padding:22px max(5vw,16px) 20px}
+.hw{max-width:1240px;margin:0 auto}
+h1{font:800 clamp(24px,4vw,40px)/1.15 "M PLUS Rounded 1c",sans-serif;margin:0 0 6px;text-wrap:balance}
+header p{margin:0;opacity:.95;font-size:15px}
+main{padding:28px max(5vw,16px) 64px;max-width:1240px;margin:0 auto}
+.doc{max-width:900px}
+h2{font:800 26px/1.35 "M PLUS Rounded 1c",sans-serif;margin:44px 0 14px;text-wrap:balance}
+h2:first-child{margin-top:0}
+h3{font:800 19px/1.4 "M PLUS Rounded 1c",sans-serif;margin:28px 0 10px}
+p,li{max-width:70em}
+a{color:light-dark(#b04d12,#f0a46a)}
+.lead{font-size:17px}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px;padding:0;list-style:none}
+.toc a{display:flex;align-items:center;min-height:40px;padding:6px 12px;border-radius:999px;background:var(--panel);color:var(--ink);text-decoration:none;font-weight:700;font-size:14px}
+.box{background:var(--panel);border-radius:16px;padding:18px 22px;margin:16px 0}
+.box h3{margin-top:0}
+.note{font-size:14px;color:var(--sub)}
+.scroll{overflow-x:auto;margin:14px 0}
+table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.6}
+th,td{padding:10px 12px;border:1px solid var(--line);text-align:left;vertical-align:top}
+thead th{background:var(--panel);font-size:14px}
+td.c,th.c{text-align:center;white-space:nowrap}
+.mark{font:800 18px "M PLUS Rounded 1c",sans-serif;color:var(--band)}
+.sub{color:var(--sub)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:12px 0}
+.steps li{counter-increment:s;position:relative;padding:4px 0 10px 44px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--band);color:#fff;display:grid;place-items:center;font:800 15px "M PLUS Rounded 1c",sans-serif}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin:16px 0}
+.card{display:flex;flex-direction:column;background:var(--panel);border-radius:16px;overflow:hidden;color:var(--ink);text-decoration:none;border:1.5px solid transparent}
+.card:hover{border-color:var(--band)}
+.card img{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:top;display:block;background:var(--bg);border-bottom:1px solid var(--line)}
+.card div{padding:14px 18px 18px}
+.card b{display:block;font:800 18px/1.4 "M PLUS Rounded 1c",sans-serif;margin-bottom:4px}
+.card span{font-size:14px;color:var(--sub);line-height:1.6;display:block}
+.card span.num{display:inline-grid;color:#fff;font-size:14px;line-height:1}
+.num{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--band);color:#fff;font:800 14px "M PLUS Rounded 1c",sans-serif;margin-right:8px;vertical-align:2px}
+video{width:100%;border-radius:14px;background:#000;display:block}
+.vid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:22px;align-items:start;margin:14px 0 40px}
+@media(max-width:860px){.vid{grid-template-columns:minmax(0,1fr)}}
+.vid ol{margin:0;padding-left:1.4em}.vid li{margin:4px 0}
+.ts{font-variant-numeric:tabular-nums;color:var(--sub);font-size:14px;margin-right:6px}
+@media(max-width:600px){table{font-size:14px}th,td{padding:8px}}
+
+/* ---- シリーズ共通（全ページ同一） ---- */
+.crumb{display:inline-block;margin:0 0 8px;color:#fff;opacity:.92;font:700 13px/1.4 "Noto Sans JP",sans-serif;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.5)}
+.crumb:hover{opacity:1}
+.sf{background:var(--panel);border-top:1px solid var(--line);padding:28px max(5vw,16px) 36px;margin:0}
+.sf-in{max-width:1240px;margin:0 auto}
+.sf-h{margin:0 0 14px;font:800 18px/1.4 "M PLUS Rounded 1c",sans-serif;color:var(--ink)}
+.sf-g{display:grid;gap:16px}
+.sf-l{margin:0 0 8px;font:700 13px/1.4 "Noto Sans JP",sans-serif;color:var(--sub)}
+.sf-u{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.sf-a{display:flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);text-decoration:none;font:700 15px/1.3 "Noto Sans JP",sans-serif}
+.sf-a:hover{border-color:var(--band)}
+.sf-a[aria-current]{background:var(--band);border-color:var(--band);color:#fff}
+.sf-c{margin:16px 0 0;font:13px/1.6 "Noto Sans JP",sans-serif;color:var(--sub)}
+</style></head><body>
+<header><div class="hw"><a class="crumb" href="../index.html">中学理科「電気」シリーズ</a>
+<h1>使い方動画</h1>
+<p>画面を録画した字幕つきの動画で、それぞれのアプリの操作を紹介します</p>
+</div></header>
+<main><div class="doc" style="max-width:none">
+<p class="lead">各アプリの操作を、実際の画面の録画と字幕で紹介します（音声はありません）。授業のはじめに大型提示装置で流したり、家庭学習の前に見せたりできます。「場面と字幕」の時刻を押すと、その場面から再生されます。</p>
+<ul class="toc"><li><a href="#v-circuit">1. 回路シミュレーター＋計器練習</a></li><li><a href="#v-ohm">2. オームの法則「水流モデル」</a></li><li><a href="#v-predict">3. 予想→実験→説明クイズ</a></li><li><a href="#v-magnet">4. 電流と磁界・電磁誘導ラボ</a></li></ul>
+<h2 id="v-circuit"><span class="num">1</span>回路シミュレーター＋計器練習</h2>
+<div class="vid"><div><video id="vid-circuit" controls preload="metadata" playsinline poster="../videos/circuit.jpg"><source src="../videos/circuit.mp4" type="video/mp4"></video>
+<p class="note">長さ 1:06　<a href="../apps/circuit.html">このアプリを開く</a>　<a href="../videos/circuit.mp4" download>動画ファイル（MP4）</a></p></div>
+<div><p>回路ラボの基本操作（つなぎ方・電圧・ショート・電子の動き・値をかくす）と、つなぎ方クイズ、目盛りドリルを紹介します。</p><h3 style="margin-top:8px">場面と字幕</h3><ol class="chap"><li><a href="#" data-v="circuit" data-t="0.5"><span class="ts">0:00</span></a>回路シミュレーター＋計器練習：「回路ラボ」「つなぎ方クイズ」「目盛りドリル」の3つのタブがあります</li><li><a href="#" data-v="circuit" data-t="6.3"><span class="ts">0:06</span></a>回路のつなぎ方を選ぶと、回路図が変わります。黄色い粒が電流の流れです</li><li><a href="#" data-v="circuit" data-t="12.2"><span class="ts">0:12</span></a>並列にすると、どの豆電球にも電源と同じ電圧がかかります</li><li><a href="#" data-v="circuit" data-t="16.6"><span class="ts">0:17</span></a>電源の電圧を上げると、電流が大きくなり、豆電球が明るくなります</li><li><a href="#" data-v="circuit" data-t="25.2"><span class="ts">0:25</span></a>「Bの両端を導線でつなぐ」と、Bは消え、Aが明るくなります</li><li><a href="#" data-v="circuit" data-t="31.5"><span class="ts">0:32</span></a>「電子の動き」に切りかえると、粒が反対向きに動きます</li><li><a href="#" data-v="circuit" data-t="37.8"><span class="ts">0:38</span></a>「値をかくす」にすると、予想してから確かめる授業ができます</li><li><a href="#" data-v="circuit" data-t="45.3"><span class="ts">0:45</span></a>つなぎ方クイズ：電流計・電圧計の正しいつなぎ方を10問で確かめます</li><li><a href="#" data-v="circuit" data-t="52.8"><span class="ts">0:53</span></a>目盛りドリル：つないでいる−端子（青）を見て、針の値を読みます</li><li><a href="#" data-v="circuit" data-t="58.7"><span class="ts">0:59</span></a>「答え合わせ」で、正しい答えと読み方の説明が表示されます</li></ol></div></div>
+<h2 id="v-ohm"><span class="num">2</span>オームの法則「水流モデル」</h2>
+<div class="vid"><div><video id="vid-ohm" controls preload="metadata" playsinline poster="../videos/ohm.jpg"><source src="../videos/ohm.mp4" type="video/mp4"></video>
+<p class="note">長さ 0:53　<a href="../apps/ohm.html">このアプリを開く</a>　<a href="../videos/ohm.mp4" download>動画ファイル（MP4）</a></p></div>
+<div><p>電圧と抵抗のスライダー、グラフへの記録、計算練習の使い方を紹介します。</p><h3 style="margin-top:8px">場面と字幕</h3><ol class="chap"><li><a href="#" data-v="ohm" data-t="0.5"><span class="ts">0:00</span></a>オームの法則「水流モデル」：電気の流れを水の流れにたとえて見るアプリです</li><li><a href="#" data-v="ohm" data-t="4.0"><span class="ts">0:04</span></a>電圧＝水の高さの差。高くすると、流れる水（電流）がふえます</li><li><a href="#" data-v="ohm" data-t="11.0"><span class="ts">0:11</span></a>抵抗＝パイプの細さ。抵抗を大きくすると、流れにくくなります</li><li><a href="#" data-v="ohm" data-t="21.7"><span class="ts">0:22</span></a>「記録する」で、電圧と電流のグラフに点が打たれます</li><li><a href="#" data-v="ohm" data-t="27.4"><span class="ts">0:27</span></a>抵抗を変えて記録すると、2本の直線のかたむきがくらべられます</li><li><a href="#" data-v="ohm" data-t="37.3"><span class="ts">0:37</span></a>記録表の「V ÷ I」は、いつも抵抗 R と同じ値になります</li><li><a href="#" data-v="ohm" data-t="40.3"><span class="ts">0:40</span></a>計算練習：三角形を見ながら、電圧・電流・抵抗を求めます</li></ol></div></div>
+<h2 id="v-predict"><span class="num">3</span>予想→実験→説明クイズ</h2>
+<div class="vid"><div><video id="vid-predict" controls preload="metadata" playsinline poster="../videos/predict.jpg"><source src="../videos/predict.mp4" type="video/mp4"></video>
+<p class="note">長さ 0:38　<a href="../apps/predict.html">このアプリを開く</a>　<a href="../videos/predict.mp4" download>動画ファイル（MP4）</a></p></div>
+<div><p>「予想する → 実験する → 説明を読む」の1問の流れを紹介します。</p><h3 style="margin-top:8px">場面と字幕</h3><ol class="chap"><li><a href="#" data-v="predict" data-t="0.5"><span class="ts">0:00</span></a>予想→実験→説明クイズ：「予想する → 実験する → 説明を読む」の順に進みます</li><li><a href="#" data-v="predict" data-t="4.0"><span class="ts">0:04</span></a>① まず答えを予想して選び、そう考えた理由を書きます</li><li><a href="#" data-v="predict" data-t="10.2"><span class="ts">0:10</span></a>② 「実験して確かめる」を押すと、豆電球が光り、電圧と電流が表示されます</li><li><a href="#" data-v="predict" data-t="17.3"><span class="ts">0:17</span></a>③ 説明を読んで、自分の予想とくらべます</li><li><a href="#" data-v="predict" data-t="22.7"><span class="ts">0:23</span></a>全11問。電流計の値を予想する問題や、豆電球をはずす問題もあります</li><li><a href="#" data-v="predict" data-t="33.1"><span class="ts">0:33</span></a>最後に、自分の予想と理由の一覧が表示され、ふり返りに使えます</li></ol></div></div>
+<h2 id="v-magnet"><span class="num">4</span>電流と磁界・電磁誘導ラボ</h2>
+<div class="vid"><div><video id="vid-magnet" controls preload="metadata" playsinline poster="../videos/magnet.jpg"><source src="../videos/magnet.mp4" type="video/mp4"></video>
+<p class="note">長さ 0:53　<a href="../apps/magnet.html">このアプリを開く</a>　<a href="../videos/magnet.mp4" download>動画ファイル（MP4）</a></p></div>
+<div><p>5つのタブ（導線・コイル・ブランコ・モーター・電磁誘導）の操作を紹介します。</p><h3 style="margin-top:8px">場面と字幕</h3><ol class="chap"><li><a href="#" data-v="magnet" data-t="0.5"><span class="ts">0:00</span></a>電流と磁界・電磁誘導ラボ：5つの実験をタブで切りかえます</li><li><a href="#" data-v="magnet" data-t="3.5"><span class="ts">0:04</span></a>導線のまわりの磁界：方位磁針が、導線を中心とした円にそってならびます</li><li><a href="#" data-v="magnet" data-t="6.5"><span class="ts">0:06</span></a>電流の向きを逆にすると、磁界の向きも逆になります（右ねじの法則）</li><li><a href="#" data-v="magnet" data-t="10.9"><span class="ts">0:11</span></a>コイルの磁界：電流を大きく、巻数を多く、鉄しんを入れると強くなります</li><li><a href="#" data-v="magnet" data-t="20.1"><span class="ts">0:20</span></a>ブランコの実験：電流か磁界の向きを変えると、力の向きが逆になります</li><li><a href="#" data-v="magnet" data-t="30.7"><span class="ts">0:31</span></a>モーター：整流子で電流の向きが切りかわるので、同じ向きに回りつづけます</li><li><a href="#" data-v="magnet" data-t="37.1"><span class="ts">0:37</span></a>電磁誘導：棒磁石をドラッグしてコイルに近づけると、検流計の針がふれます</li><li><a href="#" data-v="magnet" data-t="43.2"><span class="ts">0:43</span></a>遠ざけると、針は反対向きにふれます。動かすたびに下の表に記録されます</li></ol></div></div>
+</div>
+<script>
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-t]');if(!a)return;e.preventDefault();const v=document.getElementById('vid-'+a.dataset.v);v.currentTime=+a.dataset.t;v.play().catch(()=>{});v.scrollIntoView({behavior:'smooth',block:'center'})});
+</script></main>
+<footer class="sf"><div class="sf-in"><p class="sf-h">中学理科「電気」シリーズ</p><div class="sf-g"><div><p class="sf-l">学習アプリ</p><ul class="sf-u"><li><a class="sf-a" href="../apps/circuit.html">1. 回路シミュレーター＋計器練習</a></li><li><a class="sf-a" href="../apps/ohm.html">2. オームの法則「水流モデル」</a></li><li><a class="sf-a" href="../apps/predict.html">3. 予想→実験→説明クイズ</a></li><li><a class="sf-a" href="../apps/magnet.html">4. 電流と磁界・電磁誘導ラボ</a></li></ul></div><div><p class="sf-l">先生向け・使い方</p><ul class="sf-u"><li><a class="sf-a" href="../index.html">トップページ</a></li><li><a class="sf-a" href="../guide/usage.html">使い方</a></li><li><a class="sf-a" href="../guide/curriculum.html">学習指導要領との対応</a></li><li><a class="sf-a" href="../guide/lesson.html">学習指導案（例）</a></li><li><a class="sf-a" href="../guide/videos.html" aria-current="page">使い方動画</a></li></ul></div></div><p class="sf-c">中学校理科 第2学年「電流とその利用」の学習用教材。ブラウザだけで動きます。</p></div></footer>
+</body></html>
