@@ -37,9 +37,24 @@
   .viewBar button small { font-size: 12px; opacity: .85; }
   .viewBar button[aria-pressed="true"] { background: #306998; border-color: #ffd43b; outline: 3px solid #ffd43b; }
   body.view-blk [data-kind="py"], body.view-py [data-kind="blk"] { display: none !important; }
-  #toc { display: flex; gap: 10px; flex-wrap: wrap; margin: 14px 0 4px; }
-  #toc a { color: #fff; text-decoration: none; background: rgba(0,0,0,.35); border: 3px solid #000; padding: 6px 12px; text-shadow: 2px 2px 0 #000;
-    display: inline-flex; align-items: center; justify-content: center; gap: 6px; line-height: 1.2; min-height: 40px; box-sizing: border-box; }
+  .pick { margin: 16px 0 4px; padding: 10px 12px 12px; background: rgba(0,0,0,.35); border: 3px solid #000; }
+  .pick .viewBar { margin: 0; }
+  /* もくじ：テーマごとに 1ぎょう（テーマ ｜ 🧩 Blockly版 ｜ 🐍 Python版） */
+  #toc { display: grid; grid-template-columns: max-content 1fr 1fr; gap: 6px 10px; margin-top: 12px; align-items: start; }
+  body.view-blk #toc, body.view-py #toc { grid-template-columns: max-content 1fr; }
+  #toc .th { color: #ffd43b; font-size: 13px; text-shadow: 1px 1px 0 #000; border-bottom: 2px solid rgba(255,255,255,.25); padding-bottom: 2px; }
+  #toc .tg { color: #fff; font-size: 15px; text-shadow: 2px 2px 0 #000; white-space: nowrap; padding-top: 7px; }
+  #toc .tl { display: flex; gap: 6px; flex-wrap: wrap; }
+  #toc a { color: #fff; text-decoration: none; background: #3d4352; border: 2px solid #000; padding: 4px 10px; text-shadow: 1px 1px 0 #000;
+    display: inline-flex; align-items: center; gap: 6px; line-height: 1.2; min-height: 34px; box-sizing: border-box; font-size: 14px; }
+  #toc a[data-kind="py"] { background: #2f4d6e; }
+  #toc a small { font-size: 11px; opacity: .8; }
+  #toc a:hover { outline: 2px solid #ffd43b; }
+  @media (max-width: 600px) {
+    #toc, body.view-blk #toc, body.view-py #toc { grid-template-columns: 1fr; gap: 4px; }
+    #toc .th { display: none; }
+    #toc .tg { padding-top: 8px; }
+  }
   /* まなびの つながり（ひょう） */
   table.map { border-collapse: collapse; width: 100%; font-size: 14px; background: #fffaf0; }
   table.map th, table.map td { border: 2px solid #c9b98a; padding: 5px 8px; text-align: center; }
@@ -115,7 +130,7 @@
   html.theme-night details, html.theme-night .teacher { background: #1b1e26; }
   /* いんさつ：ヘッダーと ボタンを かくし、こたえを ひらいた じょうたいで */
   @media print {
-    header, .bar, .viewBar, details.introVid, #toc, .links, .wsBox, .fnMenu { display: none !important; }
+    header, .bar, .viewBar, .pick, details.introVid, #toc, .links, .wsBox, .fnMenu { display: none !important; }
     html, body { background: #fff !important; }
     #wrap { max-width: none; padding: 0; }
     h2.app { color: #000; text-shadow: none; page-break-before: always; }
@@ -135,8 +150,10 @@
 </header>
 <div id="wrap">
   <div id="intro" class="panel"></div>
-  <div id="viewBar" class="viewBar" role="group"></div>
-  <div id="toc"></div>
+  <div id="pick" class="pick">
+    <div id="viewBar" class="viewBar" role="group"></div>
+    <div id="toc"></div>
+  </div>
   <div id="mapBox"></div>
   <div id="body"></div>
 </div>
@@ -181,7 +198,26 @@ document.getElementById('intro').innerHTML =
 // もくじ
 // 🧩 Blockly版 ／ 🐍 Python版：キーが py で はじまる アプリ（python も）は Python版
 const kindOf = (k) => (/^py/.test(k) ? 'py' : 'blk');
-document.getElementById('toc').innerHTML = G.apps.map((a) => `<a data-kind="${kindOf(a.key)}" href="#app-${a.key}">${a.icon} ${esc(T(a.name))}</a>`).join('');
+// テーマごとに まとめる（ブロック版 ｜ Python版）。かだいの ならびも この じゅん（ブロック版 → Python版）
+const GROUPS = [
+  ['🐢', ['おえかき', 'Drawing'], ['draw'], ['pydraw']],
+  ['⛏️', ['めいろ', 'Maze'], ['maze'], ['python']],
+  ['🧭', ['めいろの なかま', 'Maze family'], ['mazejr', 'mazekey', 'mazeenemy'], ['pymazejr', 'pymazekey', 'pymazeenemy']],
+  ['🚀', ['うちゅう', 'Space'], ['space'], ['pyspace']],
+  ['🌱', ['はたけ', 'Farm'], ['farm'], ['pyfarm']],
+  ['🧱', ['こわす・おく', 'Break & Build'], ['craft'], ['pycraft']],
+  ['🚢', ['まいづる（ふるさと）', 'Maizuru (hometown)'], ['maizurujr', 'maizuru'], ['pymaizuru']],
+  ['🌉', ['みやづ（ふるさと）', 'Miyazu (hometown)'], ['miyazujr', 'miyazu'], ['pymiyazu']]
+];
+{
+  const byKey = Object.fromEntries(G.apps.map((a) => [a.key, a]));
+  const order = [...GROUPS.flatMap((g) => g[2]), ...GROUPS.flatMap((g) => g[3])];
+  G.apps.sort((x, y) => (order.indexOf(x.key) + 1 || 99) - (order.indexOf(y.key) + 1 || 99));
+  const chip = (k) => { const a = byKey[k]; return a ? `<a data-kind="${kindOf(k)}" href="#app-${k}">${a.icon} ${esc(T(a.name))}<small>${a.items.length}</small></a>` : ''; };
+  document.getElementById('toc').innerHTML =
+    `<div class="th">${J ? 'テーマ' : 'Theme'}</div><div class="th" data-kind="blk">🧩 ${J ? 'Blockly版' : 'Blockly'}</div><div class="th" data-kind="py">🐍 ${J ? 'Python版' : 'Python'}</div>` +
+    GROUPS.map(([ic, nm, b, p]) => `<div class="tg">${ic} ${esc(nm[J ? 0 : 1])}</div><div class="tl" data-kind="blk">${b.map(chip).join('')}</div><div class="tl" data-kind="py">${p.map(chip).join('')}</div>`).join('');
+}
 
 // まなびの つながり（ひょう）
 // ブロック版と Python版を 1つの 列に まとめる。「🔢 ばんごうで みる」⇄「● で みる（ヒートマップ）」を きりかえられる
@@ -197,7 +233,7 @@ const dotHtml = (n, view, label) => n
   ? `<button type="button" class="mdot v-${view}" style="--n:${Math.min(n, 8)}" data-n="${n}" aria-label="${esc(label)}：${n}">${n}</button>`
   : `<span class="mnone v-${view}">·</span>`;
 let map = `<div class="panel" style="margin:12px 0"><div class="mapHead"><h3>${esc(s('mapTitle'))}</h3>
-  <div class="mapMode" role="group"><button type="button" data-mm="num" aria-pressed="true">${esc(s('mapNum'))}</button><button type="button" data-mm="dot" aria-pressed="false">${esc(s('mapDot'))}</button></div></div>
+  <div class="mapMode" role="group"><button type="button" data-mm="dot" aria-pressed="true">${esc(s('mapDot'))}</button><button type="button" data-mm="num" aria-pressed="false">${esc(s('mapNum'))}</button></div></div>
   <div class="mapLegend lg-num"><span><b class="mb">${J ? 'ブ' : 'B'}</b>${esc(s('legB'))}</span><span data-kind="py"><b class="mp">Py</b>${esc(s('legP'))}</span><span class="dim">– ${esc(s('legNone'))}</span></div>
   <div class="mapLegend lg-dot"><span>${esc(s('legDot'))}</span></div>
   <div style="overflow-x:auto"><table class="map"><tr><th class="c">${esc(s('concept'))}</th>`;
@@ -225,10 +261,10 @@ document.getElementById('mapBox').innerHTML = map + '</table></div></div>';
     box.classList.toggle('mm-dot', m === 'dot'); box.classList.toggle('mm-num', m === 'num');
     box.querySelectorAll('[data-mm]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mm === m)));
     box.querySelectorAll('.mpop').forEach((p) => { p.hidden = true; });
-    if (save) { try { localStorage.setItem('guide-map', m); } catch (e) {} }
+    if (save) { try { localStorage.setItem('guide-map2', m); } catch (e) {} }
   };
-  let m0 = null; try { m0 = localStorage.getItem('guide-map'); } catch (e) {}
-  setMM(m0 || (window.innerWidth <= 600 ? 'dot' : 'num'), false);   // スマホでは はじめは ● で みる
+  let m0 = null; try { m0 = localStorage.getItem('guide-map2'); } catch (e) {}
+  setMM(m0 || 'dot', false);   // はじめは ● で みる（v1.23 から。まえの せってい guide-map は つかわない）
   box.addEventListener('click', (e) => {
     const mm = e.target.closest('[data-mm]'); if (mm) { setMM(mm.dataset.mm, true); return; }
     const d = e.target.closest('.mdot');
@@ -309,7 +345,7 @@ document.getElementById('body').innerHTML = html;
   bar.addEventListener('click', (e) => {
     const b = e.target.closest('button[data-view]'); if (!b) return;
     setView(b.dataset.view, true);
-    bar.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    document.getElementById('pick').scrollIntoView({ block: 'start', behavior: 'smooth' });
   });
   // かくれている ところへの リンク（#pydraw-3 など）で きたら「すべて」に もどす
   const reveal = () => {
