@@ -13,6 +13,7 @@ PART1 = ('だい1ぶ　こどもの ための ふるさとの ほん', 'Part 1�
 PART2 = ('だい2ぶ　先生・保護者の ための 指導編', 'Part 2　Guide for teachers and parents')
 BOARD_LABEL = 'start'
 COVER_IMG = 'miyazu-6'
+SHRINK_LONG = 150   # もんだい＋ヒントが この もじすうより ながい ステージは、えを すこし ちいさく
 
 HOWTO = howto('ふねで めぐろう まいづるこう」「あるいて わたろう あまのはしだて', 'Maizuru Port Boat Tour” and “Walk Across Amanohashidate')
 
@@ -55,7 +56,7 @@ CH1 = (
 <tr><td>まえに すすむ ／ みぎ・ひだりを むく</td><td>ふつう版。むいている ほうへ 1マス すすむ・その ばで むきを かえる</td></tr>
 <tr><td>➡ みぎへ ／ ⬅ ひだりへ ／ ⬆ うえへ ／ ⬇ したへ</td><td>やじるし版。やじるしの ほうへ 1マス すすむ（むきは かんがえなくて よい）</td></tr>
 <tr><td>📮 スタンプを おす</td><td>めいしょの マスで スタンプを おす（まいづる）</td></tr>
-<tr><td>🦪 いかだを しらべる ／ 🗑 ゴミを ひろう</td><td>かきいかだを しらべる・うみの ゴミを ひろう（まいづる）</td></tr>
+<tr><td>🦪 かきを しらべる ／ 🗑 ゴミを ひろう</td><td>ふねを とめて かきいかだに のぼり、いかだの うえを あるいて かきを しらべる・うみの ゴミを ひろう（まいづる）</td></tr>
 <tr><td>⏱ まつ</td><td>その ばで 1つ まつ。じかんが 1 すすむ（みやづ）</td></tr>
 <tr><td>🌲 まつの なまえを しらべる</td><td>なまえの ついた 松の ふだを よむ（みやづ）</td></tr>
 <tr><td>🌉 はしが とじるまで くりかえす</td><td>廻旋橋が とじるまで、なかの めいれいを くりかえす（みやづ）</td></tr>
@@ -73,7 +74,7 @@ CH1 = (
 <tr><td>move forward / turn right, left</td><td>Regular version. Moves one square the way it is facing, or turns on the spot</td></tr>
 <tr><td>➡ right / ⬅ left / ⬆ up / ⬇ down</td><td>Arrow version. Moves one square in the arrow’s direction (no need to think about facing)</td></tr>
 <tr><td>📮 stamp</td><td>Stamps at a landmark square (Maizuru)</td></tr>
-<tr><td>🦪 check the raft / 🗑 pick up trash</td><td>Checks an oyster raft, or picks up trash in the sea (Maizuru)</td></tr>
+<tr><td>🦪 check the oysters / 🗑 pick up trash</td><td>Tie up the boat, climb onto the oyster rafts and walk on them to check the oysters; or pick up trash in the sea (Maizuru)</td></tr>
 <tr><td>⏱ wait</td><td>Waits on the spot. Time goes up by 1 (Miyazu)</td></tr>
 <tr><td>🌲 read the pine’s name</td><td>Reads the sign of a named pine (Miyazu)</td></tr>
 <tr><td>🌉 repeat until the bridge closes</td><td>Repeats the commands inside until the swing bridge closes (Miyazu)</td></tr>
@@ -94,8 +95,8 @@ CHAPTERS = [
      'title': ('やじるしで まいづるこう', 'Maizuru Port with Arrows'),
      'lead': ('やじるしの ブロックで ふねを うごかします。むきを かんがえなくて よいので、1・2ねんせいでも できます。<b>じゅんばん → くりかえし</b>。',
               'Move the boat with arrow blocks. You don’t need to think about facing, so first and second graders can do it too. <b>Order → loops</b>.'),
-     'blocks': ('➡ みぎへ ／ ⬅ ひだりへ ／ ⬆ うえへ ／ ⬇ したへ ／ 📮 スタンプを おす ／ 🦪 いかだを しらべる ／ 🗑 ゴミを ひろう ／ ○かい くりかえす',
-                '➡ right / ⬅ left / ⬆ up / ⬇ down / 📮 stamp / 🦪 check the raft / 🗑 pick up trash / repeat ○ times'),
+     'blocks': ('➡ みぎへ ／ ⬅ ひだりへ ／ ⬆ うえへ ／ ⬇ したへ ／ 📮 スタンプを おす ／ 🦪 かきを しらべる ／ 🗑 ゴミを ひろう ／ ○かい くりかえす',
+                '➡ right / ⬅ left / ⬆ up / ⬇ down / 📮 stamp / 🦪 check the oysters / 🗑 pick up trash / repeat ○ times'),
      'column': ('みなとの まち まいづる',
                 '<p>舞鶴湾は 入口が せまく、なかが ひろい しずかな うみです。むかしから ふねが あつまる みなとで、いまも 北海道へ いく フェリーや、かきの いかだが あります。アプリの ちずも、うみの まわりを りく（みどり）が かこんで います。じっさいの ちずと くらべて みよう。</p>',
                 'Maizuru, a port town',
@@ -104,8 +105,8 @@ CHAPTERS = [
      'title': ('ふねで めぐろう まいづるこう', 'Maizuru Port Boat Tour'),
      'lead': ('ふねで 舞鶴湾を めぐります。<b>じゅんばん → くりかえし → パターン → じぶんの ブロック → もし → へんすう</b> と すすみます。さいごの ステージは、ゴミの ばしょが ちがう うみ 20こで テストされます。',
               'Tour Maizuru Bay by boat. You will go from <b>order → loops → patterns → your own blocks → if → variables</b>. The last stage is tested on 20 seas where the trash is in different places.'),
-     'blocks': ('まえに すすむ ／ みぎ・ひだりを むく ／ 📮 スタンプを おす ／ 🦪 いかだを しらべる ／ 🗑 ゴミを ひろう ／ ○かい くりかえす ／ もし ここに 🗑 ゴミが あったら ／ ⭐ じぶんの ブロック「1れつ みまわる」 ／ 🔢 ひろった かず を ○ に する・1 ふやす・○ より すくない あいだ くりかえす',
-                'move forward / turn right, left / 📮 stamp / 🦪 check the raft / 🗑 pick up trash / repeat ○ times / if there is 🗑 trash here / ⭐ my block “check a row” / 🔢 set picked to ○, add 1, repeat while picked is less than ○'),
+     'blocks': ('まえに すすむ ／ みぎ・ひだりを むく ／ 📮 スタンプを おす ／ 🦪 かきを しらべる ／ 🗑 ゴミを ひろう ／ ○かい くりかえす ／ もし ここに 🗑 ゴミが あったら ／ ⭐ じぶんの ブロック「1れつ みまわる」 ／ 🔢 ひろった かず を ○ に する・1 ふやす・○ より すくない あいだ くりかえす',
+                'move forward / turn right, left / 📮 stamp / 🦪 check the oysters / 🗑 pick up trash / repeat ○ times / if there is 🗑 trash here / ⭐ my block “check a row” / 🔢 set picked to ○, add 1, repeat while picked is less than ○'),
      'caps': {7: ('れい：テストでは、ゴミの ばしょが ちがう うみ 20こでも ためすよ', 'Example: the test also uses 20 seas with trash in different places')},
      'column': ('「もし」で うみを まもる',
                 '<p>ステージ6で「くりかえす 7かい（すすむ・ひろう）」に すると、ゴミが ない マスで「ここには ゴミが ないよ」と とまります。じっさいの うみでも、ゴミが ある ところと ない ところが あります。「もし ゴミが あったら ひろう」と すれば、どんな うみでも だいじょうぶ。ばあいに よって する ことを かえるのが「じょうけん ぶんき」です。</p>',

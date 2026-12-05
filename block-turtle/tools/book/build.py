@@ -20,15 +20,9 @@ from pypdf import PdfReader, PdfWriter
 sys.path.insert(0, str(Path(__file__).parent))
 import content as C  # noqa: E402
 import content as C_MAZE  # noqa: E402
-<<<<<<< HEAD
 import content_draw, content_space, content_craft, content_farm, content_furusato  # noqa: E402
 import curriculum  # noqa: E402  学習指導要領と プログラミング教育（すべての 本に きょうつう）
 BOOKS = {'maze': C_MAZE, 'draw': content_draw, 'space': content_space, 'farm': content_farm, 'craft': content_craft, 'furusato': content_furusato}
-=======
-import content_draw, content_space, content_craft, content_farm  # noqa: E402
-import curriculum  # noqa: E402  学習指導要領と プログラミング教育（すべての 本に きょうつう）
-BOOKS = {'maze': C_MAZE, 'draw': content_draw, 'space': content_space, 'farm': content_farm, 'craft': content_craft}
->>>>>>> ae2c0082d858f3063f7535189347ff339b8de359
 BOARDS = Path(__file__).parent / 'boards'
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -345,6 +339,8 @@ def build_body_simple(G, pages):
                 cap += f'<p class="cap">{"れい：うちゅうは じっこうする たびに かわるよ" if L == 0 else "Example: the world changes every time you run"}</p>'
             if ch['key'] in ('farm', 'pyfarm') and it['n'] == 7:
                 cap += f'<p class="cap">{"れい：テストでは、みの ばしょが ちがう はたけ 20こでも ためすよ" if L == 0 else "Example: the test also uses 20 farms with different ripe spots"}</p>'
+            if getattr(C, 'SHRINK_LONG', 0) and len(it['text'][lang]) + len(it['hint'][lang]) > getattr(C, 'SHRINK_LONG', 0):
+                bh = bh.replace('<img class="bimg', '<img style="width:74mm" class="bimg')   # もんだいが ながい ときは えを すこし ちいさく
             if it['n'] in ch.get('caps', {}):
                 cap += f'<p class="cap">{t(ch["caps"][it["n"]])}</p>'
                 bh = bh.replace('<img class="bimg', '<img style="width:74mm" class="bimg')   # せつめいが ながいので えを すこし ちいさく

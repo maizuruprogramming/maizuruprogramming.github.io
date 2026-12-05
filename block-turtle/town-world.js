@@ -74,7 +74,9 @@ function startOf(map, dir) {
 function loadTown(stage, map) {
   ST = stage; TMAP = map || stage.map; N = TMAP.length; CELL = 400 / N; START = startOf(TMAP, stage.dir);
 }
-const cellsOf = (map) => map.join('').replace('S', TOWN.floor).split('');
+// いかだを あるく ステージ（walk）は、スタートも あしば（w）。うみ（.）と りく（L）には すすめない
+const walking = () => !!(ST && ST.walk);
+const cellsOf = (map) => map.join('').replace('S', walking() ? 'w' : TOWN.floor).split('');
 const targetsOf = (cells) => cells.filter((c) => TOWN.targets.includes(c)).length;
 function doneCount(orig, cur) { let n = 0; orig.forEach((o, k) => { if (TOWN.targets.includes(o) && cur[k] === DONE[o]) n++; }); return n; }
 const hasGoal = (map) => map.some((r) => r.includes('G'));
@@ -101,7 +103,7 @@ function simulateOne(code, map, close) {
     const nr = s.r + DR[d], nc = s.c + DC[d];
     if (!inside(nr, nc)) { rec('bump'); throw new Stop('ng', t('outside'), 'crash'); }
     const c = cells[key(nr, nc)];
-    if (TOWN.blocked.includes(c)) { rec('bump'); throw new Stop('ng', t('blocked_' + (c === '.' ? 'sea' : c)), 'crash'); }
+    if ((walking() ? '.L' : TOWN.blocked).includes(c)) { rec('bump'); throw new Stop('ng', t('blocked_' + (c === '.' ? (walking() ? 'seaWalk' : 'sea') : c)), 'crash'); }
     if (c === 'B' && open()) { rec('bump'); throw new Stop('ng', t('bridgeOpen'), 'crash'); }
     s.r = nr; s.c = nc; time++; rec('move');
   };
@@ -185,6 +187,7 @@ function sprite(x, y, rows, colors) { rows.forEach((row, py) => [...row].forEach
 const SPR = {
   brick: [['..........', '....RR....', '..RRRRRR..', '.RRRRRRRR.', '.RWRWWRWR.', '.RRRRRRRR.', '.RWRDDRWR.', '.RRRDDRRR.', '.RRRDDRRR.', '..........'], { R: '#b5462e', W: '#f3c9a0', D: '#3a1a12' }],
   quay: [['.BBBBBBBB.', '.BBBBBBBB.', '.KKKKKKKK.', '.BBBBBBBB.', '.BBBBBBBB.', '.KKKKKKKK.', '.BBBBBBBB.', '.P......P.', '.P......P.', '..........'], { B: '#c08a52', K: '#7a5230', P: '#4e3218' }],
+  walk: [['BBBBBBBBBB', 'BBBBBBBBBB', 'KKKKKKKKKK', 'BBBBBBBBBB', 'BBBBBBBBBB', 'KKKKKKKKKK', 'BBBBBBBBBB', 'BBBBBBBBBB', 'KKKKKKKKKK', 'BBBBBBBBBB'], { B: '#c08a52', K: '#8a5e34' }],
   pier: [['......FFF.', '......FFFF', '......P...', '......P...', 'BBBBBBBBBB', 'BBBBBBBBBB', '.P..P..P..', '.P..P..P..', '..........', '..........'], { F: '#e53935', P: '#4e3218', B: '#9a6b3e' }],
   ferry: [['..........', '....RR....', '...WWWW...', '..WWWWWW..', '.WWBWBWBW.', 'WWWWWWWWWW', 'NNNNNNNNNN', '.NNNNNNNN.', '..........', '..........'], { W: '#ffffff', B: '#2f7fc1', N: '#1d3a57', R: '#c0392b' }],
   raft: [['O.........', '.B..B..B..', 'BBBBBBBBBB', '.B..B..B..', 'BBBBBBBBBB', '.B..B..B..', 'BBBBBBBBBB', '.B..B..B..', '.........O', '..........'], { B: '#c99a5b', O: '#f39c12' }],
@@ -226,14 +229,14 @@ function bridgeTile(x, y, isOpen) {
   else { ctx.fillRect(x, y + CELL * 0.32, CELL, 2); ctx.fillRect(x, y + CELL * 0.68 - 2, CELL, 2); }
   ctx.fillStyle = '#555046'; ctx.beginPath(); ctx.arc(x + CELL / 2, y + CELL / 2, CELL * 0.07, 0, Math.PI * 2); ctx.fill();
 }
-function drawAgent() {
-  const cx = agent.c * CELL + CELL / 2, cy = agent.r * CELL + CELL / 2;
+function drawAgent(pos = agent, kind = walking() ? 'walker' : TOWN.agent) {
+  const cx = pos.c * CELL + CELL / 2, cy = pos.r * CELL + CELL / 2;
   const col = crashed ? { W: '#b71c1c', Y: '#ff8a80', B: '#ffcdd2', A: '#ffffff', H: '#ff8a80', R: '#b71c1c', S: '#c62828', K: '#333333' }
                       : { W: '#5a3d00', Y: '#ffd45a', B: '#2f7fc1', A: '#ffffff', H: '#f2cf6b', R: '#c0392b', S: '#3c5aa6', K: '#333333' };
-  ctx.save(); ctx.translate(cx, cy); ctx.rotate(agent.dir * Math.PI / 2);
-  ctx.fillStyle = 'rgba(255,255,255,.25)';
+  ctx.save(); ctx.translate(cx, cy); ctx.rotate(pos.dir * Math.PI / 2);
+  ctx.fillStyle = pos === agent ? 'rgba(255,255,255,.25)' : 'rgba(0,0,0,0)';
   ctx.beginPath(); ctx.moveTo(-PX, -PX * 5); ctx.lineTo(PX, -PX * 5); ctx.lineTo(PX * 3, -CELL * 0.78); ctx.lineTo(-PX * 3, -CELL * 0.78); ctx.fill();
-  AGENT[TOWN.agent].forEach((row, py) => [...row].forEach((ch, px) => { if (col[ch]) { ctx.fillStyle = col[ch]; ctx.fillRect((px - 5) * PX, (py - 5) * PX, Math.ceil(PX), Math.ceil(PX)); } }));
+  AGENT[kind].forEach((row, py) => [...row].forEach((ch, px) => { if (col[ch]) { ctx.fillStyle = col[ch]; ctx.fillRect((px - 5) * PX, (py - 5) * PX, Math.ceil(PX), Math.ceil(PX)); } }));
   ctx.restore();
 }
 // うみの マスの となりの りく（うえ → した → ひだり → みぎ の じゅんに さがす）
@@ -244,20 +247,28 @@ function landNextTo(r, c) {
   }
   return null;
 }
+// いかだを あるく ステージで、のってきた ふねを とめる ばしょ（スタートの となりの うみ）
+function mooring() {
+  for (const [dr, dc, dir] of [[-1, 0, 1], [1, 0, 1], [0, -1, 0]]) {
+    const r = START.r + dr, c = START.c + dc;
+    if (inside(r, c) && TMAP[r][c] === '.') return { r, c, dir };
+  }
+  return null;
+}
 function draw() {
   tick++; PX = CELL / 10;
   ctx.clearRect(0, 0, 400, 400);
   const isOpen = viewTime < viewClose, bricks = [];
   for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) {
     const x = c * CELL, y = r * CELL, ch = view[key(r, c)];
-    if ('.RHFrhqkcgxB'.includes(ch)) seaTile(x, y, r, c);
+    if ('.RHFrhqkcgxBw'.includes(ch)) seaTile(x, y, r, c);
     else if (ch === 'L') landTile(x, y, r, c);
     else sandTile(x, y, r, c);
     if (r === START.r && c === START.c) { ctx.fillStyle = 'rgba(255,224,102,.35)'; ctx.fillRect(x + 4, y + 4, CELL - 8, CELL - 8); }
     // 赤れんが（R）は りくの たてもの：その マスは まえの さんばし（quay）に して、たてものは となりの りくに かく
     const land = 'Rr'.includes(ch) ? landNextTo(r, c) : null;
     if (land) { const q = SPR.quay[0]; sprite(x, y, land.dr > 0 ? [...q].reverse() : q, SPR.quay[1]); bricks.push(land); }
-    const sp = { R: land ? '' : 'brick', r: land ? '' : 'brick', H: 'pier', h: 'pier', F: 'ferry', q: 'ferry', k: 'raft', c: 'raft', g: 'bottle', p: 'pine', n: 'sign', m: 'sign', G: 'flag' }[ch];
+    const sp = { R: land ? '' : 'brick', r: land ? '' : 'brick', H: 'pier', h: 'pier', w: 'walk', F: 'ferry', q: 'ferry', k: 'raft', c: 'raft', g: 'bottle', p: 'pine', n: 'sign', m: 'sign', G: 'flag' }[ch];
     if (sp) sprite(x, y, SPR[sp][0], SPR[sp][1]);
     if (ch === 'B') bridgeTile(x, y, isOpen);
     if ('rhq'.includes(ch)) ring(x, y, '#c0392b', false);
@@ -269,6 +280,7 @@ function draw() {
     ctx.beginPath(); ctx.moveTo(i * CELL + .5, 0); ctx.lineTo(i * CELL + .5, 400); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(0, i * CELL + .5); ctx.lineTo(400, i * CELL + .5); ctx.stroke();
   }
+  if (walking()) { const m = mooring(); if (m) { const keep = crashed; crashed = false; drawAgent(m, 'boat'); crashed = keep; } }   // のってきた ふね（とめてある）
   drawAgent();
   const box = document.getElementById('townCount');
   if (box && ST) {
@@ -329,7 +341,7 @@ const Sound = {
     src.buffer = buf; src.connect(lp); lp.connect(g); g.connect(this.master); src.start(tt);
   },
   notes(list, type = 'square', vol = 0.6) { for (const [f, at, len] of list) this.tone(type, f, f, len, at, vol); },
-  step()      { this.foot ^= 1; if (TOWN.agent === 'boat') this.noise(0.18, 0, 0.35, 500); else this.noise(0.07, 0, 0.45, this.foot ? 1200 : 900); },
+  step()      { this.foot ^= 1; if (TOWN.agent === 'boat' && !walking()) this.noise(0.18, 0, 0.35, 500); else this.noise(0.07, 0, 0.45, this.foot ? 1200 : 900); },
   turnRight() { this.tone('triangle', 520, 880, 0.12, 0, 0.7); },
   turnLeft()  { this.tone('triangle', 880, 520, 0.12, 0, 0.7); },
   stamp()     { this.noise(0.05, 0, 0.6, 400); this.tone('square', 660, 660, 0.08, 0.05, 0.4); },

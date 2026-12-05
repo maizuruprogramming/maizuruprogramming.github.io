@@ -4292,8 +4292,8 @@ window.GUIDE = {
     "en": "Maizuru Port Boat Tour"
    },
    "intro": {
-    "ja": "ふねで 舞鶴湾を めぐり、めいしょで スタンプを おしたり、かきいかだを しらべたり、うみの ゴミを ひろったり します。クリアすると 舞鶴の「まめちしき」が ひらきます。",
-    "en": "Tour Maizuru Bay by boat: stamp at landmarks, check oyster rafts and pick up trash. Each clear opens a fact about Maizuru."
+    "ja": "ふねで 舞鶴湾を めぐり、めいしょで スタンプを おしたり、かきいかだに のぼって あるいて かきを しらべたり、うみの ゴミを ひろったり します。クリアすると 舞鶴の「まめちしき」が ひらきます。",
+    "en": "Tour Maizuru Bay by boat: stamp at landmarks, climb onto the oyster rafts and walk them to check the oysters, and pick up trash. Each clear opens a fact about Maizuru."
    },
    "items": [
     {
@@ -4394,16 +4394,16 @@ window.GUIDE = {
       "en": "images/answers/en/maizuru3.png"
      },
      "title": {
-      "ja": "ステージ3　かきいかだを みまわろう",
-      "en": "Stage 3: Check the oyster rafts"
+      "ja": "ステージ3　かきいかだを あるいて みまわろう",
+      "en": "Stage 3: Walk the oyster rafts"
      },
      "text": {
-      "ja": "6つの かきいかだが ならんでいるよ。くりかえしで 1つずつ しらべよう。",
-      "en": "Six rafts in a row. Use a loop to check them one by one."
+      "ja": "ふねを とめて、いかだの あしばに のぼったよ。かきいかだが 6つ。いかだの うえを あるいて、くりかえしで 1つずつ かきを しらべよう。うみに おちないでね！",
+      "en": "You tied the boat up and climbed onto the raft walkway. Six oyster rafts in a row: walk across them and check the oysters one by one with a loop. Don’t fall into the sea!"
      },
      "hint": {
-      "ja": "6かい くりかえす（まえに すすむ → いかだを しらべる）",
-      "en": "repeat 6 (move forward → check the raft)"
+      "ja": "6かい くりかえす（まえに すすむ → かきを しらべる）",
+      "en": "repeat 6 (move forward → check the oysters)"
      },
      "goal": {
       "ja": "くりかえしで まとめよう",
@@ -4442,8 +4442,8 @@ window.GUIDE = {
       "en": "Stage 4: Two rows of rafts"
      },
      "text": {
-      "ja": "はしまで いったら ぐるっと まわって、となりの れつも しらべよう。",
-      "en": "At the end of a row, turn around and check the next row too."
+      "ja": "いかだの うえを あるいて 1れつ しらべたら、はしの あしば（いたの みち）を とおって、となりの れつも しらべよう。",
+      "en": "Walk along a row of rafts. At the end, cross the wooden walkway to the next row and check it too."
      },
      "hint": {
       "ja": "4かい くりかえす（…）→ すすむ → みぎを むく → すすむ → みぎを むく → 4かい くりかえす（…）",
@@ -4454,12 +4454,12 @@ window.GUIDE = {
       "en": "Loop patterns"
      },
      "point": {
-      "ja": "1れつ → ぐるっと まわる → 1れつ。まわる ところは すすむ・みぎ・すすむ・みぎ。",
-      "en": "A row, turn around, another row. Turning is forward, right, forward, right."
+      "ja": "1れつ → あしばで ぐるっと まわる → 1れつ。まわる ところは すすむ・みぎ・すすむ・みぎ。",
+      "en": "A row, around the walkway, another row. Turning is forward, right, forward, right."
      },
      "mistake": {
-      "ja": "みぎを 1かいしか むかないと、となりの れつに はいれない。",
-      "en": "Turning right only once won’t get you into the next row."
+      "ja": "みぎを 1かいしか むかないと、あしばから うみに おちる。",
+      "en": "Turning right only once walks you off the walkway into the sea."
      },
      "fact": {
       "ja": "丹後とり貝",
@@ -4486,8 +4486,8 @@ window.GUIDE = {
       "en": "Stage 5: Make your own block"
      },
      "text": {
-      "ja": "3れつの いかだ。「1れつ みまわる」を じぶんの ブロックに して、3かい つかおう。",
-      "en": "Three rows! Make your own block “check a row” and use it 3 times."
+      "ja": "あしばで つながった 3れつの いかだ。「1れつ みまわる」を じぶんの ブロックに して、3かい つかおう。",
+      "en": "Three rows of rafts joined by walkways! Make your own block “check a row” and use it 3 times."
      },
      "hint": {
       "ja": "「つくる」の なか：4かい くりかえす（すすむ → しらべる）。うごかす ほう：1れつ みまわる → すすむ → みぎ → すすむ → みぎ → 1れつ みまわる → すすむ → ひだり → すすむ → ひだり → 1れつ みまわる",
@@ -4763,12 +4763,12 @@ window.GUIDE = {
       "en": "Stage 4: Check with a loop"
      },
      "text": {
-      "ja": "かきいかだが 4つ。「みぎへ ➡ → しらべる」を くりかえしで まとめよう。",
-      "en": "Four oyster rafts in a row. Put “right ➡ → check” inside a loop."
+      "ja": "いかだに のぼったよ。かきいかだが 4つ。いかだの うえを あるいて、「みぎへ ➡ → しらべる」を くりかえしで まとめよう。",
+      "en": "You climbed onto the rafts. Four oyster rafts in a row: walk on them and put “right ➡ → check” inside a loop."
      },
      "hint": {
-      "ja": "4かい くりかえす（みぎへ ➡ → いかだを しらべる）",
-      "en": "repeat 4 (right ➡ → check the raft)"
+      "ja": "4かい くりかえす（みぎへ ➡ → かきを しらべる）",
+      "en": "repeat 4 (right ➡ → check the oysters)"
      },
      "goal": {
       "ja": "くりかえしを つかおう",
@@ -4779,7 +4779,7 @@ window.GUIDE = {
       "en": "Repeat “right → check” 4 times."
      },
      "mistake": {
-      "ja": "くりかえす かずが 3 だと、さいごの いかだが のこる。",
+      "ja": "くりかえす かずが 3 だと、さいごの いかだが のこる。いかだの ない ところへ すすむと うみに おちる。",
       "en": "Repeating 3 times leaves the last raft."
      },
      "fact": {
@@ -5504,8 +5504,8 @@ window.GUIDE = {
       "en": "Stage 3: Patrol with for"
      },
      "text": {
-      "ja": "いかだが 6つ。「forward() → check()」を for で くりかえそう。なかの ぎょうは スペース 4つ じさげ。",
-      "en": "Six rafts in a row. Repeat “forward() → check()” with for. Indent the lines inside by 4 spaces."
+      "ja": "いかだに のぼって あるこう。いかだが 6つ。「forward() → check()」を for で くりかえそう。なかの ぎょうは スペース 4つ じさげ。",
+      "en": "You climbed onto the rafts. Six rafts in a row: walk on them and repeat “forward() → check()” with for. Indent the lines inside by 4 spaces."
      },
      "hint": {
       "ja": "for i in range(6): → （じさげ）forward() と check()",
@@ -5547,8 +5547,8 @@ window.GUIDE = {
       "en": "Stage 4: Two rows"
      },
      "text": {
-      "ja": "はしまで いったら ぐるっと まわって、となりの れつも しらべよう。",
-      "en": "At the end of the row, turn around and check the next row too."
+      "ja": "はしまで あるいたら あしばを とおって、となりの れつも しらべよう。",
+      "en": "At the end of the row, cross the walkway and check the next row too."
      },
      "hint": {
       "ja": "for i in range(4): … → forward() → turn_right() → forward() → turn_right() → for i in range(4): …",
@@ -5590,8 +5590,8 @@ window.GUIDE = {
       "en": "Stage 5: Your own command with def"
      },
      "text": {
-      "ja": "3れつの いかだ。「def check_row():」で じぶんの めいれいを つくって、check_row() を 3かい つかおう。",
-      "en": "Three rows! Make “def check_row():” and call check_row() 3 times. Write def above where you use it."
+      "ja": "あしばで つながった 3れつの いかだ。「def check_row():」で じぶんの めいれいを つくって、check_row() を 3かい つかおう。",
+      "en": "Three rows of rafts joined by walkways! Make “def check_row():” and call check_row() 3 times. Write def above where you use it."
      },
      "hint": {
       "ja": "def check_row(): → （じさげ）for i in range(4): forward() check()。そのあと check_row() → まわる → check_row() → まわる → check_row()",

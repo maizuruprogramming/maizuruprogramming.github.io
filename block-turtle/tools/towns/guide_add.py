@@ -38,7 +38,7 @@ NOTES = {
   (['じゅんばんに ならべよう', 'Put blocks in order'], ['すすむ を 4つ ならべて、さいごに スタンプ。', 'Four “move forward” blocks, then stamp.'], ['とちゅうで スタンプを おすと「ここには スタンプが ないよ」。', 'Stamping too early gives “There is no stamp here”.']),
   (['むきを かえて めぐろう', 'Turn and visit in order'], ['さんばしの あとで みぎを むくと、フェリーのりばが まえに くる。', 'After the pier, turn right and the ferry terminal is ahead.'], ['まがらずに すすむと りくに ぶつかる。', 'Going straight on runs into land.']),
   (['くりかえしで まとめよう', 'Use a loop'], ['「すすむ → しらべる」が 6かい。くりかえしの なかに 2つ いれる。', '“Forward → check” 6 times: put both inside the loop.'], ['くりかえしの そとに「しらべる」を おくと、さいごの 1つだけ しらべる。', 'Putting “check” outside the loop checks only the last raft.']),
-  (['くりかえしの パターン', 'Loop patterns'], ['1れつ → ぐるっと まわる → 1れつ。まわる ところは すすむ・みぎ・すすむ・みぎ。', 'A row, turn around, another row. Turning is forward, right, forward, right.'], ['みぎを 1かいしか むかないと、となりの れつに はいれない。', 'Turning right only once won’t get you into the next row.']),
+  (['くりかえしの パターン', 'Loop patterns'], ['1れつ → あしばで ぐるっと まわる → 1れつ。まわる ところは すすむ・みぎ・すすむ・みぎ。', 'A row, around the walkway, another row. Turning is forward, right, forward, right.'], ['みぎを 1かいしか むかないと、あしばから うみに おちる。', 'Turning right only once walks you off the walkway into the sea.']),
   (['じぶんの ブロックを つかおう', 'Use your own block'], ['おなじ「1れつ みまわる」を 3かい つかう。つくる ブロックは 1つで いい。', 'Use the same “check a row” 3 times. You only make it once.'], ['2れつめと 3れつめで まわる むきが ぎゃく（みぎ・ひだり）。', 'The turns after row 2 go the other way (left, not right).']),
   (['もし〜なら で えらぼう', 'Choose with “if”'], ['ゴミが ある ときだけ ひろう。ない マスでは なにも しない。', 'Pick up only when there is trash. Do nothing on empty squares.'], ['「もし」を つかわずに ひろうと、ゴミの ない マスで しっぱい。', 'Picking up without “if” fails on an empty square.']),
   (['へんすうで かぞえて とめよう', 'Count with a variable and stop'], ['ひろう たびに「ひろった かず」を 1 ふやし、5 に なったら くりかえしが おわる。', 'Add 1 each time you pick up; the loop ends at 5.'], ['「くりかえす 7かい」だと ゴミが 6こ ある うみで ふくろが あふれる。', '“Repeat 7” overflows the bag when there are 6 pieces of trash.'])],
@@ -46,7 +46,7 @@ NOTES = {
   (['やじるしを ならべよう', 'Line up arrows'], ['みぎへ ➡ を 3つ、そして スタンプ。', 'Three “right ➡”, then stamp.'], ['みぎへ が 2つだと、スタンプが ない ところで おして しまう。', 'With only two arrows you stamp in the wrong place.']),
   (['みぎ と した', 'Right and down'], ['赤れんがで スタンプ → したへ 2つ → さんばしで スタンプ。', 'Stamp at the bricks → down twice → stamp at the pier.'], ['スタンプを 1つ わすれると、まだ まわって いない ところが のこる。', 'Forgetting one stamp leaves a place unvisited.']),
   (['スタンプを 3つ', 'Three stamps'], ['すすむ ばしょと スタンプを こうごに。', 'Alternate moving and stamping.'], ['フェリーのりばは みぎの したの はし。', 'The ferry terminal is at the bottom right.']),
-  (['くりかえしを つかおう', 'Use a loop'], ['「みぎへ → しらべる」を 4かい くりかえす。', 'Repeat “right → check” 4 times.'], ['くりかえす かずが 3 だと、さいごの いかだが のこる。', 'Repeating 3 times leaves the last raft.']),
+  (['くりかえしを つかおう', 'Use a loop'], ['「みぎへ → しらべる」を 4かい くりかえす。', 'Repeat “right → check” 4 times.'], ['くりかえす かずが 3 だと、さいごの いかだが のこる。いかだの ない ところへ すすむと うみに おちる。', 'Repeating 3 times leaves the last raft.']),
   (['くりかえしで ひろおう', 'Pick up with a loop'], ['「みぎへ → ひろう」を 4かい。', 'Repeat “right → pick up” 4 times.'], ['ひろう を わすれると、ゴミが のこる。', 'Forgetting “pick up” leaves the trash.'])],
  'miyazu': [
   (['じゅんばんに ならべよう', 'Put blocks in order'], ['うえに 2マス、みぎを むいて 3マス。', 'Two squares up, turn right, three squares.'], ['むきを かえないと うみに おちる。', 'Without turning you fall into the sea.']),
@@ -90,7 +90,7 @@ TAGS['pymiyazu'] = [t + ['py'] for t in TAGS['miyazu']]
 
 APPS = [
  ('maizuru', 'maizuru-sr', 'maizuru.html', '🚢', 'sr',
-  ['ふねで 舞鶴湾を めぐり、めいしょで スタンプを おしたり、かきいかだを しらべたり、うみの ゴミを ひろったり します。クリアすると 舞鶴の「まめちしき」が ひらきます。', 'Tour Maizuru Bay by boat: stamp at landmarks, check oyster rafts and pick up trash. Each clear opens a fact about Maizuru.']),
+  ['ふねで 舞鶴湾を めぐり、めいしょで スタンプを おしたり、かきいかだに のぼって あるいて かきを しらべたり、うみの ゴミを ひろったり します。クリアすると 舞鶴の「まめちしき」が ひらきます。', 'Tour Maizuru Bay by boat: stamp at landmarks, climb onto the oyster rafts and walk them to check the oysters, and pick up trash. Each clear opens a fact about Maizuru.']),
  ('maizurujr', 'maizuru-jr', 'maizuru-junior.html', '🧭', 'jr',
   ['やじるし（うえ・した・ひだり・みぎ）だけで ふねを うごかす、ていがくねん むけの まいづる。じゅんばん と くりかえし を まなびます。', 'Maizuru for younger kids: move the boat with arrows only (up, down, left, right). Learn order and loops.']),
  ('miyazu', 'miyazu-sr', 'miyazu.html', '🌉', 'sr',
