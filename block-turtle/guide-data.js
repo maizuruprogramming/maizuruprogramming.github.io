@@ -68,6 +68,10 @@ window.GUIDE = {
   "func": {
    "ja": "じぶんの ブロック（関数）",
    "en": "Functions (your own blocks)"
+  },
+  "rev": {
+   "ja": "ぎゃくに たどる",
+   "en": "Reversing"
   }
  },
  "apps": [
@@ -4275,6 +4279,1746 @@ window.GUIDE = {
      "mistake": {
       "ja": "is_open('front') の ' を わすれると ValueError や SyntaxError。",
       "en": "Forgetting the quotes in is_open('front') causes an error."
+     }
+    }
+   ]
+  },
+  {
+   "key": "maizuru",
+   "file": "maizuru.html",
+   "icon": "🚢",
+   "name": {
+    "ja": "ふねで めぐろう まいづるこう",
+    "en": "Maizuru Port Boat Tour"
+   },
+   "intro": {
+    "ja": "ふねで 舞鶴湾を めぐり、めいしょで スタンプを おしたり、かきいかだを しらべたり、うみの ゴミを ひろったり します。クリアすると 舞鶴の「まめちしき」が ひらきます。",
+    "en": "Tour Maizuru Bay by boat: stamp at landmarks, check oyster rafts and pick up trash. Each clear opens a fact about Maizuru."
+   },
+   "items": [
+    {
+     "n": 1,
+     "tags": [
+      "seq"
+     ],
+     "limit": null,
+     "img": {
+      "ja": "images/answers/maizuru1.png",
+      "en": "images/answers/en/maizuru1.png"
+     },
+     "title": {
+      "ja": "ステージ1　赤れんがパークへ",
+      "en": "Stage 1: To the Red Brick Park"
+     },
+     "text": {
+      "ja": "まっすぐ すすんで、赤れんが倉庫の まえで スタンプ 📮 を おそう。",
+      "en": "Go straight to the red brick warehouse and stamp 📮 there."
+     },
+     "hint": {
+      "ja": "まえに すすむ を 4かい → スタンプを おす",
+      "en": "move forward 4 times → stamp"
+     },
+     "goal": {
+      "ja": "じゅんばんに ならべよう",
+      "en": "Put blocks in order"
+     },
+     "point": {
+      "ja": "すすむ を 4つ ならべて、さいごに スタンプ。",
+      "en": "Four “move forward” blocks, then stamp."
+     },
+     "mistake": {
+      "ja": "とちゅうで スタンプを おすと「ここには スタンプが ないよ」。",
+      "en": "Stamping too early gives “There is no stamp here”."
+     },
+     "fact": {
+      "ja": "赤れんが倉庫群",
+      "en": "Red Brick Warehouses"
+     },
+     "video": {
+      "ja": "videos/ja/maizuru-01.mp4",
+      "en": "videos/en/maizuru-01.mp4"
+     }
+    },
+    {
+     "n": 2,
+     "tags": [
+      "seq",
+      "dir"
+     ],
+     "limit": null,
+     "img": {
+      "ja": "images/answers/maizuru2.png",
+      "en": "images/answers/en/maizuru2.png"
+     },
+     "title": {
+      "ja": "ステージ2　3つの みなとを めぐろう",
+      "en": "Stage 2: Three stops"
+     },
+     "text": {
+      "ja": "赤れんが → 引揚記念館の さんばし → フェリーのりば の じゅんに、スタンプを 3つ あつめよう。",
+      "en": "Stamp at the red brick warehouse, the pier by the memorial museum, then the ferry terminal."
+     },
+     "hint": {
+      "ja": "すすむ 2かい → スタンプ → すすむ 3かい → スタンプ → みぎを むく → すすむ 2かい → スタンプ",
+      "en": "forward ×2 → stamp → forward ×3 → stamp → turn right → forward ×2 → stamp"
+     },
+     "goal": {
+      "ja": "むきを かえて めぐろう",
+      "en": "Turn and visit in order"
+     },
+     "point": {
+      "ja": "さんばしの あとで みぎを むくと、フェリーのりばが まえに くる。",
+      "en": "After the pier, turn right and the ferry terminal is ahead."
+     },
+     "mistake": {
+      "ja": "まがらずに すすむと りくに ぶつかる。",
+      "en": "Going straight on runs into land."
+     },
+     "fact": {
+      "ja": "舞鶴引揚記念館",
+      "en": "Maizuru Repatriation Memorial Museum"
+     },
+     "video": {
+      "ja": "videos/ja/maizuru-02.mp4",
+      "en": "videos/en/maizuru-02.mp4"
+     }
+    },
+    {
+     "n": 3,
+     "tags": [
+      "loop"
+     ],
+     "limit": 4,
+     "img": {
+      "ja": "images/answers/maizuru3.png",
+      "en": "images/answers/en/maizuru3.png"
+     },
+     "title": {
+      "ja": "ステージ3　かきいかだを みまわろう",
+      "en": "Stage 3: Check the oyster rafts"
+     },
+     "text": {
+      "ja": "6つの かきいかだが ならんでいるよ。くりかえしで 1つずつ しらべよう。",
+      "en": "Six rafts in a row. Use a loop to check them one by one."
+     },
+     "hint": {
+      "ja": "6かい くりかえす（まえに すすむ → いかだを しらべる）",
+      "en": "repeat 6 (move forward → check the raft)"
+     },
+     "goal": {
+      "ja": "くりかえしで まとめよう",
+      "en": "Use a loop"
+     },
+     "point": {
+      "ja": "「すすむ → しらべる」が 6かい。くりかえしの なかに 2つ いれる。",
+      "en": "“Forward → check” 6 times: put both inside the loop."
+     },
+     "mistake": {
+      "ja": "くりかえしの そとに「しらべる」を おくと、さいごの 1つだけ しらべる。",
+      "en": "Putting “check” outside the loop checks only the last raft."
+     },
+     "fact": {
+      "ja": "舞鶴湾の かき",
+      "en": "Oysters of Maizuru Bay"
+     },
+     "video": {
+      "ja": "videos/ja/maizuru-03.mp4",
+      "en": "videos/en/maizuru-03.mp4"
+     }
+    },
+    {
+     "n": 4,
+     "tags": [
+      "loop",
+      "pattern"
+     ],
+     "limit": 12,
+     "img": {
+      "ja": "images/answers/maizuru4.png",
+      "en": "images/answers/en/maizuru4.png"
+     },
+     "title": {
+      "ja": "ステージ4　2れつの いかだ",
+      "en": "Stage 4: Two rows of rafts"
+     },
+     "text": {
+      "ja": "はしまで いったら ぐるっと まわって、となりの れつも しらべよう。",
+      "en": "At the end of a row, turn around and check the next row too."
+     },
+     "hint": {
+      "ja": "4かい くりかえす（…）→ すすむ → みぎを むく → すすむ → みぎを むく → 4かい くりかえす（…）",
+      "en": "repeat 4 (…) → forward → turn right → forward → turn right → repeat 4 (…)"
+     },
+     "goal": {
+      "ja": "くりかえしの パターン",
+      "en": "Loop patterns"
+     },
+     "point": {
+      "ja": "1れつ → ぐるっと まわる → 1れつ。まわる ところは すすむ・みぎ・すすむ・みぎ。",
+      "en": "A row, turn around, another row. Turning is forward, right, forward, right."
+     },
+     "mistake": {
+      "ja": "みぎを 1かいしか むかないと、となりの れつに はいれない。",
+      "en": "Turning right only once won’t get you into the next row."
+     },
+     "fact": {
+      "ja": "丹後とり貝",
+      "en": "Tango torigai (cockles)"
+     },
+     "video": {
+      "ja": "videos/ja/maizuru-04.mp4",
+      "en": "videos/en/maizuru-04.mp4"
+     }
+    },
+    {
+     "n": 5,
+     "tags": [
+      "func",
+      "decomp"
+     ],
+     "limit": 16,
+     "img": {
+      "ja": "images/answers/maizuru5.png",
+      "en": "images/answers/en/maizuru5.png"
+     },
+     "title": {
+      "ja": "ステージ5　じぶんの ブロック",
+      "en": "Stage 5: Make your own block"
+     },
+     "text": {
+      "ja": "3れつの いかだ。「1れつ みまわる」を じぶんの ブロックに して、3かい つかおう。",
+      "en": "Three rows! Make your own block “check a row” and use it 3 times."
+     },
+     "hint": {
+      "ja": "「つくる」の なか：4かい くりかえす（すすむ → しらべる）。うごかす ほう：1れつ みまわる → すすむ → みぎ → すすむ → みぎ → 1れつ みまわる → すすむ → ひだり → すすむ → ひだり → 1れつ みまわる",
+      "en": "In “make my block”: repeat 4 (forward → check). Main: my block → forward → right → forward → right → my block → forward → left → forward → left → my block"
+     },
+     "goal": {
+      "ja": "じぶんの ブロックを つかおう",
+      "en": "Use your own block"
+     },
+     "point": {
+      "ja": "おなじ「1れつ みまわる」を 3かい つかう。つくる ブロックは 1つで いい。",
+      "en": "Use the same “check a row” 3 times. You only make it once."
+     },
+     "mistake": {
+      "ja": "2れつめと 3れつめで まわる むきが ぎゃく（みぎ・ひだり）。",
+      "en": "The turns after row 2 go the other way (left, not right)."
+     },
+     "fact": {
+      "ja": "舞鶴〜小樽の フェリー",
+      "en": "The Maizuru–Otaru ferry"
+     },
+     "video": {
+      "ja": "videos/ja/maizuru-05.mp4",
+      "en": "videos/en/maizuru-05.mp4"
+     }
+    },
+    {
+     "n": 6,
+     "tags": [
+      "if",
+      "loop"
+     ],
+     "limit": 5,
+     "img": {
+      "ja": "images/answers/maizuru6.png",
+      "en": "images/answers/en/maizuru6.png"
+     },
+     "title": {
+      "ja": "ステージ6　うみの ゴミひろい",
+      "en": "Stage 6: Beach clean-up at sea"
+     },
+     "text": {
+      "ja": "ゴミが ある マスでだけ ひろおう。「もし ゴミが あったら」を つかうよ。",
+      "en": "Pick up trash only where there is some. Use “if there is trash here”."
+     },
+     "hint": {
+      "ja": "7かい くりかえす（すすむ → もし ゴミが あったら：ひろう）",
+      "en": "repeat 7 (forward → if there is trash: pick up)"
+     },
+     "goal": {
+      "ja": "もし〜なら で えらぼう",
+      "en": "Choose with “if”"
+     },
+     "point": {
+      "ja": "ゴミが ある ときだけ ひろう。ない マスでは なにも しない。",
+      "en": "Pick up only when there is trash. Do nothing on empty squares."
+     },
+     "mistake": {
+      "ja": "「もし」を つかわずに ひろうと、ゴミの ない マスで しっぱい。",
+      "en": "Picking up without “if” fails on an empty square."
+     },
+     "fact": {
+      "ja": "うみの ゴミ",
+      "en": "Trash in the sea"
+     },
+     "video": {
+      "ja": "videos/ja/maizuru-06.mp4",
+      "en": "videos/en/maizuru-06.mp4"
+     }
+    },
+    {
+     "n": 7,
+     "tags": [
+      "var",
+      "until",
+      "if"
+     ],
+     "limit": 6,
+     "img": {
+      "ja": "images/answers/maizuru7.png",
+      "en": "images/answers/en/maizuru7.png"
+     },
+     "title": {
+      "ja": "ステージ7　ふくろが いっぱいに なるまで",
+      "en": "Stage 7: Until the bag is full"
+     },
+     "text": {
+      "ja": "ゴミぶくろ 👜 には 5こ しか はいらない。「ひろった かず」で かぞえて、ちょうど 5こで とめよう。ゴミの ばしょが ちがう うみ 20こでも テストするよ！",
+      "en": "The trash bag 👜 holds only 5. Count with “picked” and stop at exactly 5. Tested on 20 seas where the trash moves!"
+     },
+     "hint": {
+      "ja": "ひろった かず を 0 に する → ひろった かず が 5 より すくない あいだ くりかえす（すすむ → もし ゴミが あったら：ひろう → ひろった かず を 1 ふやす）",
+      "en": "set picked to 0 → repeat while picked < 5 (forward → if trash: pick up → add 1 to picked)"
+     },
+     "goal": {
+      "ja": "へんすうで かぞえて とめよう",
+      "en": "Count with a variable and stop"
+     },
+     "point": {
+      "ja": "ひろう たびに「ひろった かず」を 1 ふやし、5 に なったら くりかえしが おわる。",
+      "en": "Add 1 each time you pick up; the loop ends at 5."
+     },
+     "mistake": {
+      "ja": "「くりかえす 7かい」だと ゴミが 6こ ある うみで ふくろが あふれる。",
+      "en": "“Repeat 7” overflows the bag when there are 6 pieces of trash."
+     },
+     "fact": {
+      "ja": "万願寺甘とう",
+      "en": "Manganji amato peppers"
+     },
+     "video": {
+      "ja": "videos/ja/maizuru-07.mp4",
+      "en": "videos/en/maizuru-07.mp4"
+     }
+    }
+   ]
+  },
+  {
+   "key": "maizurujr",
+   "file": "maizuru-junior.html",
+   "icon": "🧭",
+   "name": {
+    "ja": "やじるしで まいづるこう",
+    "en": "Maizuru Port with Arrows"
+   },
+   "intro": {
+    "ja": "やじるし（うえ・した・ひだり・みぎ）だけで ふねを うごかす、ていがくねん むけの まいづる。じゅんばん と くりかえし を まなびます。",
+    "en": "Maizuru for younger kids: move the boat with arrows only (up, down, left, right). Learn order and loops."
+   },
+   "items": [
+    {
+     "n": 1,
+     "tags": [
+      "seq"
+     ],
+     "limit": null,
+     "img": {
+      "ja": "images/answers/maizurujr1.png",
+      "en": "images/answers/en/maizurujr1.png"
+     },
+     "title": {
+      "ja": "ステージ1　みぎへ すすもう",
+      "en": "Stage 1: Go right"
+     },
+     "text": {
+      "ja": "「みぎへ ➡」を 3かい。赤れんが倉庫で スタンプ 📮 を おそう。",
+      "en": "Go right ➡ 3 times to the red brick warehouse, then stamp 📮."
+     },
+     "hint": {
+      "ja": "みぎへ ➡ を 3つ → スタンプを おす",
+      "en": "right ➡ ×3 → stamp"
+     },
+     "goal": {
+      "ja": "やじるしを ならべよう",
+      "en": "Line up arrows"
+     },
+     "point": {
+      "ja": "みぎへ ➡ を 3つ、そして スタンプ。",
+      "en": "Three “right ➡”, then stamp."
+     },
+     "mistake": {
+      "ja": "みぎへ が 2つだと、スタンプが ない ところで おして しまう。",
+      "en": "With only two arrows you stamp in the wrong place."
+     },
+     "fact": {
+      "ja": "赤れんが倉庫群",
+      "en": "Red Brick Warehouses"
+     },
+     "video": {
+      "ja": "videos/ja/maizurujr-01.mp4",
+      "en": "videos/en/maizurujr-01.mp4"
+     }
+    },
+    {
+     "n": 2,
+     "tags": [
+      "seq",
+      "dir"
+     ],
+     "limit": null,
+     "img": {
+      "ja": "images/answers/maizurujr2.png",
+      "en": "images/answers/en/maizurujr2.png"
+     },
+     "title": {
+      "ja": "ステージ2　したへも いこう",
+      "en": "Stage 2: Go down too"
+     },
+     "text": {
+      "ja": "赤れんがで スタンプ。そのあと「したへ ⬇」で さんばしへ。",
+      "en": "Stamp at the red brick warehouse, then go down ⬇ to the pier."
+     },
+     "hint": {
+      "ja": "みぎへ 2つ → スタンプ → したへ 2つ → スタンプ",
+      "en": "right ×2 → stamp → down ×2 → stamp"
+     },
+     "goal": {
+      "ja": "みぎ と した",
+      "en": "Right and down"
+     },
+     "point": {
+      "ja": "赤れんがで スタンプ → したへ 2つ → さんばしで スタンプ。",
+      "en": "Stamp at the bricks → down twice → stamp at the pier."
+     },
+     "mistake": {
+      "ja": "スタンプを 1つ わすれると、まだ まわって いない ところが のこる。",
+      "en": "Forgetting one stamp leaves a place unvisited."
+     },
+     "fact": {
+      "ja": "舞鶴引揚記念館",
+      "en": "Maizuru Repatriation Memorial Museum"
+     },
+     "video": {
+      "ja": "videos/ja/maizurujr-02.mp4",
+      "en": "videos/en/maizurujr-02.mp4"
+     }
+    },
+    {
+     "n": 3,
+     "tags": [
+      "seq"
+     ],
+     "limit": null,
+     "img": {
+      "ja": "images/answers/maizurujr3.png",
+      "en": "images/answers/en/maizurujr3.png"
+     },
+     "title": {
+      "ja": "ステージ3　スタンプを 3つ",
+      "en": "Stage 3: Three stamps"
+     },
+     "text": {
+      "ja": "赤れんが・さんばし・フェリーのりば で スタンプを 3つ あつめよう。",
+      "en": "Collect three stamps: the warehouse, the pier and the ferry terminal."
+     },
+     "hint": {
+      "ja": "みぎへ 2つ → スタンプ → みぎへ 2つ → スタンプ → したへ 2つ → スタンプ",
+      "en": "right ×2 → stamp → right ×2 → stamp → down ×2 → stamp"
+     },
+     "goal": {
+      "ja": "スタンプを 3つ",
+      "en": "Three stamps"
+     },
+     "point": {
+      "ja": "すすむ ばしょと スタンプを こうごに。",
+      "en": "Alternate moving and stamping."
+     },
+     "mistake": {
+      "ja": "フェリーのりばは みぎの したの はし。",
+      "en": "The ferry terminal is at the bottom right."
+     },
+     "fact": {
+      "ja": "舞鶴〜小樽の フェリー",
+      "en": "The Maizuru–Otaru ferry"
+     },
+     "video": {
+      "ja": "videos/ja/maizurujr-03.mp4",
+      "en": "videos/en/maizurujr-03.mp4"
+     }
+    },
+    {
+     "n": 4,
+     "tags": [
+      "loop"
+     ],
+     "limit": 3,
+     "img": {
+      "ja": "images/answers/maizurujr4.png",
+      "en": "images/answers/en/maizurujr4.png"
+     },
+     "title": {
+      "ja": "ステージ4　くりかえしで しらべよう",
+      "en": "Stage 4: Check with a loop"
+     },
+     "text": {
+      "ja": "かきいかだが 4つ。「みぎへ ➡ → しらべる」を くりかえしで まとめよう。",
+      "en": "Four oyster rafts in a row. Put “right ➡ → check” inside a loop."
+     },
+     "hint": {
+      "ja": "4かい くりかえす（みぎへ ➡ → いかだを しらべる）",
+      "en": "repeat 4 (right ➡ → check the raft)"
+     },
+     "goal": {
+      "ja": "くりかえしを つかおう",
+      "en": "Use a loop"
+     },
+     "point": {
+      "ja": "「みぎへ → しらべる」を 4かい くりかえす。",
+      "en": "Repeat “right → check” 4 times."
+     },
+     "mistake": {
+      "ja": "くりかえす かずが 3 だと、さいごの いかだが のこる。",
+      "en": "Repeating 3 times leaves the last raft."
+     },
+     "fact": {
+      "ja": "舞鶴湾の かき",
+      "en": "Oysters of Maizuru Bay"
+     },
+     "video": {
+      "ja": "videos/ja/maizurujr-04.mp4",
+      "en": "videos/en/maizurujr-04.mp4"
+     }
+    },
+    {
+     "n": 5,
+     "tags": [
+      "loop"
+     ],
+     "limit": 3,
+     "img": {
+      "ja": "images/answers/maizurujr5.png",
+      "en": "images/answers/en/maizurujr5.png"
+     },
+     "title": {
+      "ja": "ステージ5　ゴミを ひろおう",
+      "en": "Stage 5: Pick up trash"
+     },
+     "text": {
+      "ja": "ならんだ マス ぜんぶに ゴミが あるよ。くりかえしで ぜんぶ ひろおう。",
+      "en": "There is trash on every square in the row. Pick it all up with a loop."
+     },
+     "hint": {
+      "ja": "4かい くりかえす（みぎへ ➡ → ゴミを ひろう）",
+      "en": "repeat 4 (right ➡ → pick up trash)"
+     },
+     "goal": {
+      "ja": "くりかえしで ひろおう",
+      "en": "Pick up with a loop"
+     },
+     "point": {
+      "ja": "「みぎへ → ひろう」を 4かい。",
+      "en": "Repeat “right → pick up” 4 times."
+     },
+     "mistake": {
+      "ja": "ひろう を わすれると、ゴミが のこる。",
+      "en": "Forgetting “pick up” leaves the trash."
+     },
+     "fact": {
+      "ja": "うみの ゴミ",
+      "en": "Trash in the sea"
+     },
+     "video": {
+      "ja": "videos/ja/maizurujr-05.mp4",
+      "en": "videos/en/maizurujr-05.mp4"
+     }
+    }
+   ]
+  },
+  {
+   "key": "miyazu",
+   "file": "miyazu.html",
+   "icon": "🌉",
+   "name": {
+    "ja": "あるいて わたろう あまのはしだて",
+    "en": "Walk Across Amanohashidate"
+   },
+   "intro": {
+    "ja": "あるいて 天橋立を わたります。廻旋橋が とじるまで「まつ」、ふだの ある 松を しらべる、股のぞき に ちなんで みちを ぎゃくに たどる、を まなびます。",
+    "en": "Walk across Amanohashidate. Wait for the swing bridge, read named pines, and — like looking between your legs — trace a path backwards."
+   },
+   "items": [
+    {
+     "n": 1,
+     "tags": [
+      "seq",
+      "dir"
+     ],
+     "limit": null,
+     "img": {
+      "ja": "images/answers/miyazu1.png",
+      "en": "images/answers/en/miyazu1.png"
+     },
+     "title": {
+      "ja": "ステージ1　天橋立の 入口へ",
+      "en": "Stage 1: To the entrance"
+     },
+     "text": {
+      "ja": "すなの みちを うえに すすんで、まがって、はた 🚩 まで あるこう。",
+      "en": "Walk up the sandy path, turn, and reach the flag 🚩."
+     },
+     "hint": {
+      "ja": "まえに すすむ 2かい → みぎを むく → まえに すすむ 3かい",
+      "en": "forward ×2 → turn right → forward ×3"
+     },
+     "goal": {
+      "ja": "じゅんばんに ならべよう",
+      "en": "Put blocks in order"
+     },
+     "point": {
+      "ja": "うえに 2マス、みぎを むいて 3マス。",
+      "en": "Two squares up, turn right, three squares."
+     },
+     "mistake": {
+      "ja": "むきを かえないと うみに おちる。",
+      "en": "Without turning you fall into the sea."
+     },
+     "fact": {
+      "ja": "天橋立",
+      "en": "Amanohashidate"
+     },
+     "video": {
+      "ja": "videos/ja/miyazu-01.mp4",
+      "en": "videos/en/miyazu-01.mp4"
+     }
+    },
+    {
+     "n": 2,
+     "tags": [
+      "seq",
+      "timing"
+     ],
+     "limit": null,
+     "img": {
+      "ja": "images/answers/miyazu2.png",
+      "en": "images/answers/en/miyazu2.png"
+     },
+     "title": {
+      "ja": "ステージ2　廻旋橋が とじるまで まとう",
+      "en": "Stage 2: Wait for the swing bridge"
+     },
+     "text": {
+      "ja": "ふねが とおる あいだ、はしは まわって いて わたれない。じかん 3 で とじるよ。「まつ」を 3かい してから わたろう。",
+      "en": "A boat is passing, so the bridge is turned. It closes at time 3. Wait 3 times, then cross."
+     },
+     "hint": {
+      "ja": "まつ を 3かい → まえに すすむ を 5かい",
+      "en": "wait ×3 → forward ×5"
+     },
+     "goal": {
+      "ja": "「まつ」で じかんを すすめる",
+      "en": "Use “wait” to pass time"
+     },
+     "point": {
+      "ja": "じかん 3 で はしが とじる。まつ を 3かい してから すすむ。",
+      "en": "The bridge closes at time 3. Wait 3 times, then go."
+     },
+     "mistake": {
+      "ja": "まつ が 2かい だと、はしが まだ まわっている。",
+      "en": "With only 2 waits the bridge is still turned."
+     },
+     "fact": {
+      "ja": "廻旋橋",
+      "en": "The swing bridge (Kaisenkyo)"
+     },
+     "video": {
+      "ja": "videos/ja/miyazu-02.mp4",
+      "en": "videos/en/miyazu-02.mp4"
+     }
+    },
+    {
+     "n": 3,
+     "tags": [
+      "loop",
+      "pattern"
+     ],
+     "limit": 5,
+     "img": {
+      "ja": "images/answers/miyazu3.png",
+      "en": "images/answers/en/miyazu3.png"
+     },
+     "title": {
+      "ja": "ステージ3　なまえの ついた 松",
+      "en": "Stage 3: Named pines"
+     },
+     "text": {
+      "ja": "ふだの ある 3本の 松で なまえを しらべて、はたへ。おなじ うごきを みつけて くりかえそう。",
+      "en": "Read the 3 pines that have signs, then reach the flag. Find the part that repeats."
+     },
+     "hint": {
+      "ja": "3かい くりかえす（すすむ → すすむ → しらべる）→ すすむ",
+      "en": "repeat 3 (forward → forward → read) → forward"
+     },
+     "goal": {
+      "ja": "おなじ うごきを みつけよう",
+      "en": "Find what repeats"
+     },
+     "point": {
+      "ja": "「すすむ・すすむ・しらべる」が 3かい。さいごに すすむ で はたへ。",
+      "en": "“Forward, forward, read” 3 times, then forward to the flag."
+     },
+     "mistake": {
+      "ja": "くりかえしの なかで しらべる ばしょが ずれると「ふだの ある まつが ないよ」。",
+      "en": "If the read happens on the wrong square: “no named pine here”."
+     },
+     "fact": {
+      "ja": "命名松",
+      "en": "Named pines"
+     },
+     "video": {
+      "ja": "videos/ja/miyazu-03.mp4",
+      "en": "videos/en/miyazu-03.mp4"
+     }
+    },
+    {
+     "n": 4,
+     "tags": [
+      "loop",
+      "pattern"
+     ],
+     "limit": 5,
+     "img": {
+      "ja": "images/answers/miyazu4.png",
+      "en": "images/answers/en/miyazu4.png"
+     },
+     "title": {
+      "ja": "ステージ4　ななめに のびる みち",
+      "en": "Stage 4: The diagonal path"
+     },
+     "text": {
+      "ja": "かいだんの ような みち。すすむ・ひだり・すすむ・みぎ を なんかい くりかえす かな？",
+      "en": "The path goes up like stairs: forward, left, forward, right. How many times?"
+     },
+     "hint": {
+      "ja": "4かい くりかえす（すすむ → ひだりを むく → すすむ → みぎを むく）",
+      "en": "repeat 4 (forward → turn left → forward → turn right)"
+     },
+     "goal": {
+      "ja": "パターンを みつけよう",
+      "en": "Find the pattern"
+     },
+     "point": {
+      "ja": "すすむ・ひだり・すすむ・みぎ で 1だん。それが 4だん。",
+      "en": "Forward, left, forward, right is one step. Four steps."
+     },
+     "mistake": {
+      "ja": "さいごの「みぎを むく」を わすれても ゴールには つく。でも くりかえしでは ひつよう。",
+      "en": "The last “turn right” matters inside the loop."
+     },
+     "fact": {
+      "ja": "斜め一文字（傘松公園）",
+      "en": "The diagonal view (Kasamatsu Park)"
+     },
+     "video": {
+      "ja": "videos/ja/miyazu-04.mp4",
+      "en": "videos/en/miyazu-04.mp4"
+     }
+    },
+    {
+     "n": 5,
+     "tags": [
+      "func",
+      "decomp"
+     ],
+     "limit": 11,
+     "img": {
+      "ja": "images/answers/miyazu5.png",
+      "en": "images/answers/en/miyazu5.png"
+     },
+     "title": {
+      "ja": "ステージ5　じぶんの ブロック",
+      "en": "Stage 5: Make your own block"
+     },
+     "text": {
+      "ja": "ななめ・まっすぐ・ななめ。「ななめに 1だん」を じぶんの ブロックに して、4かい つかおう。",
+      "en": "Diagonal, straight, diagonal. Make “one step up” and use it 4 times."
+     },
+     "hint": {
+      "ja": "「つくる」の なか：すすむ → ひだり → すすむ → みぎ。うごかす ほう：ななめに 1だん ×2 → すすむ ×2 → ななめに 1だん ×2",
+      "en": "In “make my block”: forward → left → forward → right. Main: my block ×2 → forward ×2 → my block ×2"
+     },
+     "goal": {
+      "ja": "じぶんの ブロックを つかおう",
+      "en": "Use your own block"
+     },
+     "point": {
+      "ja": "ななめ 2だん → まっすぐ 2マス → ななめ 2だん。",
+      "en": "Two diagonal steps → two straight → two diagonal."
+     },
+     "mistake": {
+      "ja": "まっすぐの ところで「ななめに 1だん」を つかうと まつに ぶつかる。",
+      "en": "Using “one step up” on the straight part hits a pine."
+     },
+     "fact": {
+      "ja": "飛龍観（天橋立ビューランド）",
+      "en": "The flying dragon view (Viewland)"
+     },
+     "video": {
+      "ja": "videos/ja/miyazu-05.mp4",
+      "en": "videos/en/miyazu-05.mp4"
+     }
+    },
+    {
+     "n": 6,
+     "tags": [
+      "until",
+      "timing"
+     ],
+     "limit": 7,
+     "img": {
+      "ja": "images/answers/miyazu6.png",
+      "en": "images/answers/en/miyazu6.png"
+     },
+     "title": {
+      "ja": "ステージ6　いつ とじるか わからない",
+      "en": "Stage 6: When will it close?"
+     },
+     "text": {
+      "ja": "こんどは とじる じかんが まいかい ちがう。「はしが とじるまで くりかえす」を つかおう。どの じかんに とじても わたれるか テストするよ！",
+      "en": "Now the closing time changes every time. Use “repeat until the bridge closes”. Tested for every closing time!"
+     },
+     "hint": {
+      "ja": "はしが とじるまで くりかえす（まつ）→ 5かい くりかえす（すすむ）",
+      "en": "repeat until the bridge closes (wait) → repeat 5 (forward)"
+     },
+     "goal": {
+      "ja": "〜まで くりかえす",
+      "en": "Repeat until"
+     },
+     "point": {
+      "ja": "とじるまで「まつ」を くりかえすと、なんかい まてば いいか しらなくても わたれる。",
+      "en": "Waiting until it closes works without knowing how long."
+     },
+     "mistake": {
+      "ja": "「まつ」を かずで きめると、とじるのが おそい ときに しっぱい。",
+      "en": "A fixed number of waits fails when the bridge closes late."
+     },
+     "fact": {
+      "ja": "天橋立運河",
+      "en": "The Amanohashidate canal"
+     },
+     "video": {
+      "ja": "videos/ja/miyazu-06.mp4",
+      "en": "videos/en/miyazu-06.mp4"
+     }
+    },
+    {
+     "n": 7,
+     "tags": [
+      "rev",
+      "loop"
+     ],
+     "limit": 5,
+     "img": {
+      "ja": "images/answers/miyazu7.png",
+      "en": "images/answers/en/miyazu7.png"
+     },
+     "title": {
+      "ja": "ステージ7　股のぞきで かえりみち",
+      "en": "Stage 7: Back the other way"
+     },
+     "text": {
+      "ja": "ステージ4 の みちを、うえから したへ もどろう。じゅんばんを ぎゃくに して、みぎと ひだりを いれかえると…？",
+      "en": "Walk the Stage 4 path back from the top to the bottom. Reverse the order, and swap left and right…"
+     },
+     "hint": {
+      "ja": "4かい くりかえす（ひだりを むく → すすむ → みぎを むく → すすむ）",
+      "en": "repeat 4 (turn left → forward → turn right → forward)"
+     },
+     "goal": {
+      "ja": "ぎゃくに たどろう",
+      "en": "Trace it backwards"
+     },
+     "point": {
+      "ja": "いきの プログラムを ぎゃくの じゅんばんに して、みぎ と ひだり を いれかえる。",
+      "en": "Reverse the order and swap left and right."
+     },
+     "mistake": {
+      "ja": "ステージ4 の こたえを そのまま つかうと うみに おちる。",
+      "en": "Using the Stage 4 answer as it is falls into the sea."
+     },
+     "fact": {
+      "ja": "股のぞき",
+      "en": "Matanozoki (looking between your legs)"
+     },
+     "video": {
+      "ja": "videos/ja/miyazu-07.mp4",
+      "en": "videos/en/miyazu-07.mp4"
+     }
+    }
+   ]
+  },
+  {
+   "key": "miyazujr",
+   "file": "miyazu-junior.html",
+   "icon": "🧭",
+   "name": {
+    "ja": "やじるしで あまのはしだて",
+    "en": "Amanohashidate with Arrows"
+   },
+   "intro": {
+    "ja": "やじるしだけで あるく、ていがくねん むけの みやづ。まつ・くりかえし・かえりみち を まなびます。",
+    "en": "Miyazu for younger kids, with arrows only. Learn waiting, loops and the way back."
+   },
+   "items": [
+    {
+     "n": 1,
+     "tags": [
+      "seq"
+     ],
+     "limit": null,
+     "img": {
+      "ja": "images/answers/miyazujr1.png",
+      "en": "images/answers/en/miyazujr1.png"
+     },
+     "title": {
+      "ja": "ステージ1　はたまで あるこう",
+      "en": "Stage 1: Walk to the flag"
+     },
+     "text": {
+      "ja": "「うえへ ⬆」を 2かい、「みぎへ ➡」を 3かい。はた 🚩 まで あるこう。",
+      "en": "Go up ⬆ 2 times, then right ➡ 3 times to the flag 🚩."
+     },
+     "hint": {
+      "ja": "うえへ 2つ → みぎへ 3つ",
+      "en": "up ×2 → right ×3"
+     },
+     "goal": {
+      "ja": "やじるしを ならべよう",
+      "en": "Line up arrows"
+     },
+     "point": {
+      "ja": "うえへ 2つ → みぎへ 3つ。",
+      "en": "Up twice → right three times."
+     },
+     "mistake": {
+      "ja": "うえへ が 1つだと、みぎへ すすむ ときに うみに おちる。",
+      "en": "With only one “up” you fall into the sea going right."
+     },
+     "fact": {
+      "ja": "天橋立",
+      "en": "Amanohashidate"
+     },
+     "video": {
+      "ja": "videos/ja/miyazujr-01.mp4",
+      "en": "videos/en/miyazujr-01.mp4"
+     }
+    },
+    {
+     "n": 2,
+     "tags": [
+      "seq",
+      "timing"
+     ],
+     "limit": null,
+     "img": {
+      "ja": "images/answers/miyazujr2.png",
+      "en": "images/answers/en/miyazujr2.png"
+     },
+     "title": {
+      "ja": "ステージ2　はしが とじるまで まとう",
+      "en": "Stage 2: Wait for the bridge"
+     },
+     "text": {
+      "ja": "ふねが とおる あいだ はしは まわっているよ。「まつ ⏱」を 2かい してから、みぎへ すすもう。",
+      "en": "The bridge is turned for a boat. Wait ⏱ 2 times, then go right."
+     },
+     "hint": {
+      "ja": "まつ を 2つ → みぎへ 4つ",
+      "en": "wait ×2 → right ×4"
+     },
+     "goal": {
+      "ja": "まって から すすもう",
+      "en": "Wait, then go"
+     },
+     "point": {
+      "ja": "まつ ⏱ を 2つ。はしが とじてから みぎへ。",
+      "en": "Wait ⏱ twice. Go right after the bridge closes."
+     },
+     "mistake": {
+      "ja": "まつ を わすれると「はしが まわっていて わたれないよ」。",
+      "en": "Forgetting to wait: “The bridge is turned”."
+     },
+     "fact": {
+      "ja": "廻旋橋",
+      "en": "The swing bridge (Kaisenkyo)"
+     },
+     "video": {
+      "ja": "videos/ja/miyazujr-02.mp4",
+      "en": "videos/en/miyazujr-02.mp4"
+     }
+    },
+    {
+     "n": 3,
+     "tags": [
+      "loop"
+     ],
+     "limit": 5,
+     "img": {
+      "ja": "images/answers/miyazujr3.png",
+      "en": "images/answers/en/miyazujr3.png"
+     },
+     "title": {
+      "ja": "ステージ3　松の なまえを しらべよう",
+      "en": "Stage 3: Read the pines"
+     },
+     "text": {
+      "ja": "ふだの ある 松 🌲 で なまえを しらべて、はたへ いこう。",
+      "en": "Read the name of each pine with a sign 🌲, then reach the flag."
+     },
+     "hint": {
+      "ja": "2かい くりかえす（みぎへ → みぎへ → しらべる）→ みぎへ",
+      "en": "repeat 2 (right → right → read) → right"
+     },
+     "goal": {
+      "ja": "くりかえしを つかおう",
+      "en": "Use a loop"
+     },
+     "point": {
+      "ja": "「みぎへ・みぎへ・しらべる」が 2かい。",
+      "en": "“Right, right, read” twice."
+     },
+     "mistake": {
+      "ja": "しらべる の ばしょが 1マス ずれると しっぱい。",
+      "en": "Reading one square off fails."
+     },
+     "fact": {
+      "ja": "命名松",
+      "en": "Named pines"
+     },
+     "video": {
+      "ja": "videos/ja/miyazujr-03.mp4",
+      "en": "videos/en/miyazujr-03.mp4"
+     }
+    },
+    {
+     "n": 4,
+     "tags": [
+      "loop",
+      "pattern"
+     ],
+     "limit": 3,
+     "img": {
+      "ja": "images/answers/miyazujr4.png",
+      "en": "images/answers/en/miyazujr4.png"
+     },
+     "title": {
+      "ja": "ステージ4　かいだんの みち",
+      "en": "Stage 4: Stairs"
+     },
+     "text": {
+      "ja": "みぎ・うえ・みぎ・うえ… くりかえしで かいだんを のぼろう。",
+      "en": "Right, up, right, up… Use a loop to climb the stairs."
+     },
+     "hint": {
+      "ja": "4かい くりかえす（みぎへ → うえへ）",
+      "en": "repeat 4 (right → up)"
+     },
+     "goal": {
+      "ja": "かいだんの くりかえし",
+      "en": "Stairs with a loop"
+     },
+     "point": {
+      "ja": "「みぎへ → うえへ」を 4かい。",
+      "en": "Repeat “right → up” 4 times."
+     },
+     "mistake": {
+      "ja": "うえへ から はじめると うみに おちる。",
+      "en": "Starting with “up” falls into the sea."
+     },
+     "fact": {
+      "ja": "斜め一文字（傘松公園）",
+      "en": "The diagonal view (Kasamatsu Park)"
+     },
+     "video": {
+      "ja": "videos/ja/miyazujr-04.mp4",
+      "en": "videos/en/miyazujr-04.mp4"
+     }
+    },
+    {
+     "n": 5,
+     "tags": [
+      "rev",
+      "loop"
+     ],
+     "limit": 3,
+     "img": {
+      "ja": "images/answers/miyazujr5.png",
+      "en": "images/answers/en/miyazujr5.png"
+     },
+     "title": {
+      "ja": "ステージ5　かえりみち",
+      "en": "Stage 5: The way back"
+     },
+     "text": {
+      "ja": "かいだんを もどろう。こんどは どの やじるしを つかうかな？",
+      "en": "Go back down the stairs. Which arrows do you need now?"
+     },
+     "hint": {
+      "ja": "4かい くりかえす（したへ → ひだりへ）",
+      "en": "repeat 4 (down → left)"
+     },
+     "goal": {
+      "ja": "ぎゃくに もどろう",
+      "en": "Go back the other way"
+     },
+     "point": {
+      "ja": "のぼりが「みぎ → うえ」なら、くだりは「した → ひだり」。",
+      "en": "If going up was “right → up”, coming down is “down → left”."
+     },
+     "mistake": {
+      "ja": "「ひだり → した」の じゅんだと うみに おちる。",
+      "en": "“Left → down” in that order falls into the sea."
+     },
+     "fact": {
+      "ja": "股のぞき",
+      "en": "Matanozoki (looking between your legs)"
+     },
+     "video": {
+      "ja": "videos/ja/miyazujr-05.mp4",
+      "en": "videos/en/miyazujr-05.mp4"
+     }
+    }
+   ]
+  },
+  {
+   "key": "pymaizuru",
+   "file": "python-maizuru.html",
+   "icon": "🐍",
+   "name": {
+    "ja": "Pythonで まいづるこう",
+    "en": "Python Maizuru Port"
+   },
+   "intro": {
+    "ja": "まいづるこうを Python で。stamp()・check()・pick_up()・is_trash() に くわえて、def と へんすう count を つかいます。",
+    "en": "Maizuru Port in Python: stamp(), check(), pick_up() and is_trash(), plus def and the variable count."
+   },
+   "items": [
+    {
+     "n": 1,
+     "tags": [
+      "seq",
+      "py"
+     ],
+     "limit": null,
+     "img": null,
+     "code": "forward()\nforward()\nforward()\nforward()\nstamp()",
+     "title": {
+      "ja": "ステージ1　forward() と stamp()",
+      "en": "Stage 1: forward() and stamp()"
+     },
+     "text": {
+      "ja": "forward() で すすんで、赤れんが倉庫で stamp() を しよう。",
+      "en": "Move with forward() and stamp at the red brick warehouse with stamp()."
+     },
+     "hint": {
+      "ja": "forward() を 4かい → stamp()",
+      "en": "forward() 4 times → stamp()"
+     },
+     "goal": {
+      "ja": "stamp() を つかおう",
+      "en": "Use stamp()"
+     },
+     "point": {
+      "ja": "forward() を 4ぎょう、さいごに stamp()。",
+      "en": "Four forward() lines, then stamp()."
+     },
+     "mistake": {
+      "ja": "() を わすれると エラー。",
+      "en": "Forgetting () gives an error."
+     },
+     "fact": {
+      "ja": "赤れんが倉庫群",
+      "en": "Red Brick Warehouses"
+     },
+     "video": {
+      "ja": "videos/ja/pymaizuru-01.mp4",
+      "en": "videos/en/pymaizuru-01.mp4"
+     }
+    },
+    {
+     "n": 2,
+     "tags": [
+      "seq",
+      "dir",
+      "py"
+     ],
+     "limit": null,
+     "img": null,
+     "code": "forward()\nforward()\nstamp()\nforward()\nforward()\nforward()\nstamp()\nturn_right()\nforward()\nforward()\nstamp()",
+     "title": {
+      "ja": "ステージ2　turn_right() で まがる",
+      "en": "Stage 2: Turning with turn_right()"
+     },
+     "text": {
+      "ja": "3つの ばしょで stamp()。フェリーのりばへは turn_right() で まがるよ。",
+      "en": "Stamp at three places. Use turn_right() to turn towards the ferry terminal."
+     },
+     "hint": {
+      "ja": "forward() ×2 → stamp() → forward() ×3 → stamp() → turn_right() → forward() ×2 → stamp()",
+      "en": "forward() ×2, stamp(), forward() ×3, stamp(), turn_right(), forward() ×2, stamp()"
+     },
+     "goal": {
+      "ja": "turn_right() で まがる",
+      "en": "Turn with turn_right()"
+     },
+     "point": {
+      "ja": "さんばしの あとで turn_right()。",
+      "en": "turn_right() after the pier."
+     },
+     "mistake": {
+      "ja": "turn_left() だと りくに ぶつかる。",
+      "en": "turn_left() runs into land."
+     },
+     "fact": {
+      "ja": "舞鶴引揚記念館",
+      "en": "Maizuru Repatriation Memorial Museum"
+     },
+     "video": {
+      "ja": "videos/ja/pymaizuru-02.mp4",
+      "en": "videos/en/pymaizuru-02.mp4"
+     }
+    },
+    {
+     "n": 3,
+     "tags": [
+      "loop",
+      "py"
+     ],
+     "limit": null,
+     "img": null,
+     "code": "for i in range(6):\n    forward()\n    check()",
+     "title": {
+      "ja": "ステージ3　for で みまわり",
+      "en": "Stage 3: Patrol with for"
+     },
+     "text": {
+      "ja": "いかだが 6つ。「forward() → check()」を for で くりかえそう。なかの ぎょうは スペース 4つ じさげ。",
+      "en": "Six rafts in a row. Repeat “forward() → check()” with for. Indent the lines inside by 4 spaces."
+     },
+     "hint": {
+      "ja": "for i in range(6): → （じさげ）forward() と check()",
+      "en": "for i in range(6): → (indented) forward() and check()"
+     },
+     "goal": {
+      "ja": "for で くりかえす",
+      "en": "Repeat with for"
+     },
+     "point": {
+      "ja": "for の なかの 2ぎょうを スペース 4つで じさげ。",
+      "en": "Indent both lines inside for by 4 spaces."
+     },
+     "mistake": {
+      "ja": "check() を じさげ しないと 1かいしか しらべない。",
+      "en": "Without indenting, check() runs only once."
+     },
+     "fact": {
+      "ja": "舞鶴湾の かき",
+      "en": "Oysters of Maizuru Bay"
+     },
+     "video": {
+      "ja": "videos/ja/pymaizuru-03.mp4",
+      "en": "videos/en/pymaizuru-03.mp4"
+     }
+    },
+    {
+     "n": 4,
+     "tags": [
+      "loop",
+      "pattern",
+      "py"
+     ],
+     "limit": null,
+     "img": null,
+     "code": "for i in range(4):\n    forward()\n    check()\nforward()\nturn_right()\nforward()\nturn_right()\nfor i in range(4):\n    forward()\n    check()",
+     "title": {
+      "ja": "ステージ4　2れつの いかだ",
+      "en": "Stage 4: Two rows"
+     },
+     "text": {
+      "ja": "はしまで いったら ぐるっと まわって、となりの れつも しらべよう。",
+      "en": "At the end of the row, turn around and check the next row too."
+     },
+     "hint": {
+      "ja": "for i in range(4): … → forward() → turn_right() → forward() → turn_right() → for i in range(4): …",
+      "en": "for (4) → forward(), turn_right(), forward(), turn_right() → for (4)"
+     },
+     "goal": {
+      "ja": "for を 2つ",
+      "en": "Two for loops"
+     },
+     "point": {
+      "ja": "for → まわる 4ぎょう → for。",
+      "en": "for → four turning lines → for."
+     },
+     "mistake": {
+      "ja": "まわる ぎょうまで じさげ すると、まいかい まわって しまう。",
+      "en": "Indenting the turning lines makes it turn every time."
+     },
+     "fact": {
+      "ja": "丹後とり貝",
+      "en": "Tango torigai (cockles)"
+     },
+     "video": {
+      "ja": "videos/ja/pymaizuru-04.mp4",
+      "en": "videos/en/pymaizuru-04.mp4"
+     }
+    },
+    {
+     "n": 5,
+     "tags": [
+      "func",
+      "decomp",
+      "py"
+     ],
+     "limit": null,
+     "img": null,
+     "code": "def check_row():\n    for i in range(4):\n        forward()\n        check()\n\ncheck_row()\nforward()\nturn_right()\nforward()\nturn_right()\ncheck_row()\nforward()\nturn_left()\nforward()\nturn_left()\ncheck_row()",
+     "title": {
+      "ja": "ステージ5　def で じぶんの めいれい",
+      "en": "Stage 5: Your own command with def"
+     },
+     "text": {
+      "ja": "3れつの いかだ。「def check_row():」で じぶんの めいれいを つくって、check_row() を 3かい つかおう。",
+      "en": "Three rows! Make “def check_row():” and call check_row() 3 times. Write def above where you use it."
+     },
+     "hint": {
+      "ja": "def check_row(): → （じさげ）for i in range(4): forward() check()。そのあと check_row() → まわる → check_row() → まわる → check_row()",
+      "en": "def check_row(): → for i in range(4): forward(), check(). Then check_row() → turn → check_row() → turn → check_row()"
+     },
+     "goal": {
+      "ja": "def で めいれいを つくろう",
+      "en": "Make a command with def"
+     },
+     "point": {
+      "ja": "def check_row(): の なかに for を かく。つかう ときは check_row()。",
+      "en": "Put the for loop inside def check_row(): and call check_row()."
+     },
+     "mistake": {
+      "ja": "def を つかう ところより したに かくと NameError。",
+      "en": "Writing def below where you use it gives NameError."
+     },
+     "fact": {
+      "ja": "舞鶴〜小樽の フェリー",
+      "en": "The Maizuru–Otaru ferry"
+     },
+     "video": {
+      "ja": "videos/ja/pymaizuru-05.mp4",
+      "en": "videos/en/pymaizuru-05.mp4"
+     }
+    },
+    {
+     "n": 6,
+     "tags": [
+      "if",
+      "loop",
+      "py"
+     ],
+     "limit": null,
+     "img": null,
+     "code": "for i in range(7):\n    forward()\n    if is_trash():\n        pick_up()",
+     "title": {
+      "ja": "ステージ6　if is_trash():",
+      "en": "Stage 6: if is_trash():"
+     },
+     "text": {
+      "ja": "is_trash() で いまの マスに ゴミが あるか しらべられるよ。あったら pick_up()。",
+      "en": "is_trash() checks whether there is trash on your square. pick_up() only when there is."
+     },
+     "hint": {
+      "ja": "for i in range(7): の なかで forward() → if is_trash(): pick_up()",
+      "en": "for i in range(7): forward() → if is_trash(): pick_up()"
+     },
+     "goal": {
+      "ja": "if で えらぼう",
+      "en": "Choose with if"
+     },
+     "point": {
+      "ja": "if is_trash(): の なかに pick_up()。",
+      "en": "pick_up() inside if is_trash():."
+     },
+     "mistake": {
+      "ja": "if の さいごの : を わすれると SyntaxError。",
+      "en": "Forgetting the colon gives SyntaxError."
+     },
+     "fact": {
+      "ja": "うみの ゴミ",
+      "en": "Trash in the sea"
+     },
+     "video": {
+      "ja": "videos/ja/pymaizuru-06.mp4",
+      "en": "videos/en/pymaizuru-06.mp4"
+     }
+    },
+    {
+     "n": 7,
+     "tags": [
+      "var",
+      "until",
+      "if",
+      "py"
+     ],
+     "limit": null,
+     "img": null,
+     "code": "count = 0\nwhile count < 5:\n    forward()\n    if is_trash():\n        pick_up()\n        count += 1",
+     "title": {
+      "ja": "ステージ7　while count < 5:",
+      "en": "Stage 7: while count < 5:"
+     },
+     "text": {
+      "ja": "ゴミぶくろ 👜 には 5こ だけ。へんすう count で かぞえて、ちょうど 5こで とめよう。ちがう うみ 20こでも テストするよ！",
+      "en": "The bag 👜 holds only 5. Count with the variable count and stop at exactly 5. Tested on 20 seas!"
+     },
+     "hint": {
+      "ja": "count = 0 → while count < 5: の なかで forward() → if is_trash(): pick_up() と count += 1",
+      "en": "count = 0 → while count < 5: forward() → if is_trash(): pick_up() and count += 1"
+     },
+     "goal": {
+      "ja": "while と へんすう",
+      "en": "while and a variable"
+     },
+     "point": {
+      "ja": "count = 0 → while count < 5: → ひろったら count += 1。",
+      "en": "count = 0 → while count < 5: → count += 1 after picking."
+     },
+     "mistake": {
+      "ja": "count += 1 を if の そとに かくと、ゴミが なくても ふえる。",
+      "en": "Putting count += 1 outside if counts empty squares too."
+     },
+     "fact": {
+      "ja": "万願寺甘とう",
+      "en": "Manganji amato peppers"
+     },
+     "video": {
+      "ja": "videos/ja/pymaizuru-07.mp4",
+      "en": "videos/en/pymaizuru-07.mp4"
+     }
+    }
+   ]
+  },
+  {
+   "key": "pymiyazu",
+   "file": "python-miyazu.html",
+   "icon": "🐍",
+   "name": {
+    "ja": "Pythonで あまのはしだて",
+    "en": "Python Amanohashidate"
+   },
+   "intro": {
+    "ja": "天橋立を Python で。wait()・read_sign() と、while not bridge_closed(): で「とじるまで まつ」を かきます。",
+    "en": "Amanohashidate in Python: wait(), read_sign() and “wait until it closes” with while not bridge_closed():."
+   },
+   "items": [
+    {
+     "n": 1,
+     "tags": [
+      "seq",
+      "dir",
+      "py"
+     ],
+     "limit": null,
+     "img": null,
+     "code": "forward()\nforward()\nturn_right()\nforward()\nforward()\nforward()",
+     "title": {
+      "ja": "ステージ1　forward() と turn_right()",
+      "en": "Stage 1: forward() and turn_right()"
+     },
+     "text": {
+      "ja": "forward() と turn_right() で はた 🚩 まで あるこう。",
+      "en": "Walk to the flag with forward() and turn_right()."
+     },
+     "hint": {
+      "ja": "forward() ×2 → turn_right() → forward() ×3",
+      "en": "forward() ×2 → turn_right() → forward() ×3"
+     },
+     "goal": {
+      "ja": "forward() と turn_right()",
+      "en": "forward() and turn_right()"
+     },
+     "point": {
+      "ja": "forward() 2ぎょう → turn_right() → forward() 3ぎょう。",
+      "en": "Two forward(), turn_right(), three forward()."
+     },
+     "mistake": {
+      "ja": "turn_right() の () を わすれると エラー。",
+      "en": "Forgetting () gives an error."
+     },
+     "fact": {
+      "ja": "天橋立",
+      "en": "Amanohashidate"
+     },
+     "video": {
+      "ja": "videos/ja/pymiyazu-01.mp4",
+      "en": "videos/en/pymiyazu-01.mp4"
+     }
+    },
+    {
+     "n": 2,
+     "tags": [
+      "seq",
+      "timing",
+      "py"
+     ],
+     "limit": null,
+     "img": null,
+     "code": "wait()\nwait()\nwait()\nforward()\nforward()\nforward()\nforward()\nforward()",
+     "title": {
+      "ja": "ステージ2　wait() で まつ",
+      "en": "Stage 2: wait()"
+     },
+     "text": {
+      "ja": "はしは じかん 3 で とじる。wait() を 3かい してから わたろう。",
+      "en": "The bridge closes at time 3. wait() three times, then cross."
+     },
+     "hint": {
+      "ja": "wait() ×3 → forward() ×5",
+      "en": "wait() ×3 → forward() ×5"
+     },
+     "goal": {
+      "ja": "wait() で まつ",
+      "en": "Wait with wait()"
+     },
+     "point": {
+      "ja": "wait() を 3ぎょう かいてから forward()。",
+      "en": "Write wait() three times, then forward()."
+     },
+     "mistake": {
+      "ja": "wait() が 2ぎょうだと はしが まわっている。",
+      "en": "With two wait() lines the bridge is still turned."
+     },
+     "fact": {
+      "ja": "廻旋橋",
+      "en": "The swing bridge (Kaisenkyo)"
+     },
+     "video": {
+      "ja": "videos/ja/pymiyazu-02.mp4",
+      "en": "videos/en/pymiyazu-02.mp4"
+     }
+    },
+    {
+     "n": 3,
+     "tags": [
+      "loop",
+      "pattern",
+      "py"
+     ],
+     "limit": null,
+     "img": null,
+     "code": "for i in range(3):\n    forward()\n    forward()\n    read_sign()\nforward()",
+     "title": {
+      "ja": "ステージ3　for と read_sign()",
+      "en": "Stage 3: for and read_sign()"
+     },
+     "text": {
+      "ja": "ふだの ある 松で read_sign()。くりかえす ところを for で かこう。",
+      "en": "read_sign() at the 3 named pines. Find the repeating part and use for."
+     },
+     "hint": {
+      "ja": "for i in range(3): の なかで forward() forward() read_sign() → さいごに forward()",
+      "en": "for i in range(3): forward(), forward(), read_sign() → forward()"
+     },
+     "goal": {
+      "ja": "for と read_sign()",
+      "en": "for and read_sign()"
+     },
+     "point": {
+      "ja": "for の なかに forward() 2ぎょうと read_sign()。",
+      "en": "Two forward() and read_sign() inside for."
+     },
+     "mistake": {
+      "ja": "さいごの forward() を for の なかに いれると うみに おちる。",
+      "en": "Putting the last forward() inside for walks into the sea."
+     },
+     "fact": {
+      "ja": "命名松",
+      "en": "Named pines"
+     },
+     "video": {
+      "ja": "videos/ja/pymiyazu-03.mp4",
+      "en": "videos/en/pymiyazu-03.mp4"
+     }
+    },
+    {
+     "n": 4,
+     "tags": [
+      "loop",
+      "pattern",
+      "py"
+     ],
+     "limit": null,
+     "img": null,
+     "code": "for i in range(4):\n    forward()\n    turn_left()\n    forward()\n    turn_right()",
+     "title": {
+      "ja": "ステージ4　for で かいだん",
+      "en": "Stage 4: Stairs with for"
+     },
+     "text": {
+      "ja": "forward・turn_left・forward・turn_right を for で くりかえそう。",
+      "en": "forward, turn_left, forward, turn_right… repeat with for."
+     },
+     "hint": {
+      "ja": "for i in range(4): の なかで forward() turn_left() forward() turn_right()",
+      "en": "for i in range(4): forward(), turn_left(), forward(), turn_right()"
+     },
+     "goal": {
+      "ja": "for で かいだん",
+      "en": "Stairs with for"
+     },
+     "point": {
+      "ja": "for の なかに 4ぎょう：forward・turn_left・forward・turn_right。",
+      "en": "Four lines inside for: forward, turn_left, forward, turn_right."
+     },
+     "mistake": {
+      "ja": "turn_left と turn_right が ぎゃくだと うみに おちる。",
+      "en": "Swapping turn_left and turn_right falls into the sea."
+     },
+     "fact": {
+      "ja": "斜め一文字（傘松公園）",
+      "en": "The diagonal view (Kasamatsu Park)"
+     },
+     "video": {
+      "ja": "videos/ja/pymiyazu-04.mp4",
+      "en": "videos/en/pymiyazu-04.mp4"
+     }
+    },
+    {
+     "n": 5,
+     "tags": [
+      "func",
+      "decomp",
+      "py"
+     ],
+     "limit": null,
+     "img": null,
+     "code": "def step_up():\n    forward()\n    turn_left()\n    forward()\n    turn_right()\n\nstep_up()\nstep_up()\nforward()\nforward()\nstep_up()\nstep_up()",
+     "title": {
+      "ja": "ステージ5　def step_up():",
+      "en": "Stage 5: def step_up():"
+     },
+     "text": {
+      "ja": "「def step_up():」で ななめの 1だんを つくって、4かい つかおう。",
+      "en": "Make “def step_up():” for one diagonal step and use it 4 times."
+     },
+     "hint": {
+      "ja": "def step_up(): の なかで forward() turn_left() forward() turn_right()。そのあと step_up() ×2 → forward() ×2 → step_up() ×2",
+      "en": "def step_up(): forward(), turn_left(), forward(), turn_right(). Then step_up() ×2 → forward() ×2 → step_up() ×2"
+     },
+     "goal": {
+      "ja": "def step_up():",
+      "en": "def step_up():"
+     },
+     "point": {
+      "ja": "step_up() を 2かい → forward() 2かい → step_up() を 2かい。",
+      "en": "step_up() twice → forward() twice → step_up() twice."
+     },
+     "mistake": {
+      "ja": "def の なかを じさげ しないと SyntaxError。",
+      "en": "Not indenting inside def gives SyntaxError."
+     },
+     "fact": {
+      "ja": "飛龍観（天橋立ビューランド）",
+      "en": "The flying dragon view (Viewland)"
+     },
+     "video": {
+      "ja": "videos/ja/pymiyazu-05.mp4",
+      "en": "videos/en/pymiyazu-05.mp4"
+     }
+    },
+    {
+     "n": 6,
+     "tags": [
+      "until",
+      "timing",
+      "py"
+     ],
+     "limit": null,
+     "img": null,
+     "code": "while not bridge_closed():\n    wait()\nfor i in range(5):\n    forward()",
+     "title": {
+      "ja": "ステージ6　while not bridge_closed():",
+      "en": "Stage 6: while not bridge_closed():"
+     },
+     "text": {
+      "ja": "とじる じかんは まいかい ちがう。bridge_closed() で ない あいだ wait() しよう。どの じかんでも テストするよ！",
+      "en": "The closing time changes every time. Keep waiting while the bridge is not closed. Tested for every closing time!"
+     },
+     "hint": {
+      "ja": "while not bridge_closed(): の なかで wait() → for i in range(5): forward()",
+      "en": "while not bridge_closed(): wait() → for i in range(5): forward()"
+     },
+     "goal": {
+      "ja": "while not 〜():",
+      "en": "while not …():"
+     },
+     "point": {
+      "ja": "while not bridge_closed(): の なかに wait()。とじたら つぎの ぎょうへ。",
+      "en": "wait() inside while not bridge_closed():. When it closes, the next line runs."
+     },
+     "mistake": {
+      "ja": "not を わすれると、はしが とじている あいだ まつ ことに なる。",
+      "en": "Forgetting not waits while the bridge is closed."
+     },
+     "fact": {
+      "ja": "天橋立運河",
+      "en": "The Amanohashidate canal"
+     },
+     "video": {
+      "ja": "videos/ja/pymiyazu-06.mp4",
+      "en": "videos/en/pymiyazu-06.mp4"
+     }
+    },
+    {
+     "n": 7,
+     "tags": [
+      "rev",
+      "loop",
+      "py"
+     ],
+     "limit": null,
+     "img": null,
+     "code": "for i in range(4):\n    turn_left()\n    forward()\n    turn_right()\n    forward()",
+     "title": {
+      "ja": "ステージ7　ぎゃくに たどる",
+      "en": "Stage 7: Trace it backwards"
+     },
+     "text": {
+      "ja": "ステージ4 の みちを もどろう。めいれいの じゅんばんを ぎゃくに して、left と right を いれかえる。",
+      "en": "Walk the Stage 4 path back. Reverse the order of the commands and swap left and right."
+     },
+     "hint": {
+      "ja": "for i in range(4): の なかで turn_left() forward() turn_right() forward()",
+      "en": "for i in range(4): turn_left(), forward(), turn_right(), forward()"
+     },
+     "goal": {
+      "ja": "ぎゃくに たどろう",
+      "en": "Trace it backwards"
+     },
+     "point": {
+      "ja": "いきの 4ぎょうを したから よんで、left と right を いれかえる。",
+      "en": "Read the 4 lines bottom-up and swap left and right."
+     },
+     "mistake": {
+      "ja": "いきと おなじ コードだと うみに おちる。",
+      "en": "The same code as the way there falls into the sea."
+     },
+     "fact": {
+      "ja": "股のぞき",
+      "en": "Matanozoki (looking between your legs)"
+     },
+     "video": {
+      "ja": "videos/ja/pymiyazu-07.mp4",
+      "en": "videos/en/pymiyazu-07.mp4"
      }
     }
    ]

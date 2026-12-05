@@ -137,7 +137,7 @@
   };
 
   // ブロックの アプリ ⇄ Python版 の くみあわせ
-  var PY_PAIRS = { 'index.html': 'python-draw.html', 'maze.html': 'python.html', 'space.html': 'python-space.html', 'craft.html': 'python-craft.html', 'farm.html': 'python-farm.html',
+  var PY_PAIRS = { 'index.html': 'python-draw.html', 'maze.html': 'python.html', 'space.html': 'python-space.html', 'craft.html': 'python-craft.html', 'farm.html': 'python-farm.html', 'maizuru.html': 'python-maizuru.html', 'miyazu.html': 'python-miyazu.html',
     'maze-junior.html': 'python-maze-junior.html', 'maze-key.html': 'python-maze-key.html', 'maze-enemy.html': 'python-maze-enemy.html' };
   // メニューの「🐍 Python に きりかえる」（Python版では「🧩 ブロックに もどる」）の こうもく
   window.pythonMenuItem = function () {
@@ -223,8 +223,20 @@
     var cur = box.querySelector('.mpCell.on') || box.querySelector('.mpCell'); if (cur) cur.focus();
   };
   // ⚙ きのう の こうもく（めいろの ページだけ）
+  // 🗾 ふるさと（まいづる・みやづ）：ふつう版 ⇄ やじるし版（ていがくねん）を いききする
+  var TOWNS = { 'maizuru.html': 'maizuru-junior.html', 'miyazu.html': 'miyazu-junior.html' };
+  function townItems() {
+    var here = location.pathname.split('/').pop() || 'index.html', to = null, jr = false;
+    Object.keys(TOWNS).forEach(function (sr) { if (here === sr) to = TOWNS[sr]; if (here === TOWNS[sr]) { to = sr; jr = true; } });
+    if (!to) return [];
+    return [{
+      icon: function () { return jr ? '🧭' : '🔁'; },
+      label: function () { return jr ? (lang === 'ja' ? 'ふつう版（すすむ・むく）へ' : 'Regular version (move & turn)') : (lang === 'ja' ? 'やじるし版（ていがくねん）へ' : 'Arrow version (younger kids)'); },
+      onClick: function () { location.href = to; }
+    }];
+  }
   window.mazeFamilyItems = function () {
-    if (!mazeHere()) return [];
+    if (!mazeHere()) return townItems();
     return [{
       icon: function () { return '⛏'; },
       label: function () { return lang === 'ja' ? 'めいろを えらぶ…（ブロック・Python）' : 'Choose a maze… (Blocks / Python)'; },
@@ -311,8 +323,8 @@
   };
 
   // 📝 リリースノート：あたらしい バージョンを だしたら、ここと releases.html の いちばん うえを そろえる
-  var RELEASE_VERSION = '1.21';
-  var RELEASE_DATE = '2026-11-28';   // リリースノートの ひづけ（「この アプリに ついて」に だす）
+  var RELEASE_VERSION = '1.23';
+  var RELEASE_DATE = '2026-12-05';   // リリースノートの ひづけ（「この アプリに ついて」に だす）
   window.RELEASE_DATE = RELEASE_DATE;
   window.RELEASE_VERSION = RELEASE_VERSION;
   function releaseSeen() { try { return localStorage.getItem('block-release-seen') === RELEASE_VERSION; } catch (e) { return true; } }
@@ -371,6 +383,14 @@
     } catch (e) {}
   }
   applyLook();
+  // ゴミばこ・かくだい・しゅくしょう の え（sprites.png）と こうかおん：Blockly の きまりの おき場所
+  // （blockly-demo.appspot.com）からは よめなく なったので、Blockly 本体と おなじ unpkg から よむ
+  if (window.Blockly && Blockly.inject) {
+    var inject = Blockly.inject;
+    Blockly.inject = function (container, opts) {
+      return inject.call(Blockly, container, Object.assign({ media: 'https://unpkg.com/blockly@11/media/' }, opts || {}));
+    };
+  }
   // ブロックの もじも おなじ フォントに する（Blockly は テーマの フォントで もじの はばを はかるため）
   if (window.Blockly && Blockly.Theme && Blockly.Theme.defineTheme) {
     var defineTheme = Blockly.Theme.defineTheme;
@@ -424,6 +444,8 @@
     { href: 'space.html',    icon: '🚀', ja: 'うちゅう',   en: 'Space' },
     { href: 'farm.html',     icon: '🌱', ja: 'はたけ',     en: 'Farm' },
     { href: 'craft.html',    icon: '🧱', ja: 'こわす・おく', en: 'Break & Build' },
+    { href: 'maizuru.html',  icon: '🚢', ja: 'まいづる',   en: 'Maizuru' },
+    { href: 'miyazu.html',   icon: '🌉', ja: 'みやづ',     en: 'Miyazu' },
     { href: 'aquarium.html', icon: '🐟', ja: 'すいぞくかん', en: 'Aquarium' }
     // 🎬 どうが・📖 かいせつしょ は「⚙ きのう」メニューから ひらく（ヘッダーには おかない）
   ];

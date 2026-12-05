@@ -70,6 +70,18 @@ const APPS = [
   { key: 'craft', icon: '🧱', ja: 'こわして つくる ぼうけん', en: 'Break & Build Quest', page: 'craft.html', titles: {
       ja: ['こわして すすもう', 'はしを かけよう', 'くりかえして こわそう', 'ながい はし', 'もし いしが あったら', 'いしと みず', 'うずまきの どうくつ'],
       en: ['Break and go', 'Build a bridge', 'Break with a loop', 'A long bridge', 'If there is stone', 'Stone and water', 'Spiral cave'] } },
+  { key: 'maizuru', icon: '🚢', ja: 'ふねで めぐろう まいづるこう', en: 'Maizuru Port Boat Tour', page: 'maizuru.html', titles: {
+      ja: ["赤れんがパークへ", "3つの みなとを めぐろう", "かきいかだを みまわろう", "2れつの いかだ", "じぶんの ブロック", "うみの ゴミひろい", "ふくろが いっぱいに なるまで"],
+      en: ["To the Red Brick Park", "Three stops", "Check the oyster rafts", "Two rows of rafts", "Make your own block", "Beach clean-up at sea", "Until the bag is full"] } },
+  { key: 'maizurujr', icon: '🧭', ja: 'やじるしで まいづるこう', en: 'Maizuru Port with Arrows', page: 'maizuru-junior.html', titles: {
+      ja: ["みぎへ すすもう", "したへも いこう", "スタンプを 3つ", "くりかえしで しらべよう", "ゴミを ひろおう"],
+      en: ["Go right", "Go down too", "Three stamps", "Check with a loop", "Pick up trash"] } },
+  { key: 'miyazu', icon: '🌉', ja: 'あるいて わたろう あまのはしだて', en: 'Walk Across Amanohashidate', page: 'miyazu.html', titles: {
+      ja: ["天橋立の 入口へ", "廻旋橋が とじるまで まとう", "なまえの ついた 松", "ななめに のびる みち", "じぶんの ブロック", "いつ とじるか わからない", "股のぞきで かえりみち"],
+      en: ["To the entrance", "Wait for the swing bridge", "Named pines", "The diagonal path", "Make your own block", "When will it close?", "Back the other way"] } },
+  { key: 'miyazujr', icon: '🧭', ja: 'やじるしで あまのはしだて', en: 'Amanohashidate with Arrows', page: 'miyazu-junior.html', titles: {
+      ja: ["はたまで あるこう", "はしが とじるまで まとう", "松の なまえを しらべよう", "かいだんの みち", "かえりみち"],
+      en: ["Walk to the flag", "Wait for the bridge", "Read the pines", "Stairs", "The way back"] } },
   { key: 'pydraw', icon: '🐍', ja: 'Pythonで おえかき', en: 'Python Drawing', page: 'python-draw.html', odai: true, titles: {
       ja: ["① 六角形（ろっかくけい） ★", "② ほし ★★", "③ まる ★★", "④ まど ★★★", "⑤ はな ★★★", "⑥ しかくい うずまき ★★★★", "⑦ ならんだ たかくけい ★★★★", "⑧ ゆきの けっしょう ★★★★★", "⑨ ほしの うずまき ★★★★★"],
       en: ["① Hexagon ★", "② Star ★★", "③ Circle ★★", "④ Window ★★★", "⑤ Flower ★★★", "⑥ Square spiral ★★★★", "⑦ Polygons in a row ★★★★", "⑧ Snowflake ★★★★★", "⑨ Star spiral ★★★★★"] } },
@@ -93,7 +105,13 @@ const APPS = [
       en: ["pick_up() and open_door()", "Where is the key?", "Two doors with for", "key_here() and door_ahead()"] } },
   { key: 'pymazeenemy', icon: '🐍', ja: 'Pythonで てきを よける', en: 'Python Slime Maze', page: 'python-maze-enemy.html', titles: {
       ja: ["wait() で まとう", "if danger_ahead():", "elif で おおきな めいろ", "うずまきの めいろ"],
-      en: ["wait()", "if danger_ahead():", "A bigger maze with elif", "The spiral maze"] } }
+      en: ["wait()", "if danger_ahead():", "A bigger maze with elif", "The spiral maze"] } },
+  { key: 'pymaizuru', icon: '🐍', ja: 'Pythonで まいづるこう', en: 'Python Maizuru Port', page: 'python-maizuru.html', titles: {
+      ja: ["forward() と stamp()", "turn_right() で まがる", "for で みまわり", "2れつの いかだ", "def で じぶんの めいれい", "if is_trash():", "while count < 5:"],
+      en: ["forward() and stamp()", "Turning with turn_right()", "Patrol with for", "Two rows", "Your own command with def", "if is_trash():", "while count < 5:"] } },
+  { key: 'pymiyazu', icon: '🐍', ja: 'Pythonで あまのはしだて', en: 'Python Amanohashidate', page: 'python-miyazu.html', titles: {
+      ja: ["forward() と turn_right()", "wait() で まつ", "for と read_sign()", "for で かいだん", "def step_up():", "while not bridge_closed():", "ぎゃくに たどる"],
+      en: ["forward() and turn_right()", "wait()", "for and read_sign()", "Stairs with for", "def step_up():", "while not bridge_closed():", "Trace it backwards"] } }
 ];
 const J = LANG === 'ja';
 document.getElementById('title').textContent = J ? 'かいせつ どうが' : 'Explanation Videos';

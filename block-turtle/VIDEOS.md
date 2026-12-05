@@ -7,7 +7,7 @@ Short explanation videos for every stage (1280×720, 30 fps, captions + sound ef
 
 **動画の流れ / Structure**：タイトル（めあて）→ 盤面の紹介 → かんがえかた（ヒント）→ 解答ブロックを1つずつ並べる → 実行（いま動いているブロックが光る）→ クリア！とポイント → 次のステージの予告
 
-🐍 Python版は、解答ブロックの代わりに解答の Python コードを1行ずつ表示し、実行中は動いている行を黄色で光らせます（おえかき 9・めいろ 5・うちゅう 6・はたけ 7・こわす・おく 7・やじるし 6・かぎと とびら 4・てき 4 ＝ 48ステージ × 日英 96本）。
+🐍 Python版は、解答ブロックの代わりに解答の Python コードを1行ずつ表示し、実行中は動いている行を黄色で光らせます（おえかき 9・めいろ 5・うちゅう 6・はたけ 7・こわす・おく 7・やじるし 6・かぎと とびら 4・てき 4・まいづる 7・みやづ 7 ＝ 62ステージ × 日英 124本）。
 
 ## 🎮 あそびかた ／ 🎮 How to play
 
@@ -108,6 +108,50 @@ Short explanation videos for every stage (1280×720, 30 fps, captions + sound ef
 | 6 | [いしと みず](videos/ja/craft-06.mp4) | [Stone and water](videos/en/craft-06.mp4) | 37秒 |
 | 7 | [うずまきの どうくつ](videos/ja/craft-07.mp4) | [Spiral cave](videos/en/craft-07.mp4) | 48秒 |
 
+## 🚢 ふねで めぐろう まいづるこう ／ 🚢 Maizuru Port Boat Tour
+
+| ステージ | 日本語 | English | 長さ |
+|---|---|---|---|
+| 1 | [赤れんがパークへ](videos/ja/maizuru-01.mp4) | [To the Red Brick Park](videos/en/maizuru-01.mp4) | 36秒 |
+| 2 | [3つの みなとを めぐろう](videos/ja/maizuru-02.mp4) | [Three stops](videos/en/maizuru-02.mp4) | 46秒 |
+| 3 | [かきいかだを みまわろう](videos/ja/maizuru-03.mp4) | [Check the oyster rafts](videos/en/maizuru-03.mp4) | 40秒 |
+| 4 | [2れつの いかだ](videos/ja/maizuru-04.mp4) | [Two rows of rafts](videos/en/maizuru-04.mp4) | 48秒 |
+| 5 | [じぶんの ブロック](videos/ja/maizuru-05.mp4) | [Make your own block](videos/en/maizuru-05.mp4) | 63秒 |
+| 6 | [うみの ゴミひろい](videos/ja/maizuru-06.mp4) | [Beach clean-up at sea](videos/en/maizuru-06.mp4) | 40秒 |
+| 7 | [ふくろが いっぱいに なるまで](videos/ja/maizuru-07.mp4) | [Until the bag is full](videos/en/maizuru-07.mp4) | 54秒 |
+
+## 🧭 やじるしで まいづるこう ／ 🧭 Maizuru Port with Arrows
+
+| ステージ | 日本語 | English | 長さ |
+|---|---|---|---|
+| 1 | [みぎへ すすもう](videos/ja/maizurujr-01.mp4) | [Go right](videos/en/maizurujr-01.mp4) | 34秒 |
+| 2 | [したへも いこう](videos/ja/maizurujr-02.mp4) | [Go down too](videos/en/maizurujr-02.mp4) | 37秒 |
+| 3 | [スタンプを 3つ](videos/ja/maizurujr-03.mp4) | [Three stamps](videos/en/maizurujr-03.mp4) | 40秒 |
+| 4 | [くりかえしで しらべよう](videos/ja/maizurujr-04.mp4) | [Check with a loop](videos/en/maizurujr-04.mp4) | 37秒 |
+| 5 | [ゴミを ひろおう](videos/ja/maizurujr-05.mp4) | [Pick up trash](videos/en/maizurujr-05.mp4) | 36秒 |
+
+## 🌉 あるいて わたろう あまのはしだて ／ 🌉 Walk Across Amanohashidate
+
+| ステージ | 日本語 | English | 長さ |
+|---|---|---|---|
+| 1 | [天橋立の 入口へ](videos/ja/miyazu-01.mp4) | [To the entrance](videos/en/miyazu-01.mp4) | 37秒 |
+| 2 | [廻旋橋が とじるまで まとう](videos/ja/miyazu-02.mp4) | [Wait for the swing bridge](videos/en/miyazu-02.mp4) | 43秒 |
+| 3 | [なまえの ついた 松](videos/ja/miyazu-03.mp4) | [Named pines](videos/en/miyazu-03.mp4) | 41秒 |
+| 4 | [ななめに のびる みち](videos/ja/miyazu-04.mp4) | [The diagonal path](videos/en/miyazu-04.mp4) | 44秒 |
+| 5 | [じぶんの ブロック](videos/ja/miyazu-05.mp4) | [Make your own block](videos/en/miyazu-05.mp4) | 51秒 |
+| 6 | [いつ とじるか わからない](videos/ja/miyazu-06.mp4) | [When will it close?](videos/en/miyazu-06.mp4) | 44秒 |
+| 7 | [股のぞきで かえりみち](videos/ja/miyazu-07.mp4) | [Back the other way](videos/en/miyazu-07.mp4) | 47秒 |
+
+## 🧭 やじるしで あまのはしだて ／ 🧭 Amanohashidate with Arrows
+
+| ステージ | 日本語 | English | 長さ |
+|---|---|---|---|
+| 1 | [はたまで あるこう](videos/ja/miyazujr-01.mp4) | [Walk to the flag](videos/en/miyazujr-01.mp4) | 35秒 |
+| 2 | [はしが とじるまで まとう](videos/ja/miyazujr-02.mp4) | [Wait for the bridge](videos/en/miyazujr-02.mp4) | 38秒 |
+| 3 | [松の なまえを しらべよう](videos/ja/miyazujr-03.mp4) | [Read the pines](videos/en/miyazujr-03.mp4) | 36秒 |
+| 4 | [かいだんの みち](videos/ja/miyazujr-04.mp4) | [Stairs](videos/en/miyazujr-04.mp4) | 35秒 |
+| 5 | [かえりみち](videos/ja/miyazujr-05.mp4) | [The way back](videos/en/miyazujr-05.mp4) | 36秒 |
+
 ## 🐍 Pythonで おえかき ／ 🐍 Python Drawing
 
 | おだい | 日本語 | English | 長さ |
@@ -195,3 +239,27 @@ Short explanation videos for every stage (1280×720, 30 fps, captions + sound ef
 | 2 | [if danger_ahead():](videos/ja/pymazeenemy-02.mp4) | [if danger_ahead():](videos/en/pymazeenemy-02.mp4) | 44秒 |
 | 3 | [elif で おおきな めいろ](videos/ja/pymazeenemy-03.mp4) | [A bigger maze with elif](videos/en/pymazeenemy-03.mp4) | 46秒 |
 | 4 | [うずまきの めいろ](videos/ja/pymazeenemy-04.mp4) | [The spiral maze](videos/en/pymazeenemy-04.mp4) | 44秒 |
+
+## 🐍 Pythonで まいづるこう ／ 🐍 Python Maizuru Port
+
+| ステージ | 日本語 | English | 長さ |
+|---|---|---|---|
+| 1 | [forward() と stamp()](videos/ja/pymaizuru-01.mp4) | [forward() and stamp()](videos/en/pymaizuru-01.mp4) | 36秒 |
+| 2 | [turn_right() で まがる](videos/ja/pymaizuru-02.mp4) | [Turning with turn_right()](videos/en/pymaizuru-02.mp4) | 47秒 |
+| 3 | [for で みまわり](videos/ja/pymaizuru-03.mp4) | [Patrol with for](videos/en/pymaizuru-03.mp4) | 44秒 |
+| 4 | [2れつの いかだ](videos/ja/pymaizuru-04.mp4) | [Two rows](videos/en/pymaizuru-04.mp4) | 48秒 |
+| 5 | [def で じぶんの めいれい](videos/ja/pymaizuru-05.mp4) | [Your own command with def](videos/en/pymaizuru-05.mp4) | 74秒 |
+| 6 | [if is_trash():](videos/ja/pymaizuru-06.mp4) | [if is_trash():](videos/en/pymaizuru-06.mp4) | 44秒 |
+| 7 | [while count < 5:](videos/ja/pymaizuru-07.mp4) | [while count < 5:](videos/en/pymaizuru-07.mp4) | 51秒 |
+
+## 🐍 Pythonで あまのはしだて ／ 🐍 Python Amanohashidate
+
+| ステージ | 日本語 | English | 長さ |
+|---|---|---|---|
+| 1 | [forward() と turn_right()](videos/ja/pymiyazu-01.mp4) | [forward() and turn_right()](videos/en/pymiyazu-01.mp4) | 40秒 |
+| 2 | [wait() で まつ](videos/ja/pymiyazu-02.mp4) | [wait()](videos/en/pymiyazu-02.mp4) | 39秒 |
+| 3 | [for と read_sign()](videos/ja/pymiyazu-03.mp4) | [for and read_sign()](videos/en/pymiyazu-03.mp4) | 44秒 |
+| 4 | [for で かいだん](videos/ja/pymiyazu-04.mp4) | [Stairs with for](videos/en/pymiyazu-04.mp4) | 50秒 |
+| 5 | [def step_up():](videos/ja/pymiyazu-05.mp4) | [def step_up():](videos/en/pymiyazu-05.mp4) | 59秒 |
+| 6 | [while not bridge_closed():](videos/ja/pymiyazu-06.mp4) | [while not bridge_closed():](videos/en/pymiyazu-06.mp4) | 50秒 |
+| 7 | [ぎゃくに たどる](videos/ja/pymiyazu-07.mp4) | [Trace it backwards](videos/en/pymiyazu-07.mp4) | 50秒 |

@@ -1,0 +1,284 @@
+/* =====================================================================
+   🧩 ふるさとの ブロック版（まいづる・みやづ の ふつう版・やじるし版で きょうつう）
+   さきに よみこむ もの：i18n.js / certificate.js / SAVE_KEY・store / GRADE / maizuru.js か miyazu.js / town-world.js
+   ===================================================================== */
+if (LANG === 'ja') Object.assign(Blockly.Msg, { CONTROLS_REPEAT_TITLE: '%1 かい くりかえす', CONTROLS_REPEAT_INPUT_DO: '' });
+else Object.assign(Blockly.Msg, { CONTROLS_REPEAT_INPUT_DO: '' });
+
+/* ========== 1. オリジナルの ブロック ========== */
+const stmt = (type, text, colour, extra) => ({ type, message0: text, previousStatement: null, nextStatement: null, colour, ...(extra || {}) });
+const bodyArg = { message1: '%1', args1: [{ type: 'input_statement', name: 'DO' }] };
+const has = (k) => STR.ja[k] !== undefined;
+Blockly.common.defineBlocksWithJsonArray([
+  stmt('tw_forward', t('bForward'), COL.move), stmt('tw_right', t('bRight'), COL.move), stmt('tw_left', t('bLeft'), COL.move),
+  stmt('tw_up', t('bUp'), '#3c5aa6'), stmt('tw_down', t('bDown'), '#2e7d32'), stmt('tw_goleft', t('bGoLeft'), '#8e44ad'), stmt('tw_goright', t('bGoRight'), '#c0631a'),
+  ...(has('bStamp') ? [stmt('tw_stamp', t('bStamp'), COL.town), stmt('tw_check', t('bCheck'), COL.town), stmt('tw_pick', t('bPick'), COL.town),
+    stmt('tw_if_trash', t('bIfTrash'), COL.iff, bodyArg),
+    stmt('tw_set', t('bSet'), COL.vari, { args0: [{ type: 'field_number', name: 'N', value: 0, min: 0, max: 99, precision: 1 }] }),
+    stmt('tw_inc', t('bInc'), COL.vari),
+    stmt('tw_while_less', t('bWhile'), COL.loop, { args0: [{ type: 'field_number', name: 'N', value: 5, min: 1, max: 99, precision: 1 }], ...bodyArg })] : []),
+  ...(has('bWait') ? [stmt('tw_wait', t('bWait'), COL.time), stmt('tw_read', t('bRead'), COL.town), stmt('tw_until_bridge', t('bUntil'), COL.loop, bodyArg)] : []),
+  { type: 'tw_def', message0: t('bDef'), args0: [{ type: 'field_input', name: 'NAME', text: t('defName') }], ...bodyArg, colour: COL.func }
+]);
+// じぶんの ブロックを よぶ：なまえは「つくる」ブロックから えらぶ（ワークスペースが まだ ない ときは null）
+let townWs = null;
+const defNames = () => {
+  const ws = townWs;
+  const names = ws ? ws.getBlocksByType('tw_def', false).map((b) => b.getFieldValue('NAME')).filter((n) => n && n.trim()) : [];
+  return [...new Set(names.length ? names : [t('defName')])].map((n) => [n, n]);
+};
+Blockly.Blocks['tw_call'] = {
+  init() {
+    const [pre, post] = t('bCall').split('%1');
+    const dd = new Blockly.FieldDropdown(function () {
+      const opts = defNames(), v = this.getValue && this.getValue();
+      if (v && !opts.some((o) => o[1] === v)) opts.unshift([v, v]);
+      return opts;
+    });
+    this.appendDummyInput().appendField(pre.trim()).appendField(dd, 'NAME').appendField(post.trim());
+    this.setPreviousStatement(true); this.setNextStatement(true); this.setColour(COL.func);
+  }
+};
+
+/* ========== 2. ブロック → JavaScript ========== */
+const gen = javascript.javascriptGenerator;
+gen.STATEMENT_PREFIX = 'highlight(%1);\n';
+gen.addReservedWords('highlight');
+const q = (s) => JSON.stringify(String(s));
+const SIMPLE = { tw_forward: 'forward()', tw_right: 'turnRight()', tw_left: 'turnLeft()', tw_up: 'go(0)', tw_goright: 'go(1)', tw_down: 'go(2)', tw_goleft: 'go(3)',
+  tw_stamp: 'stamp()', tw_check: 'check()', tw_pick: 'pickUp()', tw_inc: 'incCount()', tw_wait: 'wait()', tw_read: 'readSign()' };
+Object.keys(SIMPLE).forEach((k) => { gen.forBlock[k] = () => SIMPLE[k] + ';\n'; });
+gen.forBlock['tw_if_trash'] = (b, g) => `if (isTrash()) {\n${g.statementToCode(b, 'DO')}}\n`;
+gen.forBlock['tw_set'] = (b) => `setCount(${Number(b.getFieldValue('N')) || 0});\n`;
+gen.forBlock['tw_while_less'] = (b, g) => `while (countLess(${Number(b.getFieldValue('N')) || 0})) {\n  loopGuard();\n${g.statementToCode(b, 'DO')}}\n`;
+gen.forBlock['tw_until_bridge'] = (b, g) => `while (!bridgeClosed()) {\n  loopGuard();\n${g.statementToCode(b, 'DO')}}\n`;
+gen.forBlock['tw_def'] = (b, g) => `defBlock(${q(b.getFieldValue('NAME'))}, () => {\n${g.statementToCode(b, 'DO')}});\n`;
+gen.forBlock['tw_call'] = (b) => `callBlock(${q(b.getFieldValue('NAME'))});\n`;
+function workspaceCode() {
+  if (gen.init) gen.init(workspace);
+  const tops = workspace.getTopBlocks(true);
+  const order = [...tops.filter((b) => b.type === 'tw_def'), ...tops.filter((b) => b.type !== 'tw_def')];
+  let code = '';
+  for (const b of order) { let c = gen.blockToCode(b); if (Array.isArray(c)) c = ''; code += c; }
+  return gen.finish ? gen.finish(code) : code;
+}
+
+/* ========== 3. ステージ と こたえ（先生モード ?sensei） ========== */
+const LEVELS = TOWN.levels[GRADE];
+const TYPE = { f: 'tw_forward', r: 'tw_right', l: 'tw_left', U: 'tw_up', D: 'tw_down', LT: 'tw_goleft', RT: 'tw_goright',
+  stamp: 'tw_stamp', check: 'tw_check', pick: 'tw_pick', wait: 'tw_wait', read: 'tw_read', inc: 'tw_inc' };
+function specToBlocks(spec, def) {
+  const chain = (list) => list.reduceRight((next, b) => next ? { ...b, next: { block: next } } : b, null);
+  const one = (x) => {
+    if (typeof x === 'string') {
+      if (x === 'call') return { type: 'tw_call', fields: { NAME: t('defName') } };
+      if (x === 'set0') return { type: 'tw_set', fields: { N: 0 } };
+      return { type: TYPE[x] };
+    }
+    const body = (list) => ({ block: chain(list.map(one)) });
+    if (x[0] === 'rep') return { type: 'controls_repeat_ext', inputs: { TIMES: { shadow: { type: 'math_number', fields: { NUM: x[1] } } }, DO: body(x[2]) } };
+    if (x[0] === 'if') return { type: 'tw_if_trash', inputs: { DO: body(x[1]) } };
+    if (x[0] === 'while') return { type: 'tw_while_less', fields: { N: x[1] }, inputs: { DO: body(x[2]) } };
+    if (x[0] === 'until') return { type: 'tw_until_bridge', inputs: { DO: body(x[1]) } };
+    return null;
+  };
+  const stacks = [spec.map(one)];
+  if (def) stacks.push([{ type: 'tw_def', fields: { NAME: t('defName') }, inputs: { DO: { block: chain(def.map(one)) } } }]);
+  return { blocks: { languageVersion: 0, blocks: stacks.map((s, i) => ({ ...chain(s), x: 30 + i * 360, y: 30 })) } };
+}
+LEVELS.forEach((lv) => { lv.answer = specToBlocks(lv.spec, lv.def); });
+
+/* ========== 4. ワークスペース ========== */
+const flyout = (types) => ({
+  kind: 'flyoutToolbox',
+  contents: types.map((ty) => ty === 'controls_repeat_ext'
+    ? { kind: 'block', type: ty, inputs: { TIMES: { shadow: { type: 'math_number', fields: { NUM: GRADE === 'jr' ? 2 : 3 } } } } }
+    : { kind: 'block', type: ty })
+});
+const workspace = Blockly.inject('blocklyDiv', {
+  toolbox: flyout(LEVELS[0].blocks), renderer: 'zelos', theme: townTheme, trashcan: true,
+  grid: { spacing: 24, length: 2, colour: '#3d5266', snap: true },
+  zoom: { controls: true, wheel: true, startScale: GRADE === 'jr' ? 1.3 : 0.95 },
+  move: { scrollbars: true, drag: true, wheel: false }
+});
+townWs = workspace;
+let levelIndex = 0, loading = false;
+workspace.addChangeListener((e) => {
+  if (e.isUiEvent || loading) return;
+  store.set('-ws-' + levelIndex, Blockly.serialization.workspaces.save(workspace));
+  updateInfo();
+});
+
+/* ========== 5. ステージの きりかえ ========== */
+const msg = document.getElementById('msg');
+const levelSelect = document.getElementById('levelSelect');
+const clearDialog = document.getElementById('clearDialog');
+const factBox = document.getElementById('factBox');
+let cleared = store.get('-cleared') || [];
+function refreshLevelList() {
+  levelSelect.innerHTML = '';
+  LEVELS.forEach((lv, i) => levelSelect.add(new Option((cleared[i] ? '✅ ' : '') + L(lv, 'title'), i)));
+  levelSelect.value = levelIndex;
+}
+function showFact(on) {
+  if (!factBox) return;
+  const f = TOWN.facts[LEVELS[levelIndex].fact];
+  if (!on || !f) { factBox.style.display = 'none'; return; }
+  factBox.innerHTML = '';
+  const h = document.createElement('div'); h.className = 'factHead'; h.textContent = t('factHead') + '：' + L(f, 'title');
+  const p = document.createElement('div'); p.textContent = L(f, 'text');
+  factBox.append(h, p); factBox.style.display = 'block';
+}
+function setLevel(i) {
+  levelIndex = i;
+  const lv = LEVELS[i];
+  store.set('-level', i);
+  refreshLevelList();
+  document.getElementById('lessonText').textContent = L(lv, 'text');
+  document.getElementById('limitText').textContent = lv.limit ? t('limit', lv.limit) : '';
+  const hint = document.getElementById('hintText');
+  hint.textContent = L(lv, 'hint'); hint.style.display = 'none';
+  loading = true;
+  workspace.updateToolbox(flyout(lv.blocks));
+  workspace.clear();
+  const saved = store.get('-ws-' + i);
+  if (saved) { try { Blockly.serialization.workspaces.load(saved, workspace); } catch (_) {} }
+  loading = false;
+  loadTown(lv);
+  resetRobot();
+  showFact(!!cleared[i]);
+  updateInfo();
+}
+function showClearDialog() {
+  const next = LEVELS[levelIndex + 1];
+  document.getElementById('dlgQuestion').innerHTML =
+    `${t('dlgQuestion')}<br><span style="font-size:15px">${LANG === 'en' ? '(' : '（'}${L(next, 'title')}${LANG === 'en' ? ')' : '）'}</span>`;
+  clearDialog.classList.add('show');
+  document.getElementById('dlgYes').focus();
+}
+let dialogTimer = null;
+function hideClearDialog() { clearTimeout(dialogTimer); dialogTimer = null; clearDialog.classList.remove('show'); }
+function allStagesCleared() { return LEVELS.every((lv, i) => cleared[i]); }
+function showCertificate(thenNext) {
+  Certificate.show({ app: t('appTitle'), icons: TOWN.icons || ['🗾', '⭐'], onClose: thenNext && levelIndex < LEVELS.length - 1 ? showClearDialog : null });
+}
+function markCleared() {
+  const wasAll = allStagesCleared();
+  cleared[levelIndex] = true;
+  store.set('-cleared', cleared);
+  refreshLevelList();
+  showFact(true);
+  if (!wasAll && allStagesCleared()) { dialogTimer = setTimeout(() => showCertificate(true), 2600); return; }
+  if (levelIndex < LEVELS.length - 1) dialogTimer = setTimeout(showClearDialog, 2600);
+}
+
+/* ========== 6. じっこう ========== */
+function resetRobot() {
+  if (timer) clearTimeout(timer);
+  timer = null;
+  resetTownView();
+  msg.textContent = ''; msg.className = '';
+  hideClearDialog();
+  workspace.highlightBlock(null);
+  draw();
+}
+function blockCount() { return workspace.getAllBlocks(false).filter((b) => !b.isShadow()).length; }
+function updateInfo(moves) { document.getElementById('info').textContent = t('used', blockCount()) + (moves != null ? t('moves', moves) : ''); }
+function finish(result, moves) {
+  const lv = LEVELS[levelIndex];
+  updateInfo(moves);
+  if (result.kind !== 'ok') {
+    msg.className = 'ng'; msg.textContent = result.text;
+    if (result.why === 'test') Sound.goalSoSo();
+    else if (result.why !== 'crash' && result.why !== 'miss') Sound.fail();
+    return;
+  }
+  msg.className = 'ok';
+  const n = blockCount();
+  if (lv.limit && n > lv.limit) { msg.textContent = t('overLimit', n, lv.limit); Sound.goalSoSo(); }
+  else if (lv.mode) { msg.textContent = t('grand'); markCleared(); Sound.grandClear(); }
+  else { msg.textContent = t('stageClear'); markCleared(); Sound.clear(); }
+}
+function run() {
+  Sound.unlock();
+  resetRobot();
+  const { frames, result } = simulate(workspaceCode());
+  window.__lastResult = { frames, result };
+  let i = 0;
+  const moves = () => frames.filter((f) => f.event === 'move' || f.event === 'turn').length;
+  if (window.__instant) {
+    frames.forEach((f, k) => applyFrame(f, k ? frames[k - 1].dir : START.dir));
+    draw(); return finish(result, moves());
+  }
+  const step = () => {
+    if (i < frames.length) {
+      const f = frames[i++];
+      applyFrame(f, i > 1 ? frames[i - 2].dir : START.dir);
+      workspace.highlightBlock(f.id);
+      draw();
+      const speed = Number(document.getElementById('speed').value);
+      timer = setTimeout(step, 650 - speed * 60);
+    } else {
+      timer = null;
+      workspace.highlightBlock(null);
+      finish(result, moves());
+    }
+  };
+  step();
+}
+document.getElementById('run').addEventListener('click', run);
+document.getElementById('reset').addEventListener('click', resetRobot);
+levelSelect.addEventListener('change', () => setLevel(Number(levelSelect.value)));
+document.getElementById('hintBtn').addEventListener('click', () => {
+  const h = document.getElementById('hintText');
+  h.style.display = h.style.display === 'none' ? 'block' : 'none';
+});
+document.getElementById('dlgYes').addEventListener('click', () => { hideClearDialog(); setLevel(levelIndex + 1); });
+document.getElementById('dlgNo').addEventListener('click', () => { hideClearDialog(); resetRobot(); msg.className = 'ok'; msg.textContent = t('retry'); });
+document.addEventListener('keydown', (e) => { if (clearDialog.classList.contains('show') && e.key === 'Escape') document.getElementById('dlgNo').click(); });
+window.addEventListener('resize', () => Blockly.svgResize(workspace));
+
+document.title = t('appTitle') + ' / ' + STR.en.appTitle;
+document.getElementById('appTitle').textContent = t('appTitle');
+setLabel(document.getElementById('run'), '▶', t('run'));
+setLabel(document.getElementById('reset'), '↺', t('reset'));
+setLabel(document.getElementById('answerBtn'), '📖', t('answer'));
+buildNav(document.getElementById('nav'));
+applyI18n(t);
+setLevel(Math.min(Number(store.get('-level')) || 0, LEVELS.length - 1));
+
+const answerBtn = document.getElementById('answerBtn');
+if (new URLSearchParams(location.search).has('sensei')) answerBtn.style.display = '';
+answerBtn.addEventListener('click', () => {
+  resetRobot(); workspace.clear();
+  Blockly.serialization.workspaces.load(LEVELS[levelIndex].answer, workspace);
+  msg.className = ''; msg.textContent = t('answerLoaded');
+});
+function resetForNextPerson() {
+  try {
+    Object.keys(localStorage)
+      .filter((k) => k.startsWith(SAVE_KEY + '-ws-') || [SAVE_KEY + '-cleared', SAVE_KEY + '-level'].includes(k))
+      .forEach((k) => localStorage.removeItem(k));
+  } catch (_) {}
+  cleared = [];
+  Certificate.clearName();
+  loading = true; workspace.clear(); loading = false;
+  setLevel(0);
+  msg.className = 'ok'; msg.textContent = t('resetDone');
+}
+let resetArmed = null;
+FnMenu(document.getElementById('fnBtn'), [
+  { icon: () => Sound.muted ? '🔇' : '🔊', label: () => Sound.muted ? t('soundOff') : t('soundOn'),
+    onClick: (m) => { Sound.unlock(); Sound.toggle(); m.render(); if (!Sound.muted) Sound.check(); } },
+  langMenuItem(), nightMenuItem(), calmMenuItem(),
+  { icon: () => '📜', label: () => t('certItem'), visible: allStagesCleared, onClick: (m) => { m.close(); showCertificate(false); } },
+  { icon: () => resetArmed ? '⚠' : '🔄', label: () => resetArmed ? t('armedItem') : t('nextPerson'), warn: () => !!resetArmed,
+    onClick: (m) => {
+      if (!resetArmed) {
+        msg.className = 'ng'; msg.textContent = t('armedMsg');
+        resetArmed = setTimeout(() => { resetArmed = null; m.render(); }, 4000);
+        m.render(); return;
+      }
+      clearTimeout(resetArmed); resetArmed = null; m.close(); resetForNextPerson();
+    } }
+]);

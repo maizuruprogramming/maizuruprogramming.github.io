@@ -146,12 +146,12 @@ const G = window.GUIDE;
 const T = (o) => o == null ? '' : (typeof o === 'string' ? o : (o[LANG] ?? o.ja));
 const S = {
   title: ['かいせつしょ', 'Guide Book'],
-  lead1: ['この ページは、ブロックの アプリ 7つ（めいろの なかま 3つを ふくむ）と 🐍 Python版 7つの すべての かだい（おだい・ステージ）の かいせつしょ です。',
-          'This page explains every challenge and stage in the seven block apps (including the three maze variations) and the seven 🐍 Python apps.'],
+  lead1: ['この ページは、ブロックの アプリ 12（めいろの なかま 3つ・ふるさと 4つを ふくむ）と 🐍 Python版 10の すべての かだい（おだい・ステージ）の かいせつしょ です。',
+          'This page explains every challenge and stage in the 12 block apps (including the three maze variations and the four hometown apps) and the 10 🐍 Python apps.'],
   lead2: ['「ヒントを みる」「こたえと ポイントを みる」を おすと、ヒントや こたえが ひらきます。まずは じぶんで かんがえてから ひらいてみよう！',
           'Press “Show hint” or “Show answer and key point” to open them. Try to think by yourself first!'],
-  teacher: ['先生・保護者の方へ：各課題の「めあて」「学べること」「つまずきやすいところ」を授業の導入やふりかえりにお使いください。解説動画（おえかき・めいろ・めいろの なかま・うちゅう・はたけ・こわす・おく と、Python版）へのリンクもあります。「🖨 いんさつ」で、こたえを開いた状態で印刷できます。各課題の「📝 ワークシート（PDF）」から、児童・生徒用の記入シートを開いて印刷できます（一式：worksheets/worksheets-all.pdf）。「📋 学習指導案」から、45分の授業の学習指導案（原案）を開けます（一式：lesson-plans/lesson-plans-all.pdf）。',
-            'For teachers and parents: use the goal, concepts, and common mistakes for each task to start and review lessons. Links to the explanation videos (Drawing, Maze, the maze variations, Space, Farm, Break & Build and the Python versions) are included. “🖨 Print” prints with all answers open. “📝 Worksheet (PDF)” under each task opens a printable student sheet (full set: worksheets/en/worksheets-all.pdf).'],
+  teacher: ['先生・保護者の方へ：各課題の「めあて」「学べること」「つまずきやすいところ」を授業の導入やふりかえりにお使いください。解説動画（おえかき・めいろ・めいろの なかま・うちゅう・はたけ・こわす・おく・まいづる・みやづ と、Python版）へのリンクもあります。「🖨 いんさつ」で、こたえを開いた状態で印刷できます。各課題の「📝 ワークシート（PDF）」から、児童・生徒用の記入シートを開いて印刷できます（一式：worksheets/worksheets-all.pdf）。「📋 学習指導案」から、45分の授業の学習指導案（原案）を開けます（一式：lesson-plans/lesson-plans-all.pdf）。',
+            'For teachers and parents: use the goal, concepts, and common mistakes for each task to start and review lessons. Links to the explanation videos (Drawing, Maze, the maze variations, Space, Farm, Break & Build, Maizuru, Miyazu and the Python versions) are included. “🖨 Print” prints with all answers open. “📝 Worksheet (PDF)” under each task opens a printable student sheet (full set: worksheets/en/worksheets-all.pdf).'],
   openAll: ['こたえを ぜんぶ ひらく', 'Open all answers'], closeAll: ['ぜんぶ とじる', 'Close all'], print: ['🖨 いんさつ（こたえ つき）', '🖨 Print (with answers)'], book: ['📘 ほん ぜんぶ（PDF）', '📘 All books (PDF)'],
   introVid: ['🎬 この システムの しょうかい どうが（2ふん）', '🎬 System overview video (2 min)'],
   viewAll: ['📚 すべてを みる', '📚 Show all'], viewBlk: ['🧩 Blockly版を みる', '🧩 Show Blockly'], viewPy: ['🐍 Python版を みる', '🐍 Show Python'],
@@ -161,7 +161,7 @@ const S = {
   mapNum: ['🔢 ばんごうで みる', '🔢 Numbers'], mapDot: ['● で みる', '● Dots'],
   legB: ['ブロック版の かだい', 'Block task'], legP: ['Python版の かだい', 'Python task'], legNone: ['その アプリでは でてこない', 'not in that app'],
   legDot: ['●の こさ・おおきさ ＝ その かんがえかたが でてくる かだいの かず。●を おすと ばんごうが でるよ', 'Darker / bigger dot = more tasks with that idea. Tap a dot to see the task numbers.'],
-  goal: ['🎯 めあて', '🎯 Goal'], q: ['📝 もんだい', '📝 Task'], mistake: ['⚠ つまずきやすい ところ', '⚠ Common mistake'],
+  goal: ['🎯 めあて', '🎯 Goal'], q: ['📝 もんだい', '📝 Task'], mistake: ['⚠ つまずきやすい ところ', '⚠ Common mistake'], fact: ['📗 まめちしき', '📗 Fact card'],
   hint: ['💡 ヒントを みる', '💡 Show hint'], answer: ['📖 こたえと ポイントを みる', '📖 Show answer and key point'], point: ['✨ ポイント', '✨ Key point'],
   ws: ['📝 ワークシート（PDF）', '📝 Worksheet (PDF)'], wsGoal: ['🎯 めあて・ふりかえり', '🎯 Goal & reflection'], wsCheck: ['✅ チェックカード', '✅ Check card'], lp: ['📋 学習指導案', '📋 Lesson plan (Japanese)'],
   limit: (n) => J ? `めやす：ブロック ${n}こ いない` : `Target: ${n} blocks or fewer`,
@@ -185,12 +185,13 @@ document.getElementById('toc').innerHTML = G.apps.map((a) => `<a data-kind="${ki
 
 // まなびの つながり（ひょう）
 // ブロック版と Python版を 1つの 列に まとめる。「🔢 ばんごうで みる」⇄「● で みる（ヒートマップ）」を きりかえられる
-const order = ['seq', 'dir', 'loop', 'nest', 'pattern', 'angle', 'count', 'if', 'until', 'state', 'timing', 'var', 'math', 'decomp', 'func', 'algo', 'py'];
-const PAIRS = [['draw', 'pydraw'], ['maze', 'python'], ['mazejr', 'pymazejr'], ['mazekey', 'pymazekey'], ['mazeenemy', 'pymazeenemy'], ['space', 'pyspace'], ['farm', 'pyfarm'], ['craft', 'pycraft']];
+const order = ['seq', 'dir', 'loop', 'nest', 'pattern', 'angle', 'count', 'if', 'until', 'state', 'timing', 'rev', 'var', 'math', 'decomp', 'func', 'algo', 'py'];
+const PAIRS = [['draw', 'pydraw'], ['maze', 'python'], ['mazejr', 'pymazejr'], ['mazekey', 'pymazekey'], ['mazeenemy', 'pymazeenemy'], ['space', 'pyspace'], ['farm', 'pyfarm'], ['craft', 'pycraft'], ['maizuru', 'pymaizuru'], ['maizurujr', null], ['miyazu', 'pymiyazu'], ['miyazujr', null]];
 const APPK = Object.fromEntries(G.apps.map((a) => [a.key, a]));
 const SHORT = { draw: ['おえかき', 'Drawing'], maze: ['めいろ', 'Maze'], mazejr: ['やじるし', 'Arrow'], mazekey: ['かぎと とびら', 'Keys & Doors'],
-  mazeenemy: ['てきを よける', 'Slime'], space: ['うちゅう', 'Space'], farm: ['はたけ', 'Farm'], craft: ['こわす・おく', 'Break & Build'] };
-const hitsOf = (k, c) => APPK[k].items.filter((it) => it.tags.includes(c)).map((it) => it.n);
+  mazeenemy: ['てきを よける', 'Slime'], space: ['うちゅう', 'Space'], farm: ['はたけ', 'Farm'], craft: ['こわす・おく', 'Break & Build'],
+  maizuru: ['まいづる', 'Maizuru'], maizurujr: ['まいづる（やじるし）', 'Maizuru (arrows)'], miyazu: ['みやづ', 'Miyazu'], miyazujr: ['みやづ（やじるし）', 'Miyazu (arrows)'] };
+const hitsOf = (k, c) => !k ? [] : APPK[k].items.filter((it) => it.tags.includes(c)).map((it) => it.n);
 const numLinks = (k, ns, cls) => ns.map((n) => `<a class="mn ${cls}" href="#${k}-${n}">${n}</a>`).join('');
 const dotHtml = (n, view, label) => n
   ? `<button type="button" class="mdot v-${view}" style="--n:${Math.min(n, 8)}" data-n="${n}" aria-label="${esc(label)}：${n}">${n}</button>`
@@ -200,7 +201,7 @@ let map = `<div class="panel" style="margin:12px 0"><div class="mapHead"><h3>${e
   <div class="mapLegend lg-num"><span><b class="mb">${J ? 'ブ' : 'B'}</b>${esc(s('legB'))}</span><span data-kind="py"><b class="mp">Py</b>${esc(s('legP'))}</span><span class="dim">– ${esc(s('legNone'))}</span></div>
   <div class="mapLegend lg-dot"><span>${esc(s('legDot'))}</span></div>
   <div style="overflow-x:auto"><table class="map"><tr><th class="c">${esc(s('concept'))}</th>`;
-map += PAIRS.map(([b, p]) => `<th>${esc(SHORT[b][J ? 0 : 1])}<div class="sub"><span data-kind="blk">${J ? 'ブロック' : 'Blocks'} ${APPK[b].items.length}</span><span data-kind="py">Python ${APPK[p].items.length}</span></div></th>`).join('') + '</tr>';
+map += PAIRS.map(([b, p]) => `<th>${esc(SHORT[b][J ? 0 : 1])}<div class="sub"><span data-kind="blk">${J ? 'ブロック' : 'Blocks'} ${APPK[b].items.length}</span>${p ? `<span data-kind="py">Python ${APPK[p].items.length}</span>` : ''}</div></th>`).join('') + '</tr>';
 for (const c of order) {
   map += `<tr><td class="c">${esc(T(G.concepts[c]))}</td>`;
   for (const [b, p] of PAIRS) {
@@ -239,12 +240,14 @@ document.getElementById('mapBox').innerHTML = map + '</table></div></div>';
 
 // ワークシート（PDF）：アプリ → シート
 const WS = { draw: 'ws2-draw', maze: 'ws3-maze', mazejr: 'ws4-arrow', mazekey: 'ws6-key-enemy', mazeenemy: 'ws6-key-enemy',
-  space: 'ws5-space-craft', craft: 'ws5-space-craft', farm: 'ws9-farm' };
+  space: 'ws5-space-craft', craft: 'ws5-space-craft', farm: 'ws9-farm',
+  maizuru: 'ws10-maizuru', maizurujr: 'ws10-maizuru', pymaizuru: 'ws10-maizuru', miyazu: 'ws11-miyazu', miyazujr: 'ws11-miyazu', pymiyazu: 'ws11-miyazu' };
 // 学習指導案（PDF・日本語）：アプリ → 指導案
-const LP = { draw: 'lp-draw', mazejr: 'lp-arrow', maze: 'lp-maze', mazekey: 'lp-key-enemy', mazeenemy: 'lp-key-enemy', space: 'lp-space', craft: 'lp-craft', farm: 'lp-farm' };
+const LP = { draw: 'lp-draw', mazejr: 'lp-arrow', maze: 'lp-maze', mazekey: 'lp-key-enemy', mazeenemy: 'lp-key-enemy', space: 'lp-space', craft: 'lp-craft', farm: 'lp-farm',
+  maizuru: 'lp-maizuru', maizurujr: 'lp-maizuru', pymaizuru: 'lp-maizuru', miyazu: 'lp-miyazu', miyazujr: 'lp-miyazu', pymiyazu: 'lp-miyazu' };
 // 📘 ほん（PDF）：アプリ → ほん
-const BOOKOF = (k) => /draw/.test(k) ? 'draw' : /space/.test(k) ? 'space' : /farm/.test(k) ? 'farm' : /craft/.test(k) ? 'craft' : 'maze';
-const BOOKNAME = { maze: ['📘 めいろの ほん', '📘 Maze book'], draw: ['📘 おえかきの ほん', '📘 Drawing book'], space: ['📘 うちゅうの ほん', '📘 Space book'], farm: ['📘 はたけの ほん', '📘 Farm book'], craft: ['📘 ぼうけんの ほん', '📘 Adventure book'] };
+const BOOKOF = (k) => /maizuru|miyazu/.test(k) ? 'furusato' : /draw/.test(k) ? 'draw' : /space/.test(k) ? 'space' : /farm/.test(k) ? 'farm' : /craft/.test(k) ? 'craft' : 'maze';
+const BOOKNAME = { maze: ['📘 めいろの ほん', '📘 Maze book'], draw: ['📘 おえかきの ほん', '📘 Drawing book'], space: ['📘 うちゅうの ほん', '📘 Space book'], farm: ['📘 はたけの ほん', '📘 Farm book'], craft: ['📘 ぼうけんの ほん', '📘 Adventure book'], furusato: ['📘 ふるさとの ほん', '📘 Hometown book'] };
 const bookLink = (k) => `<a class="bk" href="${J ? 'book/' : 'book/en/'}${BOOKOF(k)}-book.pdf" target="_blank" rel="noopener">${esc(BOOKNAME[BOOKOF(k)][J ? 0 : 1])}</a>`;
 const WSDIR = J ? 'worksheets/' : 'worksheets/en/';
 const wsFile = (k) => `${WSDIR}${WS[k] || 'ws7-python'}.pdf`;
@@ -269,6 +272,7 @@ for (const a of G.apps) {
         <span class="k">${esc(s('goal'))}</span><span>${esc(T(it.goal))}</span>
         <span class="k">${esc(s('q'))}</span><span>${esc(T(it.text))}</span>
         <span class="k">${esc(s('mistake'))}</span><span>${esc(T(it.mistake))}</span>
+        ${it.fact ? `<span class="k">${esc(s('fact'))}</span><span>${esc(T(it.fact))}</span>` : ''}
       </div>
       ${T(it.hint) ? `<details class="hintBox"><summary>${esc(s('hint'))}</summary><div class="in">${esc(T(it.hint))}</div></details>` : ''}
       <details class="ansBox"><summary>${esc(s('answer'))}</summary><div class="in">

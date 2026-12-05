@@ -1,7 +1,7 @@
 """めいろの ほん（PDF）を つくる。
 
-つかいかた: python3 tools/book/build.py [maze,draw,space,farm,craft]
-  → book/{maze,draw,space,farm,craft}-book.pdf と book/en/…（にほんご・English）
+つかいかた: python3 tools/book/build.py [maze,draw,space,farm,craft,furusato]
+  → book/{maze,draw,space,farm,craft,furusato}-book.pdf と book/en/…（にほんご・English）
 ステージの もんだい・こたえ は guide-data.js、めいろの かたちは 各アプリの map から よむ。
 おえかき・うちゅう・こわす・おく の 盤面の えは tools/book/boards/（capture_boards.py で とる）。
 ぶんしょうは tools/book/content*.py。
@@ -20,8 +20,9 @@ from pypdf import PdfReader, PdfWriter
 sys.path.insert(0, str(Path(__file__).parent))
 import content as C  # noqa: E402
 import content as C_MAZE  # noqa: E402
-import content_draw, content_space, content_craft, content_farm  # noqa: E402
-BOOKS = {'maze': C_MAZE, 'draw': content_draw, 'space': content_space, 'farm': content_farm, 'craft': content_craft}
+import content_draw, content_space, content_craft, content_farm, content_furusato  # noqa: E402
+import curriculum  # noqa: E402  学習指導要領と プログラミング教育（すべての 本に きょうつう）
+BOOKS = {'maze': C_MAZE, 'draw': content_draw, 'space': content_space, 'farm': content_farm, 'craft': content_craft, 'furusato': content_furusato}
 BOARDS = Path(__file__).parent / 'boards'
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -284,7 +285,7 @@ def build_body(G, pages):
 
     entries.append(('p2', t(C.PART2), 'tp'))
     parts.append(f'<section class="pg part p2">{mark("p2")}<div class="ptag">PART 2</div><h1>{t(C.PART2)}</h1></section>')
-    for i, (title, ja, en) in enumerate(C.TEACHER):
+    for i, (title, ja, en) in enumerate(teacher_chapters()):
         k = f't{i}'
         entries.append((k, t(title), 'tch'))
         body = (ja if L == 0 else en).replace('{MAP}', overview_table(G))
@@ -296,6 +297,15 @@ def build_body(G, pages):
 def img_uri(path):
     import base64
     return 'data:image/png;base64,' + base64.b64encode(Path(path).read_bytes()).decode()
+
+
+def teacher_chapters():
+    """指導編の 章：本ごとの 章 ＋ 学習指導要領の 章（さいごの「つかいかた・関連教材」の まえ）"""
+    tl = list(C.TEACHER)
+    tl.insert(len(tl) - 1, curriculum.CHAPTER)
+    tl.insert(len(tl) - 1, curriculum.GRADES_CHAPTER)
+    tl.insert(len(tl) - 1, curriculum.MODEL_CHAPTER)
+    return tl
 
 
 def build_body_simple(G, pages):
@@ -329,14 +339,20 @@ def build_body_simple(G, pages):
                 cap += f'<p class="cap">{"れい：うちゅうは じっこうする たびに かわるよ" if L == 0 else "Example: the world changes every time you run"}</p>'
             if ch['key'] in ('farm', 'pyfarm') and it['n'] == 7:
                 cap += f'<p class="cap">{"れい：テストでは、みの ばしょが ちがう はたけ 20こでも ためすよ" if L == 0 else "Example: the test also uses 20 farms with different ripe spots"}</p>'
+            if it['n'] in ch.get('caps', {}):
+                cap += f'<p class="cap">{t(ch["caps"][it["n"]])}</p>'
+                bh = bh.replace('<img class="bimg', '<img style="width:74mm" class="bimg')   # せつめいが ながいので えを すこし ちいさく
             parts.append(stage_pages(G, a, it, None, None, a['name'][lang], same=same, board_html=bh, board_cap=cap))
         parts.append(column(ch))
+        if ch.get('facts'):
+            parts.append(f'<section class="pg col"><div class="colbox"><div class="coltag">📖 {"まめちしき" if L == 0 else "Facts"}</div>'
+                         f'<h3>{ch["icon"]} {t(ch["title"])}</h3>{t(ch["facts"])}</div></section>')
     entries.append(('outro', 'おわりに' if L == 0 else 'Well done!', 'ch'))
     parts.append(f'<section class="pg">{mark("outro")}{t(C.OUTRO)}</section>')
     entries.append(('p2', t(C.PART2), 'tp'))
     parts.append(f'<section class="pg part p2">{mark("p2")}<div class="ptag">PART 2</div><h1>{t(C.PART2)}</h1></section>')
     order = [ch['key'] for ch in C.CHAPTERS]
-    for i, (title, ja, en) in enumerate(C.TEACHER):
+    for i, (title, ja, en) in enumerate(teacher_chapters()):
         k = f't{i}'
         entries.append((k, t(title), 'tch'))
         body = (ja if L == 0 else en).replace('{MAP}', overview_table(G, order))
@@ -483,9 +499,9 @@ ALL_TITLE = ('ほん ぜんぶ ― ブロックで プログラミング', 'All 
 
 
 def build_all():
-    """5さつの ほんを 1つに まとめる（ひょうし ＋ もくじ ＋ しおり）。book/all-books.pdf と book/en/all-books.pdf"""
+    """6さつの ほんを 1つに まとめる（ひょうし ＋ もくじ ＋ しおり）。book/all-books.pdf と book/en/all-books.pdf"""
     global L, C
-    order = ['draw', 'maze', 'space', 'farm', 'craft']   # おえかき → めいろ → うちゅう → はたけ → こわす・おく
+    order = ['draw', 'maze', 'space', 'farm', 'craft', 'furusato']   # おえかき → めいろ → うちゅう → はたけ → こわす・おく → ふるさと
     with sync_playwright() as p:
         b = p.chromium.launch()
         pg = b.new_page()
@@ -505,7 +521,7 @@ def build_all():
 .cv .tr {{ font-size: 15pt; margin-top: 8mm; }} .cv .sub2 {{ font-size: 10.5pt; color: #7a5a2a; margin-left: 9mm; }}
 .cv .au {{ position: absolute; bottom: 25mm; left: 0; right: 0; text-align: center; color: #5a3a1a; }}
 </style></head><body><div class="cv pg"><h1>{t(ALL_TITLE)}</h1>
-<div class="lead">{"おえかき・めいろ・うちゅう・はたけ・こわす おく の 5さつ（ブロック と Python）" if L == 0 else "Five books: Drawing, Maze, Space, Farm, Break & Build (blocks and Python)"}</div>
+<div class="lead">{"おえかき・めいろ・うちゅう・はたけ・こわす おく・ふるさと の 6さつ（ブロック と Python）" if L == 0 else "Six books: Drawing, Maze, Space, Farm, Break & Build, Hometowns (blocks and Python)"}</div>
 {rows}<p class="cap" style="margin-top:10mm">{"ばんごうは PDF の ページ（それぞれの ほんの ページばんごうは 1 から はじまります）" if L == 0 else "Numbers are PDF pages (each book numbers its own pages from 1)."}</p><div class="au">{t(C_MAZE.AUTHOR)}</div></div></body></html>'''
             tmp = Path('/tmp/all_cover.pdf')
             render(pg, cover, tmp, False)

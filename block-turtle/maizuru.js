@@ -1,0 +1,183 @@
+/* =====================================================================
+   🚢 まいづるの データ（ステージ・ことば・まめちしき）
+   ふねで まいづるこうを めぐる。town-world.js の まえに よみこむ（GRADE：'sr'＝ふつう・'jr'＝やじるし）
+   まめちしきの でどころ：舞鶴市・京都府・観光の 資料（かいせつしょ の ほん に のせた）
+   ===================================================================== */
+const TOWN = {
+  id: 'maizuru', agent: 'boat', floor: '.', blocked: 'L', targets: 'RHFkg',
+  colour: '#a8432f', wsBg: '#10283d', wsTool: '#163650', wsFly: '#1d4466', pyDef: 'check_row',
+  str: {
+    ja: {
+      appTitle: typeof GRADE !== 'undefined' && GRADE === 'jr' ? 'やじるしで まいづるこう' : 'ふねで めぐろう まいづるこう',
+      pyTitle: 'Pythonで まいづるこう',
+      bStamp: '📮 スタンプを おす', bCheck: '🦪 いかだを しらべる', bPick: '🗑 ゴミを ひろう',
+      bIfTrash: 'もし ここに 🗑 ゴミが あったら',
+      bSet: '🔢 ひろった かず を %1 に する', bInc: '🔢 ひろった かず を 1 ふやす',
+      bWhile: '🔢 ひろった かず が %1 より すくない あいだ くりかえす',
+      bDef: '⭐ じぶんの ブロック「%1」を つくる', bCall: '⭐ じぶんの ブロック「%1」', defName: '1れつ みまわる',
+      blocked_L: '🏞 りくには あがれないよ。うみの うえを すすもう',
+      noStamp: '📮 ここには スタンプが ないよ。めいしょの マスで おそう', noRaft: '🦪 ここには いかだが ないよ',
+      noTrash: '🗑 ここには ゴミが ないよ', full: (n) => `👜 ゴミぶくろが いっぱい！（${n}こまで）`,
+      left: (n) => `まだ まわって いない ところが ${n}こ あるよ`, notGoal: 'まだ ゴールに ついて いないよ',
+      notCount: (b, c) => `ふくろに ${b}こ。ちょうど ${c}こ ひろったら クリアだよ`,
+      grand: '🏆 どんな うみでも ちょうど 5こ！ うみの まもりびと！'
+    },
+    en: {
+      appTitle: typeof GRADE !== 'undefined' && GRADE === 'jr' ? 'Maizuru Port with Arrows' : 'Maizuru Port Boat Tour',
+      pyTitle: 'Python Maizuru Port',
+      bStamp: '📮 stamp', bCheck: '🦪 check the raft', bPick: '🗑 pick up trash',
+      bIfTrash: 'if there is 🗑 trash here',
+      bSet: '🔢 set picked to %1', bInc: '🔢 add 1 to picked',
+      bWhile: '🔢 repeat while picked is less than %1',
+      bDef: '⭐ make my block “%1”', bCall: '⭐ my block “%1”', defName: 'check a row',
+      blocked_L: '🏞 The boat can’t go on land. Stay on the water.',
+      noStamp: '📮 There is no stamp here. Stamp at a landmark square.', noRaft: '🦪 There is no raft here.',
+      noTrash: '🗑 There is no trash here.', full: (n) => `👜 The trash bag is full! (max ${n})`,
+      left: (n) => `${n} place${n > 1 ? 's are' : ' is'} still left to visit.`, notGoal: 'You haven’t reached the goal yet.',
+      notCount: (b, c) => `${b} in the bag. Pick up exactly ${c} to clear.`,
+      grand: '🏆 Exactly 5 in every sea! Guardian of the sea!'
+    }
+  },
+  status(i) {
+    if (i.goal === 'count') return (LANG === 'en' ? `👜 Bag: ${i.bag} / ${i.cap}` : `👜 ふくろ：${i.bag} / ${i.cap}`) + (i.v == null ? '' : (LANG === 'en' ? `　🔢 picked = ${i.v}` : `　🔢 ひろった かず ＝ ${i.v}`));
+    return LANG === 'en' ? `📮 Visited: ${i.done} / ${i.total}` : `📮 まわった ところ：${i.done} / ${i.total}`;
+  },
+  // ステージ7の テスト：ゴミの ばしょが ちがう うみ（7マス中 6〜7こ）
+  randomMap(st) {
+    const cells = Array(7).fill('g');
+    if (Math.random() < 0.7) cells[Math.floor(Math.random() * 7)] = '.';
+    return st.map.map((row) => row.startsWith('S') ? 'S' + cells.join('') : row);
+  },
+  facts: [
+    { title: '赤れんが倉庫群', text: '明治から 大正（1900〜1921年）に、海軍の 倉庫として たてられた れんがの たてもの。12棟が のこり、国の 重要文化財に なっている。',
+      en: { title: 'Red Brick Warehouses', text: 'Brick warehouses built for the navy between 1900 and 1921. Twelve still stand, and they are Important Cultural Properties of Japan.' } },
+    { title: '舞鶴引揚記念館', text: '戦争の あと 1945〜1958年の 13年間に、やく 66万人が 外国から 舞鶴港に 引き揚げて きた。記念館の 資料 570点は、2015年に ユネスコ世界記憶遺産に なった。',
+      en: { title: 'Maizuru Repatriation Memorial Museum', text: 'After the war, from 1945 to 1958, about 660,000 people came home from abroad through Maizuru Port. In 2015, 570 items from the museum were added to UNESCO’s Memory of the World.' } },
+    { title: '舞鶴湾の かき', text: '山に かこまれ、川から 栄養が はこばれる しずかな 舞鶴湾では、いかだを つかって かきが そだてられている。',
+      en: { title: 'Oysters of Maizuru Bay', text: 'Maizuru Bay is calm and surrounded by mountains, and rivers carry nutrients into it. Oysters are raised there on rafts.' } },
+    { title: '丹後とり貝', text: '京都の ブランド産品の 貝。舞鶴湾・宮津湾・久美浜湾で そだてられている。',
+      en: { title: 'Tango torigai (cockles)', text: 'A brand-name shellfish of Kyoto, raised in Maizuru Bay, Miyazu Bay and Kumihama Bay.' } },
+    { title: '舞鶴〜小樽の フェリー', text: '舞鶴港と 北海道の 小樽港を、大きな フェリーが 1日1便、やく 21時間で むすんでいる。',
+      en: { title: 'The Maizuru–Otaru ferry', text: 'A large ferry links Maizuru Port and Otaru in Hokkaido once a day. The trip takes about 21 hours.' } },
+    { title: 'うみの ゴミ', text: 'うみに ながれた ゴミは、さかなや とりの いのちにも かかわる。ゴミを すてない・ひろう ことが、うみを まもる ことに つながる。',
+      en: { title: 'Trash in the sea', text: 'Trash that ends up in the sea can harm fish and birds. Not dropping trash, and picking it up, helps protect the sea.' } },
+    { title: '万願寺甘とう', text: '大正の おわりごろ、舞鶴市の 万願寺地区で うまれた 大きくて あまい とうがらし。1989年に 第1号の「京の ブランド産品」に なった。',
+      en: { title: 'Manganji amato peppers', text: 'Big, sweet peppers that first grew in the Manganji area of Maizuru around the 1920s. In 1989 they became the first “Kyoto brand product”.' } }
+  ],
+  levels: {
+    /* ----- ふつう（ブロック・まえに すすむ と むきを かえる） ----- */
+    sr: [
+      { title: 'ステージ1　赤れんがパークへ',
+        en: { title: 'Stage 1: To the Red Brick Park', text: 'Go straight to the red brick warehouse and stamp 📮 there.', hint: 'move forward 4 times → stamp' },
+        text: 'まっすぐ すすんで、赤れんが倉庫の まえで スタンプ 📮 を おそう。',
+        hint: 'まえに すすむ を 4かい → スタンプを おす',
+        map: ['LLLLLLLL', 'LLLLLLLL', 'S...R...', '........', '........', '........', 'LLLLLLLL', 'LLLLLLLL'], dir: 1, goal: 'tour',
+        blocks: ['tw_forward', 'tw_stamp'], spec: ['f', 'f', 'f', 'f', 'stamp'], fact: 0 },
+      { title: 'ステージ2　3つの みなとを めぐろう',
+        en: { title: 'Stage 2: Three stops', text: 'Stamp at the red brick warehouse, the pier by the memorial museum, then the ferry terminal.', hint: 'forward ×2 → stamp → forward ×3 → stamp → turn right → forward ×2 → stamp' },
+        text: '赤れんが → 引揚記念館の さんばし → フェリーのりば の じゅんに、スタンプを 3つ あつめよう。',
+        hint: 'すすむ 2かい → スタンプ → すすむ 3かい → スタンプ → みぎを むく → すすむ 2かい → スタンプ',
+        map: ['LLLLLLLL', 'LLLLLLLL', 'S.R..H..', '........', '.....F..', '........', 'LLLLLLLL', 'LLLLLLLL'], dir: 1, goal: 'tour',
+        blocks: ['tw_forward', 'tw_right', 'tw_left', 'tw_stamp'], spec: ['f', 'f', 'stamp', 'f', 'f', 'f', 'stamp', 'r', 'f', 'f', 'stamp'], fact: 1 },
+      { title: 'ステージ3　かきいかだを みまわろう',
+        en: { title: 'Stage 3: Check the oyster rafts', text: 'Six rafts in a row. Use a loop to check them one by one.', hint: 'repeat 6 (move forward → check the raft)' },
+        text: '6つの かきいかだが ならんでいるよ。くりかえしで 1つずつ しらべよう。',
+        hint: '6かい くりかえす（まえに すすむ → いかだを しらべる）',
+        map: ['LLLLLLLL', '........', '........', 'Skkkkkk.', '........', '........', '........', 'LLLLLLLL'], dir: 1, goal: 'tour', limit: 4,
+        blocks: ['tw_forward', 'tw_right', 'tw_left', 'tw_check', 'controls_repeat_ext'], spec: [['rep', 6, ['f', 'check']]], fact: 2 },
+      { title: 'ステージ4　2れつの いかだ',
+        en: { title: 'Stage 4: Two rows of rafts', text: 'At the end of a row, turn around and check the next row too.', hint: 'repeat 4 (…) → forward → turn right → forward → turn right → repeat 4 (…)' },
+        text: 'はしまで いったら ぐるっと まわって、となりの れつも しらべよう。',
+        hint: '4かい くりかえす（…）→ すすむ → みぎを むく → すすむ → みぎを むく → 4かい くりかえす（…）',
+        map: ['LLLLLLLL', '........', 'Skkkk...', '.kkkk...', '........', '........', '........', 'LLLLLLLL'], dir: 1, goal: 'tour', limit: 12,
+        blocks: ['tw_forward', 'tw_right', 'tw_left', 'tw_check', 'controls_repeat_ext'],
+        spec: [['rep', 4, ['f', 'check']], 'f', 'r', 'f', 'r', ['rep', 4, ['f', 'check']]], fact: 3 },
+      { title: 'ステージ5　じぶんの ブロック',
+        en: { title: 'Stage 5: Make your own block', text: 'Three rows! Make your own block “check a row” and use it 3 times.', hint: 'In “make my block”: repeat 4 (forward → check). Main: my block → forward → right → forward → right → my block → forward → left → forward → left → my block' },
+        text: '3れつの いかだ。「1れつ みまわる」を じぶんの ブロックに して、3かい つかおう。',
+        hint: '「つくる」の なか：4かい くりかえす（すすむ → しらべる）。うごかす ほう：1れつ みまわる → すすむ → みぎ → すすむ → みぎ → 1れつ みまわる → すすむ → ひだり → すすむ → ひだり → 1れつ みまわる',
+        map: ['LLLLLLLL', '........', 'Skkkk...', '.kkkk...', '.kkkk...', '........', '........', 'LLLLLLLL'], dir: 1, goal: 'tour', limit: 16,
+        blocks: ['tw_forward', 'tw_right', 'tw_left', 'tw_check', 'controls_repeat_ext', 'tw_def', 'tw_call'],
+        def: [['rep', 4, ['f', 'check']]], spec: ['call', 'f', 'r', 'f', 'r', 'call', 'f', 'l', 'f', 'l', 'call'], fact: 4 },
+      { title: 'ステージ6　うみの ゴミひろい',
+        en: { title: 'Stage 6: Beach clean-up at sea', text: 'Pick up trash only where there is some. Use “if there is trash here”.', hint: 'repeat 7 (forward → if there is trash: pick up)' },
+        text: 'ゴミが ある マスでだけ ひろおう。「もし ゴミが あったら」を つかうよ。',
+        hint: '7かい くりかえす（すすむ → もし ゴミが あったら：ひろう）',
+        map: ['LLLLLLLL', '........', '........', 'Sg.gg.g.', '........', '........', '........', 'LLLLLLLL'], dir: 1, goal: 'tour', limit: 5,
+        blocks: ['tw_forward', 'tw_right', 'tw_left', 'tw_pick', 'controls_repeat_ext', 'tw_if_trash'],
+        spec: [['rep', 7, ['f', ['if', ['pick']]]]], fact: 5 },
+      { title: 'ステージ7　ふくろが いっぱいに なるまで',
+        en: { title: 'Stage 7: Until the bag is full', text: 'The trash bag 👜 holds only 5. Count with “picked” and stop at exactly 5. Tested on 20 seas where the trash moves!', hint: 'set picked to 0 → repeat while picked < 5 (forward → if trash: pick up → add 1 to picked)' },
+        text: 'ゴミぶくろ 👜 には 5こ しか はいらない。「ひろった かず」で かぞえて、ちょうど 5こで とめよう。ゴミの ばしょが ちがう うみ 20こでも テストするよ！',
+        hint: 'ひろった かず を 0 に する → ひろった かず が 5 より すくない あいだ くりかえす（すすむ → もし ゴミが あったら：ひろう → ひろった かず を 1 ふやす）',
+        map: ['LLLLLLLL', '........', '........', 'Sgg.gggg', '........', '........', '........', 'LLLLLLLL'], dir: 1, goal: 'count', cap: 5, mode: 'test', limit: 6,
+        blocks: ['tw_forward', 'tw_pick', 'controls_repeat_ext', 'tw_if_trash', 'tw_set', 'tw_inc', 'tw_while_less'],
+        spec: ['set0', ['while', 5, ['f', ['if', ['pick', 'inc']]]]], fact: 6 }
+    ],
+    /* ----- ていがくねん（やじるし：むきを かんがえずに うえ・した・ひだり・みぎへ 1マス） ----- */
+    jr: [
+      { title: 'ステージ1　みぎへ すすもう',
+        en: { title: 'Stage 1: Go right', text: 'Go right ➡ 3 times to the red brick warehouse, then stamp 📮.', hint: 'right ➡ ×3 → stamp' },
+        text: '「みぎへ ➡」を 3かい。赤れんが倉庫で スタンプ 📮 を おそう。',
+        hint: 'みぎへ ➡ を 3つ → スタンプを おす',
+        map: ['LLLLL', 'S..R.', '.....', '.....', 'LLLLL'], dir: 1, goal: 'tour',
+        blocks: ['tw_goright', 'tw_stamp'], spec: ['RT', 'RT', 'RT', 'stamp'], fact: 0 },
+      { title: 'ステージ2　したへも いこう',
+        en: { title: 'Stage 2: Go down too', text: 'Stamp at the red brick warehouse, then go down ⬇ to the pier.', hint: 'right ×2 → stamp → down ×2 → stamp' },
+        text: '赤れんがで スタンプ。そのあと「したへ ⬇」で さんばしへ。',
+        hint: 'みぎへ 2つ → スタンプ → したへ 2つ → スタンプ',
+        map: ['LLLLL', 'S.R..', '.....', '..H..', 'LLLLL'], dir: 1, goal: 'tour',
+        blocks: ['tw_goright', 'tw_down', 'tw_stamp'], spec: ['RT', 'RT', 'stamp', 'D', 'D', 'stamp'], fact: 1 },
+      { title: 'ステージ3　スタンプを 3つ',
+        en: { title: 'Stage 3: Three stamps', text: 'Collect three stamps: the warehouse, the pier and the ferry terminal.', hint: 'right ×2 → stamp → right ×2 → stamp → down ×2 → stamp' },
+        text: '赤れんが・さんばし・フェリーのりば で スタンプを 3つ あつめよう。',
+        hint: 'みぎへ 2つ → スタンプ → みぎへ 2つ → スタンプ → したへ 2つ → スタンプ',
+        map: ['LLLLL', 'S.R.H', '.....', '....F', 'LLLLL'], dir: 1, goal: 'tour',
+        blocks: ['tw_up', 'tw_down', 'tw_goleft', 'tw_goright', 'tw_stamp'], spec: ['RT', 'RT', 'stamp', 'RT', 'RT', 'stamp', 'D', 'D', 'stamp'], fact: 4 },
+      { title: 'ステージ4　くりかえしで しらべよう',
+        en: { title: 'Stage 4: Check with a loop', text: 'Four oyster rafts in a row. Put “right ➡ → check” inside a loop.', hint: 'repeat 4 (right ➡ → check the raft)' },
+        text: 'かきいかだが 4つ。「みぎへ ➡ → しらべる」を くりかえしで まとめよう。',
+        hint: '4かい くりかえす（みぎへ ➡ → いかだを しらべる）',
+        map: ['LLLLL', '.....', 'Skkkk', '.....', 'LLLLL'], dir: 1, goal: 'tour', limit: 3,
+        blocks: ['tw_up', 'tw_down', 'tw_goleft', 'tw_goright', 'tw_check', 'controls_repeat_ext'], spec: [['rep', 4, ['RT', 'check']]], fact: 2 },
+      { title: 'ステージ5　ゴミを ひろおう',
+        en: { title: 'Stage 5: Pick up trash', text: 'There is trash on every square in the row. Pick it all up with a loop.', hint: 'repeat 4 (right ➡ → pick up trash)' },
+        text: 'ならんだ マス ぜんぶに ゴミが あるよ。くりかえしで ぜんぶ ひろおう。',
+        hint: '4かい くりかえす（みぎへ ➡ → ゴミを ひろう）',
+        map: ['LLLLL', '.....', 'Sgggg', '.....', 'LLLLL'], dir: 1, goal: 'tour', limit: 3,
+        blocks: ['tw_up', 'tw_down', 'tw_goleft', 'tw_goright', 'tw_pick', 'controls_repeat_ext'], spec: [['rep', 4, ['RT', 'pick']]], fact: 5 }
+    ]
+  },
+  /* ----- Python版（ちずと こたえは sr と おなじ） ----- */
+  py: [
+    { title: 'ステージ1　forward() と stamp()',
+      en: { title: 'Stage 1: forward() and stamp()', text: 'Move with forward() and stamp at the red brick warehouse with stamp().', hint: 'forward() 4 times → stamp()' },
+      text: 'forward() で すすんで、赤れんが倉庫で stamp() を しよう。', hint: 'forward() を 4かい → stamp()',
+      blocks: ['w_forward', 'w_stamp'], start: '# 赤れんがで stamp()\nforward()\n', startEn: '# stamp() at the red bricks\nforward()\n' },
+    { title: 'ステージ2　turn_right() で まがる',
+      en: { title: 'Stage 2: Turning with turn_right()', text: 'Stamp at three places. Use turn_right() to turn towards the ferry terminal.', hint: 'forward() ×2, stamp(), forward() ×3, stamp(), turn_right(), forward() ×2, stamp()' },
+      text: '3つの ばしょで stamp()。フェリーのりばへは turn_right() で まがるよ。', hint: 'forward() ×2 → stamp() → forward() ×3 → stamp() → turn_right() → forward() ×2 → stamp()',
+      blocks: ['w_forward', 'w_turn_right', 'w_turn_left', 'w_stamp'], start: 'forward()\nforward()\nstamp()\n', startEn: 'forward()\nforward()\nstamp()\n' },
+    { title: 'ステージ3　for で みまわり',
+      en: { title: 'Stage 3: Patrol with for', text: 'Six rafts in a row. Repeat “forward() → check()” with for. Indent the lines inside by 4 spaces.', hint: 'for i in range(6): → (indented) forward() and check()' },
+      text: 'いかだが 6つ。「forward() → check()」を for で くりかえそう。なかの ぎょうは スペース 4つ じさげ。', hint: 'for i in range(6): → （じさげ）forward() と check()',
+      blocks: ['w_forward', 'w_turn_right', 'w_turn_left', 'w_check', 'w_repeat'], start: 'for i in range(6):\n    forward()\n', startEn: 'for i in range(6):\n    forward()\n' },
+    { title: 'ステージ4　2れつの いかだ',
+      en: { title: 'Stage 4: Two rows', text: 'At the end of the row, turn around and check the next row too.', hint: 'for (4) → forward(), turn_right(), forward(), turn_right() → for (4)' },
+      text: 'はしまで いったら ぐるっと まわって、となりの れつも しらべよう。', hint: 'for i in range(4): … → forward() → turn_right() → forward() → turn_right() → for i in range(4): …',
+      blocks: ['w_forward', 'w_turn_right', 'w_turn_left', 'w_check', 'w_repeat'], start: 'for i in range(4):\n    forward()\n    check()\n', startEn: 'for i in range(4):\n    forward()\n    check()\n' },
+    { title: 'ステージ5　def で じぶんの めいれい',
+      en: { title: 'Stage 5: Your own command with def', text: 'Three rows! Make “def check_row():” and call check_row() 3 times. Write def above where you use it.', hint: 'def check_row(): → for i in range(4): forward(), check(). Then check_row() → turn → check_row() → turn → check_row()' },
+      text: '3れつの いかだ。「def check_row():」で じぶんの めいれいを つくって、check_row() を 3かい つかおう。', hint: 'def check_row(): → （じさげ）for i in range(4): forward() check()。そのあと check_row() → まわる → check_row() → まわる → check_row()',
+      blocks: ['w_forward', 'w_turn_right', 'w_turn_left', 'w_check', 'w_repeat', 'w_def', 'w_call'],
+      start: 'def check_row():\n    for i in range(4):\n        forward()\n\ncheck_row()\n', startEn: 'def check_row():\n    for i in range(4):\n        forward()\n\ncheck_row()\n' },
+    { title: 'ステージ6　if is_trash():',
+      en: { title: 'Stage 6: if is_trash():', text: 'is_trash() checks whether there is trash on your square. pick_up() only when there is.', hint: 'for i in range(7): forward() → if is_trash(): pick_up()' },
+      text: 'is_trash() で いまの マスに ゴミが あるか しらべられるよ。あったら pick_up()。', hint: 'for i in range(7): の なかで forward() → if is_trash(): pick_up()',
+      blocks: ['w_forward', 'w_turn_right', 'w_turn_left', 'w_pick_up', 'w_repeat', 'w_if_is_trash', 'w_ifelse_is_trash'], start: 'for i in range(7):\n    forward()\n', startEn: 'for i in range(7):\n    forward()\n' },
+    { title: 'ステージ7　while count < 5:',
+      en: { title: 'Stage 7: while count < 5:', text: 'The bag 👜 holds only 5. Count with the variable count and stop at exactly 5. Tested on 20 seas!', hint: 'count = 0 → while count < 5: forward() → if is_trash(): pick_up() and count += 1' },
+      text: 'ゴミぶくろ 👜 には 5こ だけ。へんすう count で かぞえて、ちょうど 5こで とめよう。ちがう うみ 20こでも テストするよ！', hint: 'count = 0 → while count < 5: の なかで forward() → if is_trash(): pick_up() と count += 1',
+      blocks: ['w_forward', 'w_pick_up', 'w_repeat', 'w_if_is_trash', 'w_ifelse_is_trash', 'w_set', 'w_add', 'w_while_cmp'], start: 'count = 0\n', startEn: 'count = 0\n' }
+  ]
+};

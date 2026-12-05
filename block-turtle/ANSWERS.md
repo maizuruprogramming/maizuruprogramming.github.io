@@ -21,6 +21,9 @@
 - 🐍 **Pythonで うちゅう**（python-space.html）：ステージ 1〜6
 - 🐍 **Pythonで はたけ**（python-farm.html）：ステージ 1〜7
 - 🐍 **Pythonで こわす・おく**（python-craft.html）：ステージ 1〜7
+- 🚢 **ふねで めぐろう まいづるこう**（maizuru.html）：ステージ 1〜7、🧭 **やじるしで まいづるこう**（maizuru-junior.html）：ステージ 1〜5
+- 🌉 **あるいて わたろう あまのはしだて**（miyazu.html）：ステージ 1〜7、🧭 **やじるしで あまのはしだて**（miyazu-junior.html）：ステージ 1〜5
+- 🐍 **Pythonで まいづるこう・あまのはしだて**（python-maizuru.html ／ python-miyazu.html）：ステージ 1〜7・1〜7
 - 🐍 **Pythonで やじるし めいろ・かぎと とびら・てきを よける**（python-maze-junior.html ／ python-maze-key.html ／ python-maze-enemy.html）：ステージ 1〜6・1〜4・1〜4
 
 ## 📖 先生モード（こたえをブロックで読み込む）
@@ -1038,6 +1041,327 @@ while not at_goal():
 
 ---
 
+# 🧭 やじるしで まいづるこう（maizuru-junior.html）
+
+やじるし（みぎへ・ひだりへ・うえへ・したへ）で ふねを うごかす 低学年向けの 5ステージです。
+
+### ステージ1　みぎへ すすもう
+![ステージ1　みぎへ すすもう](images/answers/maizurujr1.png)
+**ポイント**：みぎへ ➡ を 3つ、そして スタンプ。
+
+### ステージ2　したへも いこう
+![ステージ2　したへも いこう](images/answers/maizurujr2.png)
+**ポイント**：赤れんがで スタンプ → したへ 2つ → さんばしで スタンプ。
+
+### ステージ3　スタンプを 3つ
+![ステージ3　スタンプを 3つ](images/answers/maizurujr3.png)
+**ポイント**：すすむ ばしょと スタンプを こうごに。
+
+### ステージ4　くりかえしで しらべよう
+![ステージ4　くりかえしで しらべよう](images/answers/maizurujr4.png)
+**ポイント**：「みぎへ → しらべる」を 4かい くりかえす。
+
+### ステージ5　ゴミを ひろおう
+![ステージ5　ゴミを ひろおう](images/answers/maizurujr5.png)
+**ポイント**：「みぎへ → ひろう」を 4かい。
+
+# 🚢 ふねで めぐろう まいづるこう（maizuru.html）
+
+ふねで 舞鶴湾を めぐり、めいしょで スタンプを おし、かきいかだを しらべ、うみの ゴミを ひろいます。クリアすると 舞鶴の「まめちしき」が ひらきます。
+- ふねは りく（みどり）には すすめません（「りくには あがれないよ」）
+- ステージ5は「⭐ じぶんの ブロック」（関数）、ステージ6は「もし ゴミが あったら」（条件分岐）、ステージ7は「🔢 ひろった かず」（変数）。ステージ7は、ゴミの ばしょが ちがう うみ 20こでも自動テストします
+
+### ステージ1　赤れんがパークへ
+![ステージ1　赤れんがパークへ](images/answers/maizuru1.png)
+**ポイント**：すすむ を 4つ ならべて、さいごに スタンプ。
+
+### ステージ2　3つの みなとを めぐろう
+![ステージ2　3つの みなとを めぐろう](images/answers/maizuru2.png)
+**ポイント**：さんばしの あとで みぎを むくと、フェリーのりばが まえに くる。
+
+### ステージ3　かきいかだを みまわろう
+![ステージ3　かきいかだを みまわろう](images/answers/maizuru3.png)
+**ポイント**：「すすむ → しらべる」が 6かい。くりかえしの なかに 2つ いれる。
+
+### ステージ4　2れつの いかだ
+![ステージ4　2れつの いかだ](images/answers/maizuru4.png)
+**ポイント**：1れつ → ぐるっと まわる → 1れつ。まわる ところは すすむ・みぎ・すすむ・みぎ。
+
+### ステージ5　じぶんの ブロック
+![ステージ5　じぶんの ブロック](images/answers/maizuru5.png)
+**ポイント**：おなじ「1れつ みまわる」を 3かい つかう。つくる ブロックは 1つで いい。
+
+### ステージ6　うみの ゴミひろい
+![ステージ6　うみの ゴミひろい](images/answers/maizuru6.png)
+**ポイント**：ゴミが ある ときだけ ひろう。ない マスでは なにも しない。
+
+### ステージ7　ふくろが いっぱいに なるまで
+![ステージ7　ふくろが いっぱいに なるまで](images/answers/maizuru7.png)
+**ポイント**：ひろう たびに「ひろった かず」を 1 ふやし、5 に なったら くりかえしが おわる。
+
+# 🧭 やじるしで あまのはしだて（miyazu-junior.html）
+
+やじるしで 天橋立を あるく 低学年向けの 5ステージです（まつ・くりかえし・かえりみち）。
+
+### ステージ1　はたまで あるこう
+![ステージ1　はたまで あるこう](images/answers/miyazujr1.png)
+**ポイント**：うえへ 2つ → みぎへ 3つ。
+
+### ステージ2　はしが とじるまで まとう
+![ステージ2　はしが とじるまで まとう](images/answers/miyazujr2.png)
+**ポイント**：まつ ⏱ を 2つ。はしが とじてから みぎへ。
+
+### ステージ3　松の なまえを しらべよう
+![ステージ3　松の なまえを しらべよう](images/answers/miyazujr3.png)
+**ポイント**：「みぎへ・みぎへ・しらべる」が 2かい。
+
+### ステージ4　かいだんの みち
+![ステージ4　かいだんの みち](images/answers/miyazujr4.png)
+**ポイント**：「みぎへ → うえへ」を 4かい。
+
+### ステージ5　かえりみち
+![ステージ5　かえりみち](images/answers/miyazujr5.png)
+**ポイント**：のぼりが「みぎ → うえ」なら、くだりは「した → ひだり」。
+
+# 🌉 あるいて わたろう あまのはしだて（miyazu.html）
+
+天橋立を あるいて わたります。ブロックを 1つ うごかすと じかんが 1 すすみ、廻旋橋は きめられた じかんまで まわっています（その あいだは わたれない）。
+- ステージ2は「⏱ まつ」、ステージ5は「⭐ じぶんの ブロック」、ステージ6は「🌉 はしが とじるまで くりかえす」（とじる じかんが ちがう 8とおりで テスト）、ステージ7は ステージ4の みちを ぎゃくに たどります
+
+### ステージ1　天橋立の 入口へ
+![ステージ1　天橋立の 入口へ](images/answers/miyazu1.png)
+**ポイント**：うえに 2マス、みぎを むいて 3マス。
+
+### ステージ2　廻旋橋が とじるまで まとう
+![ステージ2　廻旋橋が とじるまで まとう](images/answers/miyazu2.png)
+**ポイント**：じかん 3 で はしが とじる。まつ を 3かい してから すすむ。
+
+### ステージ3　なまえの ついた 松
+![ステージ3　なまえの ついた 松](images/answers/miyazu3.png)
+**ポイント**：「すすむ・すすむ・しらべる」が 3かい。さいごに すすむ で はたへ。
+
+### ステージ4　ななめに のびる みち
+![ステージ4　ななめに のびる みち](images/answers/miyazu4.png)
+**ポイント**：すすむ・ひだり・すすむ・みぎ で 1だん。それが 4だん。
+
+### ステージ5　じぶんの ブロック
+![ステージ5　じぶんの ブロック](images/answers/miyazu5.png)
+**ポイント**：ななめ 2だん → まっすぐ 2マス → ななめ 2だん。
+
+### ステージ6　いつ とじるか わからない
+![ステージ6　いつ とじるか わからない](images/answers/miyazu6.png)
+**ポイント**：とじるまで「まつ」を くりかえすと、なんかい まてば いいか しらなくても わたれる。
+
+### ステージ7　股のぞきで かえりみち
+![ステージ7　股のぞきで かえりみち](images/answers/miyazu7.png)
+**ポイント**：いきの プログラムを ぎゃくの じゅんばんに して、みぎ と ひだり を いれかえる。
+
+# 🐍 Pythonで まいづるこう（python-maizuru.html）
+
+ブロックモードで組むと、下の Python と同じ動きになります。Python モードでは、このコードをそのまま書けば正解です。
+
+### ステージ1　forward() と stamp()
+
+**ポイント**：forward() を 4ぎょう、さいごに stamp()。
+
+```python
+forward()
+forward()
+forward()
+forward()
+stamp()
+```
+
+### ステージ2　turn_right() で まがる
+
+**ポイント**：さんばしの あとで turn_right()。
+
+```python
+forward()
+forward()
+stamp()
+forward()
+forward()
+forward()
+stamp()
+turn_right()
+forward()
+forward()
+stamp()
+```
+
+### ステージ3　for で みまわり
+
+**ポイント**：for の なかの 2ぎょうを スペース 4つで じさげ。
+
+```python
+for i in range(6):
+    forward()
+    check()
+```
+
+### ステージ4　2れつの いかだ
+
+**ポイント**：for → まわる 4ぎょう → for。
+
+```python
+for i in range(4):
+    forward()
+    check()
+forward()
+turn_right()
+forward()
+turn_right()
+for i in range(4):
+    forward()
+    check()
+```
+
+### ステージ5　def で じぶんの めいれい
+
+**ポイント**：def check_row(): の なかに for を かく。つかう ときは check_row()。
+
+```python
+def check_row():
+    for i in range(4):
+        forward()
+        check()
+
+check_row()
+forward()
+turn_right()
+forward()
+turn_right()
+check_row()
+forward()
+turn_left()
+forward()
+turn_left()
+check_row()
+```
+
+### ステージ6　if is_trash():
+
+**ポイント**：if is_trash(): の なかに pick_up()。
+
+```python
+for i in range(7):
+    forward()
+    if is_trash():
+        pick_up()
+```
+
+### ステージ7　while count < 5:
+
+**ポイント**：count = 0 → while count < 5: → ひろったら count += 1。
+
+```python
+count = 0
+while count < 5:
+    forward()
+    if is_trash():
+        pick_up()
+        count += 1
+```
+
+# 🐍 Pythonで あまのはしだて（python-miyazu.html）
+
+ブロックモードで組むと、下の Python と同じ動きになります。Python モードでは、このコードをそのまま書けば正解です。
+
+### ステージ1　forward() と turn_right()
+
+**ポイント**：forward() 2ぎょう → turn_right() → forward() 3ぎょう。
+
+```python
+forward()
+forward()
+turn_right()
+forward()
+forward()
+forward()
+```
+
+### ステージ2　wait() で まつ
+
+**ポイント**：wait() を 3ぎょう かいてから forward()。
+
+```python
+wait()
+wait()
+wait()
+forward()
+forward()
+forward()
+forward()
+forward()
+```
+
+### ステージ3　for と read_sign()
+
+**ポイント**：for の なかに forward() 2ぎょうと read_sign()。
+
+```python
+for i in range(3):
+    forward()
+    forward()
+    read_sign()
+forward()
+```
+
+### ステージ4　for で かいだん
+
+**ポイント**：for の なかに 4ぎょう：forward・turn_left・forward・turn_right。
+
+```python
+for i in range(4):
+    forward()
+    turn_left()
+    forward()
+    turn_right()
+```
+
+### ステージ5　def step_up():
+
+**ポイント**：step_up() を 2かい → forward() 2かい → step_up() を 2かい。
+
+```python
+def step_up():
+    forward()
+    turn_left()
+    forward()
+    turn_right()
+
+step_up()
+step_up()
+forward()
+forward()
+step_up()
+step_up()
+```
+
+### ステージ6　while not bridge_closed():
+
+**ポイント**：while not bridge_closed(): の なかに wait()。とじたら つぎの ぎょうへ。
+
+```python
+while not bridge_closed():
+    wait()
+for i in range(5):
+    forward()
+```
+
+### ステージ7　ぎゃくに たどる
+
+**ポイント**：いきの 4ぎょうを したから よんで、left と right を いれかえる。
+
+```python
+for i in range(4):
+    turn_left()
+    forward()
+    turn_right()
+    forward()
+```
+
 # English answers
 
 This section has the answers for the four block apps and the four 🐍 Python apps. In every image, the blocks are on the left and the result is on the right (🐍 Python shows the answer code).
@@ -1053,6 +1377,9 @@ These images show the English block labels. To see the same blocks in the app, s
 - 🐍 **Python Space** (python-space.html): stages 1–6
 - 🐍 **Python Farm** (python-farm.html): stages 1–7
 - 🐍 **Python Break & Build** (python-craft.html): stages 1–7
+- 🚢 **Maizuru Port Boat Tour** (maizuru.html): stages 1–7, 🧭 **Maizuru Port with Arrows** (maizuru-junior.html): stages 1–5
+- 🌉 **Walk Across Amanohashidate** (miyazu.html): stages 1–7, 🧭 **Amanohashidate with Arrows** (miyazu-junior.html): stages 1–5
+- 🐍 **Python Maizuru Port / Python Amanohashidate** (python-maizuru.html / python-miyazu.html): stages 1–7 each
 
 ## 📖 Teacher mode (load the answer blocks)
 
@@ -1987,4 +2314,325 @@ while not at_goal():
         forward()
     else:
         turn_right()
+```
+
+# 🧭 Maizuru Port with Arrows (maizuru-junior.html)
+
+Five stages for younger children, moving the boat with arrows (right, left, up, down).
+
+### Stage 1: Go right
+![Stage 1: Go right](images/answers/en/maizurujr1.png)
+**Point**: Three “right ➡”, then stamp.
+
+### Stage 2: Go down too
+![Stage 2: Go down too](images/answers/en/maizurujr2.png)
+**Point**: Stamp at the bricks → down twice → stamp at the pier.
+
+### Stage 3: Three stamps
+![Stage 3: Three stamps](images/answers/en/maizurujr3.png)
+**Point**: Alternate moving and stamping.
+
+### Stage 4: Check with a loop
+![Stage 4: Check with a loop](images/answers/en/maizurujr4.png)
+**Point**: Repeat “right → check” 4 times.
+
+### Stage 5: Pick up trash
+![Stage 5: Pick up trash](images/answers/en/maizurujr5.png)
+**Point**: Repeat “right → pick up” 4 times.
+
+# 🚢 Maizuru Port Boat Tour (maizuru.html)
+
+Tour Maizuru Bay by boat: stamp at landmarks, check oyster rafts and pick up sea trash. Each clear opens a fact about Maizuru.
+- The boat cannot go onto land (green)
+- Stage 5 uses ⭐ your own block (a function), stage 6 “if there is trash”, and stage 7 the 🔢 “picked” variable; stage 7 is also tested on 20 seas with trash in different places.
+
+### Stage 1: To the Red Brick Park
+![Stage 1: To the Red Brick Park](images/answers/en/maizuru1.png)
+**Point**: Four “move forward” blocks, then stamp.
+
+### Stage 2: Three stops
+![Stage 2: Three stops](images/answers/en/maizuru2.png)
+**Point**: After the pier, turn right and the ferry terminal is ahead.
+
+### Stage 3: Check the oyster rafts
+![Stage 3: Check the oyster rafts](images/answers/en/maizuru3.png)
+**Point**: “Forward → check” 6 times: put both inside the loop.
+
+### Stage 4: Two rows of rafts
+![Stage 4: Two rows of rafts](images/answers/en/maizuru4.png)
+**Point**: A row, turn around, another row. Turning is forward, right, forward, right.
+
+### Stage 5: Make your own block
+![Stage 5: Make your own block](images/answers/en/maizuru5.png)
+**Point**: Use the same “check a row” 3 times. You only make it once.
+
+### Stage 6: Beach clean-up at sea
+![Stage 6: Beach clean-up at sea](images/answers/en/maizuru6.png)
+**Point**: Pick up only when there is trash. Do nothing on empty squares.
+
+### Stage 7: Until the bag is full
+![Stage 7: Until the bag is full](images/answers/en/maizuru7.png)
+**Point**: Add 1 each time you pick up; the loop ends at 5.
+
+# 🧭 Amanohashidate with Arrows (miyazu-junior.html)
+
+Five stages for younger children on Amanohashidate with arrows (waiting, loops, the way back).
+
+### Stage 1: Walk to the flag
+![Stage 1: Walk to the flag](images/answers/en/miyazujr1.png)
+**Point**: Up twice → right three times.
+
+### Stage 2: Wait for the bridge
+![Stage 2: Wait for the bridge](images/answers/en/miyazujr2.png)
+**Point**: Wait ⏱ twice. Go right after the bridge closes.
+
+### Stage 3: Read the pines
+![Stage 3: Read the pines](images/answers/en/miyazujr3.png)
+**Point**: “Right, right, read” twice.
+
+### Stage 4: Stairs
+![Stage 4: Stairs](images/answers/en/miyazujr4.png)
+**Point**: Repeat “right → up” 4 times.
+
+### Stage 5: The way back
+![Stage 5: The way back](images/answers/en/miyazujr5.png)
+**Point**: If going up was “right → up”, coming down is “down → left”.
+
+# 🌉 Walk Across Amanohashidate (miyazu.html)
+
+Walk across Amanohashidate. Each block moves time forward by 1, and the swing bridge stays open (turned) until a set time.
+- Stage 2 uses ⏱ wait, stage 5 ⭐ your own block, stage 6 “🌉 repeat until the bridge closes” (tested with 8 closing times), and stage 7 retraces stage 4 backwards.
+
+### Stage 1: To the entrance
+![Stage 1: To the entrance](images/answers/en/miyazu1.png)
+**Point**: Two squares up, turn right, three squares.
+
+### Stage 2: Wait for the swing bridge
+![Stage 2: Wait for the swing bridge](images/answers/en/miyazu2.png)
+**Point**: The bridge closes at time 3. Wait 3 times, then go.
+
+### Stage 3: Named pines
+![Stage 3: Named pines](images/answers/en/miyazu3.png)
+**Point**: “Forward, forward, read” 3 times, then forward to the flag.
+
+### Stage 4: The diagonal path
+![Stage 4: The diagonal path](images/answers/en/miyazu4.png)
+**Point**: Forward, left, forward, right is one step. Four steps.
+
+### Stage 5: Make your own block
+![Stage 5: Make your own block](images/answers/en/miyazu5.png)
+**Point**: Two diagonal steps → two straight → two diagonal.
+
+### Stage 6: When will it close?
+![Stage 6: When will it close?](images/answers/en/miyazu6.png)
+**Point**: Waiting until it closes works without knowing how long.
+
+### Stage 7: Back the other way
+![Stage 7: Back the other way](images/answers/en/miyazu7.png)
+**Point**: Reverse the order and swap left and right.
+
+# 🐍 Python Maizuru Port (python-maizuru.html)
+
+Building in block mode gives the same moves as the Python below. In Python mode, this code is a correct answer.
+
+### Stage 1: forward() and stamp()
+
+**Point**: Four forward() lines, then stamp().
+
+```python
+forward()
+forward()
+forward()
+forward()
+stamp()
+```
+
+### Stage 2: Turning with turn_right()
+
+**Point**: turn_right() after the pier.
+
+```python
+forward()
+forward()
+stamp()
+forward()
+forward()
+forward()
+stamp()
+turn_right()
+forward()
+forward()
+stamp()
+```
+
+### Stage 3: Patrol with for
+
+**Point**: Indent both lines inside for by 4 spaces.
+
+```python
+for i in range(6):
+    forward()
+    check()
+```
+
+### Stage 4: Two rows
+
+**Point**: for → four turning lines → for.
+
+```python
+for i in range(4):
+    forward()
+    check()
+forward()
+turn_right()
+forward()
+turn_right()
+for i in range(4):
+    forward()
+    check()
+```
+
+### Stage 5: Your own command with def
+
+**Point**: Put the for loop inside def check_row(): and call check_row().
+
+```python
+def check_row():
+    for i in range(4):
+        forward()
+        check()
+
+check_row()
+forward()
+turn_right()
+forward()
+turn_right()
+check_row()
+forward()
+turn_left()
+forward()
+turn_left()
+check_row()
+```
+
+### Stage 6: if is_trash():
+
+**Point**: pick_up() inside if is_trash():.
+
+```python
+for i in range(7):
+    forward()
+    if is_trash():
+        pick_up()
+```
+
+### Stage 7: while count < 5:
+
+**Point**: count = 0 → while count < 5: → count += 1 after picking.
+
+```python
+count = 0
+while count < 5:
+    forward()
+    if is_trash():
+        pick_up()
+        count += 1
+```
+
+# 🐍 Python Amanohashidate (python-miyazu.html)
+
+Building in block mode gives the same moves as the Python below. In Python mode, this code is a correct answer.
+
+### Stage 1: forward() and turn_right()
+
+**Point**: Two forward(), turn_right(), three forward().
+
+```python
+forward()
+forward()
+turn_right()
+forward()
+forward()
+forward()
+```
+
+### Stage 2: wait()
+
+**Point**: Write wait() three times, then forward().
+
+```python
+wait()
+wait()
+wait()
+forward()
+forward()
+forward()
+forward()
+forward()
+```
+
+### Stage 3: for and read_sign()
+
+**Point**: Two forward() and read_sign() inside for.
+
+```python
+for i in range(3):
+    forward()
+    forward()
+    read_sign()
+forward()
+```
+
+### Stage 4: Stairs with for
+
+**Point**: Four lines inside for: forward, turn_left, forward, turn_right.
+
+```python
+for i in range(4):
+    forward()
+    turn_left()
+    forward()
+    turn_right()
+```
+
+### Stage 5: def step_up():
+
+**Point**: step_up() twice → forward() twice → step_up() twice.
+
+```python
+def step_up():
+    forward()
+    turn_left()
+    forward()
+    turn_right()
+
+step_up()
+step_up()
+forward()
+forward()
+step_up()
+step_up()
+```
+
+### Stage 6: while not bridge_closed():
+
+**Point**: wait() inside while not bridge_closed():. When it closes, the next line runs.
+
+```python
+while not bridge_closed():
+    wait()
+for i in range(5):
+    forward()
+```
+
+### Stage 7: Trace it backwards
+
+**Point**: Read the 4 lines bottom-up and swap left and right.
+
+```python
+for i in range(4):
+    turn_left()
+    forward()
+    turn_right()
+    forward()
 ```
