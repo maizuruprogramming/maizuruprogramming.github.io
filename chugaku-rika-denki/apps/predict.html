@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>予想→実験→説明クイズ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 理科の授業の「予想 → 実験 → 考察」をそのまま一問ずつ
+IDEA: 実験ノートの1ページ。予想を書いてから、回路のスイッチを入れる
+PICTURE: 回路図カード（1〜2枚）。実験すると豆電球が明るさのちがいで光る
+COLOUR/TYPE: 白い方眼、銅色の帯（シリーズ共通）、光は黄。M PLUS Rounded 1c + Noto Sans JP
+LAYOUT: ステップ表示 → 回路図 → 問い → 選択肢と理由 → 結果と説明 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#12161c);--ink:light-dark(#1b1d22,#eef1f5);--sub:light-dark(#596170,#a5aebb);--grid:light-dark(#e9eef4,#1c242e);--panel:light-dark(#f4f5f7,#1a2029);--line:light-dark(#d6dbe3,#2f3846);--band:light-dark(#c45a1c,#8a3a12);--copper:light-dark(#c8631f,#e0884a);--plus:#e03131;--minus:light-dark(#1c5fd6,#6a9cff);--ok:light-dark(#18864b,#2f9e64);--ng:light-dark(#c92a2a,#d9483b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+header{background:var(--band);color:#fff;padding:22px max(5vw,16px) 20px}
+.hw{max-width:1240px;margin:0 auto}
+h1{font:800 clamp(24px,4vw,40px)/1.15 "M PLUS Rounded 1c",sans-serif;margin:0 0 6px;text-wrap:balance}
+header p{margin:0 0 14px;opacity:.95;font-size:15px}
+.dots{display:flex;gap:6px;flex-wrap:wrap}
+.dots span{width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center;font:800 13px "M PLUS Rounded 1c",sans-serif}
+.dots span.now{background:#fff;color:var(--band)}.dots span.o{background:#fff3;box-shadow:inset 0 0 0 2px #fff}
+main{padding:24px max(5vw,16px) 56px;max-width:1240px;margin:0 auto}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.steps span{padding:6px 14px;border-radius:999px;background:var(--panel);color:var(--sub);font-weight:700;font-size:14px}
+.steps span.on{background:var(--band);color:#fff}
+h2{font:800 clamp(20px,3vw,26px)/1.3 "M PLUS Rounded 1c",sans-serif;margin:0 0 14px;text-wrap:balance}
+.panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px;margin-bottom:16px}
+.panels.one{grid-template-columns:minmax(0,560px);justify-content:center}
+figure{margin:0;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:16px 16px;border:1px solid var(--line);border-radius:14px;padding:6px 6px 0}
+figure svg{width:100%;height:auto;display:block}
+figcaption{font:800 17px "M PLUS Rounded 1c",sans-serif;text-align:center;padding:2px 0 8px}
+.w{fill:none;stroke:var(--copper);stroke-width:4.5;stroke-linejoin:round;stroke-linecap:round}
+.bp{stroke:var(--ink);stroke-width:3.5}.bm{stroke:var(--ink);stroke-width:8}
+.pl{fill:var(--plus);font:800 17px sans-serif}.mn{fill:var(--minus);font:800 20px sans-serif}
+.bb{fill:var(--bg);stroke:var(--ink);stroke-width:2.6;transition:fill .8s}.bb.lit{fill:#ffe066}.x{stroke:var(--ink);stroke-width:2.2}
+.sock{fill:var(--bg);stroke:var(--sub);stroke-width:2;stroke-dasharray:4 4}
+.glow{transition:opacity .9s ease-out}
+.nm{fill:var(--ink);font:800 18px "M PLUS Rounded 1c",sans-serif}.vl{fill:var(--ink);font:700 14px "Noto Sans JP",sans-serif}.sl{fill:var(--sub);font:13px "Noto Sans JP",sans-serif}
+.mt{fill:var(--bg);stroke:var(--ink);stroke-width:2}.mtl{fill:var(--ink);font:800 12px sans-serif}.mv{fill:var(--minus);font:800 14px "Noto Sans JP",sans-serif}
+.q{font:700 19px/1.6 "Noto Sans JP",sans-serif;margin:0 0 12px}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin-bottom:14px}
+.choices button{min-height:52px;text-align:left;padding:10px 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:700 16px "Noto Sans JP",sans-serif;cursor:pointer}
+.choices button.sel{border-color:var(--band);box-shadow:inset 0 0 0 2px var(--band)}
+.choices button:disabled{cursor:default;opacity:1}
+.choices button.right{background:var(--ok);border-color:var(--ok);color:#fff}
+.choices button.wrong{background:var(--ng);border-color:var(--ng);color:#fff}
+label.why{display:block;font-weight:700;font-size:15px;color:var(--sub)}
+textarea{display:block;width:100%;margin-top:6px;min-height:70px;font:16px/1.5 "Noto Sans JP",sans-serif;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical}
+.primary{background:var(--band);border:0;color:#fff;font:700 17px "Noto Sans JP",sans-serif;padding:12px 24px;border-radius:12px;min-height:50px;cursor:pointer;margin-top:14px}
+.primary:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--minus);outline-offset:2px}
+.res{background:var(--panel);border-radius:16px;padding:18px 20px;margin-top:18px}
+.good{color:var(--ok);font:800 22px "M PLUS Rounded 1c",sans-serif;margin:0 0 6px}.bad{color:var(--ng);font:800 22px "M PLUS Rounded 1c",sans-serif;margin:0 0 6px}
+.res .mine{color:var(--sub);font-size:15px;margin:0 0 8px}
+.res b{color:var(--band)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:10px 0}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:13px;color:var(--sub)}
+td.c{font:800 20px "M PLUS Rounded 1c",sans-serif;text-align:center;white-space:nowrap}
+.prog{color:var(--sub);font-size:14px;margin:0 0 6px}
+@media(prefers-reduced-motion:reduce){.glow,.bb{transition:none}}
+
+/* ---- シリーズ共通（全ページ同一） ---- */
+.crumb{display:inline-block;margin:0 0 8px;color:#fff;opacity:.92;font:700 13px/1.4 "Noto Sans JP",sans-serif;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.5)}
+.crumb:hover{opacity:1}
+.sf{background:var(--panel);border-top:1px solid var(--line);padding:28px max(5vw,16px) 36px;margin:0}
+.sf-in{max-width:1240px;margin:0 auto}
+.sf-h{margin:0 0 14px;font:800 18px/1.4 "M PLUS Rounded 1c",sans-serif;color:var(--ink)}
+.sf-g{display:grid;gap:16px}
+.sf-l{margin:0 0 8px;font:700 13px/1.4 "Noto Sans JP",sans-serif;color:var(--sub)}
+.sf-u{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.sf-a{display:flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);text-decoration:none;font:700 15px/1.3 "Noto Sans JP",sans-serif}
+.sf-a:hover{border-color:var(--band)}
+.sf-a[aria-current]{background:var(--band);border-color:var(--band);color:#fff}
+.sf-c{margin:16px 0 0;font:13px/1.6 "Noto Sans JP",sans-serif;color:var(--sub)}
+</style></head><body>
+<header><div class="hw">
+<a class="crumb" href="../index.html">中学理科「電気」シリーズ</a>
+<h1>予想→実験→説明クイズ</h1>
+<p>中学2年 理科「電流と電圧」　まず予想して、実験で確かめて、理由を考えよう（豆電球はすべて同じもの・電源は3.0V。ちがうときは図にかいてあります）</p>
+<div class="dots" id="dots"></div>
+</div></header>
+<main><div id="app"></div></main>
+<footer class="sf"><div class="sf-in"><p class="sf-h">中学理科「電気」シリーズ</p><div class="sf-g"><div><p class="sf-l">学習アプリ</p><ul class="sf-u"><li><a class="sf-a" href="../apps/circuit.html">1. 回路シミュレーター＋計器練習</a></li><li><a class="sf-a" href="../apps/ohm.html">2. オームの法則「水流モデル」</a></li><li><a class="sf-a" href="../apps/predict.html" aria-current="page">3. 予想→実験→説明クイズ</a></li><li><a class="sf-a" href="../apps/magnet.html">4. 電流と磁界・電磁誘導ラボ</a></li></ul></div><div><p class="sf-l">先生向け・使い方</p><ul class="sf-u"><li><a class="sf-a" href="../index.html">トップページ</a></li><li><a class="sf-a" href="../guide/usage.html">使い方</a></li><li><a class="sf-a" href="../guide/curriculum.html">学習指導要領との対応</a></li><li><a class="sf-a" href="../guide/lesson.html">学習指導案（例）</a></li><li><a class="sf-a" href="../guide/videos.html">使い方動画</a></li></ul></div></div><p class="sf-c">中学校理科 第2学年「電流とその利用」の学習用教材。ブラウザだけで動きます。</p></div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const Q=[
+ {t:'豆電球を直列にふやすと？',p:[{lab:'ア　1個',k:'one',r:{A:[3,.3]}},{lab:'イ　直列に2個',k:'ser2',r:{A:[1.5,.15],B:[1.5,.15]}}],
+  q:'イの豆電球1個の明るさは、アの豆電球とくらべてどうなる？',c:['アより明るい','アと同じ','アより暗い'],a:2,
+  e:'直列にすると全体の抵抗が2倍になり、電流は半分（0.30A → 0.15A）。電源の電圧3.0Vも2個に分かれて1個あたり<b>1.5V</b>。電圧も電流も小さくなるので<b>暗く</b>なります。'},
+ {t:'豆電球を並列にふやすと？',p:[{lab:'ア　1個',k:'one',r:{A:[3,.3]},m:[{x:100,y:40,n:'',v:'0.30 A'}]},{lab:'イ　並列に2個',k:'par2',r:{A:[3,.3],B:[3,.3]},m:[{x:100,y:40,n:'',v:'0.60 A'}]}],
+  q:'イの豆電球1個の明るさは、アの豆電球とくらべてどうなる？',c:['アより明るい','アと同じ','アより暗い'],a:1,
+  e:'並列では、どの豆電球にも電源と同じ<b>3.0V</b>がかかります。1個のときと同じ電圧・電流なので明るさも<b>同じ</b>。ただし電源から出る電流は2倍の0.60Aになり、電池は早くへります。'},
+ {t:'＋極に近い豆電球の方が明るい？',p:[{lab:'直列に2個',k:'ser2',r:{A:[1.5,.15],B:[1.5,.15]}}],
+  q:'電池の＋極に近いAと、遠いB。明るいのはどっち？',c:['A（＋極に近い）','B（＋極から遠い）','同じ'],a:2,
+  e:'直列回路では、電流は<b>どこでも同じ大きさ</b>。電流はAで「使われてへる」のではなく、豆電球にエネルギーをわたしながら同じ量が流れつづけます。同じ豆電球なら明るさも<b>同じ</b>です。'},
+ {t:'豆電球を通ると電流はへる？',p:[{lab:'直列に2個',k:'ser2',r:{A:[1.5,.15],B:[1.5,.15]},m:[{x:90,y:40,n:'a',v:'0.15 A',pre:1},{x:195,y:40,n:'b',v:'0.15 A'},{x:340,y:125,n:'c',v:'0.15 A',side:'l'}]}],
+  q:'a点の電流は0.15Aだった。2個の豆電球を通ったあとのc点の電流は？',c:['0.15A','0.075A','0A'],a:0,
+  e:'a点・b点・c点のどこでも<b>0.15A</b>。直列回路では電流の大きさは<b>どこでも同じ</b>です（I = Ia = Ib = Ic）。'},
+ {t:'並列回路の電流',p:[{lab:'並列に2個',k:'par2',r:{A:[3,.3],B:[3,.3]},m:[{x:100,y:40,n:'全体',v:'0.60 A'},{x:180,y:185,n:'a',v:'0.30 A',pre:1,side:'r'},{x:300,y:185,n:'b',v:'0.30 A',pre:1,side:'r'}]}],
+  q:'Aに0.30A、Bに0.30A流れている。電源から出る電流は？',c:['0.15A','0.30A','0.60A'],a:2,
+  e:'電流は分かれ道でAとBに分かれ、また合流します。電源から出る電流は<b>枝分かれした電流の和</b>：0.30 + 0.30 = <b>0.60A</b>。'},
+ {t:'抵抗がちがう豆電球を直列に',p:[{lab:'直列（A 10Ω・B 20Ω）',k:'ser2',R:{A:10,B:20},r:{A:[1,.1],B:[2,.1]}}],
+  q:'Bの抵抗はAの2倍。明るいのはどっち？',c:['A（10Ω）','B（20Ω）','同じ'],a:1,
+  e:'直列では電流が同じ（0.10A）。電圧は抵抗の大きいBに多くかかります（A 1.0V、B 2.0V）。電力 = 電圧 × 電流 なので、A 0.10W、B 0.20W で<b>Bの方が明るい</b>。'},
+ {t:'抵抗がちがう豆電球を並列に',p:[{lab:'並列（A 10Ω・B 20Ω）',k:'par2',R:{A:10,B:20},r:{A:[3,.3],B:[3,.15]}}],
+  q:'こんどは並列。明るいのはどっち？',c:['A（10Ω）','B（20Ω）','同じ'],a:0,
+  e:'並列では電圧が同じ（3.0V）。電流は抵抗の小さいAに多く流れます（A 0.30A、B 0.15A）。電力は A 0.90W、B 0.45W で<b>Aの方が明るい</b>。直列のときと<b>逆</b>になることに注意！'},
+ {t:'直列と並列のくみあわせ',p:[{lab:'Aのあとで BとC に分かれる',k:'mix',r:{A:[2,.2],B:[1,.1],C:[1,.1]}}],
+  q:'いちばん明るいのはどれ？',c:['A','B','C','3つとも同じ'],a:0,
+  e:'Aを通った0.20Aが、BとCに0.10Aずつ分かれます。AにはBやCの2倍の電流が流れ、電圧もA 2.0V（B・Cは1.0V）なので、いちばん明るいのは<b>A</b>。'},
+ {t:'並列回路で1個はずすと',p:[{lab:'はずす前',k:'par2',r:{A:[3,.3],B:[3,.3]}},{lab:'Bをはずした後',k:'par2',rm:['B'],r:{A:[3,.3]}}],
+  q:'Bをソケットからはずすと、Aはどうなる？',c:['消える','暗くなる','変わらない','明るくなる'],a:2,
+  e:'並列回路は電流の通り道が2本あります。Bの道が切れても、Aの道はつながったまま。Aには3.0Vがかかったままなので<b>明るさは変わりません</b>。家のコンセントも並列なので、1つの電気製品を切っても他は使えます。'},
+ {t:'直列回路で1個はずすと',p:[{lab:'はずす前',k:'ser2',r:{A:[1.5,.15],B:[1.5,.15]}},{lab:'Bをはずした後',k:'ser2',rm:['B'],r:{A:[0,0]}}],
+  q:'Bをソケットからはずすと、Aはどうなる？',c:['消える','暗くなる','変わらない','明るくなる'],a:0,
+  e:'直列回路は電流の通り道が<b>1本だけ</b>。Bをはずすと回路が途切れて、Aにも電流が流れなくなり<b>消えます</b>。'},
+ {t:'豆電球の両端を導線でつなぐと',p:[{lab:'つなぐ前',k:'ser2',r:{A:[1.5,.15],B:[1.5,.15]}},{lab:'Bの両端を導線でつないだ後',k:'ser2',sh:1,r:{A:[3,.3],B:[0,0]}}],
+  q:'Bの両端を導線でつなぐと、Aはどうなる？',c:['Aも消える','Aは暗くなる','Aは変わらない','Aは明るくなる'],a:3,
+  e:'電流は抵抗がほとんどない導線の方を通り、Bには流れません（Bは消える）。回路はAだけと同じになり、Aにかかる電圧が1.5V → 3.0Vに増えて<b>明るくなります</b>。'}
+];
+const pl=p=>`<polyline class="w" points="${p.map(q=>q.join(',')).join(' ')}"/>`;
+function circ(p,lit){
+ let s='',B;
+ if(p.k==='one'){s+=pl([[40,118],[40,40],[340,40],[340,210],[40,210],[40,132]]);B={A:[190,40,0]}}
+ if(p.k==='ser2'){s+=pl([[40,118],[40,40],[340,40],[340,210],[40,210],[40,132]]);B={A:[140,40,0],B:[250,40,0]}}
+ if(p.k==='par2'){s+=pl([[40,118],[40,40],[300,40],[300,210],[40,210],[40,132]])+pl([[180,40],[180,210]]);B={A:[180,125,1],B:[300,125,1]}}
+ if(p.k==='mix'){s+=pl([[40,118],[40,40],[310,40],[310,210],[40,210],[40,132]])+pl([[210,40],[210,210]]);B={A:[115,40,0],B:[210,125,1],C:[310,125,1]}}
+ if(p.sh)s+=pl([[215,40],[215,-8],[285,-8],[285,40]]);
+ s+=`<line class="bp" x1="24" y1="118" x2="56" y2="118"/><line class="bm" x1="32" y1="132" x2="48" y2="132"/><text class="pl" x="60" y="114">＋</text><text class="mn" x="60" y="152">−</text><text class="sl" x="58" y="182">3.0V</text>`;
+ for(const [id,[x,y,v]] of Object.entries(B)){
+  const rm=p.rm&&p.rm.includes(id),r=p.r[id]||[0,0],P=r[0]*r[1],b=lit&&!rm?Math.min(1,Math.sqrt(P/0.9)):0;
+  if(rm)s+=`<circle class="sock" cx="${x}" cy="${y}" r="17"/>`;
+  else s+=`<circle class="glow" cx="${x}" cy="${y}" r="${(22+30*b).toFixed(1)}" fill="url(#gl)" style="opacity:0" data-o="${b?(0.35+0.65*b).toFixed(2):0}"/><circle class="bb" cx="${x}" cy="${y}" r="17" data-b="${b.toFixed(2)}"/><path class="x" d="M${x-11} ${y-11}L${x+11} ${y+11}M${x+11} ${y-11}L${x-11} ${y+11}"/>`;
+  const nm=id+(p.R?` ${p.R[id]}Ω`:''),val=rm?'はずした':lit?`${r[0].toFixed(1)}V ${r[1].toFixed(2)}A`:'',v1=rm?'はずした':lit?r[0].toFixed(1)+'V':'',v2=rm||!lit?'':r[1].toFixed(2)+'A';
+  if(!v)s+=`<text class="nm" x="${x}" y="${y-24}" text-anchor="middle">${nm}</text><text class="${rm?'sl':'vl'}" x="${x}" y="${y+38}" text-anchor="middle">${val}</text>`;
+  else s+=`<text class="nm" x="${x-24}" y="${y+6}" text-anchor="end">${nm}</text><text class="${rm?'sl':'vl'}" x="${x+24}" y="${y-3}">${v1}</text><text class="vl" x="${x+24}" y="${y+15}">${v2}</text>`;
+ }
+ for(const m of p.m||[]){const show=lit||m.pre,t=`${m.n?m.n+'：':''}${show?m.v:'？'}`;
+  s+=`<circle class="mt" cx="${m.x}" cy="${m.y}" r="10"/><text class="mtl" x="${m.x}" y="${m.y+4}" text-anchor="middle">A</text>`;
+  if(m.side==='l')s+=`<text class="mv" x="${m.x-16}" y="${m.y+5}" text-anchor="end">${t}</text>`;
+  else if(m.side==='r')s+=`<text class="mv" x="${m.x+16}" y="${m.y+20}">${t}</text>`;
+  else s+=`<text class="mv" x="${m.x}" y="${m.y-16}" text-anchor="middle">${t}</text>`}
+ return `<svg viewBox="0 -20 400 260" role="img" aria-label="回路図"><defs><radialGradient id="gl"><stop offset="0" stop-color="#ffe066" stop-opacity=".95"/><stop offset="1" stop-color="#ffe066" stop-opacity="0"/></radialGradient></defs>${s}</svg>`;
+}
+let qi=0,choice=null,done=false;const log=[];
+function dots(){$('#dots').innerHTML=Q.map((_,i)=>`<span class="${i===qi?'now':log[i]?'o':''}">${log[i]?(log[i].ok?'○':'×'):i+1}</span>`).join('')}
+function steps(n){return `<div class="steps">${['① 予想する','② 実験する','③ 説明を読む'].map((t,i)=>`<span class="${i===n?'on':''}">${t}</span>`).join('')}</div>`}
+function show(){
+ dots();window.scrollTo({top:0});
+ if(qi>=Q.length)return summary();
+ const q=Q[qi];choice=null;done=false;
+ $('#app').innerHTML=`${steps(0)}<p class="prog">問題 ${qi+1} / ${Q.length}</p><h2>${q.t}</h2><div class="panels${q.p.length===1?' one':''}" id="panels">${q.p.map(p=>`<figure>${circ(p,false)}<figcaption>${p.lab}</figcaption></figure>`).join('')}</div>
+ <p class="q">${q.q}</p><div class="choices" id="ch">${q.c.map((t,i)=>`<button data-i="${i}">${t}</button>`).join('')}</div>
+ <label class="why">そう予想した理由（書かなくてもOK）<textarea id="why" placeholder="例：電流が2つに分かれるから"></textarea></label>
+ <button class="primary" id="go" disabled>実験して確かめる</button><div id="res"></div>`;
+}
+function run(){
+ const q=Q[qi],ok=choice===q.a,why=$('#why').value.trim();done=true;log[qi]={ok,ch:choice,why};
+ $('#app').querySelector('.steps').outerHTML=steps(1);
+ $('#panels').innerHTML=q.p.map(p=>`<figure>${circ(p,true)}<figcaption>${p.lab}</figcaption></figure>`).join('');
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{for(const g of document.querySelectorAll('#panels .glow'))g.style.opacity=g.dataset.o;for(const c of document.querySelectorAll('#panels .bb')){const b=+c.dataset.b;if(b>0){c.classList.add('lit');c.style.fillOpacity=(0.35+0.65*b).toFixed(2)}}}));
+ document.querySelectorAll('#ch button').forEach((b,j)=>{b.disabled=true;if(j===q.a)b.classList.add('right');else if(j===choice)b.classList.add('wrong')});
+ $('#why').disabled=true;$('#go').remove();
+ setTimeout(()=>{$('#app').querySelector('.steps').outerHTML=steps(2);
+  $('#res').innerHTML=`<div class="res"><p class="${ok?'good':'bad'}">${ok?'予想どおり！':'予想とちがった！'}</p><p class="mine">あなたの予想：${q.c[choice]}${why?`　理由：${esc(why)}`:''}</p><p>${q.e}</p><button class="primary" id="next">${qi+1<Q.length?'次の問題へ':'結果を見る'}</button></div>`;
+  dots();$('#res').scrollIntoView({behavior:'smooth',block:'nearest'})},900);
+}
+function summary(){
+ const n=log.filter(x=>x&&x.ok).length;
+ $('#app').innerHTML=`<h2>${Q.length}問中 ${n}問 予想が当たりました</h2><p>${n===Q.length?'すばらしい！ 直列と並列のきまりがしっかり身についています。':'予想が外れた問題こそ、新しい発見です。説明をもう一度読んで、なぜそうなるか友だちに説明してみよう。'}</p>
+ <div class="scroll"><table><thead><tr><th>問題</th><th>あなたの予想と理由</th><th>結果</th></tr></thead><tbody>${Q.map((q,i)=>{const l=log[i]||{};return `<tr><td>${i+1}. ${q.t}</td><td>${l.ch!=null?q.c[l.ch]:'―'}${l.why?`<br><span class="prog">${esc(l.why)}</span>`:''}</td><td class="c" style="color:var(--${l.ok?'ok':'ng'})">${l.ok?'○':'×'}</td></tr>`}).join('')}</tbody></table></div>
+ <button class="primary" id="again">はじめからもう一度</button>`;
+}
+$('#app').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.i!=null&&!done){choice=+b.dataset.i;document.querySelectorAll('#ch button').forEach(x=>x.classList.toggle('sel',x===b));$('#go').disabled=false;return}
+ if(b.id==='go'&&choice!=null&&!done)run();
+ if(b.id==='next'){qi++;show()}
+ if(b.id==='again'){qi=0;log.length=0;show()}
+});
+show();
+}
+</script>
+</body></html>

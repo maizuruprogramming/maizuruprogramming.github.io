@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>学習指導要領との対応｜中学理科「電気」</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#12161c);--ink:light-dark(#1b1d22,#eef1f5);--sub:light-dark(#596170,#a5aebb);--grid:light-dark(#e9eef4,#1c242e);--panel:light-dark(#f4f5f7,#1a2029);--line:light-dark(#d6dbe3,#2f3846);--band:light-dark(#c45a1c,#8a3a12);--copper:light-dark(#c8631f,#e0884a);--N:#e03131;--S:light-dark(#1c5fd6,#6a9cff);--ok:light-dark(#18864b,#2f9e64)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+header{background:var(--band);color:#fff;padding:22px max(5vw,16px) 20px}
+.hw{max-width:1240px;margin:0 auto}
+h1{font:800 clamp(24px,4vw,40px)/1.15 "M PLUS Rounded 1c",sans-serif;margin:0 0 6px;text-wrap:balance}
+header p{margin:0;opacity:.95;font-size:15px}
+main{padding:28px max(5vw,16px) 64px;max-width:1240px;margin:0 auto}
+.doc{max-width:900px}
+h2{font:800 26px/1.35 "M PLUS Rounded 1c",sans-serif;margin:44px 0 14px;text-wrap:balance}
+h2:first-child{margin-top:0}
+h3{font:800 19px/1.4 "M PLUS Rounded 1c",sans-serif;margin:28px 0 10px}
+p,li{max-width:70em}
+a{color:light-dark(#b04d12,#f0a46a)}
+.lead{font-size:17px}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px;padding:0;list-style:none}
+.toc a{display:flex;align-items:center;min-height:40px;padding:6px 12px;border-radius:999px;background:var(--panel);color:var(--ink);text-decoration:none;font-weight:700;font-size:14px}
+.box{background:var(--panel);border-radius:16px;padding:18px 22px;margin:16px 0}
+.box h3{margin-top:0}
+.note{font-size:14px;color:var(--sub)}
+.scroll{overflow-x:auto;margin:14px 0}
+table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.6}
+th,td{padding:10px 12px;border:1px solid var(--line);text-align:left;vertical-align:top}
+thead th{background:var(--panel);font-size:14px}
+td.c,th.c{text-align:center;white-space:nowrap}
+.mark{font:800 18px "M PLUS Rounded 1c",sans-serif;color:var(--band)}
+.sub{color:var(--sub)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:12px 0}
+.steps li{counter-increment:s;position:relative;padding:4px 0 10px 44px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--band);color:#fff;display:grid;place-items:center;font:800 15px "M PLUS Rounded 1c",sans-serif}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin:16px 0}
+.card{display:flex;flex-direction:column;background:var(--panel);border-radius:16px;overflow:hidden;color:var(--ink);text-decoration:none;border:1.5px solid transparent}
+.card:hover{border-color:var(--band)}
+.card img{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:top;display:block;background:var(--bg);border-bottom:1px solid var(--line)}
+.card div{padding:14px 18px 18px}
+.card b{display:block;font:800 18px/1.4 "M PLUS Rounded 1c",sans-serif;margin-bottom:4px}
+.card span{font-size:14px;color:var(--sub);line-height:1.6;display:block}
+.card span.num{display:inline-grid;color:#fff;font-size:14px;line-height:1}
+.num{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--band);color:#fff;font:800 14px "M PLUS Rounded 1c",sans-serif;margin-right:8px;vertical-align:2px}
+video{width:100%;border-radius:14px;background:#000;display:block}
+.vid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:22px;align-items:start;margin:14px 0 40px}
+@media(max-width:860px){.vid{grid-template-columns:minmax(0,1fr)}}
+.vid ol{margin:0;padding-left:1.4em}.vid li{margin:4px 0}
+.ts{font-variant-numeric:tabular-nums;color:var(--sub);font-size:14px;margin-right:6px}
+@media(max-width:600px){table{font-size:14px}th,td{padding:8px}}
+
+/* ---- シリーズ共通（全ページ同一） ---- */
+.crumb{display:inline-block;margin:0 0 8px;color:#fff;opacity:.92;font:700 13px/1.4 "Noto Sans JP",sans-serif;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.5)}
+.crumb:hover{opacity:1}
+.sf{background:var(--panel);border-top:1px solid var(--line);padding:28px max(5vw,16px) 36px;margin:0}
+.sf-in{max-width:1240px;margin:0 auto}
+.sf-h{margin:0 0 14px;font:800 18px/1.4 "M PLUS Rounded 1c",sans-serif;color:var(--ink)}
+.sf-g{display:grid;gap:16px}
+.sf-l{margin:0 0 8px;font:700 13px/1.4 "Noto Sans JP",sans-serif;color:var(--sub)}
+.sf-u{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.sf-a{display:flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);text-decoration:none;font:700 15px/1.3 "Noto Sans JP",sans-serif}
+.sf-a:hover{border-color:var(--band)}
+.sf-a[aria-current]{background:var(--band);border-color:var(--band);color:#fff}
+.sf-c{margin:16px 0 0;font:13px/1.6 "Noto Sans JP",sans-serif;color:var(--sub)}
+</style></head><body>
+<header><div class="hw"><a class="crumb" href="../index.html">中学理科「電気」シリーズ</a>
+<h1>学習指導要領との対応</h1>
+<p>中学校学習指導要領（平成29年告示）理科 第1分野「(3) 電流とその利用」との対応</p>
+</div></header>
+<main><div class="doc">
+<ul class="toc">
+ <li><a href="#pos">単元の位置づけ</a></li>
+ <li><a href="#map">内容との対応表</a></li>
+ <li><a href="#ability">資質・能力との対応</a></li>
+ <li><a href="#gap">このシリーズで扱っていない内容</a></li>
+ <li><a href="#link">小学校・第3学年とのつながり</a></li>
+</ul>
+
+<h2 id="pos">単元の位置づけ</h2>
+<p class="lead">中学校学習指導要領（平成29年告示）理科の<b>第1分野「(3) 電流とその利用」</b>（第2学年）に対応しています。この単元は「エネルギー」を柱とする領域にあり、電流や磁界に関する現象を、日常生活や社会と関連付けながら、主に<b>量的・関係的な視点</b>でとらえることが求められています。</p>
+<div class="box">
+ <h3>「(3) 電流とその利用」の内容の構成</h3>
+ <div class="scroll"><table>
+  <thead><tr><th>中項目</th><th>小項目</th></tr></thead>
+  <tbody>
+   <tr><td rowspan="4">(ア) 電流</td><td>㋐ 回路と電流・電圧</td></tr>
+   <tr><td>㋑ 電流・電圧と抵抗</td></tr>
+   <tr><td>㋒ 電気とそのエネルギー（電力量・熱量を含む）</td></tr>
+   <tr><td>㋓ 静電気と電流</td></tr>
+   <tr><td rowspan="3">(イ) 電流と磁界</td><td>㋐ 電流がつくる磁界</td></tr>
+   <tr><td>㋑ 磁界中の電流が受ける力</td></tr>
+   <tr><td>㋒ 電磁誘導と発電（交流を含む）</td></tr>
+  </tbody>
+ </table></div>
+ <p class="note">項目名は学習指導要領の構成を簡潔に示したものです。正確な文言と内容の取扱いは、文部科学省の<a href="https://www.mext.go.jp/content/20260730-mxt_kyoiku01-100002608_05.pdf">中学校学習指導要領（平成29年告示）解説 理科編</a>で確認してください。</p>
+</div>
+
+<h2 id="map">内容との対応表</h2>
+<p><span class="mark">◎</span> その内容を中心に扱う　<span class="mark">○</span> 関連して扱う　空欄：扱わない</p>
+<div class="scroll"><table>
+ <thead><tr><th>学習内容</th><th class="c">1 回路シミュレーター</th><th class="c">2 水流モデル</th><th class="c">3 予想クイズ</th><th class="c">4 磁界ラボ</th><th>アプリで使う場面</th></tr></thead>
+ <tbody>
+  <tr><td>㋐ 回路と電流・電圧<br><span class="sub">直列・並列回路の電流と電圧、電流計・電圧計の使い方</span></td><td class="c mark">◎</td><td class="c"></td><td class="c mark">◎</td><td class="c"></td><td>回路ラボで直列・並列の電流と電圧を比べる。つなぎ方クイズ・目盛りドリルで計器の使い方を練習。予想クイズ問題1〜5・8〜11</td></tr>
+  <tr><td>㋑ 電流・電圧と抵抗<br><span class="sub">オームの法則、合成抵抗、物質による抵抗のちがい</span></td><td class="c mark">○</td><td class="c mark">◎</td><td class="c mark">○</td><td class="c"></td><td>水流モデルで V と I の比例をグラフにし、V÷I＝R を見いだす。計算練習。回路ラボで全体の抵抗を確かめる。予想クイズ問題6・7</td></tr>
+  <tr><td>㋒ 電気とそのエネルギー<br><span class="sub">電力、電力量、熱量</span></td><td class="c mark">○</td><td class="c"></td><td class="c mark">○</td><td class="c"></td><td>回路ラボの「電力（明るさ）」の列、予想クイズの明るさの比較（電力 = 電圧 × 電流）。電力量・熱量の実験は扱っていません</td></tr>
+  <tr><td>㋓ 静電気と電流<br><span class="sub">静電気、電子、放射線</span></td><td class="c mark">○</td><td class="c"></td><td class="c"></td><td class="c"></td><td>回路ラボの「電子の動き」で、電流の正体が電子の流れであることにふれる</td></tr>
+  <tr><td>㋐ 電流がつくる磁界<br><span class="sub">磁界の向き、導線・コイルのまわりの磁界</span></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c mark">◎</td><td>「導線の磁界」「コイルの磁界」タブ（右ねじの法則、巻数・電流・鉄しんと磁界の強さ）</td></tr>
+  <tr><td>㋑ 磁界中の電流が受ける力<br><span class="sub">力の向きと大きさ、モーター</span></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c mark">◎</td><td>「電流が受ける力」タブ（ブランコの実験、フレミングの左手の法則）、「モーター」タブ（整流子）</td></tr>
+  <tr><td>㋒ 電磁誘導と発電<br><span class="sub">誘導電流、発電機、直流と交流</span></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c mark">◎</td><td>「電磁誘導」タブ（動かし方・極・速さ・巻数と誘導電流の向きと大きさ）。交流は扱っていません</td></tr>
+ </tbody>
+</table></div>
+<p class="note">フレミングの左手の法則は教科書によって扱い方が異なります。必要に応じて、電流・磁界・力の向きの関係を確かめる道具として使ってください。</p>
+
+<h2 id="ability">資質・能力との対応</h2>
+<div class="scroll"><table>
+ <thead><tr><th>育成を目指す資質・能力</th><th>このシリーズでの活動</th></tr></thead>
+ <tbody>
+  <tr><td><b>知識及び技能</b><br><span class="sub">電流・磁界の規則性の理解、電流計・電圧計などの基本的な操作の技能</span></td><td>直列・並列の電流と電圧のきまり、オームの法則、磁界の向きを、図と値で確かめる。電流計・電圧計のつなぎ方と目盛りの読み方をくり返し練習する。</td></tr>
+  <tr><td><b>思考力、判断力、表現力等</b><br><span class="sub">見通しをもって解決の方法を立案し、結果を分析・解釈して、規則性や関係性を見いだして表現する</span></td><td>「値をかくす」や予想クイズで、結果の前に予想と理由を書く。水流モデルで記録した値をグラフにし、比例の関係を見いだす。電磁誘導の記録表から、条件と針のふれの関係を整理する。</td></tr>
+  <tr><td><b>学びに向かう力、人間性等</b><br><span class="sub">電流や磁界に進んで関わり、科学的に探究しようとする態度</span></td><td>自分で条件を変えて何度も試せる。予想が外れた問題をふり返り、理由を説明し直す。</td></tr>
+ </tbody>
+</table></div>
+
+<h2 id="gap">このシリーズで扱っていない内容</h2>
+<ul>
+ <li><b>電力量・熱量：</b>電熱線で水をあたためる実験、ジュールの計算。</li>
+ <li><b>静電気：</b>摩擦による静電気、真空放電管・陰極線、放射線の性質と利用。</li>
+ <li><b>交流：</b>直流と交流のちがい、発光ダイオードやオシロスコープでの観察、発電機。</li>
+ <li><b>物質による抵抗のちがい：</b>金属と不導体、電熱線の材料。</li>
+</ul>
+<p>これらは実物の実験や教科書の資料で扱ってください。</p>
+
+<h2 id="link">小学校・第3学年とのつながり</h2>
+<div class="scroll"><table>
+ <thead><tr><th>学年</th><th>関連する学習</th><th>このシリーズとのつながり</th></tr></thead>
+ <tbody>
+  <tr><td>小学校第3学年</td><td>電気の通り道、磁石の性質</td><td>回路がひとつながりでないと電流が流れない（スイッチ、豆電球をはずす問題）</td></tr>
+  <tr><td>小学校第4学年</td><td>電流の働き（乾電池の数やつなぎ方と電流の大きさ）</td><td>直列・並列のちがいを、電圧と電流の値で説明し直す</td></tr>
+  <tr><td>小学校第5学年</td><td>電流がつくる磁力（電磁石）</td><td>コイルの巻数・電流の大きさと磁界の強さ</td></tr>
+  <tr><td>小学校第6学年</td><td>電気の利用（発電・蓄電、電気の変換）</td><td>電磁誘導と発電、電力</td></tr>
+  <tr><td>中学校第3学年</td><td>エネルギーと物質（エネルギーの変換と保存）</td><td>電気エネルギーが光・熱・運動に変わる見方の土台</td></tr>
+ </tbody>
+</table></div>
+<p class="note">学年の内容は学習指導要領の構成にもとづく概要です。使っている教科書の単元配列に合わせて読みかえてください。</p>
+</div>
+</main>
+<footer class="sf"><div class="sf-in"><p class="sf-h">中学理科「電気」シリーズ</p><div class="sf-g"><div><p class="sf-l">学習アプリ</p><ul class="sf-u"><li><a class="sf-a" href="../apps/circuit.html">1. 回路シミュレーター＋計器練習</a></li><li><a class="sf-a" href="../apps/ohm.html">2. オームの法則「水流モデル」</a></li><li><a class="sf-a" href="../apps/predict.html">3. 予想→実験→説明クイズ</a></li><li><a class="sf-a" href="../apps/magnet.html">4. 電流と磁界・電磁誘導ラボ</a></li></ul></div><div><p class="sf-l">先生向け・使い方</p><ul class="sf-u"><li><a class="sf-a" href="../index.html">トップページ</a></li><li><a class="sf-a" href="../guide/usage.html">使い方</a></li><li><a class="sf-a" href="../guide/curriculum.html" aria-current="page">学習指導要領との対応</a></li><li><a class="sf-a" href="../guide/lesson.html">学習指導案（例）</a></li><li><a class="sf-a" href="../guide/videos.html">使い方動画</a></li></ul></div></div><p class="sf-c">中学校理科 第2学年「電流とその利用」の学習用教材。ブラウザだけで動きます。</p></div></footer>
+</body></html>

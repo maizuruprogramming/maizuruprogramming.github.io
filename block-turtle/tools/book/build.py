@@ -20,9 +20,15 @@ from pypdf import PdfReader, PdfWriter
 sys.path.insert(0, str(Path(__file__).parent))
 import content as C  # noqa: E402
 import content as C_MAZE  # noqa: E402
+<<<<<<< HEAD
 import content_draw, content_space, content_craft, content_farm, content_furusato  # noqa: E402
 import curriculum  # noqa: E402  学習指導要領と プログラミング教育（すべての 本に きょうつう）
 BOOKS = {'maze': C_MAZE, 'draw': content_draw, 'space': content_space, 'farm': content_farm, 'craft': content_craft, 'furusato': content_furusato}
+=======
+import content_draw, content_space, content_craft, content_farm  # noqa: E402
+import curriculum  # noqa: E402  学習指導要領と プログラミング教育（すべての 本に きょうつう）
+BOOKS = {'maze': C_MAZE, 'draw': content_draw, 'space': content_space, 'farm': content_farm, 'craft': content_craft}
+>>>>>>> ae2c0082d858f3063f7535189347ff339b8de359
 BOARDS = Path(__file__).parent / 'boards'
 
 ROOT = Path(__file__).resolve().parents[2]
