@@ -21,6 +21,14 @@ h3{font:800 19px/1.4 "M PLUS Rounded 1c",sans-serif;margin:28px 0 10px}
 p,li{max-width:70em}
 a{color:light-dark(#b04d12,#f0a46a)}
 .lead{font-size:17px}
+.pdfs{background:var(--panel);border-radius:16px;padding:16px 20px;margin:0 0 22px}
+.pdfs h3{margin:0 0 10px}
+.pdfg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px}
+a.pdf{display:block;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:10px 14px 10px 50px;color:var(--ink);text-decoration:none;position:relative;min-height:64px}
+a.pdf::before{content:"PDF";position:absolute;left:10px;top:12px;width:32px;height:38px;border-radius:4px;background:#c92a2a;color:#fff;font:800 10px/38px sans-serif;text-align:center}
+a.pdf:hover{border-color:var(--band)}
+a.pdf b{display:block;font-size:15px;line-height:1.4}a.pdf span{display:block;font-size:13px;color:var(--sub);line-height:1.5}
+.pdfl{background:var(--panel);border-radius:10px;padding:8px 14px;font-size:15px}
 .toc{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px;padding:0;list-style:none}
 .toc a{display:flex;align-items:center;min-height:40px;padding:6px 12px;border-radius:999px;background:var(--panel);color:var(--ink);text-decoration:none;font-weight:700;font-size:14px}
 .box{background:var(--panel);border-radius:16px;padding:18px 22px;margin:16px 0}
@@ -86,6 +94,7 @@ video{width:100%;border-radius:14px;background:#000;display:block}
  <li><a href="#h2">本時の例②（発電方式の評価）</a></li>
  <li><a href="#h3">本時の例③（制御プログラムの評価・改善）</a></li>
 </ul>
+<div class="pdfs"><h3>印刷用PDF（A4）</h3><div class="pdfg"><a class="pdf" href="../pdf/lesson-joho.pdf" download><b>学習指導案（情報・技術科）</b><span>この指導案の全体（4ページ）。日時・学級・授業者を書きこめます。</span></a><a class="pdf" href="../pdf/ws-joho-led.pdf" download><b>ワークシート：LED回路の設計シート</b><span>本時の例①・第3時で使用（2ページ）</span></a><a class="pdf" href="../pdf/ws-joho-control.pdf" download><b>ワークシート：制御プログラムの評価・改善シート</b><span>本時の例③で使用（2ページ）</span></a><a class="pdf" href="../pdf/ws-joho-power.pdf" download><b>ワークシート：発電方式の評価表</b><span>本時の例②で使用（2ページ）</span></a></div></div>
 <p class="note">情報・技術科は答申（案）の段階のため、この指導案は<b>暫定の例</b>です。領域名・学年・時数は今後の学習指導要領と解説に合わせて見直してください。理科で学ぶ内容（電流・電圧・抵抗の関係、電力量）を前提にしています。</p>
 
 <h2 id="unit">題材の概要</h2>
@@ -126,6 +135,7 @@ video{width:100%;border-radius:14px;background:#000;display:block}
 </table></div>
 
 <h2 id="h1">本時の例①　第2時「条件を満たすLED回路を設計しよう」</h2>
+<p class="pdfl">この時間のワークシート：<a href="../pdf/ws-joho-led.pdf">LED回路の設計シート（PDF）</a></p>
 <div class="box"><h3>本時の目標</h3><p>電源の電圧とLEDの特性から、必要な抵抗の値を計算して部品を選び、試作・測定の結果をもとに設計を評価・改善できる。</p></div>
 <div class="scroll"><table>
  <thead><tr><th class="c">時間</th><th>学習活動</th><th>指導上の留意点（○）と評価（◆）</th><th>アプリ</th></tr></thead>
@@ -139,6 +149,7 @@ video{width:100%;border-radius:14px;background:#000;display:block}
 </table></div>
 
 <h2 id="h2">本時の例②　第10時「発電方式を評価しよう」</h2>
+<p class="pdfl">この時間のワークシート：<a href="../pdf/ws-joho-power.pdf">発電方式の評価表（PDF）</a></p>
 <div class="box"><h3>本時の目標</h3><p>発電方式の特徴を複数の観点から比べ、重みづけの考え方を使って評価し、根拠をもって自分の考えを説明できる。</p></div>
 <div class="scroll"><table>
  <thead><tr><th class="c">時間</th><th>学習活動</th><th>指導上の留意点（○）と評価（◆）</th><th>アプリ</th></tr></thead>
@@ -152,6 +163,7 @@ video{width:100%;border-radius:14px;background:#000;display:block}
 </table></div>
 
 <h2 id="h3">本時の例③　第6時「生成AIが作った制御プログラムを評価・改善しよう」</h2>
+<p class="pdfl">この時間のワークシート：<a href="../pdf/ws-joho-control.pdf">制御プログラムの評価・改善シート（PDF）</a></p>
 <div class="box"><h3>本時の目標</h3><p>目的と評価の観点にもとづいて、生成AIが作った制御プログラムをテストして問題点を見つけ、条件分岐・計測の間隔などを改善できる。</p></div>
 <div class="scroll"><table>
  <thead><tr><th class="c">時間</th><th>学習活動</th><th>指導上の留意点（○）と評価（◆）</th><th>アプリ</th></tr></thead>

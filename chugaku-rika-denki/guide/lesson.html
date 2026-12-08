@@ -21,6 +21,14 @@ h3{font:800 19px/1.4 "M PLUS Rounded 1c",sans-serif;margin:28px 0 10px}
 p,li{max-width:70em}
 a{color:light-dark(#b04d12,#f0a46a)}
 .lead{font-size:17px}
+.pdfs{background:var(--panel);border-radius:16px;padding:16px 20px;margin:0 0 22px}
+.pdfs h3{margin:0 0 10px}
+.pdfg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px}
+a.pdf{display:block;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:10px 14px 10px 50px;color:var(--ink);text-decoration:none;position:relative;min-height:64px}
+a.pdf::before{content:"PDF";position:absolute;left:10px;top:12px;width:32px;height:38px;border-radius:4px;background:#c92a2a;color:#fff;font:800 10px/38px sans-serif;text-align:center}
+a.pdf:hover{border-color:var(--band)}
+a.pdf b{display:block;font-size:15px;line-height:1.4}a.pdf span{display:block;font-size:13px;color:var(--sub);line-height:1.5}
+.pdfl{background:var(--panel);border-radius:10px;padding:8px 14px;font-size:15px}
 .toc{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px;padding:0;list-style:none}
 .toc a{display:flex;align-items:center;min-height:40px;padding:6px 12px;border-radius:999px;background:var(--panel);color:var(--ink);text-decoration:none;font-weight:700;font-size:14px}
 .box{background:var(--panel);border-radius:16px;padding:18px 22px;margin:16px 0}
@@ -86,6 +94,7 @@ video{width:100%;border-radius:14px;background:#000;display:block}
  <li><a href="#h1">本時の例①（直列・並列回路の電流）</a></li>
  <li><a href="#h2">本時の例②（電磁誘導）</a></li>
 </ul>
+<div class="pdfs"><h3>印刷用PDF（A4）</h3><div class="pdfg"><a class="pdf" href="../pdf/lesson-rika.pdf" download><b>学習指導案（理科）</b><span>この指導案の全体（4ページ）。日時・学級・授業者を書きこめます。</span></a><a class="pdf" href="../pdf/ws-rika-current.pdf" download><b>ワークシート：直列回路と並列回路を流れる電流</b><span>本時の例①で使用（2ページ）</span></a><a class="pdf" href="../pdf/ws-rika-induction.pdf" download><b>ワークシート：電磁誘導</b><span>本時の例②で使用（2ページ）</span></a></div></div>
 <p class="note">この学習指導案は、アプリの使いどころを示すための<b>例</b>です。時数や順序、評価の方法は、使っている教科書や学校・生徒の実態に合わせて書きかえてください。</p>
 
 <h2 id="unit">単元の概要</h2>
@@ -149,6 +158,7 @@ video{width:100%;border-radius:14px;background:#000;display:block}
 <p class="note">知＝知識・技能、思＝思考・判断・表現、態＝主体的に学習に取り組む態度。</p>
 
 <h2 id="h1">本時の例①　第1次 第3時「直列回路と並列回路を流れる電流」</h2>
+<p class="pdfl">この時間のワークシート：<a href="../pdf/ws-rika-current.pdf">直列回路と並列回路を流れる電流（PDF）</a></p>
 <div class="box">
  <h3>本時の目標</h3>
  <p>直列回路と並列回路の各点を流れる電流を測定し、その結果から電流の大きさの規則性を見いだして表現する。</p>
@@ -169,6 +179,7 @@ video{width:100%;border-radius:14px;background:#000;display:block}
 <p>直列回路：電流の大きさはどこでも同じ（I = I<sub>1</sub> = I<sub>2</sub>）<br>並列回路：枝分かれした電流の和は、分かれる前・合流した後の電流に等しい（I = I<sub>1</sub> + I<sub>2</sub>）</p></div>
 
 <h2 id="h2">本時の例②　第5次 第23時「電磁誘導」</h2>
+<p class="pdfl">この時間のワークシート：<a href="../pdf/ws-rika-induction.pdf">電磁誘導（PDF）</a></p>
 <div class="box">
  <h3>本時の目標</h3>
  <p>コイルと磁石を使った実験を行い、誘導電流の向きや大きさが何によって変わるかを見いだして表現する。</p>

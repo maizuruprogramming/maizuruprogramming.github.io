@@ -21,7 +21,7 @@
 | 学習指導案（情報・技術科） | `guide/lesson-it.html` |
 | 使い方動画 | `guide/videos.html`（動画は `videos/`） |
 
-`assets/` にはトップページのサムネイル画像、`.nojekyll` はGitHub Pagesでそのまま公開するためのファイルです。
+`pdf/` には学習指導案（理科・情報・技術科）とワークシート5種類の印刷用PDF（A4）があり、学習指導案のページからリンクしています。`assets/` にはトップページのサムネイル画像、`.nojekyll` はGitHub Pagesでそのまま公開するためのファイルです。
 
 ## GitHub Pages で公開する手順
 

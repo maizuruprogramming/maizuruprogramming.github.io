@@ -21,6 +21,14 @@ h3{font:800 19px/1.4 "M PLUS Rounded 1c",sans-serif;margin:28px 0 10px}
 p,li{max-width:70em}
 a{color:light-dark(#b04d12,#f0a46a)}
 .lead{font-size:17px}
+.pdfs{background:var(--panel);border-radius:16px;padding:16px 20px;margin:0 0 22px}
+.pdfs h3{margin:0 0 10px}
+.pdfg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px}
+a.pdf{display:block;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:10px 14px 10px 50px;color:var(--ink);text-decoration:none;position:relative;min-height:64px}
+a.pdf::before{content:"PDF";position:absolute;left:10px;top:12px;width:32px;height:38px;border-radius:4px;background:#c92a2a;color:#fff;font:800 10px/38px sans-serif;text-align:center}
+a.pdf:hover{border-color:var(--band)}
+a.pdf b{display:block;font-size:15px;line-height:1.4}a.pdf span{display:block;font-size:13px;color:var(--sub);line-height:1.5}
+.pdfl{background:var(--panel);border-radius:10px;padding:8px 14px;font-size:15px}
 .toc{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px;padding:0;list-style:none}
 .toc a{display:flex;align-items:center;min-height:40px;padding:6px 12px;border-radius:999px;background:var(--panel);color:var(--ink);text-decoration:none;font-weight:700;font-size:14px}
 .box{background:var(--panel);border-radius:16px;padding:18px 22px;margin:16px 0}
