@@ -23,6 +23,7 @@
 - 🐍 **Pythonで こわす・おく**（python-craft.html）：ステージ 1〜7
 - 🚢 **ふねで めぐろう まいづるこう**（maizuru.html）：ステージ 1〜7、🧭 **やじるしで まいづるこう**（maizuru-junior.html）：ステージ 1〜5
 - 🌉 **あるいて わたろう あまのはしだて**（miyazu.html）：ステージ 1〜7、🧭 **やじるしで あまのはしだて**（miyazu-junior.html）：ステージ 1〜5
+- ⛰️ **たかはま ぐるっと たんけん**（takahama.html）：ステージ 1〜7、🧭 **やじるしで たかはま**（takahama-junior.html）：ステージ 1〜5、🐍 **Pythonで たかはま**（python-takahama.html）：ステージ 1〜7
 - 🐍 **Pythonで まいづるこう・あまのはしだて**（python-maizuru.html ／ python-miyazu.html）：ステージ 1〜7・1〜7
 - 🐍 **Pythonで やじるし めいろ・かぎと とびら・てきを よける**（python-maze-junior.html ／ python-maze-key.html ／ python-maze-enemy.html）：ステージ 1〜6・1〜4・1〜4
 
@@ -1362,6 +1363,158 @@ for i in range(4):
     forward()
 ```
 
+# 🧭 やじるしで たかはま（takahama-junior.html）
+
+やじるしで あるく、ていがくねん むけの たかはま。じゅんばん と くりかえし、さいごは やまのぼり。
+
+### ステージ1　じんじゃへ いこう
+![ステージ1　じんじゃへ いこう](images/answers/takahamajr1.png)
+**ポイント**：みぎへ 2つ → うえへ 2つ → おまいり。
+
+### ステージ2　おまつりの みち
+![ステージ2　おまつりの みち](images/answers/takahamajr2.png)
+**ポイント**：「みぎへ・おまいり・みぎへ」が 2かい。
+
+### ステージ3　はまべの ゴミひろい
+![ステージ3　はまべの ゴミひろい](images/answers/takahamajr3.png)
+**ポイント**：「みぎへ・ひろう・みぎへ」が 2かい。
+
+### ステージ4　ハーブを つもう
+![ステージ4　ハーブを つもう](images/answers/takahamajr4.png)
+**ポイント**：「みぎへ → つむ」を 4かい。
+
+### ステージ5　やまに のぼろう
+![ステージ5　やまに のぼろう](images/answers/takahamajr5.png)
+**ポイント**：のぼる を 3かい くりかえして、みぎへ。
+
+# ⛰️ たかはま ぐるっと たんけん（takahama.html）
+
+福井県高浜町を めぐります。佐伎治神社で おまいり、和田海岸で ゴミひろい、ハーバルビレッジで ハーブつみ、そして 青葉山へ。「もし〜なら／でなければ」「かずを わたす じぶんの ブロック」「〜まで くりかえす ＋ もし」を まなびます。ステージ5〜7 は やまを よこから みた ばんめんです。
+
+### ステージ1　佐伎治神社へ おまいり
+![ステージ1　佐伎治神社へ おまいり](images/answers/takahama1.png)
+**ポイント**：すすむ 3かい → ひだりを むく → すすむ 2かい → おまいり。
+
+### ステージ2　七年祭の おたびしょ めぐり
+![ステージ2　七年祭の おたびしょ めぐり](images/answers/takahama2.png)
+**ポイント**：「すすむ・すすむ・おまいり」が 3かい。さいごに すすむ で はたへ。
+
+### ステージ3　和田海岸の ビーチクリーン
+![ステージ3　和田海岸の ビーチクリーン](images/answers/takahama3.png)
+**ポイント**：くりかえしの なかで「すすむ」の あとに「もし ゴミが あったら［ひろう］」。
+
+### ステージ4　ハーバルビレッジの はたけ
+![ステージ4　ハーバルビレッジの はたけ](images/answers/takahama4.png)
+**ポイント**：どの マスも ハーブ か ざっそう。「でなければ」で かならず どちらかを する。
+
+### ステージ5　青葉山を のぼろう
+![ステージ5　青葉山を のぼろう](images/answers/takahama5.png)
+**ポイント**：「のぼる（だん）」の なかは「だん」の かずだけ くりかえす（のぼる）。つかう ときに 2 を いれる。
+
+### ステージ6　ふたつの ピーク
+![ステージ6　ふたつの ピーク](images/answers/takahama6.png)
+**ポイント**：のぼる 4だん → くだる → のぼる 1だん。おなじ ブロックを ちがう かずで つかう。
+
+### ステージ7　どんな やまでも さんちょうへ
+![ステージ7　どんな やまでも さんちょうへ](images/answers/takahama7.png)
+**ポイント**：さんちょうに つくまで くりかえす（もし のぼりざか なら のぼる、でなければ すすむ）。
+
+# 🐍 Pythonで たかはま（python-takahama.html）
+
+たかはまを Python で。if・else、ひきすう つきの def climb(n):、while not at_top(): を かきます。
+
+### ステージ1　forward() と pray()
+
+**ポイント**：forward() 3ぎょう → turn_left() → forward() 2ぎょう → pray()。
+
+```python
+forward()
+forward()
+forward()
+turn_left()
+forward()
+forward()
+pray()
+```
+
+### ステージ2　for で おたびしょ
+
+**ポイント**：for の なかに forward() 2ぎょうと pray()。さいごの forward() は じさげ しない。
+
+```python
+for i in range(3):
+    forward()
+    forward()
+    pray()
+forward()
+```
+
+### ステージ3　if is_trash():
+
+**ポイント**：for の なかで forward() の あとに if is_trash(): pick_up()。
+
+```python
+for i in range(7):
+    forward()
+    if is_trash():
+        pick_up()
+```
+
+### ステージ4　if ・ else
+
+**ポイント**：if is_herb(): pick_herb() と else: pull_weed()。else は if と おなじ じさげ。
+
+```python
+for i in range(7):
+    forward()
+    if is_herb():
+        pick_herb()
+    else:
+        pull_weed()
+```
+
+### ステージ5　def climb(n):
+
+**ポイント**：def climb(n): の なかで for i in range(n): climb_up()。つかう ときは climb(2)。
+
+```python
+def climb(n):
+    for i in range(n):
+        climb_up()
+
+climb(2)
+forward()
+forward()
+climb(2)
+forward()
+```
+
+### ステージ6　ふたつの ピーク
+
+**ポイント**：climb(4) → climb_down() → climb(1)。
+
+```python
+def climb(n):
+    for i in range(n):
+        climb_up()
+
+climb(4)
+climb_down()
+climb(1)
+```
+
+### ステージ7　while not at_top():
+
+**ポイント**：while not at_top(): の なかで if is_slope(): climb_up() else: forward()。
+
+```python
+while not at_top():
+    if is_slope():
+        climb_up()
+    else:
+        forward()
+```
+
 # English answers
 
 This section has the answers for the four block apps and the four 🐍 Python apps. In every image, the blocks are on the left and the result is on the right (🐍 Python shows the answer code).
@@ -1379,6 +1532,7 @@ These images show the English block labels. To see the same blocks in the app, s
 - 🐍 **Python Break & Build** (python-craft.html): stages 1–7
 - 🚢 **Maizuru Port Boat Tour** (maizuru.html): stages 1–7, 🧭 **Maizuru Port with Arrows** (maizuru-junior.html): stages 1–5
 - 🌉 **Walk Across Amanohashidate** (miyazu.html): stages 1–7, 🧭 **Amanohashidate with Arrows** (miyazu-junior.html): stages 1–5
+- ⛰️ **Takahama Explorer** (takahama.html): stages 1–7, 🧭 **Takahama with Arrows** (takahama-junior.html): stages 1–5, 🐍 **Python Takahama** (python-takahama.html): stages 1–7
 - 🐍 **Python Maizuru Port / Python Amanohashidate** (python-maizuru.html / python-miyazu.html): stages 1–7 each
 
 ## 📖 Teacher mode (load the answer blocks)
@@ -2636,3 +2790,156 @@ for i in range(4):
     turn_right()
     forward()
 ```
+
+# 🧭 Takahama with Arrows (takahama-junior.html)
+
+Takahama for younger kids, with arrows: order and loops, ending with a mountain climb.
+
+### Stage 1: To the shrine
+![Stage 1: To the shrine](images/answers/en/takahamajr1.png)
+**Point**: Right ×2 → up ×2 → pray.
+
+### Stage 2: The festival road
+![Stage 2: The festival road](images/answers/en/takahamajr2.png)
+**Point**: “Right, pray, right” twice.
+
+### Stage 3: Beach clean-up
+![Stage 3: Beach clean-up](images/answers/en/takahamajr3.png)
+**Point**: “Right, pick up, right” twice.
+
+### Stage 4: Pick the herbs
+![Stage 4: Pick the herbs](images/answers/en/takahamajr4.png)
+**Point**: Repeat “right → pick” 4 times.
+
+### Stage 5: Up the mountain
+![Stage 5: Up the mountain](images/answers/en/takahamajr5.png)
+**Point**: Repeat “climb up” 3 times, then right.
+
+# ⛰️ Takahama Explorer (takahama.html)
+
+Explore Takahama in Fukui: pray at Sakichi Shrine, clean up Wada Beach, pick herbs at the Herbal Village, then climb Mt. Aoba. Learn “if … else”, blocks that take a number, and “repeat until” with “if”. Stages 5–7 show the mountain from the side.
+
+### Stage 1: Visit Sakichi Shrine
+![Stage 1: Visit Sakichi Shrine](images/answers/en/takahama1.png)
+**Point**: Forward ×3 → turn left → forward ×2 → pray.
+
+### Stage 2: The festival stops
+![Stage 2: The festival stops](images/answers/en/takahama2.png)
+**Point**: “Forward, forward, pray” 3 times, then one more forward to the flag.
+
+### Stage 3: Beach clean-up at Wada
+![Stage 3: Beach clean-up at Wada](images/answers/en/takahama3.png)
+**Point**: Inside the loop: forward, then “if there is trash: pick up”.
+
+### Stage 4: The herb garden
+![Stage 4: The herb garden](images/answers/en/takahama4.png)
+**Point**: Every square is a herb or a weed, so “else” always does one of the two.
+
+### Stage 5: Climb Mt. Aoba
+![Stage 5: Climb Mt. Aoba](images/answers/en/takahama5.png)
+**Point**: Inside “climb (steps)”: repeat “steps” times (climb up). Put 2 in when you use it.
+
+### Stage 6: Two peaks
+![Stage 6: Two peaks](images/answers/en/takahama6.png)
+**Point**: Climb 4 → climb down → climb 1: the same block with different numbers.
+
+### Stage 7: Any mountain
+![Stage 7: Any mountain](images/answers/en/takahama7.png)
+**Point**: Repeat until the summit (if the path goes up: climb up, else: forward).
+
+# 🐍 Python Takahama (python-takahama.html)
+
+Takahama in Python: if / else, def climb(n): with a parameter, and while not at_top():.
+
+### Stage 1: forward() and pray()
+
+**Point**: Three forward(), turn_left(), two forward(), pray().
+
+```python
+forward()
+forward()
+forward()
+turn_left()
+forward()
+forward()
+pray()
+```
+
+### Stage 2: for and the festival stops
+
+**Point**: Two forward() and pray() inside for; the last forward() is not indented.
+
+```python
+for i in range(3):
+    forward()
+    forward()
+    pray()
+forward()
+```
+
+### Stage 3: if is_trash():
+
+**Point**: Inside for: forward(), then if is_trash(): pick_up().
+
+```python
+for i in range(7):
+    forward()
+    if is_trash():
+        pick_up()
+```
+
+### Stage 4: if / else
+
+**Point**: if is_herb(): pick_herb() and else: pull_weed(). else has the same indent as if.
+
+```python
+for i in range(7):
+    forward()
+    if is_herb():
+        pick_herb()
+    else:
+        pull_weed()
+```
+
+### Stage 5: def climb(n):
+
+**Point**: Inside def climb(n): for i in range(n): climb_up(). Call it as climb(2).
+
+```python
+def climb(n):
+    for i in range(n):
+        climb_up()
+
+climb(2)
+forward()
+forward()
+climb(2)
+forward()
+```
+
+### Stage 6: Two peaks
+
+**Point**: climb(4) → climb_down() → climb(1).
+
+```python
+def climb(n):
+    for i in range(n):
+        climb_up()
+
+climb(4)
+climb_down()
+climb(1)
+```
+
+### Stage 7: while not at_top():
+
+**Point**: Inside while not at_top(): if is_slope(): climb_up() else: forward().
+
+```python
+while not at_top():
+    if is_slope():
+        climb_up()
+    else:
+        forward()
+```
+

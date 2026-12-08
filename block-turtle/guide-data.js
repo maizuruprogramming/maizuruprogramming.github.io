@@ -72,6 +72,10 @@ window.GUIDE = {
   "rev": {
    "ja": "ぎゃくに たどる",
    "en": "Reversing"
+  },
+  "param": {
+   "ja": "ひきすう（ブロックに かずを わたす）",
+   "en": "Parameters"
   }
  },
  "apps": [
@@ -6019,6 +6023,881 @@ window.GUIDE = {
      "video": {
       "ja": "videos/ja/pymiyazu-07.mp4",
       "en": "videos/en/pymiyazu-07.mp4"
+     }
+    }
+   ]
+  },
+  {
+   "key": "takahama",
+   "file": "takahama.html",
+   "icon": "⛰️",
+   "name": {
+    "ja": "たかはま ぐるっと たんけん",
+    "en": "Takahama Explorer"
+   },
+   "intro": {
+    "ja": "福井県高浜町を めぐります。佐伎治神社で おまいり、和田海岸で ゴミひろい、ハーバルビレッジで ハーブつみ、そして 青葉山へ。「もし〜なら／でなければ」「かずを わたす じぶんの ブロック」「〜まで くりかえす ＋ もし」を まなびます。ステージ5〜7 は やまを よこから みた ばんめんです。",
+    "en": "Explore Takahama in Fukui: pray at Sakichi Shrine, clean up Wada Beach, pick herbs at the Herbal Village, then climb Mt. Aoba. Learn “if … else”, blocks that take a number, and “repeat until” with “if”. Stages 5–7 show the mountain from the side."
+   },
+   "items": [
+    {
+     "n": 1,
+     "tags": [
+      "seq",
+      "dir"
+     ],
+     "limit": 7,
+     "img": {
+      "ja": "images/answers/takahama1.png",
+      "en": "images/answers/en/takahama1.png"
+     },
+     "title": {
+      "ja": "ステージ1　佐伎治神社へ おまいり",
+      "en": "Stage 1: Visit Sakichi Shrine"
+     },
+     "text": {
+      "ja": "えきから じんじゃまで あるいて、とりいの マスで「おまいり する ⛩️」。",
+      "en": "Walk from the station to the shrine and “pray ⛩️” at the torii gate."
+     },
+     "hint": {
+      "ja": "まえに すすむ 3かい → ひだりを むく → まえに すすむ 2かい → おまいり する",
+      "en": "forward ×3 → turn left → forward ×2 → pray"
+     },
+     "goal": {
+      "ja": "じゅんばんに あるこう",
+      "en": "Walk in order"
+     },
+     "point": {
+      "ja": "すすむ 3かい → ひだりを むく → すすむ 2かい → おまいり。",
+      "en": "Forward ×3 → turn left → forward ×2 → pray."
+     },
+     "mistake": {
+      "ja": "みぎを むくと いえに ぶつかる。",
+      "en": "Turning right walks into a house."
+     },
+     "fact": {
+      "ja": "佐伎治神社",
+      "en": "Sakichi Shrine"
+     },
+     "video": {
+      "ja": "videos/ja/takahama-01.mp4",
+      "en": "videos/en/takahama-01.mp4"
+     }
+    },
+    {
+     "n": 2,
+     "tags": [
+      "loop"
+     ],
+     "limit": 5,
+     "img": {
+      "ja": "images/answers/takahama2.png",
+      "en": "images/answers/en/takahama2.png"
+     },
+     "title": {
+      "ja": "ステージ2　七年祭の おたびしょ めぐり",
+      "en": "Stage 2: The festival stops"
+     },
+     "text": {
+      "ja": "みこしと いっしょに あるき、3つの おたびしょ 🏮 で「おまいり する」。おなじ うごきを くりかえそう。",
+      "en": "Walk with the portable shrine and “pray” at the 3 resting places 🏮. Find the part that repeats."
+     },
+     "hint": {
+      "ja": "3かい くりかえす（すすむ → すすむ → おまいり）→ すすむ",
+      "en": "repeat 3 (forward → forward → pray) → forward"
+     },
+     "goal": {
+      "ja": "くりかえしで まとめよう",
+      "en": "Use a loop"
+     },
+     "point": {
+      "ja": "「すすむ・すすむ・おまいり」が 3かい。さいごに すすむ で はたへ。",
+      "en": "“Forward, forward, pray” 3 times, then one more forward to the flag."
+     },
+     "mistake": {
+      "ja": "さいごの すすむ を くりかえしの なかに いれると、おまいり する ところが ずれる。",
+      "en": "Putting the last forward inside the loop shifts the praying spots."
+     },
+     "fact": {
+      "ja": "高浜七年祭",
+      "en": "The Takahama Seven-Year Festival"
+     },
+     "video": {
+      "ja": "videos/ja/takahama-02.mp4",
+      "en": "videos/en/takahama-02.mp4"
+     }
+    },
+    {
+     "n": 3,
+     "tags": [
+      "if",
+      "loop",
+      "algo"
+     ],
+     "limit": 4,
+     "img": {
+      "ja": "images/answers/takahama3.png",
+      "en": "images/answers/en/takahama3.png"
+     },
+     "title": {
+      "ja": "ステージ3　和田海岸の ビーチクリーン",
+      "en": "Stage 3: Beach clean-up at Wada"
+     },
+     "text": {
+      "ja": "すなはまの ゴミを ひろおう。ゴミの ばしょは じっこう する たびに かわるよ。20この はまで テストするよ！",
+      "en": "Pick up the trash on the beach. The trash moves every time you run! Tested on 20 beaches."
+     },
+     "hint": {
+      "ja": "7かい くりかえす（すすむ → もし ゴミが あったら［ひろう］）",
+      "en": "repeat 7 (forward → if there is trash: pick up)"
+     },
+     "goal": {
+      "ja": "ゴミが ある ときだけ ひろう",
+      "en": "Pick up only when there is trash"
+     },
+     "point": {
+      "ja": "くりかえしの なかで「すすむ」の あとに「もし ゴミが あったら［ひろう］」。",
+      "en": "Inside the loop: forward, then “if there is trash: pick up”."
+     },
+     "mistake": {
+      "ja": "「もし」を つかわず ひろう と、ゴミの ない マスで とまる。ばしょを きめうち すると テストで しっぱい。",
+      "en": "Picking without “if” stops on an empty square; fixing the places fails the tests."
+     },
+     "fact": {
+      "ja": "ブルーフラッグの ビーチ",
+      "en": "A Blue Flag beach"
+     },
+     "video": {
+      "ja": "videos/ja/takahama-03.mp4",
+      "en": "videos/en/takahama-03.mp4"
+     }
+    },
+    {
+     "n": 4,
+     "tags": [
+      "if",
+      "loop",
+      "algo"
+     ],
+     "limit": 5,
+     "img": {
+      "ja": "images/answers/takahama4.png",
+      "en": "images/answers/en/takahama4.png"
+     },
+     "title": {
+      "ja": "ステージ4　ハーバルビレッジの はたけ",
+      "en": "Stage 4: The herb garden"
+     },
+     "text": {
+      "ja": "ハーブ 🌿 は「つむ」、ざっそう 🍂 は「ぬく」。どちらが くるか わからないので「もし 〜なら … でなければ …」を つかおう。20この はたけで テストするよ！",
+      "en": "Pick the herbs 🌿 and pull the weeds 🍂. You don’t know which comes next, so use “if … else”. Tested on 20 gardens!"
+     },
+     "hint": {
+      "ja": "7かい くりかえす（すすむ → もし ハーブ なら［つむ］でなければ［ぬく］）",
+      "en": "repeat 7 (forward → if herb: pick it, else: pull the weed)"
+     },
+     "goal": {
+      "ja": "もし 〜なら／でなければ",
+      "en": "If … else"
+     },
+     "point": {
+      "ja": "どの マスも ハーブ か ざっそう。「でなければ」で かならず どちらかを する。",
+      "en": "Every square is a herb or a weed, so “else” always does one of the two."
+     },
+     "mistake": {
+      "ja": "「もし」だけ だと ざっそうが のこる。ぎゃくに すると ハーブを ぬいて しまう。",
+      "en": "With only “if”, the weeds stay; swapping them pulls out the herbs."
+     },
+     "fact": {
+      "ja": "青葉山ハーバルビレッジ",
+      "en": "Aobayama Herbal Village"
+     },
+     "video": {
+      "ja": "videos/ja/takahama-04.mp4",
+      "en": "videos/en/takahama-04.mp4"
+     }
+    },
+    {
+     "n": 5,
+     "tags": [
+      "func",
+      "param",
+      "loop"
+     ],
+     "limit": 8,
+     "img": {
+      "ja": "images/answers/takahama5.png",
+      "en": "images/answers/en/takahama5.png"
+     },
+     "title": {
+      "ja": "ステージ5　青葉山を のぼろう",
+      "en": "Stage 5: Climb Mt. Aoba"
+     },
+     "text": {
+      "ja": "「のぼる（だん）」を じぶんの ブロックに しよう。2だん・2だん と かずを かえて つかえるよ。",
+      "en": "Make your own block “climb” that takes a number of steps, then use it with 2 and 2."
+     },
+     "hint": {
+      "ja": "「つくる」の なか：「だん」の かずだけ くりかえす（のぼる）。うごかす ほう：のぼる 2だん → すすむ 2かい → のぼる 2だん → すすむ",
+      "en": "In “make”: repeat “steps” times (climb up). Main: climb 2 → forward ×2 → climb 2 → forward"
+     },
+     "goal": {
+      "ja": "かずを わたす じぶんの ブロック",
+      "en": "A block that takes a number"
+     },
+     "point": {
+      "ja": "「のぼる（だん）」の なかは「だん」の かずだけ くりかえす（のぼる）。つかう ときに 2 を いれる。",
+      "en": "Inside “climb (steps)”: repeat “steps” times (climb up). Put 2 in when you use it."
+     },
+     "mistake": {
+      "ja": "のぼる 3だん だと、たいらな ところで「のぼる」に なって とまる。",
+      "en": "Climbing 3 steps tries to climb on flat ground and stops."
+     },
+     "fact": {
+      "ja": "青葉山（若狭富士）",
+      "en": "Mt. Aoba (Wakasa Fuji)"
+     },
+     "video": {
+      "ja": "videos/ja/takahama-05.mp4",
+      "en": "videos/en/takahama-05.mp4"
+     }
+    },
+    {
+     "n": 6,
+     "tags": [
+      "func",
+      "param"
+     ],
+     "limit": 6,
+     "img": {
+      "ja": "images/answers/takahama6.png",
+      "en": "images/answers/en/takahama6.png"
+     },
+     "title": {
+      "ja": "ステージ6　ふたつの ピーク",
+      "en": "Stage 6: Two peaks"
+     },
+     "text": {
+      "ja": "西峰に のぼって、すこし くだって、東峰 🚩 へ。",
+      "en": "Climb to the West Peak, go down a little, then up to the East Peak 🚩."
+     },
+     "hint": {
+      "ja": "のぼる 4だん → くだる → のぼる 1だん",
+      "en": "climb 4 → climb down → climb 1"
+     },
+     "goal": {
+      "ja": "かずを かえて つかう",
+      "en": "Use it with different numbers"
+     },
+     "point": {
+      "ja": "のぼる 4だん → くだる → のぼる 1だん。おなじ ブロックを ちがう かずで つかう。",
+      "en": "Climb 4 → climb down → climb 1: the same block with different numbers."
+     },
+     "mistake": {
+      "ja": "西峰の あとで「すすむ」に すると「くだりざかだよ」と とまる。",
+      "en": "Using “forward” after the West Peak stops with “the path goes down”."
+     },
+     "fact": {
+      "ja": "東峰と 西峰",
+      "en": "East Peak and West Peak"
+     },
+     "video": {
+      "ja": "videos/ja/takahama-06.mp4",
+      "en": "videos/en/takahama-06.mp4"
+     }
+    },
+    {
+     "n": 7,
+     "tags": [
+      "until",
+      "if",
+      "algo"
+     ],
+     "limit": 5,
+     "img": {
+      "ja": "images/answers/takahama7.png",
+      "en": "images/answers/en/takahama7.png"
+     },
+     "title": {
+      "ja": "ステージ7　どんな やまでも さんちょうへ",
+      "en": "Stage 7: Any mountain"
+     },
+     "text": {
+      "ja": "やまの かたちは じっこう する たびに かわる。「さんちょうに つくまで くりかえす」と「もし」で、どの やまでも のぼれる プログラムに しよう。20この やまで テストするよ！",
+      "en": "The mountain changes every time. Use “repeat until the summit” and “if … else” so you can climb any mountain. Tested on 20 mountains!"
+     },
+     "hint": {
+      "ja": "さんちょうに つくまで くりかえす（もし のぼりざか なら［のぼる］でなければ［すすむ］）",
+      "en": "repeat until the summit (if the path ahead goes up: climb up, else: move forward)"
+     },
+     "goal": {
+      "ja": "どんな やまでも のぼれる",
+      "en": "Climb any mountain"
+     },
+     "point": {
+      "ja": "さんちょうに つくまで くりかえす（もし のぼりざか なら のぼる、でなければ すすむ）。",
+      "en": "Repeat until the summit (if the path goes up: climb up, else: forward)."
+     },
+     "mistake": {
+      "ja": "「7かい くりかえす」に すると、さんちょうが ちかい やまで いきすぎて しっぱい する。",
+      "en": "“Repeat 7 times” overshoots when the summit is closer."
+     },
+     "fact": {
+      "ja": "オオキンレイカ",
+      "en": "Ōkinreika"
+     },
+     "video": {
+      "ja": "videos/ja/takahama-07.mp4",
+      "en": "videos/en/takahama-07.mp4"
+     }
+    }
+   ]
+  },
+  {
+   "key": "takahamajr",
+   "file": "takahama-junior.html",
+   "icon": "🧭",
+   "name": {
+    "ja": "やじるしで たかはま",
+    "en": "Takahama with Arrows"
+   },
+   "intro": {
+    "ja": "やじるしで あるく、ていがくねん むけの たかはま。じゅんばん と くりかえし、さいごは やまのぼり。",
+    "en": "Takahama for younger kids, with arrows: order and loops, ending with a mountain climb."
+   },
+   "items": [
+    {
+     "n": 1,
+     "tags": [
+      "seq"
+     ],
+     "limit": null,
+     "img": {
+      "ja": "images/answers/takahamajr1.png",
+      "en": "images/answers/en/takahamajr1.png"
+     },
+     "title": {
+      "ja": "ステージ1　じんじゃへ いこう",
+      "en": "Stage 1: To the shrine"
+     },
+     "text": {
+      "ja": "「みぎへ ➡」を 2かい、「うえへ ⬆」を 2かい。とりいで「おまいり ⛩️」。",
+      "en": "Go right ➡ 2 times and up ⬆ 2 times, then pray ⛩️."
+     },
+     "hint": {
+      "ja": "みぎへ 2つ → うえへ 2つ → おまいり",
+      "en": "right ×2 → up ×2 → pray"
+     },
+     "goal": {
+      "ja": "やじるしを ならべよう",
+      "en": "Line up arrows"
+     },
+     "point": {
+      "ja": "みぎへ 2つ → うえへ 2つ → おまいり。",
+      "en": "Right ×2 → up ×2 → pray."
+     },
+     "mistake": {
+      "ja": "うえへ を さきに すると いえに ぶつかる。",
+      "en": "Going up first walks into a house."
+     },
+     "fact": {
+      "ja": "佐伎治神社",
+      "en": "Sakichi Shrine"
+     },
+     "video": {
+      "ja": "videos/ja/takahamajr-01.mp4",
+      "en": "videos/en/takahamajr-01.mp4"
+     }
+    },
+    {
+     "n": 2,
+     "tags": [
+      "loop"
+     ],
+     "limit": 4,
+     "img": {
+      "ja": "images/answers/takahamajr2.png",
+      "en": "images/answers/en/takahamajr2.png"
+     },
+     "title": {
+      "ja": "ステージ2　おまつりの みち",
+      "en": "Stage 2: The festival road"
+     },
+     "text": {
+      "ja": "2つの おたびしょ 🏮 で おまいり して、はたまで いこう。くりかえしを つかおう。",
+      "en": "Pray at the 2 resting places 🏮 and reach the flag. Use a loop."
+     },
+     "hint": {
+      "ja": "2かい くりかえす（みぎへ → おまいり → みぎへ）",
+      "en": "repeat 2 (right → pray → right)"
+     },
+     "goal": {
+      "ja": "くりかえしを つかおう",
+      "en": "Use a loop"
+     },
+     "point": {
+      "ja": "「みぎへ・おまいり・みぎへ」が 2かい。",
+      "en": "“Right, pray, right” twice."
+     },
+     "mistake": {
+      "ja": "おまいり の ばしょが 1マス ずれると しっぱい。",
+      "en": "Praying one square off fails."
+     },
+     "fact": {
+      "ja": "高浜七年祭",
+      "en": "The Takahama Seven-Year Festival"
+     },
+     "video": {
+      "ja": "videos/ja/takahamajr-02.mp4",
+      "en": "videos/en/takahamajr-02.mp4"
+     }
+    },
+    {
+     "n": 3,
+     "tags": [
+      "loop"
+     ],
+     "limit": 4,
+     "img": {
+      "ja": "images/answers/takahamajr3.png",
+      "en": "images/answers/en/takahamajr3.png"
+     },
+     "title": {
+      "ja": "ステージ3　はまべの ゴミひろい",
+      "en": "Stage 3: Beach clean-up"
+     },
+     "text": {
+      "ja": "すなはまの ゴミ 🗑 を ひろおう。おなじ うごきを みつけよう。",
+      "en": "Pick up the trash 🗑 on the beach. Find the part that repeats."
+     },
+     "hint": {
+      "ja": "2かい くりかえす（みぎへ → ひろう → みぎへ）",
+      "en": "repeat 2 (right → pick up → right)"
+     },
+     "goal": {
+      "ja": "ゴミひろいの くりかえし",
+      "en": "Clean-up loop"
+     },
+     "point": {
+      "ja": "「みぎへ・ひろう・みぎへ」が 2かい。",
+      "en": "“Right, pick up, right” twice."
+     },
+     "mistake": {
+      "ja": "ゴミの ない マスで ひろうと とまる。",
+      "en": "Picking up on an empty square stops."
+     },
+     "fact": {
+      "ja": "ブルーフラッグの ビーチ",
+      "en": "A Blue Flag beach"
+     },
+     "video": {
+      "ja": "videos/ja/takahamajr-03.mp4",
+      "en": "videos/en/takahamajr-03.mp4"
+     }
+    },
+    {
+     "n": 4,
+     "tags": [
+      "loop"
+     ],
+     "limit": 3,
+     "img": {
+      "ja": "images/answers/takahamajr4.png",
+      "en": "images/answers/en/takahamajr4.png"
+     },
+     "title": {
+      "ja": "ステージ4　ハーブを つもう",
+      "en": "Stage 4: Pick the herbs"
+     },
+     "text": {
+      "ja": "ハーブ 🌿 を 4つ つもう。くりかえしで まとめよう。",
+      "en": "Pick all 4 herbs 🌿 with a loop."
+     },
+     "hint": {
+      "ja": "4かい くりかえす（みぎへ → ハーブを つむ）",
+      "en": "repeat 4 (right → pick the herb)"
+     },
+     "goal": {
+      "ja": "ハーブつみの くりかえし",
+      "en": "Herb-picking loop"
+     },
+     "point": {
+      "ja": "「みぎへ → つむ」を 4かい。",
+      "en": "Repeat “right → pick” 4 times."
+     },
+     "mistake": {
+      "ja": "つむ が くりかえしの そとだと 1つしか つめない。",
+      "en": "With “pick” outside the loop you pick only one."
+     },
+     "fact": {
+      "ja": "青葉山ハーバルビレッジ",
+      "en": "Aobayama Herbal Village"
+     },
+     "video": {
+      "ja": "videos/ja/takahamajr-04.mp4",
+      "en": "videos/en/takahamajr-04.mp4"
+     }
+    },
+    {
+     "n": 5,
+     "tags": [
+      "loop"
+     ],
+     "limit": 3,
+     "img": {
+      "ja": "images/answers/takahamajr5.png",
+      "en": "images/answers/en/takahamajr5.png"
+     },
+     "title": {
+      "ja": "ステージ5　やまに のぼろう",
+      "en": "Stage 5: Up the mountain"
+     },
+     "text": {
+      "ja": "「のぼる ⛰️」で 3だん のぼって、「みぎへ ➡」で はた 🚩 まで。",
+      "en": "Climb ⛰️ 3 steps, then go right ➡ to the flag 🚩."
+     },
+     "hint": {
+      "ja": "3かい くりかえす（のぼる）→ みぎへ",
+      "en": "repeat 3 (climb up) → right"
+     },
+     "goal": {
+      "ja": "やまに のぼろう",
+      "en": "Climb the mountain"
+     },
+     "point": {
+      "ja": "のぼる を 3かい くりかえして、みぎへ。",
+      "en": "Repeat “climb up” 3 times, then right."
+     },
+     "mistake": {
+      "ja": "のぼる が 4かい だと、たいらな ところで とまる。",
+      "en": "Climbing 4 times stops on flat ground."
+     },
+     "fact": {
+      "ja": "青葉山（若狭富士）",
+      "en": "Mt. Aoba (Wakasa Fuji)"
+     },
+     "video": {
+      "ja": "videos/ja/takahamajr-05.mp4",
+      "en": "videos/en/takahamajr-05.mp4"
+     }
+    }
+   ]
+  },
+  {
+   "key": "pytakahama",
+   "file": "python-takahama.html",
+   "icon": "🐍",
+   "name": {
+    "ja": "Pythonで たかはま",
+    "en": "Python Takahama"
+   },
+   "intro": {
+    "ja": "たかはまを Python で。if・else、ひきすう つきの def climb(n):、while not at_top(): を かきます。",
+    "en": "Takahama in Python: if / else, def climb(n): with a parameter, and while not at_top():."
+   },
+   "items": [
+    {
+     "n": 1,
+     "tags": [
+      "seq",
+      "dir",
+      "py"
+     ],
+     "limit": null,
+     "img": null,
+     "code": "forward()\nforward()\nforward()\nturn_left()\nforward()\nforward()\npray()",
+     "title": {
+      "ja": "ステージ1　forward() と pray()",
+      "en": "Stage 1: forward() and pray()"
+     },
+     "text": {
+      "ja": "じんじゃまで あるいて pray()。",
+      "en": "Walk to the shrine and pray()."
+     },
+     "hint": {
+      "ja": "forward() ×3 → turn_left() → forward() ×2 → pray()",
+      "en": "forward() ×3 → turn_left() → forward() ×2 → pray()"
+     },
+     "goal": {
+      "ja": "pray() を つかおう",
+      "en": "Use pray()"
+     },
+     "point": {
+      "ja": "forward() 3ぎょう → turn_left() → forward() 2ぎょう → pray()。",
+      "en": "Three forward(), turn_left(), two forward(), pray()."
+     },
+     "mistake": {
+      "ja": "turn_right() だと いえに ぶつかる。",
+      "en": "turn_right() walks into a house."
+     },
+     "fact": {
+      "ja": "佐伎治神社",
+      "en": "Sakichi Shrine"
+     },
+     "video": {
+      "ja": "videos/ja/pytakahama-01.mp4",
+      "en": "videos/en/pytakahama-01.mp4"
+     }
+    },
+    {
+     "n": 2,
+     "tags": [
+      "loop",
+      "py"
+     ],
+     "limit": null,
+     "img": null,
+     "code": "for i in range(3):\n    forward()\n    forward()\n    pray()\nforward()",
+     "title": {
+      "ja": "ステージ2　for で おたびしょ",
+      "en": "Stage 2: for and the festival stops"
+     },
+     "text": {
+      "ja": "3つの おたびしょで pray()。くりかえす ところを for で かこう。",
+      "en": "pray() at the 3 resting places. Use for for the part that repeats."
+     },
+     "hint": {
+      "ja": "for i in range(3): の なかで forward() forward() pray() → さいごに forward()",
+      "en": "for i in range(3): forward(), forward(), pray() → forward()"
+     },
+     "goal": {
+      "ja": "for で くりかえす",
+      "en": "Repeat with for"
+     },
+     "point": {
+      "ja": "for の なかに forward() 2ぎょうと pray()。さいごの forward() は じさげ しない。",
+      "en": "Two forward() and pray() inside for; the last forward() is not indented."
+     },
+     "mistake": {
+      "ja": "さいごの forward() を じさげ すると 3かい すすんで しまう。",
+      "en": "Indenting the last forward() runs it 3 times."
+     },
+     "fact": {
+      "ja": "高浜七年祭",
+      "en": "The Takahama Seven-Year Festival"
+     },
+     "video": {
+      "ja": "videos/ja/pytakahama-02.mp4",
+      "en": "videos/en/pytakahama-02.mp4"
+     }
+    },
+    {
+     "n": 3,
+     "tags": [
+      "if",
+      "loop",
+      "algo",
+      "py"
+     ],
+     "limit": null,
+     "img": null,
+     "code": "for i in range(7):\n    forward()\n    if is_trash():\n        pick_up()",
+     "title": {
+      "ja": "ステージ3　if is_trash():",
+      "en": "Stage 3: if is_trash():"
+     },
+     "text": {
+      "ja": "ゴミを ひろおう。ばしょは まいかい かわるので if で しらべよう。20この はまで テストするよ！",
+      "en": "Pick up the trash. It moves every run, so check with if. Tested on 20 beaches!"
+     },
+     "hint": {
+      "ja": "for i in range(7): の なかで forward()、そのあと if is_trash(): pick_up()",
+      "en": "for i in range(7): forward(), then if is_trash(): pick_up()"
+     },
+     "goal": {
+      "ja": "if is_trash():",
+      "en": "if is_trash():"
+     },
+     "point": {
+      "ja": "for の なかで forward() の あとに if is_trash(): pick_up()。",
+      "en": "Inside for: forward(), then if is_trash(): pick_up()."
+     },
+     "mistake": {
+      "ja": "pick_up() を if の なかに じさげ しないと、ゴミが ない マスで とまる。",
+      "en": "If pick_up() is not indented inside if, it stops on an empty square."
+     },
+     "fact": {
+      "ja": "ブルーフラッグの ビーチ",
+      "en": "A Blue Flag beach"
+     },
+     "video": {
+      "ja": "videos/ja/pytakahama-03.mp4",
+      "en": "videos/en/pytakahama-03.mp4"
+     }
+    },
+    {
+     "n": 4,
+     "tags": [
+      "if",
+      "loop",
+      "algo",
+      "py"
+     ],
+     "limit": null,
+     "img": null,
+     "code": "for i in range(7):\n    forward()\n    if is_herb():\n        pick_herb()\n    else:\n        pull_weed()",
+     "title": {
+      "ja": "ステージ4　if ・ else",
+      "en": "Stage 4: if / else"
+     },
+     "text": {
+      "ja": "ハーブ なら pick_herb()、そうで なければ pull_weed()。20この はたけで テストするよ！",
+      "en": "If it is a herb, pick_herb(); else pull_weed(). Tested on 20 gardens!"
+     },
+     "hint": {
+      "ja": "for i in range(7): の なかで forward()、if is_herb(): pick_herb()  else: pull_weed()",
+      "en": "for i in range(7): forward(), if is_herb(): pick_herb()  else: pull_weed()"
+     },
+     "goal": {
+      "ja": "if と else",
+      "en": "if and else"
+     },
+     "point": {
+      "ja": "if is_herb(): pick_herb() と else: pull_weed()。else は if と おなじ じさげ。",
+      "en": "if is_herb(): pick_herb() and else: pull_weed(). else has the same indent as if."
+     },
+     "mistake": {
+      "ja": "else の あとの : を わすれると SyntaxError。",
+      "en": "Forgetting the colon after else gives SyntaxError."
+     },
+     "fact": {
+      "ja": "青葉山ハーバルビレッジ",
+      "en": "Aobayama Herbal Village"
+     },
+     "video": {
+      "ja": "videos/ja/pytakahama-04.mp4",
+      "en": "videos/en/pytakahama-04.mp4"
+     }
+    },
+    {
+     "n": 5,
+     "tags": [
+      "func",
+      "param",
+      "loop",
+      "py"
+     ],
+     "limit": null,
+     "img": null,
+     "code": "def climb(n):\n    for i in range(n):\n        climb_up()\n\nclimb(2)\nforward()\nforward()\nclimb(2)\nforward()",
+     "title": {
+      "ja": "ステージ5　def climb(n):",
+      "en": "Stage 5: def climb(n):"
+     },
+     "text": {
+      "ja": "「def climb(n):」で n だん のぼる めいれいを つくって、climb(2) を 2かい つかおう。",
+      "en": "Make “def climb(n):” that climbs n steps, and use climb(2) twice."
+     },
+     "hint": {
+      "ja": "def climb(n): の なかで for i in range(n): climb_up()。そのあと climb(2) → forward() ×2 → climb(2) → forward()",
+      "en": "def climb(n): for i in range(n): climb_up(). Then climb(2) → forward() ×2 → climb(2) → forward()"
+     },
+     "goal": {
+      "ja": "def climb(n):",
+      "en": "def climb(n):"
+     },
+     "point": {
+      "ja": "def climb(n): の なかで for i in range(n): climb_up()。つかう ときは climb(2)。",
+      "en": "Inside def climb(n): for i in range(n): climb_up(). Call it as climb(2)."
+     },
+     "mistake": {
+      "ja": "climb() の () に かずを わすれると TypeError。",
+      "en": "Forgetting the number in climb() gives TypeError."
+     },
+     "fact": {
+      "ja": "青葉山（若狭富士）",
+      "en": "Mt. Aoba (Wakasa Fuji)"
+     },
+     "video": {
+      "ja": "videos/ja/pytakahama-05.mp4",
+      "en": "videos/en/pytakahama-05.mp4"
+     }
+    },
+    {
+     "n": 6,
+     "tags": [
+      "func",
+      "param",
+      "py"
+     ],
+     "limit": null,
+     "img": null,
+     "code": "def climb(n):\n    for i in range(n):\n        climb_up()\n\nclimb(4)\nclimb_down()\nclimb(1)",
+     "title": {
+      "ja": "ステージ6　ふたつの ピーク",
+      "en": "Stage 6: Two peaks"
+     },
+     "text": {
+      "ja": "climb(4) で 西峰、climb_down() で くだって、climb(1) で 東峰へ。",
+      "en": "climb(4) to the West Peak, climb_down(), then climb(1) to the East Peak."
+     },
+     "hint": {
+      "ja": "def climb(n): … → climb(4) → climb_down() → climb(1)",
+      "en": "def climb(n): … → climb(4) → climb_down() → climb(1)"
+     },
+     "goal": {
+      "ja": "ひきすうを かえて つかう",
+      "en": "Change the argument"
+     },
+     "point": {
+      "ja": "climb(4) → climb_down() → climb(1)。",
+      "en": "climb(4) → climb_down() → climb(1)."
+     },
+     "mistake": {
+      "ja": "climb(5) に すると がけで とまる。",
+      "en": "climb(5) stops at a cliff."
+     },
+     "fact": {
+      "ja": "東峰と 西峰",
+      "en": "East Peak and West Peak"
+     },
+     "video": {
+      "ja": "videos/ja/pytakahama-06.mp4",
+      "en": "videos/en/pytakahama-06.mp4"
+     }
+    },
+    {
+     "n": 7,
+     "tags": [
+      "until",
+      "if",
+      "algo",
+      "py"
+     ],
+     "limit": null,
+     "img": null,
+     "code": "while not at_top():\n    if is_slope():\n        climb_up()\n    else:\n        forward()",
+     "title": {
+      "ja": "ステージ7　while not at_top():",
+      "en": "Stage 7: while not at_top():"
+     },
+     "text": {
+      "ja": "やまの かたちは まいかい かわる。さんちょうで ない あいだ、is_slope() なら climb_up()、ちがえば forward()。20この やまで テストするよ！",
+      "en": "The mountain changes every run. Repeat while you are not at the top: if is_slope() climb_up(), else forward(). Tested on 20 mountains!"
+     },
+     "hint": {
+      "ja": "while not at_top(): の なかで if is_slope(): climb_up()  else: forward()",
+      "en": "while not at_top(): if is_slope(): climb_up()  else: forward()"
+     },
+     "goal": {
+      "ja": "while not at_top():",
+      "en": "while not at_top():"
+     },
+     "point": {
+      "ja": "while not at_top(): の なかで if is_slope(): climb_up() else: forward()。",
+      "en": "Inside while not at_top(): if is_slope(): climb_up() else: forward()."
+     },
+     "mistake": {
+      "ja": "for i in range(7): だと、さんちょうが ちかい やまで いきすぎる。",
+      "en": "for i in range(7): overshoots when the summit is closer."
+     },
+     "fact": {
+      "ja": "オオキンレイカ",
+      "en": "Ōkinreika"
+     },
+     "video": {
+      "ja": "videos/ja/pytakahama-07.mp4",
+      "en": "videos/en/pytakahama-07.mp4"
      }
     }
    ]

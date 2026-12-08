@@ -97,6 +97,7 @@ W.conds = W.conds || [];
 const UNTIL = W.until ? W.until.py : null;      // 「〜まで くりかえす」の しらべる なまえ（ない せかいも ある）
 const EXPRS = !!W.exprs;                         // かず・へんすう・けいさん を つかう せかい（おえかき）
 const FUNCS = !!W.funcs;                         // def で じぶんの めいれいを つくれる せかい（はたけ）
+const FARG = FUNCS && !!W.funcArg;               // def なまえ(n): ／ なまえ(3) ／ for i in range(n): が つかえる せかい（たかはま）
 const ASSIGN = !!W.assign;                       // へんすう = かず ／ += ／ while へんすう < かず が つかえる せかい（はたけ）
 const CMD = new Map(W.cmds.map((c) => [c.py, c]));
 const CONDS = new Map(W.conds.map((c) => [c.py, c]));
@@ -118,6 +119,8 @@ function parse(src) {
   const firstWord = (s) => (s.match(/[A-Za-z_]\w*/) || [s])[0];
   const known = new Set();   // for で つくった へんすう（つかえる なまえ）
   const funcs = new Set();   // def で つくった めいれい
+  const fargs = new Map();   // def なまえ(n): の n（ひきすう）
+  let curParam = null;       // いま よんでいる def の ひきすう
   // けいさんの しき：かず・へんすう・( )・+ - * / // % **
   function expr(text, no) {
     const toks = []; const re = /\s*(\d+\.\d*|\.\d+|\d+|[A-Za-z_]\w*|\*\*|\/\/|[-+*\/%(),]|\S)/y; let m;
@@ -200,11 +203,14 @@ function parse(src) {
       const h = header(ln);
       let m;
       if (FUNCS && /^def\b/.test(h)) {   // def なまえ():
-        if (!(m = h.match(/^def\s+([A-Za-z_]\w*)\s*\(\s*\)$/))) throw new PyError(ln.no, t('eSyntax'));
+        if (!(m = h.match(/^def\s+([A-Za-z_]\w*)\s*\(\s*([A-Za-z_]\w*)?\s*\)$/)) || (m[2] && !FARG)) throw new PyError(ln.no, t('eSyntax'));
         if (indent > 0) throw new PyError(ln.no, t('eDefTop'));
         if (CMD.has(m[1]) || CONDS.has(m[1]) || m[1] === UNTIL) throw new PyError(ln.no, t('eDefName', m[1]));
-        funcs.add(m[1]);
-        out.push({ type: 'def', no: ln.no, name: m[1], body: body(ln, indent) });
+        funcs.add(m[1]); fargs.set(m[1], m[2] || null);
+        curParam = m[2] || null;
+        const dbody = body(ln, indent);
+        curParam = null;
+        out.push({ type: 'def', no: ln.no, name: m[1], param: m[2] || null, body: dbody });
         continue;
       }
       if (ASSIGN && (m = h.match(/^([A-Za-z_]\w*)\s*(\+=|-=|=)\s*([^=].*)$/))) {   // へんすう = しき ／ += ／ -=
@@ -221,6 +227,9 @@ function parse(src) {
         const args = parts.map((x) => expr(x, ln.no));
         known.add(m[1]);
         out.push({ type: 'for', no: ln.no, var: m[1], args, body: body(ln, indent) });
+      } else if (FARG && (m = h.match(/^for\s+([A-Za-z_]\w*)\s+in\s+range\(\s*([A-Za-z_]\w*)\s*\)$/))) {   // for i in range(n):（n は def の ひきすう）
+        if (m[2] !== curParam) throw new PyError(ln.no, t('eVar', m[2]));
+        out.push({ type: 'for', no: ln.no, pvar: m[2], body: body(ln, indent) });
       } else if ((m = h.match(/^for\s+([A-Za-z_]\w*)\s+in\s+range\(\s*(\d+)\s*\)$/))) {
         const n = Number(m[2]);
         if (n < 1 || n > 50) throw new PyError(ln.no, t('eRange'));
@@ -252,6 +261,12 @@ function parse(src) {
           if (!q || !c.opts.some((o) => o[1] === q[2])) throw new PyError(ln.no, t('eArg', name, c.opts.map((o) => `'${o[1]}'`).join(' ')));
           out.push({ type: 'cmd', no: ln.no, cmd: name, arg: q[2] });
         } else if (c) { if (inner) throw new PyError(ln.no, t('eCmdArg', name)); out.push({ type: 'cmd', no: ln.no, cmd: name }); }
+        else if (funcs.has(name) && fargs.get(name)) {   // なまえ(3)
+          const nm = inner.match(/^\d+$/);
+          if (!nm) throw new PyError(ln.no, t('eNeedArg', name));
+          const v = Number(inner); if (v < 1 || v > 50) throw new PyError(ln.no, t('eRange'));
+          out.push({ type: 'call', no: ln.no, name, arg: v });
+        }
         else if (funcs.has(name)) { if (inner) throw new PyError(ln.no, t('eCmdArg', name)); out.push({ type: 'call', no: ln.no, name }); }
         else if (CONDS.has(name) || name === UNTIL) throw new PyError(ln.no, t('eNotCmd', name));
         else throw new PyError(ln.no, t('eName', name));
@@ -303,8 +318,9 @@ function nodeJs(n, d) {
     if (c.opts) return at(n.no) + c.js(c.opts.find((o) => o[1] === n.arg)[2]) + ';\n';
     return at(n.no) + c.js + ';\n';
   }
-  if (n.type === 'def') return `${at(n.no)}function u_${n.name}(){if(++__depth>30)throw new Error(t('eDeep'));try{\n${toJs(n.body, d + 1)}}finally{__depth--;}}\n`;
-  if (n.type === 'call') return `${at(n.no)}u_${n.name}();\n`;
+  if (n.type === 'def') return `${at(n.no)}function u_${n.name}(${n.param ? 'p_' + n.param : ''}){if(++__depth>30)throw new Error(t('eDeep'));try{\n${toJs(n.body, d + 1)}}finally{__depth--;}}\n`;
+  if (n.type === 'call') return `${at(n.no)}u_${n.name}(${n.arg != null ? n.arg : ''});\n`;
+  if (n.type === 'for' && n.pvar) return `${at(n.no)}for(let i${d}=0;i${d}<p_${n.pvar};i${d}++){loopGuard();${at(n.no)}\n${toJs(n.body, d + 1)}}\n`;
   if (n.type === 'assign') return `${at(n.no)}v_${n.name}${n.op}${exprJs(n.e)};\n`;
   if (n.type === 'for' && n.args) {   // for へんすう in range(はじめ, おわり, ふやす かず)
     const [a0, a1, a2] = n.args;
@@ -348,11 +364,20 @@ Blockly.common.defineBlocksWithJsonArray([
       previousStatement: null, nextStatement: null, colour: f.colour }
   ])
 ]);
-if (FUNCS) Blockly.common.defineBlocksWithJsonArray([
+if (FUNCS && !FARG) Blockly.common.defineBlocksWithJsonArray([
   { type: 'w_def', message0: 'def %1 ():', args0: [{ type: 'field_input', name: 'NAME', text: W.defName || 'my_block' }],
     message1: '%1', args1: [{ type: 'input_statement', name: 'DO' }], colour: W.funcColour },
   { type: 'w_call', message0: '%1 ()', args0: [{ type: 'field_input', name: 'NAME', text: W.defName || 'my_block' }],
     previousStatement: null, nextStatement: null, colour: W.funcColour }
+]);
+// ひきすう つき：def なまえ(n): ／ なまえ(3) ／ for i in range(n):
+if (FARG) Blockly.common.defineBlocksWithJsonArray([
+  { type: 'w_def', message0: 'def %1 ( %2 ):', args0: [{ type: 'field_input', name: 'NAME', text: W.defName || 'my_block' }, { type: 'field_input', name: 'ARG', text: W.argName || 'n' }],
+    message1: '%1', args1: [{ type: 'input_statement', name: 'DO' }], colour: W.funcColour },
+  { type: 'w_call', message0: '%1 ( %2 )', args0: [{ type: 'field_input', name: 'NAME', text: W.defName || 'my_block' }, { type: 'field_number', name: 'N', value: 2, min: 1, max: 50, precision: 1 }],
+    previousStatement: null, nextStatement: null, colour: W.funcColour },
+  { type: 'w_repeat_p', message0: 'for i in range( %1 ):', args0: [{ type: 'field_input', name: 'VAR', text: W.argName || 'n' }],
+    message1: '%1', args1: [{ type: 'input_statement', name: 'DO' }], previousStatement: null, nextStatement: null, colour: W.loopColour }
 ]);
 const CMP_OPS = [['<', '<'], ['<=', '<='], ['>', '>'], ['>=', '>='], ['==', '=='], ['!=', '!=']];
 if (ASSIGN) Blockly.common.defineBlocksWithJsonArray([
@@ -413,10 +438,13 @@ function blocksToLines(first, depth, out, scope = []) {
       out.push({ text: `${pad}for i in range(${Math.min(50, Math.max(1, Math.round(Number(f.TIMES) || 1)))}):`, id: b.id });
       sub(inp.DO && inp.DO.block, depth + 1, b.id);
     } else if (b.type === 'w_def') {
-      out.push({ text: `${pad}def ${pyName(f.NAME, 'my_block')}():`, id: b.id });
+      out.push({ text: `${pad}def ${pyName(f.NAME, 'my_block')}(${FARG && f.ARG ? pyName(f.ARG, 'n') : ''}):`, id: b.id });
       sub(inp.DO && inp.DO.block, depth + 1, b.id);
     } else if (b.type === 'w_call') {
-      out.push({ text: `${pad}${pyName(f.NAME, 'my_block')}()`, id: b.id });
+      out.push({ text: `${pad}${pyName(f.NAME, 'my_block')}(${FARG ? Math.min(50, Math.max(1, Math.round(Number(f.N) || 1))) : ''})`, id: b.id });
+    } else if (b.type === 'w_repeat_p') {
+      out.push({ text: `${pad}for i in range(${pyName(f.VAR, 'n')}):`, id: b.id });
+      sub(inp.DO && inp.DO.block, depth + 1, b.id);
     } else if (b.type === 'w_set' || b.type === 'w_add') {
       out.push({ text: `${pad}${pyName(f.VAR, 'count')} ${b.type === 'w_set' ? '=' : '+='} ${fmtNum(f.N ?? 0)}`, id: b.id });
     } else if (b.type === 'w_while_cmp') {
@@ -488,7 +516,8 @@ function valueInput(e, no) {
 const usesVar = (list, name) => JSON.stringify(list).includes(`"k":"var","name":"${name}"`);
 function nodeToBlock(n) {
   if (n.type === 'def') throw new NoBlock(n.no);   // def は いちばん そとがわ だけ（codeToBlocks で わける）
-  if (n.type === 'call') return { type: 'w_call', fields: { NAME: n.name } };
+  if (n.type === 'call') return { type: 'w_call', fields: FARG ? { NAME: n.name, N: n.arg != null ? n.arg : 1 } : { NAME: n.name } };
+  if (n.type === 'for' && n.pvar) return { type: 'w_repeat_p', fields: { VAR: n.pvar }, inputs: clean({ DO: bodyInput(n.body) }) };
   if (n.type === 'assign') {
     if (n.e.k !== 'num' || n.op === '-=') throw new NoBlock(n.no);
     return { type: n.op === '=' ? 'w_set' : 'w_add', fields: { VAR: n.name, N: n.e.v } };
@@ -654,7 +683,7 @@ function codeToBlocks(src) {
   const defs = parsed.prog.filter((n) => n.type === 'def');
   const first = nodesToBlocks(parsed.prog.filter((n) => n.type !== 'def'));
   if (first) { first.x = 20; first.y = 20; }
-  const defBlocks = defs.map((d, k) => clean({ type: 'w_def', fields: { NAME: d.name }, inputs: clean({ DO: bodyInput(d.body) }), x: first ? 380 : 20, y: 20 + k * 220 }));
+  const defBlocks = defs.map((d, k) => clean({ type: 'w_def', fields: FARG ? { NAME: d.name, ARG: d.param || '' } : { NAME: d.name }, inputs: clean({ DO: bodyInput(d.body) }), x: first ? 380 : 20, y: 20 + k * 220 }));
   Blockly.serialization.workspaces.load({ blocks: { languageVersion: 0, blocks: [...(first ? [first] : []), ...defBlocks] },
     variables: parsed.vars.map((v) => ({ name: v, id: 'v_' + v })) }, workspace);
   syncFromBlocks();

@@ -7,7 +7,7 @@ Short explanation videos for every stage (1280×720, 30 fps, captions + sound ef
 
 **動画の流れ / Structure**：タイトル（めあて）→ 盤面の紹介 → かんがえかた（ヒント）→ 解答ブロックを1つずつ並べる → 実行（いま動いているブロックが光る）→ クリア！とポイント → 次のステージの予告
 
-🐍 Python版は、解答ブロックの代わりに解答の Python コードを1行ずつ表示し、実行中は動いている行を黄色で光らせます（おえかき 9・めいろ 5・うちゅう 6・はたけ 7・こわす・おく 7・やじるし 6・かぎと とびら 4・てき 4・まいづる 7・みやづ 7 ＝ 62ステージ × 日英 124本）。
+🐍 Python版は、解答ブロックの代わりに解答の Python コードを1行ずつ表示し、実行中は動いている行を黄色で光らせます（おえかき 9・めいろ 5・うちゅう 6・はたけ 7・こわす・おく 7・やじるし 6・かぎと とびら 4・てき 4・まいづる 7・みやづ 7・たかはま 7 ＝ 69ステージ × 日英 138本）。
 
 ## 🎮 あそびかた ／ 🎮 How to play
 
@@ -152,6 +152,28 @@ Short explanation videos for every stage (1280×720, 30 fps, captions + sound ef
 | 4 | [かいだんの みち](videos/ja/miyazujr-04.mp4) | [Stairs](videos/en/miyazujr-04.mp4) | 35秒 |
 | 5 | [かえりみち](videos/ja/miyazujr-05.mp4) | [The way back](videos/en/miyazujr-05.mp4) | 36秒 |
 
+## ⛰️ たかはま ぐるっと たんけん ／ ⛰️ Takahama Explorer
+
+| ステージ | 日本語 | English | 長さ |
+|---|---|---|---|
+| 1 | [佐伎治神社へ おまいり](videos/ja/takahama-01.mp4) | [Visit Sakichi Shrine](videos/en/takahama-01.mp4) | 29秒 |
+| 2 | [七年祭の おたびしょ めぐり](videos/ja/takahama-02.mp4) | [The festival stops](videos/en/takahama-02.mp4) | 30秒 |
+| 3 | [和田海岸の ビーチクリーン](videos/ja/takahama-03.mp4) | [Beach clean-up at Wada](videos/en/takahama-03.mp4) | 32秒 |
+| 4 | [ハーバルビレッジの はたけ](videos/ja/takahama-04.mp4) | [The herb garden](videos/en/takahama-04.mp4) | 36秒 |
+| 5 | [青葉山を のぼろう](videos/ja/takahama-05.mp4) | [Climb Mt. Aoba](videos/en/takahama-05.mp4) | 33秒 |
+| 6 | [ふたつの ピーク](videos/ja/takahama-06.mp4) | [Two peaks](videos/en/takahama-06.mp4) | 27秒 |
+| 7 | [どんな やまでも さんちょうへ](videos/ja/takahama-07.mp4) | [Any mountain](videos/en/takahama-07.mp4) | 34秒 |
+
+## 🧭 やじるしで たかはま ／ 🧭 Takahama with Arrows
+
+| ステージ | 日本語 | English | 長さ |
+|---|---|---|---|
+| 1 | [じんじゃへ いこう](videos/ja/takahamajr-01.mp4) | [To the shrine](videos/en/takahamajr-01.mp4) | 26秒 |
+| 2 | [おまつりの みち](videos/ja/takahamajr-02.mp4) | [The festival road](videos/en/takahamajr-02.mp4) | 26秒 |
+| 3 | [はまべの ゴミひろい](videos/ja/takahamajr-03.mp4) | [Beach clean-up](videos/en/takahamajr-03.mp4) | 25秒 |
+| 4 | [ハーブを つもう](videos/ja/takahamajr-04.mp4) | [Pick the herbs](videos/en/takahamajr-04.mp4) | 25秒 |
+| 5 | [やまに のぼろう](videos/ja/takahamajr-05.mp4) | [Up the mountain](videos/en/takahamajr-05.mp4) | 24秒 |
+
 ## 🐍 Pythonで おえかき ／ 🐍 Python Drawing
 
 | おだい | 日本語 | English | 長さ |
@@ -263,3 +285,15 @@ Short explanation videos for every stage (1280×720, 30 fps, captions + sound ef
 | 5 | [def step_up():](videos/ja/pymiyazu-05.mp4) | [def step_up():](videos/en/pymiyazu-05.mp4) | 59秒 |
 | 6 | [while not bridge_closed():](videos/ja/pymiyazu-06.mp4) | [while not bridge_closed():](videos/en/pymiyazu-06.mp4) | 50秒 |
 | 7 | [ぎゃくに たどる](videos/ja/pymiyazu-07.mp4) | [Trace it backwards](videos/en/pymiyazu-07.mp4) | 50秒 |
+
+## 🐍 Pythonで たかはま ／ 🐍 Python Takahama
+
+| ステージ | 日本語 | English | 長さ |
+|---|---|---|---|
+| 1 | [forward() と pray()](videos/ja/pytakahama-01.mp4) | [forward() and pray()](videos/en/pytakahama-01.mp4) | 29秒 |
+| 2 | [for で おたびしょ](videos/ja/pytakahama-02.mp4) | [for and the festival stops](videos/en/pytakahama-02.mp4) | 32秒 |
+| 3 | [if is_trash():](videos/ja/pytakahama-03.mp4) | [if is_trash():](videos/en/pytakahama-03.mp4) | 34秒 |
+| 4 | [if ・ else](videos/ja/pytakahama-04.mp4) | [if / else](videos/en/pytakahama-04.mp4) | 39秒 |
+| 5 | [def climb(n):](videos/ja/pytakahama-05.mp4) | [def climb(n):](videos/en/pytakahama-05.mp4) | 36秒 |
+| 6 | [ふたつの ピーク](videos/ja/pytakahama-06.mp4) | [Two peaks](videos/en/pytakahama-06.mp4) | 30秒 |
+| 7 | [while not at_top():](videos/ja/pytakahama-07.mp4) | [while not at_top():](videos/en/pytakahama-07.mp4) | 36秒 |

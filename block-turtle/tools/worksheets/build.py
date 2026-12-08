@@ -18,7 +18,7 @@ OUT = ROOT / 'worksheets'
 
 # 見出し（じゅんばん）→ ファイル名：先生へ、①〜⑧
 FILES = ['ws0-teacher', 'ws1-goal', 'ws2-draw', 'ws3-maze', 'ws4-arrow',
-         'ws5-space-craft', 'ws6-key-enemy', 'ws7-python', 'ws8-check', 'ws9-farm', 'ws10-maizuru', 'ws11-miyazu']
+         'ws5-space-craft', 'ws6-key-enemy', 'ws7-python', 'ws8-check', 'ws9-farm', 'ws10-maizuru', 'ws11-miyazu', 'ws12-takahama']
 BRAND = {'ja': ('ブロックで プログラミング　ワークシート', '舞鶴工業高等専門学校　井上泰仁'),
          'en': ('Block Programming — Worksheet', 'National Institute of Technology, Maizuru College — Yasuhito Inoue')}
 

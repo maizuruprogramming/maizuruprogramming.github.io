@@ -105,6 +105,17 @@
 - 🧭 低学年向けの やじるし版（`maizuru-junior.html`・`miyazu-junior.html`、各5ステージ）と、🐍 Python版（`python-maizuru.html`・`python-miyazu.html`、各7ステージ。`if is_trash():`・`while count < 5:`・`while not bridge_closed():` など）があります
 - ページは `tools/towns/build.py` で作ります（データ `maizuru.js`・`miyazu.js`、共通の部品 `town-world.js`・`town-block.js`・`town-python.js`）。解答は [ANSWERS.md](ANSWERS.md)、本は `book/furusato-book.pdf`、ワークシート⑩⑪、学習指導案 `lesson-plans/lp-maizuru.pdf`・`lp-miyazu.pdf`
 
+## ⛰️ たかはま ぐるっと たんけん（takahama.html）
+
+福井県高浜町を題材にした「ふるさと」の課題です（7ステージ）。佐伎治神社 → 和田海岸 → 青葉山ハーバルビレッジ → 青葉山 の順にめぐり、クリアすると「📖 まめちしき」が出ます。
+
+- 1：じゅんばん（佐伎治神社で ⛩ おまいり）、2：くりかえし（七年祭の おたびしょ）、3：もし（和田海岸のゴミひろい。ゴミの場所は毎回変わり 20通りでテスト）
+- 4：もし〜なら／でなければ（ハーバルビレッジで ハーブは つむ・ざっそうは ぬく。20通りでテスト）
+- 5・6：かずを わたす じぶんの ブロック「のぼる（だん）」（青葉山を横から見た盤面。のぼる・くだる・すすむ）、7：「さんちょうに つくまで くりかえす」＋「もし のぼりざか なら」（山の形と山頂の位置が毎回変わり 20通りでテスト）
+- 🧭 低学年向けの やじるし版（`takahama-junior.html`、5ステージ）と、🐍 Python版（`python-takahama.html`、7ステージ。`if is_herb(): … else:`・`def climb(n):`・`climb(2)`・`while not at_top():`）があります
+- データは `takahama.js`、共通の部品は `town-world.js`・`town-block.js`・`town-python.js`（ページは `tools/towns/build.py` で作る）。Python のひきすう（`def なまえ(n):`）は、世界の `funcArg` が true のときだけ使えます（`python-core.js`）
+- 解答は [ANSWERS.md](ANSWERS.md)（こたえの画像つき）、解説動画 38本（日英。`videos.html`）、本は `book/furusato-book.pdf` の「たかはま」の章（3章）、ワークシート⑫ `worksheets/ws12-takahama.pdf`（日英）、学習指導案 `lesson-plans/lp-takahama.pdf`
+
 ## 🧱 こわして つくる ぼうけん（craft.html）
 
 「ブロックでめいろ」の、こわす・おく版（マイクラ風）です。つるはしで石ブロックをこわすと、そのブロックが持ち物に入ります。水の上にブロックを置くと、橋になって渡れます。たからばこに着くとクリアです。
@@ -135,7 +146,7 @@
 
 ## 📖 かいせつしょ（guide.html）
 
-全138課題（おえかき 9・めいろ 8・やじるし 6・かぎと とびら 4・てき 4・うちゅう 7・はたけ 7・こわす・おく 7・まいづる 7＋やじるし 5・みやづ 7＋やじるし 5、🐍 Python版 おえかき 9・めいろ 5・うちゅう 6・はたけ 7・こわす・おく 7・やじるし 6・かぎと とびら 4・てき 4・まいづる 7・みやづ 7）の解説書ページです。Python版は解答をコードで表示します。「⚙ きのう」→「📖 かいせつしょ」から開けます。
+全157課題（おえかき 9・めいろ 8・やじるし 6・かぎと とびら 4・てき 4・うちゅう 7・はたけ 7・こわす・おく 7・まいづる 7＋やじるし 5・みやづ 7＋やじるし 5・たかはま 7＋やじるし 5、🐍 Python版 おえかき 9・めいろ 5・うちゅう 6・はたけ 7・こわす・おく 7・やじるし 6・かぎと とびら 4・てき 4・まいづる 7・みやづ 7・たかはま 7）の解説書ページです。Python版は解答をコードで表示します。「⚙ きのう」→「📖 かいせつしょ」から開けます。
 - 各課題に「🎯 めあて」「📝 もんだい」「⚠ つまずきやすい ところ」「学べること（タグ）」を表示します
 - 「💡 ヒントを みる」「📖 こたえと ポイントを みる」は押したときだけ開くので、子どもが見ても答えがすぐには見えません
 - 冒頭に「まなびの つながり」表（順次・反復・条件分岐・状態・タイミング・変数・一般化などが、どの課題で出てくるか）があります。ブロック版と Python版を1つの列にまとめ（7列）、「🔢 ばんごうで みる」（課題番号、押すとその課題へ）と「● で みる」（課題数を●の濃さで表示、押すと番号）を切り替えられます（はじめは ●、選択は保存）
@@ -160,6 +171,7 @@
 | 🐍 Pythonで はたけ | `python-farm.html` | 7 | ＋ `plant()` `water()` `harvest()` ／ しらべる：`is_ripe()` ／ `def plant_row():` ／ `count = 0`・`count += 1`・`while count < 5:` |
 | 🐍 Pythonで まいづるこう | `python-maizuru.html` | 7 | `forward()` `turn_right()` `turn_left()` `stamp()` `check()` `pick_up()` ／ しらべる：`is_trash()` ／ `def check_row():` ／ `count = 0`・`count += 1`・`while count < 5:` |
 | 🐍 Pythonで あまのはしだて | `python-miyazu.html` | 7 | `forward()` `turn_right()` `turn_left()` `wait()` `read_sign()` ／ `def step_up():` ／ `while not bridge_closed():` |
+| 🐍 Pythonで たかはま | `python-takahama.html` | 7 | `forward()` `turn_left()` `pray()` `pick_up()` `pick_herb()` `pull_weed()` `climb_up()` `climb_down()` ／ しらべる：`is_trash()` `is_herb()` `is_slope()` ／ `if … else:` ／ `def climb(n):`・`for i in range(n):`・`climb(2)` ／ `while not at_top():` |
 | 🐍 Pythonで こわす・おく | `python-craft.html` | 7 | ＋ `mine()` `place()` ／ しらべる：`front_is('stone'／'water'／'path')` ／ くりかえす：`while not at_goal():` |
 | 🐍 Pythonで やじるし めいろ | `python-maze-junior.html` | 6 | `up()` `down()` `left()` `right()` ／ くりかえす：`for i in range(〇):` |
 | 🐍 Pythonで かぎと とびら | `python-maze-key.html` | 4 | `forward()` `turn_right()` `turn_left()` `pick_up()` `open_door()` ／ しらべる：`key_here()` `door_ahead()` `is_open(…)` ／ `while not at_goal():` |
@@ -312,7 +324,8 @@ farm-world.js         はたけの せかい（ブロック版・Python版で共
 craft.html            🧱 こわして つくる ぼうけん
 maizuru.html / maizuru-junior.html / python-maizuru.html  🚢 まいづるこう（ふつう・やじるし・Python）
 miyazu.html / miyazu-junior.html / python-miyazu.html     🌉 あまのはしだて（ふつう・やじるし・Python）
-maizuru.js / miyazu.js  ふるさとの データ（ステージ・ことば・まめちしき）
+takahama.html / takahama-junior.html / python-takahama.html  ⛰️ たかはま（ふつう・やじるし・Python）
+maizuru.js / miyazu.js / takahama.js  ふるさとの データ（ステージ・ことば・まめちしき）
 town-world.js / town-block.js / town-python.js  ふるさとの 共通部品（せかい・ブロック版・Python版）。ページは tools/towns/build.py で作る
 aquarium.html         🐟 おさかな すいぞくかん
 firebase-config.js    Firebase の設定（からっぽならローカルモード）

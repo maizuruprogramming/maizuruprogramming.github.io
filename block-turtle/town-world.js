@@ -1,5 +1,5 @@
 /* =====================================================================
-   🗾 ふるさとの せかい（まいづる・みやづ の ブロック版・やじるし版・Python版で きょうつう）
+   🗾 ふるさとの せかい（まいづる・みやづ・たかはま の ブロック版・やじるし版・Python版で きょうつう）
    ---------------------------------------------------------------------
    さきに よういしておく もの：SAVE_KEY / store（ほぞん）／ TOWN（maizuru.js・miyazu.js）／ GRADE（'sr' か 'jr'）
    この ファイルが つくる もの：
@@ -13,6 +13,8 @@
      .=うみ  L=りく（ふねも ひとも はいれない）  s=すなの みち  p=まつ（とおれない）  S=スタート
      R=赤れんが  H=さんばし  F=フェリーのりば（スタンプを おすと r h q）  k=かきいかだ（しらべると c）
      g=うみの ゴミ（ひろうと x）  n=ふだの ある まつ（しらべると m）  B=廻旋橋  G=ゴール
+   たかはま：J=じんじゃ O=おたびしょ（おまいり すると j o）  e=ハーブ（つむと E） z=ざっそう（ぬくと Z）  H=いえ
+             よこから みた やま（ステージの side）：M=やま（つち）  a=そら  P=ピークの しるし。のぼる・くだる で だんを うごく
    ===================================================================== */
 
 /* ========== 0. ことば ========== */
@@ -63,7 +65,7 @@ const COL = { move: '#2a7fbd', arrow: '#2a7fbd', town: TOWN.colour, loop: '#b56d
 
 /* ========== 1. ちずの じょうたい ========== */
 const DR = [-1, 0, 1, 0], DC = [0, 1, 0, -1];   // 0:うえ 1:みぎ 2:した 3:ひだり
-const DONE = { R: 'r', H: 'h', F: 'q', k: 'c', g: 'x', n: 'm' };
+const DONE = { R: 'r', H: 'h', F: 'q', k: 'c', g: 'x', n: 'm', J: 'j', O: 'o', e: 'E', z: 'Z' };
 let ST = null, TMAP = null, N = 8, CELL = 50, START = { r: 0, c: 0, dir: 1 };
 const key = (r, c) => r * N + c;
 function inside(r, c) { return r >= 0 && r < N && c >= 0 && c < N; }
@@ -76,6 +78,8 @@ function loadTown(stage, map) {
 }
 // いかだを あるく ステージ（walk）は、スタートも あしば（w）。うみ（.）と りく（L）には すすめない
 const walking = () => !!(ST && ST.walk);
+// よこから みた やまの ステージ（side）：すすむ は みぎへ。のぼる・くだる で 1だん うごく
+const sideView = () => !!(ST && ST.side);
 const cellsOf = (map) => map.join('').replace('S', walking() ? 'w' : TOWN.floor).split('');
 const targetsOf = (cells) => cells.filter((c) => TOWN.targets.includes(c)).length;
 function doneCount(orig, cur) { let n = 0; orig.forEach((o, k) => { if (TOWN.targets.includes(o) && cur[k] === DONE[o]) n++; }); return n; }
@@ -107,6 +111,20 @@ function simulateOne(code, map, close) {
     if (c === 'B' && open()) { rec('bump'); throw new Stop('ng', t('bridgeOpen'), 'crash'); }
     s.r = nr; s.c = nc; time++; rec('move');
   };
+  // よこから みた やま：dr＝0 まっすぐ・-1 のぼる・1 くだる（いつも みぎへ 1マス）
+  const climb = (dr) => {
+    s.dir = 1;
+    const c2 = s.c + 1, r2 = s.r + dr;
+    const solid = (r, c) => !inside(r, c) || cells[key(r, c)] === 'M';
+    const ground = (r, c) => r + 1 >= N || cells[key(r + 1, c)] === 'M';
+    if (c2 >= N || r2 < 0 || r2 >= N) { rec('bump'); throw new Stop('ng', t('outside'), 'crash'); }
+    let why = null;
+    if (dr === 0) why = solid(s.r, c2) ? 'slopeUp' : !ground(s.r, c2) ? 'slopeDown' : null;
+    else if (dr < 0) why = !solid(s.r, c2) ? (ground(s.r, c2) ? 'flat' : 'slopeDown') : solid(r2, c2) ? 'cliff' : null;
+    else why = solid(s.r, c2) ? 'slopeUp' : solid(r2, c2) ? 'flat' : !ground(r2, c2) ? 'tooDeep' : null;
+    if (why) { rec('bump'); throw new Stop('ng', t(why), 'crash'); }
+    s.r = r2; s.c = c2; time++; rec(dr ? 'climb' : 'move');
+  };
   const work = (want, ev, msgKey) => {
     const c = cells[here()];
     if (!want.includes(c)) { rec('miss'); throw new Stop('ng', t(msgKey), 'miss'); }
@@ -114,8 +132,16 @@ function simulateOne(code, map, close) {
   };
   const api = {
     highlight: (id) => { blockId = id; },
-    forward: () => step(s.dir),
-    go: (d) => step(d),
+    forward: () => sideView() ? climb(0) : step(s.dir),
+    go: (d) => sideView() ? (d === 1 ? climb(0) : climb(d === 0 ? -1 : 1)) : step(d),
+    climbUp: () => climb(-1),
+    climbDown: () => climb(1),
+    isSlope: () => sideView() && inside(s.r, s.c + 1) && cells[key(s.r, s.c + 1)] === 'M',
+    atTop: () => orig[here()] === 'G',
+    pray: () => work('JO', 'pray', 'noPray'),
+    pickHerb: () => { const c = cells[here()]; if (c !== 'e') { rec('miss'); throw new Stop('ng', t(c === 'z' ? 'isWeed' : 'noHerb'), 'miss'); } cells[here()] = 'E'; time++; rec('herb'); },
+    pullWeed: () => { const c = cells[here()]; if (c !== 'z') { rec('miss'); throw new Stop('ng', t(c === 'e' ? 'isHerbNot' : 'noWeed'), 'miss'); } cells[here()] = 'Z'; time++; rec('weed'); },
+    isHerb: () => cells[here()] === 'e',
     turnRight: () => { s.dir = (s.dir + 1) % 4; time++; rec('turn'); },
     turnLeft:  () => { s.dir = (s.dir + 3) % 4; time++; rec('turn'); },
     stamp: () => work('RHF', 'stamp', 'noStamp'),
@@ -133,10 +159,10 @@ function simulateOne(code, map, close) {
     incCount: () => { v++; rec('var'); },
     countLess: (n) => v < n,
     defBlock: (name, fn) => { if (defs[name]) throw new Stop('ng', t('dupDef', name)); defs[name] = fn; },
-    callBlock: (name) => {
+    callBlock: (name, arg) => {
       if (!defs[name]) throw new Stop('ng', t('noDef', name));
       if (++depth > 30) throw new Stop('ng', t('deep'));
-      try { defs[name](); } finally { depth--; }
+      try { defs[name](arg); } finally { depth--; }
     },
     loopGuard: () => { if (++loops > MAX_LOOPS) throw new Stop('ng', t('endless')); }
   };
@@ -198,6 +224,7 @@ const SPR = {
 };
 const AGENT = {
   boat: ['....WW....', '...WYYW...', '..WYYYYW..', '..WYBBYW..', '..WYBBYW..', '..WYYYYW..', '..WYYYYW..', '..WYYYYW..', '..WWWWWW..', '..........'],
+  hiker: ['...HHHH...', '..HHHHHH..', '...FFFF...', '...FFKF...', '..SSSS....', '.BSSSSF...', '.BSSSS....', '..PPPP....', '..P..P....', '.KK..KK...'],
   walker: ['....AA....', '...HHHH...', '..HHHHHH..', '.HHRRRRHH.', '.HHRRRRHH.', '..HHHHHH..', '...SSSS...', '..SS..SS..', '..K....K..', '..........']
 };
 function seaTile(x, y, r, c) {
@@ -231,10 +258,11 @@ function bridgeTile(x, y, isOpen) {
 }
 function drawAgent(pos = agent, kind = walking() ? 'walker' : TOWN.agent) {
   const cx = pos.c * CELL + CELL / 2, cy = pos.r * CELL + CELL / 2;
-  const col = crashed ? { W: '#b71c1c', Y: '#ff8a80', B: '#ffcdd2', A: '#ffffff', H: '#ff8a80', R: '#b71c1c', S: '#c62828', K: '#333333' }
-                      : { W: '#5a3d00', Y: '#ffd45a', B: '#2f7fc1', A: '#ffffff', H: '#f2cf6b', R: '#c0392b', S: '#3c5aa6', K: '#333333' };
-  ctx.save(); ctx.translate(cx, cy); ctx.rotate(pos.dir * Math.PI / 2);
-  ctx.fillStyle = pos === agent ? 'rgba(255,255,255,.25)' : 'rgba(0,0,0,0)';
+  const col = crashed ? { W: '#b71c1c', Y: '#ff8a80', B: '#ffcdd2', A: '#ffffff', H: '#ff8a80', R: '#b71c1c', S: '#c62828', K: '#333333', F: '#ffcdd2', P: '#b71c1c' }
+                      : { W: '#5a3d00', Y: '#ffd45a', B: '#2f7fc1', A: '#ffffff', H: '#f2cf6b', R: '#c0392b', S: '#3c5aa6', K: '#333333', F: '#f6d0a8', P: '#5a4a3a' };
+  if (sideView() && kind === 'walker') kind = 'hiker';   // よこから みた やまでは よこむきの ひと
+  ctx.save(); ctx.translate(cx, cy); ctx.rotate(sideView() ? 0 : pos.dir * Math.PI / 2);   // よこから みた やまでは たったまま
+  ctx.fillStyle = pos === agent && !sideView() ? 'rgba(255,255,255,.25)' : 'rgba(0,0,0,0)';
   ctx.beginPath(); ctx.moveTo(-PX, -PX * 5); ctx.lineTo(PX, -PX * 5); ctx.lineTo(PX * 3, -CELL * 0.78); ctx.lineTo(-PX * 3, -CELL * 0.78); ctx.fill();
   AGENT[kind].forEach((row, py) => [...row].forEach((ch, px) => { if (col[ch]) { ctx.fillStyle = col[ch]; ctx.fillRect((px - 5) * PX, (py - 5) * PX, Math.ceil(PX), Math.ceil(PX)); } }));
   ctx.restore();
@@ -261,6 +289,11 @@ function draw() {
   const isOpen = viewTime < viewClose, bricks = [];
   for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) {
     const x = c * CELL, y = r * CELL, ch = view[key(r, c)];
+    if (TOWN.drawCell) {   // まちごとの え（たかはま）
+      TOWN.drawCell(x, y, ch, r, c);
+      if (r === START.r && c === START.c) { ctx.fillStyle = 'rgba(255,224,102,.35)'; ctx.fillRect(x + 4, y + 4, CELL - 8, CELL - 8); }
+      continue;
+    }
     if ('.RHFrhqkcgxBw'.includes(ch)) seaTile(x, y, r, c);
     else if (ch === 'L') landTile(x, y, r, c);
     else sandTile(x, y, r, c);
@@ -286,7 +319,8 @@ function draw() {
   if (box && ST) {
     const orig = cellsOf(TMAP);
     const info = { done: doneCount(orig, view), total: targetsOf(orig), bag: viewBag, cap: ST.cap, v: window.PY_TOWN ? null : viewVar, time: viewTime,
-      bridge: TMAP.some((r) => r.includes('B')) ? (isOpen ? 'open' : 'shut') : '', secret: ST.mode === 'bridge' && viewTime === 0, goal: ST.goal };
+      bridge: TMAP.some((r) => r.includes('B')) ? (isOpen ? 'open' : 'shut') : '', secret: ST.mode === 'bridge' && viewTime === 0, goal: ST.goal,
+      side: sideView(), level: sideView() ? N - 2 - agent.r : 0, test: ST.mode === 'test' };
     box.textContent = TOWN.status(info);
     box.className = (ST.goal === 'count' ? viewBag === ST.cap : info.done === info.total) ? 'done' : '';
   }
@@ -303,7 +337,10 @@ function applyFrame(f, prevDir) {
   view = f.cells.split(''); viewBag = f.bag; viewVar = f.v; viewTime = f.time; viewClose = f.close;
   if (f.event === 'move') Sound.step();
   if (f.event === 'turn') { if ((prevDir + 1) % 4 === f.dir) Sound.turnRight(); else Sound.turnLeft(); }
-  if (f.event === 'stamp') Sound.stamp();
+  if (f.event === 'stamp' || f.event === 'pray') Sound.stamp();
+  if (f.event === 'climb') Sound.step();
+  if (f.event === 'herb') Sound.pick();
+  if (f.event === 'weed') Sound.check();
   if (f.event === 'check' || f.event === 'read') Sound.check();
   if (f.event === 'pick') Sound.pick();
   if (f.event === 'wait') Sound.wait();
@@ -377,24 +414,33 @@ const townTheme = Blockly.Theme.defineTheme('town-' + TOWN.id, {
    spec：'f' 'r' 'l' 'U' 'D' 'LT' 'RT' 'stamp' 'check' 'pick' 'wait' 'read' 'call' 'set0' 'inc'
          ['rep', n, [...]]  ['if', [...]]（もし ゴミが あったら）  ['while', n, [...]]（かず が n より すくない あいだ）  ['until', [...]]（はしが とじるまで） */
 const PY_CMD = { f: 'forward()', r: 'turn_right()', l: 'turn_left()', U: 'up()', D: 'down()', LT: 'left()', RT: 'right()',
-  stamp: 'stamp()', check: 'check()', pick: 'pick_up()', wait: 'wait()', read: 'read_sign()', set0: 'count = 0', inc: 'count += 1' };
+  stamp: 'stamp()', check: 'check()', pick: 'pick_up()', wait: 'wait()', read: 'read_sign()', set0: 'count = 0', inc: 'count += 1',
+  pray: 'pray()', herb: 'pick_herb()', weed: 'pull_weed()', cu: 'climb_up()', cd: 'climb_down()' };
+// たかはま：['ifelse', 'herb'|'slope', [...], [...]]  ['top', [...]]（さんちょうに つくまで）  ['callp', n]（じぶんの ブロック(n)）  ['repn', [...]]（ひきすうの かずだけ）
+const PY_COND = { trash: 'is_trash()', herb: 'is_herb()', slope: 'is_slope()' };
+const JS_COND = { trash: 'isTrash()', herb: 'isHerb()', slope: 'isSlope()' };
 function specToPy(spec, def) {
   const out = [];
   const walk = (list, pad) => list.forEach((x) => {
     if (typeof x === 'string') { out.push(pad + (x === 'call' ? TOWN.pyDef + '()' : PY_CMD[x])); return; }
     const [k] = x;
+    if (k === 'ifelse') { out.push(`${pad}if ${PY_COND[x[1]]}:`); walk(x[2], pad + '    '); out.push(`${pad}else:`); walk(x[3], pad + '    '); }
+    if (k === 'top') { out.push(`${pad}while not at_top():`); walk(x[1], pad + '    '); }
+    if (k === 'callp') out.push(`${pad}${TOWN.pyDef}(${x[1]})`);
+    if (k === 'repn') { out.push(`${pad}for i in range(n):`); walk(x[1], pad + '    '); }
     if (k === 'rep') { out.push(`${pad}for i in range(${x[1]}):`); walk(x[2], pad + '    '); }
     if (k === 'if') { out.push(`${pad}if is_trash():`); walk(x[1], pad + '    '); }
     if (k === 'while') { out.push(`${pad}while count < ${x[1]}:`); walk(x[2], pad + '    '); }
     if (k === 'until') { out.push(`${pad}while not bridge_closed():`); walk(x[1], pad + '    '); }
   });
-  if (def) { out.push(`def ${TOWN.pyDef}():`); walk(def, '    '); out.push(''); }
+  if (def) { out.push(`def ${TOWN.pyDef}(${def.some((x) => Array.isArray(x) && x[0] === 'repn') ? 'n' : ''}):`); walk(def, '    '); out.push(''); }
   walk(spec, '');
   return out.join('\n') + '\n';
 }
 // spec → JavaScript（テストよう）
 const JS_CMD = { f: 'forward()', r: 'turnRight()', l: 'turnLeft()', U: 'go(0)', D: 'go(2)', LT: 'go(3)', RT: 'go(1)',
-  stamp: 'stamp()', check: 'check()', pick: 'pickUp()', wait: 'wait()', read: 'readSign()', set0: 'setCount(0)', inc: 'incCount()' };
+  stamp: 'stamp()', check: 'check()', pick: 'pickUp()', wait: 'wait()', read: 'readSign()', set0: 'setCount(0)', inc: 'incCount()',
+  pray: 'pray()', herb: 'pickHerb()', weed: 'pullWeed()', cu: 'climbUp()', cd: 'climbDown()' };
 function specToJs(spec, def) {
   const walk = (list) => list.map((x) => {
     if (typeof x === 'string') return x === 'call' ? 'callBlock("d");' : JS_CMD[x] + ';';
@@ -403,7 +449,11 @@ function specToJs(spec, def) {
     if (k === 'if') return `if (isTrash()){${walk(x[1])}}`;
     if (k === 'while') return `while (countLess(${x[1]})){loopGuard();${walk(x[2])}}`;
     if (k === 'until') return `while (!bridgeClosed()){loopGuard();${walk(x[1])}}`;
+    if (k === 'ifelse') return `if (${JS_COND[x[1]]}){${walk(x[2])}} else {${walk(x[3])}}`;
+    if (k === 'top') return `while (!atTop()){loopGuard();${walk(x[1])}}`;
+    if (k === 'callp') return `callBlock("d", ${x[1]});`;
+    if (k === 'repn') return `for (let i=0;i<n;i++){loopGuard();${walk(x[1])}}`;
     return '';
   }).join('');
-  return (def ? `defBlock("d", () => {${walk(def)}});` : '') + walk(spec);
+  return (def ? `defBlock("d", (n) => {${walk(def)}});` : '') + walk(spec);
 }

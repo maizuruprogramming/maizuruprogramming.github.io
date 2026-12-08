@@ -1,7 +1,8 @@
-# ふるさと（まいづる・みやづ）の ページを つくる
+# ふるさと（まいづる・みやづ・たかはま）の ページを つくる
 # つかいかた：python3 tools/towns/build.py
 #   maizuru.html / maizuru-junior.html / python-maizuru.html / miyazu.html / miyazu-junior.html / python-miyazu.html
-# なかみ（ステージ・ことば）は maizuru.js・miyazu.js、うごきは town-world.js・town-block.js・town-python.js に ある
+#   takahama.html / takahama-junior.html / python-takahama.html
+# なかみ（ステージ・ことば）は maizuru.js・miyazu.js・takahama.js、うごきは town-world.js・town-block.js・town-python.js に ある
 import os
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 
@@ -16,6 +17,12 @@ THEME = {
                    css="""    --page-bg: #1f5a63 repeating-linear-gradient(90deg, rgba(0,0,0,.05) 0 16px, transparent 16px 32px);
     --hdr-bg: linear-gradient(#8fd36a 0 10px, #2f5d34 10px);
     --hdr-border: #173019; --title-shadow: #10220f; --link: #ffe7a3;
+    --btn: #3f8a3a; --btn-light: #9bd38f; --btn-dark: #1f4d1c; --fn: #3c5aa6;
+    --board-ring: #3b3220;"""),
+    'takahama': dict(icon='⛰️', title_ja='たかはま ぐるっと たんけん', title_en='Takahama Explorer',
+                     css="""    --page-bg: #173c5e repeating-linear-gradient(135deg, rgba(255,255,255,.04) 0 14px, transparent 14px 28px);
+    --hdr-bg: linear-gradient(#8fd36a 0 10px, #1d5a8c 10px);
+    --hdr-border: #0e2c47; --title-shadow: #0b2238; --link: #ffe7a3;
     --btn: #3f8a3a; --btn-light: #9bd38f; --btn-dark: #1f4d1c; --fn: #3c5aa6;
     --board-ring: #3b3220;"""),
 }
@@ -194,6 +201,9 @@ PAGES = [
     ('miyazu', 'sr', 'miyazu.html', 'block-miyazu'),
     ('miyazu', 'jr', 'miyazu-junior.html', 'block-miyazujr'),
     ('miyazu', 'py', 'python-miyazu.html', 'block-pymiyazu'),
+    ('takahama', 'sr', 'takahama.html', 'block-takahama'),
+    ('takahama', 'jr', 'takahama-junior.html', 'block-takahamajr'),
+    ('takahama', 'py', 'python-takahama.html', 'block-pytakahama'),
 ]
 for town, grade, fname, save in PAGES:
     th = THEME[town]
