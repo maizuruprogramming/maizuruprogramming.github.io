@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>回路の設計・測定ラボ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: ものづくりの作業台。測って、つくって、直す
+IDEA: 回路図の上にテスターのプローブを当てる実習台
+PICTURE: 大きな回路図＋右に本物らしいテスター（液晶・ダイヤル）
+COLOUR/TYPE: 白い方眼、銅色の帯（電気シリーズ共通）、プローブは赤・黒。M PLUS Rounded 1c + Noto Sans JP
+LAYOUT: タブ → 回路図（左・大）＋テスター（右、せまい画面では下） → 課題・記録 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#12161c);--ink:light-dark(#1b1d22,#eef1f5);--sub:light-dark(#596170,#a5aebb);--grid:light-dark(#e9eef4,#1c242e);--panel:light-dark(#f4f5f7,#1a2029);--line:light-dark(#d6dbe3,#2f3846);--band:light-dark(#c45a1c,#8a3a12);--copper:light-dark(#c8631f,#e0884a);--red:#e03131;--blk:light-dark(#1b1d22,#cfd6e0);--ok:light-dark(#18864b,#2f9e64);--ng:light-dark(#c92a2a,#d9483b);--meter:#f2c200}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+header{background:var(--band);color:#fff;padding:22px max(5vw,16px) 0}
+.hw{max-width:1240px;margin:0 auto}
+h1{font:800 clamp(24px,4vw,40px)/1.15 "M PLUS Rounded 1c",sans-serif;margin:0 0 6px;text-wrap:balance}
+header p{margin:0 0 16px;opacity:.95;font-size:15px}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav a{color:#fff;text-decoration:none;padding:10px 16px;border-radius:12px 12px 0 0;font-weight:700;background:rgba(255,255,255,.16);min-height:44px;display:flex;align-items:center}
+nav a.on{background:var(--bg);color:var(--ink)}
+@media(max-width:560px){nav a{padding:8px 11px;font-size:14px}}
+main{padding:24px max(5vw,16px) 56px;max-width:1240px;margin:0 auto}
+h2{font:800 22px/1.35 "M PLUS Rounded 1c",sans-serif;margin:0 0 10px;text-wrap:balance}
+h3{font:800 15px "M PLUS Rounded 1c",sans-serif;margin:0 0 8px;color:var(--sub)}
+.lab{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:22px;align-items:start}
+@media(max-width:900px){.lab{grid-template-columns:minmax(0,1fr)}}
+.board{background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:20px 20px;border:1px solid var(--line);border-radius:16px;padding:6px}
+.board svg{width:100%;height:auto;display:block}
+.w{fill:none;stroke:var(--copper);stroke-width:5;stroke-linejoin:round;stroke-linecap:round}
+.res{fill:var(--bg);stroke:var(--ink);stroke-width:2.5}.bp{stroke:var(--ink);stroke-width:4}.bm{stroke:var(--ink);stroke-width:9}
+.pl{fill:var(--red);font:800 18px sans-serif}.mn{fill:#1c5fd6;font:800 20px sans-serif}
+.lbl{fill:var(--ink);font:700 15px "Noto Sans JP",sans-serif}.ts{fill:var(--sub);font:13px "Noto Sans JP",sans-serif}
+.tp{cursor:pointer}.tp circle{fill:var(--bg);stroke:var(--ink);stroke-width:2.5}.tp text{fill:var(--ink);font:800 12px "M PLUS Rounded 1c",sans-serif;pointer-events:none}
+.tp:hover circle{stroke:var(--band)}
+.brk{cursor:pointer}.brk circle{fill:var(--meter);stroke:var(--ink);stroke-width:2;stroke-dasharray:4 3}
+.bb{fill:var(--bg);stroke:var(--ink);stroke-width:2.6}.x{stroke:var(--ink);stroke-width:2.2}
+.tester{background:#2b2f36;color:#fff;border-radius:22px;padding:16px;display:grid;gap:12px;box-shadow:inset 0 0 0 4px var(--meter)}
+.lcd{background:#c9d4b8;color:#1b1d22;border-radius:10px;padding:10px 14px;font:800 40px/1 "M PLUS Rounded 1c",sans-serif;text-align:right;min-height:72px;display:flex;align-items:flex-end;justify-content:flex-end;gap:8px;font-variant-numeric:tabular-nums}
+.lcd small{font-size:18px}.lcd .msg{font-size:15px;line-height:1.35;text-align:left;margin-right:auto;font-weight:700}
+.tester .seg button{background:#3b414b;border-color:#545b66;color:#fff}
+.tester .seg button.on{background:var(--meter);border-color:var(--meter);color:#1b1d22}
+.tester h3{color:#cfd4dc}
+.ctrl{background:var(--panel);border-radius:16px;padding:16px;display:grid;gap:12px;margin-top:14px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button,.btn{flex:1 1 auto;min-height:44px;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:700 15px "Noto Sans JP",sans-serif;cursor:pointer}
+.seg button.on{background:var(--band);border-color:var(--band);color:#fff}
+.seg button.pr.on{background:var(--red);border-color:var(--red)}.seg button.pb.on{background:#111;border-color:#111;color:#fff}
+.primary{background:var(--band);border:0;color:#fff;font:700 16px "Noto Sans JP",sans-serif;padding:12px 20px;border-radius:12px;min-height:48px;cursor:pointer}
+.primary:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #1c7ed6;outline-offset:2px}
+select{font:16px "Noto Sans JP",sans-serif;padding:8px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px;max-width:100%}
+.say{background:var(--panel);border-radius:14px;padding:14px 18px;margin-top:14px}.say b{color:var(--band)}
+.mis{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.mis li{display:flex;gap:10px;align-items:flex-start;padding:8px 12px;border-radius:10px;background:var(--bg);font-size:15px}
+.mis li i{flex:none;font-style:normal;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--line);font:800 13px "M PLUS Rounded 1c",sans-serif}
+.mis li.done i{background:var(--ok);color:#fff}.mis li.now{box-shadow:inset 0 0 0 2px var(--band)}
+.mis li small{display:block;color:var(--sub);font-size:13px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}th{font-size:13px;color:var(--sub)}
+.good{color:var(--ok);font-weight:800}.bad{color:var(--ng);font-weight:800}
+.alert{background:var(--ng);color:#fff;border-radius:12px;padding:10px 14px;font-weight:700}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.rrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.chk{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}.chk input{width:22px;height:22px;accent-color:var(--band)}
+.crit{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:4px}.crit li{font-size:15px}
+
+/* ---- シリーズ共通（全ページ同一） ---- */
+.crumb{display:inline-block;margin:0 0 8px;color:#fff;opacity:.92;font:700 13px/1.4 "Noto Sans JP",sans-serif;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.5)}
+.crumb:hover{opacity:1}
+.sf{background:var(--panel);border-top:1px solid var(--line);padding:28px max(5vw,16px) 36px;margin:0}
+.sf-in{max-width:1240px;margin:0 auto}
+.sf-h{margin:0 0 14px;font:800 18px/1.4 "M PLUS Rounded 1c",sans-serif;color:var(--ink)}
+.sf-g{display:grid;gap:16px}
+.sf-l{margin:0 0 8px;font:700 13px/1.4 "Noto Sans JP",sans-serif;color:var(--sub)}
+.sf-u{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.sf-a{display:flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);text-decoration:none;font:700 15px/1.3 "Noto Sans JP",sans-serif}
+.sf-a:hover{border-color:var(--band)}
+.sf-a[aria-current]{background:var(--band);border-color:var(--band);color:#fff}
+.sf-c{margin:16px 0 0;font:13px/1.6 "Noto Sans JP",sans-serif;color:var(--sub)}
+</style></head><body>
+<header><div class="hw">
+<a class="crumb" href="../index.html">中学理科「電気」シリーズ</a>
+<h1>回路の設計・測定ラボ</h1>
+<p>中学2年 理科・情報・技術科「電気回路」　テスターで測る → 回路を設計してつくる → 故障を見つけて直す</p>
+<nav><a id="t-meas" href="#meas">テスターで測る</a><a id="t-des" href="#des">LED回路の設計</a><a id="t-fix" href="#fix">故障さがし</a></nav>
+</div></header>
+<main>
+
+<section id="v-meas"><div class="lab">
+ <div><h2>テスター（マルチメーター）で電圧・電流・抵抗を測る</h2>
+  <div class="board"><svg id="sMeas" viewBox="0 0 640 400" role="img" aria-label="測定する回路"></svg></div>
+  <p class="ts" style="color:var(--sub);font-size:14px;margin:6px 0 0">丸い測定点（TP）をタップすると、選んでいる色のプローブが当たります。電流（mA）モードでは、黄色の①〜③をタップして、その場所に回路を切ってテスターを入れます。</p>
+  <div class="say"><h3 style="margin-bottom:6px">課題（上から順にやってみよう）</h3><ul class="mis" id="mMis"></ul></div>
+ </div>
+ <aside>
+  <div class="tester" id="mTester"></div>
+  <div class="ctrl">
+   <div><h3>回路の電源</h3><div class="seg" id="mPow"><button data-v="1">電池をつなぐ</button><button data-v="0">電池を外す</button></div></div>
+   <div><h3>スイッチ</h3><div class="seg" id="mSw"><button data-v="1">入</button><button data-v="0">切</button></div></div>
+  </div>
+ </aside>
+</div></section>
+
+<section id="v-des" hidden><div class="lab">
+ <div><h2>LEDを安全に光らせる回路を設計する</h2>
+  <div class="board"><svg id="sDes" viewBox="0 0 640 330" role="img" aria-label="設計するLED回路"></svg></div>
+  <div class="say" id="dMis"></div>
+  <h3 style="margin-top:16px">試作の記録</h3>
+  <div class="scroll"><table><thead><tr><th>回</th><th>抵抗</th><th>測った電流</th><th>抵抗の電力</th><th>判定</th></tr></thead><tbody id="dLog"></tbody></table></div>
+  <p class="ts" style="color:var(--sub);font-size:13px">抵抗には±5%の誤差があるので、試作するたびに測定値が少し変わります。LEDの電圧は2.0V（赤色LED）、最大電流は20mAとして計算しています。</p>
+ </div>
+ <aside>
+  <div class="ctrl" style="margin-top:0">
+   <div><h3>課題</h3><select id="dSel" aria-label="課題"></select></div>
+   <div id="dParts"></div>
+   <button class="primary" id="dGo">試作して測定する</button>
+   <button class="btn" id="dFix" hidden>こわれたLEDを交換する</button>
+   <div id="dRes"></div>
+  </div>
+ </aside>
+</div></section>
+
+<section id="v-fix" hidden><div class="lab">
+ <div><h2>故障さがし：豆電球がつかない原因を見つけよう</h2>
+  <div class="board"><svg id="sFix" viewBox="0 0 640 380" role="img" aria-label="故障した回路"></svg></div>
+  <div class="say" id="fSay"></div>
+  <h3 style="margin-top:16px">測定の記録</h3>
+  <div class="scroll"><table><thead><tr><th>#</th><th>モード</th><th>赤</th><th>黒</th><th>表示</th></tr></thead><tbody id="fLog"></tbody></table></div>
+ </div>
+ <aside>
+  <div class="tester" id="fTester"></div>
+  <div class="ctrl">
+   <div><h3>回路の電源</h3><div class="seg" id="fPow"><button data-v="1">電池をつなぐ</button><button data-v="0">電池を外す</button></div></div>
+   <div><h3>原因はどこ？</h3><select id="fAns" aria-label="原因"></select></div>
+   <button class="primary" id="fCheck">これが原因！</button>
+   <button class="btn" id="fNew">新しい故障の問題</button>
+  </div>
+ </aside>
+</div></section>
+</main>
+<footer class="sf"><div class="sf-in"><p class="sf-h">中学理科「電気」シリーズ</p><div class="sf-g"><div><p class="sf-l">学習アプリ</p><ul class="sf-u"><li><a class="sf-a" href="../apps/circuit.html">1. 回路シミュレーター＋計器練習</a></li><li><a class="sf-a" href="../apps/ohm.html">2. オームの法則「水流モデル」</a></li><li><a class="sf-a" href="../apps/predict.html">3. 予想→実験→説明クイズ</a></li><li><a class="sf-a" href="../apps/magnet.html">4. 電流と磁界・電磁誘導ラボ</a></li><li><a class="sf-a" href="../apps/tester.html" aria-current="page">5. 回路の設計・測定ラボ</a></li><li><a class="sf-a" href="../apps/energy.html">6. エネルギー変換と発電の評価ラボ</a></li></ul></div><div><p class="sf-l">先生向け・使い方</p><ul class="sf-u"><li><a class="sf-a" href="../index.html">トップページ</a></li><li><a class="sf-a" href="../guide/usage.html">使い方</a></li><li><a class="sf-a" href="../guide/curriculum.html">学習指導要領との対応（理科）</a></li><li><a class="sf-a" href="../guide/joho.html">情報・技術科との対応</a></li><li><a class="sf-a" href="../guide/lesson.html">学習指導案（理科）</a></li><li><a class="sf-a" href="../guide/lesson-it.html">学習指導案（情報・技術科）</a></li><li><a class="sf-a" href="../guide/videos.html">使い方動画</a></li></ul></div></div><p class="sf-c">中学校の理科「電流とその利用」と、情報・技術科（新設予定）の電気・エネルギーの学習に使える教材。ブラウザだけで動きます。</p></div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const VIEWS=['meas','des','fix'];
+function route(){const h=location.hash.slice(1),v=VIEWS.includes(h)?h:'meas';for(const x of VIEWS){$('#v-'+x).hidden=x!==v;$('#t-'+x).classList.toggle('on',x===v)}}
+addEventListener('hashchange',route);route();
+const seg=(el,get,set)=>{el=typeof el==='string'?$(el):el;const upd=()=>{for(const b of el.querySelectorAll('button'))b.classList.toggle('on',b.dataset.v===String(get()))};el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;set(b.dataset.v);upd()});upd();return upd};
+const pl=p=>`<polyline class="w" points="${p.map(q=>q.join(',')).join(' ')}"/>`;
+const OPEN=1e9;
+
+/* ---------- 回路の計算（節点解析・LEDは折れ線モデル） ---------- */
+function solve(nN,els){
+ const n=nN-1,st=els.map(e=>e.t==='D'?1:0);let V=new Array(nN).fill(0);
+ const gE=(e,i)=>e.t==='R'?[1/Math.max(e.r,1e-6),0]:e.t==='S'?[1/e.r,-e.e]:(st[i]?[1/e.ron,e.vf]:[1e-9,0]);
+ for(let it=0;it<40;it++){
+  const A=[...Array(n)].map(()=>new Array(n+1).fill(0));
+  for(let k=0;k<n;k++)A[k][k]+=1e-12;
+  els.forEach((e,i)=>{const [G,E]=gE(e,i),x=e.a-1,y=e.b-1;
+   if(x>=0){A[x][x]+=G;A[x][n]+=G*E}if(y>=0){A[y][y]+=G;A[y][n]-=G*E}if(x>=0&&y>=0){A[x][y]-=G;A[y][x]-=G}});
+  for(let c=0;c<n;c++){let p=c;for(let r=c+1;r<n;r++)if(Math.abs(A[r][c])>Math.abs(A[p][c]))p=r;[A[c],A[p]]=[A[p],A[c]];const d=A[c][c]||1e-30;for(let r=0;r<n;r++){if(r===c)continue;const f=A[r][c]/d;if(f)for(let k=c;k<=n;k++)A[r][k]-=f*A[c][k]}}
+  V=[0,...A.map((r,i)=>r[n]/(r[i]||1e-30))];
+  let ch=false;els.forEach((e,i)=>{if(e.t!=='D')return;const vd=V[e.a]-V[e.b];if(st[i]){if((vd-e.vf)/e.ron<0){st[i]=0;ch=true}}else if(vd>e.vf){st[i]=1;ch=true}});if(!ch)break}
+ const I={};els.forEach((e,i)=>{const [G,E]=gE(e,i);I[e.id]=G*(V[e.a]-V[e.b]-E)});return {V,I}}
+
+/* ---------- テスターの共通部品 ---------- */
+const MODES=[['V','電圧 V'],['mA','電流 mA'],['ohm','抵抗 Ω'],['beep','導通']];
+function makeTester(root,T,onChange){
+ root.innerHTML=`<div class="lcd" id="${T.id}-lcd"></div><div><h3>ダイヤル（測るもの）</h3><div class="seg" id="${T.id}-mode">${MODES.map(m=>`<button data-v="${m[0]}">${m[1]}</button>`).join('')}</div></div>
+ <div><h3>次にタップで当てるプローブ</h3><div class="seg" id="${T.id}-pc"><button class="pr" data-v="red">赤（＋）</button><button class="pb" data-v="black">黒（COM）</button></div></div>
+ <button class="btn" id="${T.id}-off" style="background:#3b414b;border-color:#545b66;color:#fff">プローブをはずす</button>`;
+ T.updMode=seg(`#${T.id}-mode`,()=>T.mode,v=>{T.mode=v;T.brk=null;T.blown=false;onChange()});
+ T.updPc=seg(`#${T.id}-pc`,()=>T.next,v=>{T.next=v});
+ $(`#${T.id}-off`).addEventListener('click',()=>{T.red=T.black=null;T.brk=null;onChange()});
+}
+function placeProbe(T,node){if(T.next==='red'){T.red=node;T.next='black'}else{T.black=node;T.next='red'}T.brk=null;T.updPc()}
+/* T:{mode,red,black,brk}, ctx:{nN,els(fn power),power} → {txt,unit,msg} */
+function measure(T,nN,elsFn,power,wires){
+ if(T.mode==='mA'&&T.brk){if(!power)return {txt:'0.0',unit:'mA'};const els=elsFn(true).map(e=>e.id===T.brk?{...e,r:1}:e);const r=solve(nN,els);const mA=r.I[T.brk]*1000;if(Math.abs(mA)>=200)return {txt:'',unit:'',msg:'ヒューズが切れた！',blown:true};return {txt:mA.toFixed(1),unit:'mA',val:mA}}
+ if(T.red==null||T.black==null)return {txt:'',unit:'',msg:'プローブを2か所に当ててね'};
+ if(T.mode==='V'){if(T.red===T.black)return {txt:'0.00',unit:'V',val:0};const els=[...elsFn(power),{id:'_m',t:'R',a:T.red,b:T.black,r:1e7}];const r=solve(nN,els);const v=r.V[T.red]-r.V[T.black];if(Math.abs(v)>=20)return {txt:'OL',unit:'V'};return {txt:(Math.abs(v)<0.005?0:v).toFixed(2),unit:'V',val:v}}
+ if(T.mode==='mA'){if(!power||T.red===T.black)return {txt:'0.0',unit:'mA',val:0};const els=[...elsFn(true),{id:'_m',t:'R',a:T.red,b:T.black,r:1}];const r=solve(nN,els);const mA=r.I._m*1000;if(Math.abs(mA)>=200)return {txt:'',unit:'',msg:'ヒューズが切れた！',blown:true};return {txt:mA.toFixed(1),unit:'mA',val:mA,parallel:true}}
+ if(power)return {txt:'',unit:'',msg:'電源（電池）を外してから測ろう'};
+ if(T.red===T.black)return {txt:'0.0',unit:'Ω',val:0,beep:true};
+ const els=[...elsFn(false),{id:'_s',t:'S',a:T.black,b:T.red,e:1,r:1e-3}];const r=solve(nN,els);const i=r.I._s;const R=i>1e-6?1/i-1e-3:Infinity;
+ if(T.mode==='beep')return R<50?{txt:'ピー',unit:'',val:R,beep:true}:{txt:'---',unit:'',val:R};
+ if(R>=2000)return {txt:'OL',unit:'Ω',val:R};return {txt:R<200?R.toFixed(1):R.toFixed(0),unit:'Ω',val:R}}
+function lcd(T,m){const el=$(`#${T.id}-lcd`);el.innerHTML=m.msg?`<span class="msg">${m.msg}</span>`:`${m.txt}<small>${m.unit}</small>`;el.style.background=m.blown?'#ffb3b3':m.beep?'#d7f5c8':'#c9d4b8'}
+const probeSvg=(T,pos)=>{let s='';for(const [k,c,lab] of [['red','var(--red)','赤'],['black','#111','黒']]){const n=T[k];if(n==null)continue;const p=pos[n];if(!p)continue;const off=k==="red"?-1:1;s+=`<g style="pointer-events:none"><line x1="${p[0]}" y1="${p[1]}" x2="${p[0]+off*16}" y2="${p[1]-30}" stroke="${c}" stroke-width="5" stroke-linecap="round"/><circle cx="${p[0]}" cy="${p[1]}" r="15" fill="none" stroke="${c}" stroke-width="4"/><text x="${p[0]+off*16}" y="${p[1]-36}" text-anchor="middle" style="font:800 13px 'Noto Sans JP';fill:${c}">${lab}</text></g>`}return s};
+
+/* ---------- 1 テスターで測る ---------- */
+const M={power:1,sw:1,done:new Set()};
+const MT={id:'mt',mode:'V',red:null,black:null,brk:null,next:'red'};
+const mEls=pw=>[{id:'B',t:pw?'S':'R',a:0,b:1,e:3,r:pw?0.2:OPEN},{id:'SW',t:'R',a:1,b:2,r:M.sw?0.001:OPEN},{id:'R1',t:'R',a:2,b:3,r:100},{id:'Wb',t:'R',a:3,b:5,r:0.001},{id:'R2',t:'R',a:5,b:4,r:200},{id:'Wc',t:'R',a:3,b:6,r:0.001},{id:'R3',t:'R',a:6,b:4,r:300},{id:'Wa',t:'R',a:4,b:0,r:0.001}];
+const mTP={1:[120,60],2:[240,60],3:[380,60],4:[490,340],0:[150,340]};const mTPn={1:'TP1',2:'TP2',3:'TP3',4:'TP4',0:'TP5'};
+const mBrk={Wa:[250,340,'①'],Wb:[420,115,'②'],Wc:[560,115,'③']};
+const MIS=[
+ {t:'電池の電圧を測る',h:'ダイヤルを「電圧」にし、赤をTP1、黒をTP5に当てる',ok:(T,m)=>T.mode==='V'&&[1,2].includes(T.red)&&[0,4].includes(T.black)&&m.val>0.5,e:m=>`電池の電圧は ${m.txt} V。電圧は、測りたい部分の両はしに<b>並列</b>に当てて測る。`},
+ {t:'抵抗R1にかかる電圧を測る',h:'R1の両はし（TP2とTP3）に当てる',ok:(T,m)=>T.mode==='V'&&T.red===2&&T.black===3&&m.val>0.1,e:m=>`R1の電圧は ${m.txt} V。`},
+ {t:'R2・R3（並列の部分）にかかる電圧を測る',h:'TP3とTP4に当てる',ok:(T,m)=>T.mode==='V'&&T.red===3&&[4,0].includes(T.black)&&m.val>0.1,e:m=>`並列部分の電圧は ${m.txt} V。R1の電圧と足すと、電池の電圧とほぼ同じになる。`},
+ {t:'回路全体に流れる電流を測る',h:'「電流」にして、①で回路を切ってテスターを入れる（直列）',ok:(T,m)=>T.mode==='mA'&&T.brk==='Wa'&&m.val>1,e:m=>`回路全体の電流は ${m.txt} mA。電流は、回路を切って<b>直列</b>にテスターを入れて測る。`},
+ {t:'R2に流れる電流を測る',h:'②に入れる',ok:(T,m)=>T.mode==='mA'&&T.brk==='Wb'&&m.val>1,e:m=>`R2の電流は ${m.txt} mA。③でR3の電流も測って、足すと全体の電流になるか確かめよう。`},
+ {t:'抵抗R1の値を測る',h:'「電池を外す」→「抵抗」にして、TP2とTP3に当てる',ok:(T,m)=>T.mode==='ohm'&&!M.power&&[2,3].includes(T.red)&&[2,3].includes(T.black)&&T.red!==T.black&&m.val<2000,e:m=>`R1は ${m.txt} Ω。抵抗は、<b>電源を外して</b>から測る（電源がつながったままだと正しく測れず、テスターをいためることもある）。`}
+];
+function drawMeas(){let s='';
+ s+=pl([[70,190],[70,60],[180,60]])+pl([[220,60],[260,60]])+pl([[340,60],[560,60],[560,170]])+pl([[420,60],[420,170]])+pl([[420,230],[420,340]])+pl([[560,230],[560,340],[70,340],[70,210]]);
+ s+=`<line class="bp" x1="50" y1="190" x2="90" y2="190"/><line class="bm" x1="60" y1="210" x2="80" y2="210"/><text class="pl" x="94" y="186">＋</text><text class="mn" x="94" y="228">−</text><text class="ts" x="94" y="250">電池 3V</text>`;
+ if(!M.power)s+=`<rect x="40" y="172" width="60" height="56" fill="var(--bg)" stroke="var(--sub)" stroke-dasharray="5 4"/><text class="ts" x="70" y="205" text-anchor="middle">外した</text>`;
+ s+=`<rect x="176" y="46" width="48" height="28" fill="var(--bg)"/><circle cx="180" cy="60" r="5" class="res"/><circle cx="220" cy="60" r="5" class="res"/><line x1="180" y1="60" x2="${M.sw?220:214}" y2="${M.sw?60:32}" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/><text class="ts" x="200" y="96" text-anchor="middle">スイッチ</text>`;
+ s+=`<rect class="res" x="260" y="48" width="80" height="24"/><text class="lbl" x="300" y="36" text-anchor="middle">R1 100Ω</text>`;
+ s+=`<rect class="res" x="408" y="170" width="24" height="60"/><text class="lbl" x="400" y="205" text-anchor="end">R2 200Ω</text><rect class="res" x="548" y="170" width="24" height="60"/><text class="lbl" x="582" y="205">R3</text><text class="lbl" x="582" y="224">300Ω</text>`;
+ if(MT.mode==='mA')for(const [id,[x,y,l]] of Object.entries(mBrk)){if(MT.brk===id)s+=`<circle cx="${x}" cy="${y}" r="16" fill="var(--meter)" stroke="var(--ink)" stroke-width="2.5"/><text x="${x}" y="${y+5}" text-anchor="middle" style="font:800 15px sans-serif;fill:#1b1d22">A</text>`;else s+=`<g class="brk" data-b="${id}"><circle cx="${x}" cy="${y}" r="15"/><text x="${x}" y="${y+5}" text-anchor="middle" style="font:800 14px sans-serif;fill:#1b1d22;pointer-events:none">${l}</text></g>`}
+ for(const [n,[x,y]] of Object.entries(mTP))s+=`<g class="tp" data-n="${n}"><circle cx="${x}" cy="${y}" r="13"/><text x="${x}" y="${y+4}" text-anchor="middle">${mTPn[n].slice(2)}</text></g><text class="ts" x="${x}" y="${y+(y>300?32:-20)}" text-anchor="middle">${mTPn[n]}</text>`;
+ s+=probeSvg(MT,mTP);
+ $('#sMeas').innerHTML=s}
+function updMeas(){const m=measure(MT,7,mEls,M.power);if(m.blown){MT.blown=true}lcd(MT,m);
+ let cur=MIS.findIndex((x,i)=>!M.done.has(i));if(cur>=0&&!m.msg&&MIS[cur].ok(MT,m)){M.done.add(cur);M.last={i:cur,e:MIS[cur].e(m)};cur=MIS.findIndex((x,i)=>!M.done.has(i))}
+ $('#mMis').innerHTML=MIS.map((x,i)=>`<li class="${M.done.has(i)?'done':i===cur?'now':''}"><i>${M.done.has(i)?'✓':i+1}</i><span>${x.t}<small>${M.done.has(i)?(M.last&&M.last.i===i?M.last.e:'できた！'):i===cur?'ヒント：'+x.h:''}</small></span></li>`).join('')+(m.blown?`<li><span class="bad">電流モードのまま、2か所に並列に当てると、テスターの中を大きな電流が流れてヒューズが切れます（ショートと同じ）。電流は必ず回路を切って直列に入れて測ろう。ダイヤルを回すとヒューズが元にもどります。</span></li>`:'')+(m.parallel&&!m.blown?`<li><span class="bad">電流モードでプローブを並列に当てるのは危険です。①〜③で回路を切って直列に入れよう。</span></li>`:'');
+ drawMeas()}
+makeTester($('#mTester'),MT,updMeas);
+$('#sMeas').addEventListener('click',e=>{const t=e.target.closest('.tp'),b=e.target.closest('.brk');if(b){MT.brk=b.dataset.b;MT.red=MT.black=null}else if(t)placeProbe(MT,+t.dataset.n);else return;updMeas()});
+seg('#mPow',()=>M.power,v=>{M.power=+v;updMeas()});seg('#mSw',()=>M.sw,v=>{M.sw=+v;updMeas()});
+updMeas();
+
+/* ---------- 2 LED回路の設計 ---------- */
+const E12=[0,10,22,33,47,68,82,100,120,150,180,220,270,330,390,470,560,680,820,1000];
+const DM=[
+ {t:'① 5Vの電源で、LEDを1個、10〜15mAで光らせる',V:5,top:'single',lo:10,hi:15},
+ {t:'② 5Vの電源で、LEDを2個「直列」にして、10〜15mAで光らせる',V:5,top:'series',lo:10,hi:15},
+ {t:'③ 乾電池2本（3V）で、LEDを1個、5〜10mAで光らせる',V:3,top:'single',lo:5,hi:10},
+ {t:'④ 5Vの電源で、LEDを2個「並列」にし、それぞれ10〜15mAで光らせる（抵抗は1個ずつ）',V:5,top:'parallel',lo:10,hi:15},
+ {t:'⑤ 9Vの電源で、LEDを1個、15〜20mAで明るく光らせる（抵抗の発熱に注意）',V:9,top:'single',lo:15,hi:20}];
+const D={m:0,R:[220,220],W:[0.25,0.25],trial:0,log:[],last:null,broken:[false,false]};
+const nLed=()=>DM[D.m].top==='single'?1:2,nRes=()=>DM[D.m].top==='parallel'?2:1;
+function partsUI(){const k=nRes();$('#dParts').innerHTML=[...Array(k)].map((_,i)=>`<div><h3>抵抗${k>1?(i?'R2（LED2用）':'R1（LED1用）'):''}</h3><div class="rrow"><select data-r="${i}" aria-label="抵抗の値">${E12.map(v=>`<option value="${v}"${v===D.R[i]?' selected':''}>${v===0?'なし（0Ω）':v>=1000?v/1000+'kΩ':v+'Ω'}</option>`).join('')}</select><select data-w="${i}" aria-label="定格電力"><option value="0.25"${D.W[i]===0.25?' selected':''}>1/4W</option><option value="0.5"${D.W[i]===0.5?' selected':''}>1/2W</option></select></div></div>`).join('')+`<div class="rule" style="background:var(--bg);border-radius:12px;padding:10px 12px;font-size:14px">設計の式：<b>抵抗 R ＝（電源の電圧 − LEDの電圧の合計）÷ 流したい電流</b><br>電流は A（アンペア）で計算する（10mA ＝ 0.010A）。</div>`}
+$('#dParts').addEventListener('change',e=>{const r=e.target.dataset.r,w=e.target.dataset.w;if(r!=null)D.R[+r]=+e.target.value;if(w!=null)D.W[+w]=+e.target.value;drawDes()});
+function desCircuit(act){const mm=DM[D.m],els=[{id:'S',t:'S',a:0,b:1,e:mm.V,r:0.1}],r=i=>Math.max(act[i],0.05);
+ if(mm.top==='single'){els.push({id:'R0',t:'R',a:1,b:2,r:r(0)},{id:'L0',t:'D',a:2,b:0,vf:2,ron:8})}
+ if(mm.top==='series'){els.push({id:'R0',t:'R',a:1,b:2,r:r(0)},{id:'L0',t:'D',a:2,b:3,vf:2,ron:8},{id:'L1',t:'D',a:3,b:0,vf:2,ron:8})}
+ if(mm.top==='parallel'){els.push({id:'R0',t:'R',a:1,b:2,r:r(0)},{id:'L0',t:'D',a:2,b:0,vf:2,ron:8},{id:'R1',t:'R',a:1,b:3,r:r(1)},{id:'L1',t:'D',a:3,b:0,vf:2,ron:8})}
+ return solve(mm.top==='single'?3:4,els)}
+const led=(x,y,on,broken,rot=0)=>`<g transform="translate(${x} ${y}) rotate(${rot})">${on>0&&!broken?`<circle r="${(18+24*on).toFixed(1)}" fill="#ff6b6b" opacity="${(0.15+0.5*on).toFixed(2)}"/>`:''}<path d="M-14 -14L14 0L-14 14Z" fill="${broken?'#333':on>0?'#ff8787':'var(--bg)'}" stroke="var(--ink)" stroke-width="2.5"/><line x1="14" y1="-14" x2="14" y2="14" stroke="var(--ink)" stroke-width="3"/><path d="M2 -18l8 -10M10 -14l8 -10" stroke="var(--ink)" stroke-width="1.8"/></g>`;
+const resSvg=(x,y,lab)=>`<rect class="res" x="${x-40}" y="${y-12}" width="80" height="24"/><text class="lbl" x="${x}" y="${y-20}" text-anchor="middle">${lab}</text>`;
+const rTxt=v=>v===0?'なし':v>=1000?v/1000+'kΩ':v+'Ω';
+function drawDes(){const mm=DM[D.m],res=D.last;let s='';const on=i=>res&&!res.burnt[i]?Math.min(1,res.I[i]/20):0;
+ s+=`<line class="bp" x1="50" y1="150" x2="90" y2="150"/><line class="bm" x1="60" y1="170" x2="80" y2="170"/><text class="pl" x="94" y="146">＋</text><text class="mn" x="94" y="190">−</text><text class="lbl" x="96" y="240">電源 ${mm.V}V</text>`;
+ if(mm.top==='single'){s+=pl([[70,150],[70,60],[560,60],[560,280],[70,280],[70,170]])+resSvg(260,60,'R '+rTxt(D.R[0]))+led(560,170,on(0),D.broken[0],90)+`<text class="lbl" x="590" y="175">LED</text>`}
+ if(mm.top==='series'){s+=pl([[70,150],[70,60],[560,60],[560,280],[70,280],[70,170]])+resSvg(240,60,'R '+rTxt(D.R[0]))+led(420,60,on(0),D.broken[0])+led(560,170,on(1),D.broken[1],90)+`<text class="lbl" x="420" y="36" text-anchor="middle">LED1</text><text class="lbl" x="590" y="175">LED2</text>`}
+ if(mm.top==='parallel'){s+=pl([[70,150],[70,60],[580,60],[580,280],[70,280],[70,170]])+pl([[330,60],[330,280]])+`<rect class="res" x="318" y="100" width="24" height="60"/><rect class="res" x="568" y="100" width="24" height="60"/>`+led(330,210,on(0),D.broken[0],90)+led(580,210,on(1),D.broken[1],90)+`<text class="lbl" x="306" y="135" text-anchor="end">R1 ${rTxt(D.R[0])}</text><text class="lbl" x="556" y="135" text-anchor="end">R2 ${rTxt(D.R[1])}</text><text class="lbl" x="306" y="215" text-anchor="end">LED1</text><text class="lbl" x="556" y="215" text-anchor="end">LED2</text>`}
+ if(res)s+=`<text class="lbl" x="620" y="318" text-anchor="end">測定した電流：${res.I.map((v,i)=>(res.I.length>1&&mm.top==='parallel'?`LED${i+1} `:'')+v.toFixed(1)+' mA').slice(0,mm.top==='parallel'?2:1).join('　')}</text>`;
+ $('#sDes').innerHTML=s}
+function misUI(){const mm=DM[D.m];$('#dMis').innerHTML=`<b>課題：</b>${mm.t}<br>条件：①電流が目標の範囲に入る　②LEDに流れる電流は最大20mAまで　③抵抗の電力（I×I×R）は定格の半分以下（余裕をもたせる）<br>手順：<b>計算して抵抗を選ぶ → 試作して測定 → 評価 → 改善</b>`}
+function trial(){const mm=DM[D.m],k=nRes();if(D.broken.some(b=>b)){$('#dRes').innerHTML='<p class="bad">こわれたLEDを交換してから試作しよう。</p>';return}
+ const act=D.R.slice(0,k).map(v=>v*(1+(Math.random()*2-1)*0.05));while(act.length<2)act.push(act[0]);
+ const r=desCircuit(act),Iled=(mm.top==='parallel'?['L0','L1']:mm.top==='series'?['L0','L1']:['L0']).map(id=>Math.max(0,r.I[id]*1000));
+ const Pr=[...Array(k)].map((_,i)=>{const I=r.I['R'+i];return I*I*act[i]});
+ const burnt=Iled.map(v=>v>30);D.broken=burnt.slice();while(D.broken.length<2)D.broken.push(false);
+ const cIn=Iled.every(v=>v>=mm.lo&&v<=mm.hi),cMax=Iled.every(v=>v<=20),cP=Pr.every((p,i)=>p<=D.W[i]/2+1e-9);
+ const total=mm.V*Iled.reduce((a,b)=>mm.top==='series'?Math.max(a,b):a+b,0)/1000;
+ D.trial++;D.last={I:Iled,burnt,Pr};
+ D.log.unshift({n:D.trial,R:D.R.slice(0,k).map(rTxt).join('・'),I:Iled.map(v=>v.toFixed(1)).join('・'),P:Pr.map(p=>p.toFixed(3)).join('・'),ok:cIn&&cMax&&cP,burnt:burnt.some(b=>b)});
+ const need=(mm.V-2*(mm.top==='series'?2:1))/((mm.lo+mm.hi)/2000);
+ $('#dRes').innerHTML=`<ul class="crit"><li>${cIn?'<span class="good">○</span>':'<span class="bad">×</span>'} 電流が ${mm.lo}〜${mm.hi}mA（測定 ${Iled.map(v=>v.toFixed(1)).join('・')} mA）</li><li>${cMax?'<span class="good">○</span>':'<span class="bad">×</span>'} LEDの電流が20mA以下${burnt.some(b=>b)?'　<b class="bad">→ LEDがこわれた！</b>':''}</li><li>${cP?'<span class="good">○</span>':'<span class="bad">×</span>'} 抵抗の電力 ${Pr.map(p=>p.toFixed(3)).join('・')} W（定格の半分 ${D.W.slice(0,k).map(w=>w/2).join('・')} W 以下）</li><li>回路全体の消費電力 約${total.toFixed(2)} W</li></ul>`+
+  (cIn&&cMax&&cP?'<p class="good" style="margin:8px 0 0">合格！ 次は、もっと消費電力を小さくできないか、別の課題にも挑戦しよう。</p>':`<p style="margin:8px 0 0"><b>改善のヒント：</b>${D.R[0]===0?'抵抗がないと、LEDに大きな電流が流れてこわれます。':''}目標の電流の真ん中で計算すると、R ≒ (${mm.V} − ${mm.top==='series'?'4':'2'}) ÷ ${((mm.lo+mm.hi)/2000).toFixed(4)} ≒ ${need.toFixed(0)} Ω。${!cP?'抵抗の発熱が大きいときは、定格の大きい1/2Wの抵抗にする方法もあります。':''}</p>`);
+ $('#dFix').hidden=!D.broken.some(b=>b);
+ $('#dLog').innerHTML=D.log.map(l=>`<tr><td>${l.n}</td><td>${l.R}</td><td>${l.I} mA</td><td>${l.P} W</td><td>${l.burnt?'<span class="bad">こわれた</span>':l.ok?'<span class="good">合格</span>':'<span class="bad">要改善</span>'}</td></tr>`).join('');
+ drawDes()}
+$('#dSel').innerHTML=DM.map((m,i)=>`<option value="${i}">${m.t.slice(0,34)}${m.t.length>34?'…':''}</option>`).join('');
+$('#dSel').addEventListener('change',e=>{D.m=+e.target.value;D.last=null;D.broken=[false,false];$('#dRes').innerHTML='';$('#dFix').hidden=true;partsUI();misUI();drawDes()});
+$('#dGo').addEventListener('click',trial);
+$('#dFix').addEventListener('click',()=>{D.broken=[false,false];D.last=null;$('#dFix').hidden=true;$('#dRes').innerHTML='<p>LEDを新しいものに交換した。抵抗を選び直して、もう一度試作しよう。</p>';drawDes()});
+partsUI();misUI();drawDes();
+
+/* ---------- 3 故障さがし ---------- */
+const FAULTS={W1:'導線①（電池の＋極〜スイッチ）が断線',W2:'導線②（スイッチ〜豆電球A）が断線',W3:'導線③（豆電球A〜豆電球B）が断線',W4:'導線④（豆電球B〜電池の−極）が断線',SW:'スイッチの接触不良',A:'豆電球Aのフィラメントが切れている',B:'豆電球Bのフィラメントが切れている',C2:'上の乾電池が切れている（電池切れ）'};
+const F={fault:'W1',power:1,log:[],solved:false,fixed:false,lastKey:''};
+const FT={id:'ft',mode:'V',red:null,black:null,brk:null,next:'red'};
+const fEls=pw=>{const f=F.fixed?'':F.fault,o=id=>f===id?OPEN:0.001;return [
+ {id:'C1',t:pw?'S':'R',a:0,b:1,e:1.5,r:pw?0.1:OPEN},{id:'C2',t:pw?'S':'R',a:1,b:2,e:f==='C2'?0.2:1.5,r:pw?(f==='C2'?30:0.1):OPEN},
+ {id:'W1',t:'R',a:2,b:3,r:o('W1')},{id:'SW',t:'R',a:3,b:4,r:o('SW')},{id:'W2',t:'R',a:4,b:5,r:o('W2')},{id:'A',t:'R',a:5,b:6,r:f==='A'?OPEN:5},{id:'W3',t:'R',a:6,b:7,r:o('W3')},{id:'B',t:'R',a:7,b:8,r:f==='B'?OPEN:5},{id:'W4',t:'R',a:8,b:0,r:o('W4')}]};
+const fTP={0:[70,318],1:[70,247],2:[70,160],3:[150,60],4:[230,60],5:[292,60],6:[370,60],7:[560,132],8:[560,228]};
+const fMid={W1:[70,110],SW:[190,60],W2:[262,60],A:[330,60],W3:[470,60],B:[560,180],W4:[300,340],C2:[70,207]};
+function drawFix(){let s='';const r=solve(9,fEls(F.power));const P=id=>{const I=r.I[id];return I*I*5};
+ s+=pl([[70,200],[70,60],[160,60]])+pl([[210,60],[310,60]])+pl([[350,60],[560,60],[560,160]])+pl([[560,200],[560,340],[70,340],[70,294]])+pl([[70,280],[70,214]]);
+ s+=`<line class="bp" x1="50" y1="280" x2="90" y2="280"/><line class="bm" x1="60" y1="294" x2="80" y2="294"/><line class="bp" x1="50" y1="200" x2="90" y2="200"/><line class="bm" x1="60" y1="214" x2="80" y2="214"/><text class="pl" x="96" y="198">＋</text><text class="ts" x="96" y="300">乾電池2本</text>`;
+ if(!F.power)s+=`<rect x="40" y="188" width="60" height="118" fill="var(--bg)" stroke="var(--sub)" stroke-dasharray="5 4"/><text class="ts" x="70" y="250" text-anchor="middle">外した</text>`;
+ s+=`<rect x="158" y="44" width="54" height="30" fill="var(--bg)"/><circle cx="165" cy="60" r="5" class="res"/><circle cx="205" cy="60" r="5" class="res"/><line x1="165" y1="60" x2="205" y2="60" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/><text class="ts" x="185" y="96" text-anchor="middle">スイッチ（入）</text>`;
+ for(const [id,x,y] of [['A',330,60],['B',560,180]]){const p=F.power?P(id):0,b=p>0.01?Math.min(1,Math.sqrt(p/0.45)):0;s+=`${b?`<circle cx="${x}" cy="${y}" r="${24+22*b}" fill="#ffe066" opacity="${0.3+0.6*b}"/>`:''}<circle class="bb" cx="${x}" cy="${y}" r="20" style="${b?'fill:#ffe066':''}"/><path class="x" d="M${x-13} ${y-13}L${x+13} ${y+13}M${x+13} ${y-13}L${x-13} ${y+13}"/><text class="lbl" x="${x+(id==='A'?0:-30)}" y="${y+(id==='A'?-28:6)}" text-anchor="${id==='A'?'middle':'end'}">豆電球${id}</text>`}
+ for(const [id,[x,y]] of Object.entries({W1:[70,110],W2:[262,60],W3:[470,60],W4:[300,340]}))s+=`<text class="ts" x="${x+(id==='W1'?-14:0)}" y="${y+(id==='W1'?0:-12)}" text-anchor="${id==='W1'?'end':'middle'}">${'①②③④'['W1W2W3W4'.indexOf(id)/2]}</text>`;
+ if(F.solved&&!F.fixed){const [x,y]=fMid[F.fault];s+=`<path d="M${x-12} ${y-12}L${x+12} ${y+12}M${x+12} ${y-12}L${x-12} ${y+12}" stroke="var(--ng)" stroke-width="6" stroke-linecap="round"/>`}
+ for(const [n,[x,y]] of Object.entries(fTP))s+=`<g class="tp" data-n="${n}"><circle cx="${x}" cy="${y}" r="13"/><text x="${x}" y="${y+4}" text-anchor="middle">${+n+1}</text></g>`;
+ s+=probeSvg(FT,fTP);
+ $('#sFix').innerHTML=s}
+function updFix(){const m=measure(FT,9,fEls,F.power);lcd(FT,m);
+ if(!m.msg&&FT.red!=null&&FT.black!=null&&FT.mode!=='mA'){const key=FT.mode+FT.red+'-'+FT.black+F.power;if(key!==F.lastKey){F.lastKey=key;F.log.push({mode:({V:'電圧',ohm:'抵抗',beep:'導通'})[FT.mode],r:+FT.red+1,b:+FT.black+1,txt:m.txt+' '+m.unit})}}
+ $('#fLog').innerHTML=F.log.map((l,i)=>`<tr><td>${i+1}</td><td>${l.mode}</td><td>${l.r}</td><td>${l.b}</td><td>${l.txt}</td></tr>`).join('')||'<tr><td colspan="5" style="text-align:left;color:var(--sub)">まだ測っていません</td></tr>';
+ if(!F.solved)$('#fSay').innerHTML=`スイッチを入れても、豆電球AもBもつきません。<b>テスターで測って</b>原因を見つけよう（いま ${F.log.length} 回測定）。<br>ヒント：電流が流れていない回路では、<b>切れているところの両はし</b>に電池の電圧（約3V）がかかる。正常な導線や豆電球の両はしは0V。電池を外せば、抵抗（導通）で1つずつ調べることもできる。`;
+ drawFix()}
+makeTester($('#fTester'),FT,updFix);
+$('#fTester').querySelector('[data-v="mA"]').disabled=true;$('#fTester').querySelector('[data-v="mA"]').title='この課題では使いません';
+$('#sFix').addEventListener('click',e=>{const t=e.target.closest('.tp');if(!t)return;placeProbe(FT,+t.dataset.n);updFix()});
+seg('#fPow',()=>F.power,v=>{F.power=+v;updFix()});
+$('#fAns').innerHTML='<option value="">選んでください</option>'+Object.entries(FAULTS).map(([k,t])=>`<option value="${k}">${t}</option>`).join('');
+$('#fCheck').addEventListener('click',()=>{const a=$('#fAns').value;if(!a)return;
+ if(a===F.fault){F.solved=true;F.fixed=false;$('#fSay').innerHTML=`<span class="good">正解！</span> 原因は「${FAULTS[F.fault]}」でした（測定 ${F.log.length} 回）。図の × が故障の場所です。<br><button class="primary" id="fRepair" style="margin-top:10px">修理して、動くか確かめる</button>`}
+ else $('#fSay').innerHTML=`<span class="bad">ちがうようです。</span>「${FAULTS[a]}」なら、どこを測るとどんな値になるはずか考えて、もう一度測ってみよう。`;drawFix()});
+$('#fSay').addEventListener('click',e=>{if(e.target.id==='fRepair'){F.fixed=true;F.power=1;$('#fSay').innerHTML=`修理した！ 豆電球が両方ついた。<b>修正したら、もう一度動作を確かめる</b>のが大切です。<br>このとき電池の電圧と、豆電球Aの両はしの電圧を測ってみよう。`;updFix()}});
+function newFix(){const ks=Object.keys(FAULTS);let f;do f=ks[Math.floor(Math.random()*ks.length)];while(f===F.fault);F.fault=f;F.solved=false;F.fixed=false;F.log=[];F.lastKey='';FT.red=FT.black=null;$('#fAns').value='';updFix()}
+$('#fNew').addEventListener('click',newFix);
+F.fault=Object.keys(FAULTS)[Math.floor(Math.random()*8)];updFix();
+}
+</script>
+</body></html>

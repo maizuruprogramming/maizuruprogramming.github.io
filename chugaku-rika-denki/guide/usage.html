@@ -43,6 +43,13 @@ td.c,th.c{text-align:center;white-space:nowrap}
 .card div{padding:14px 18px 18px}
 .card b{display:block;font:800 18px/1.4 "M PLUS Rounded 1c",sans-serif;margin-bottom:4px}
 .card span{font-size:14px;color:var(--sub);line-height:1.6;display:block}
+.tags{margin:2px 0 6px;display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-style:normal;font:700 12px/1 "Noto Sans JP",sans-serif;padding:5px 8px;border-radius:999px;background:light-dark(#fde8dc,#3a2416);color:light-dark(#9a3f0e,#f0a46a)}
+.tag.it{background:light-dark(#dbeafe,#14243a);color:light-dark(#1c4f9c,#8ab8ff)}
+.course{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;margin:0 0 8px}
+.course>div{background:var(--panel);border-radius:16px;padding:16px 20px}
+.course b{display:block;font:800 19px/1.4 "M PLUS Rounded 1c",sans-serif;margin-bottom:4px}
+.course p{margin:0;font-size:15px}
 .card span.num{display:inline-grid;color:#fff;font-size:14px;line-height:1}
 .num{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--band);color:#fff;font:800 14px "M PLUS Rounded 1c",sans-serif;margin-right:8px;vertical-align:2px}
 video{width:100%;border-radius:14px;background:#000;display:block}
@@ -68,7 +75,7 @@ video{width:100%;border-radius:14px;background:#000;display:block}
 </style></head><body>
 <header><div class="hw"><a class="crumb" href="../index.html">中学理科「電気」シリーズ</a>
 <h1>使い方</h1>
-<p>はじめての先生・生徒向け。4つのアプリの開き方と操作のしかた</p>
+<p>はじめての先生・生徒向け。6つのアプリの開き方と操作のしかた、教科ごとの使い方</p>
 </div></header>
 <main><div class="doc">
 <ul class="toc">
@@ -77,12 +84,15 @@ video{width:100%;border-radius:14px;background:#000;display:block}
  <li><a href="#app2">2. 水流モデル</a></li>
  <li><a href="#app3">3. 予想→実験→説明クイズ</a></li>
  <li><a href="#app4">4. 電流と磁界ラボ</a></li>
+ <li><a href="#app5">5. 回路の設計・測定ラボ</a></li>
+ <li><a href="#app6">6. エネルギー変換と発電の評価ラボ</a></li>
+ <li><a href="#course">教科ごとの使い方</a></li>
  <li><a href="#tips">授業で使うときのコツ</a></li>
  <li><a href="#faq">よくある質問</a></li>
 </ul>
 
 <h2 id="start">はじめに</h2>
-<p class="lead">このシリーズは、中学2年理科「電流とその利用」を学ぶための4つのウェブアプリです。インストールやログインは必要なく、ブラウザでページを開くだけで使えます。</p>
+<p class="lead">このシリーズは、中学校理科「電流とその利用」と、新しく設けられる予定の情報・技術科（電気回路・エネルギー変換）で使える6つのウェブアプリです。インストールやログインは必要なく、ブラウザでページを開くだけで使えます。</p>
 <div class="box">
  <h3>使えるもの</h3>
  <ul>
@@ -149,11 +159,53 @@ video{width:100%;border-radius:14px;background:#000;display:block}
  </tbody>
 </table></div>
 
+<h2 id="app5"><span class="num">5</span>回路の設計・測定ラボ</h2>
+<p>上のタブで「テスターで測る」「LED回路の設計」「故障さがし」を切りかえます。右側のテスターは、ダイヤル（電圧・電流・抵抗・導通）と、次に当てるプローブ（赤・黒）を選んで使います。</p>
+<h3>テスターで測る</h3>
+<ul>
+ <li>回路図の丸い測定点（TP）をタップすると、選んでいる色のプローブが当たります。赤を当てると、次は自動で黒に切りかわります。</li>
+ <li><b>電流</b>を測るときは、黄色の①〜③をタップして、その場所で回路を切ってテスターを直列に入れます。電流モードのままプローブを2か所に並列に当てると「ヒューズが切れた！」と表示され、まちがった使い方を体験できます。</li>
+ <li><b>抵抗・導通</b>は、「電池を外す」を選んでから測ります。</li>
+ <li>下の課題（6つ）は、正しく測るとチェックがつき、測った値の意味が表示されます。</li>
+</ul>
+<h3>LED回路の設計</h3>
+<ol class="steps">
+ <li>課題（電源の電圧と、流したい電流の範囲）を選びます。</li>
+ <li>R＝（電源の電圧−LEDの電圧の合計）÷電流 で抵抗の値を計算し、抵抗と定格電力（1/4W・1/2W）を選びます。</li>
+ <li>「試作して測定する」で、測った電流と3つの条件（電流の範囲・LEDの最大電流・抵抗の電力）の判定が出ます。抵抗には±5%の誤差があり、毎回少し値が変わります。</li>
+ <li>合格しなければ、ヒントを見て部品を変え、もう一度試作します。試作の記録が表に残ります。</li>
+</ol>
+<h3>故障さがし</h3>
+<p>豆電球がつかない回路の、どこが故障しているかをテスターで測って見つけます（故障の場所は毎回変わります）。測った結果は「測定の記録」に残ります。原因を選んで「これが原因！」を押し、正解したら「修理して、動くか確かめる」で動作を確認します。</p>
+
+<h2 id="app6"><span class="num">6</span>エネルギー変換と発電の評価ラボ</h2>
+<div class="scroll"><table>
+ <thead><tr><th>タブ</th><th>できること</th></tr></thead>
+ <tbody>
+  <tr><td>変換の効率</td><td>「モーターでおもりを持ち上げる」「電熱線で水をあたためる」の実験の測定値を入れると、電力量・目的のエネルギー・逃げたエネルギー・変換効率が計算されます。</td></tr>
+  <tr><td>電気代と省エネ</td><td>2つの製品の消費電力・使う時間・本体価格から、1年の電力量・電気代・CO2と、価格の差を取りもどす年数を計算します。単価や係数も変えられます。</td></tr>
+  <tr><td>発電方式の比較</td><td>発電方式ごとのCO2排出量（ライフサイクル）と、日本の電源構成を表示します。評価表で観点ごとの点数（1〜5）と重みを決めると、合計点の順位が出ます。根拠メモも書けます。</td></tr>
+  <tr><td>1日の需給バランス</td><td>天気・風と、発電設備の大きさを変えると、24時間の需要と発電量のグラフが変わります。電気が足りない時間、出力制御した再エネ、再エネの割合、CO2を確かめられます。</td></tr>
+ </tbody>
+</table></div>
+<p class="note">評価表と需給バランスのグラフは、話し合いのための簡単なモデルです。特定の発電方式がよい・悪いと決めるためのものではありません。</p>
+
+<h2 id="course">教科ごとの使い方</h2>
+<div class="scroll"><table>
+ <thead><tr><th>教科</th><th>主に使うアプリ</th><th>ねらい</th></tr></thead>
+ <tbody>
+  <tr><td>理科</td><td>1・2・3・4（5の「テスターで測る」、6の「変換の効率」「電気代と省エネ」）</td><td>電流・電圧・抵抗のきまり、電力・電力量、電流と磁界の法則を理解する</td></tr>
+  <tr><td>情報・技術科</td><td>5・6（1・2・4は前提の確認に）</td><td>回路を設計・測定・改善する。エネルギー変換技術を効率・経済性・環境・安定性から評価する</td></tr>
+ </tbody>
+</table></div>
+<p>くわしくは「<a href="curriculum.html">学習指導要領との対応（理科）</a>」「<a href="joho.html">情報・技術科との対応</a>」をご覧ください。</p>
+
 <h2 id="tips">授業で使うときのコツ</h2>
 <ul>
  <li><b>実物の実験と組み合わせる。</b>アプリは「予想を立てる」「結果を整理する」「目に見えないものをイメージする」ために使い、実物の実験の代わりにはしないのがおすすめです。</li>
  <li><b>「値をかくす」や予想クイズで、先に考えさせる。</b>答えを見る前にノートやワークシートに予想と理由を書かせると、話し合いが生まれます。</li>
  <li><b>簡単にしたモデルであることを伝える。</b>豆電球の抵抗は一定、電源は理想的な電源として計算しています。実験の値とずれる理由を考えさせる材料にもなります。</li>
+ <li><b>情報・技術科では、アプリで設計してから実物で試作する。</b>アプリ5で計算・判定に慣れてから、ブレッドボードと実物のテスターで同じ回路を組むと、失敗（LEDの破損など）を減らせます。</li>
  <li><b>大型提示装置で見せる。</b>教師の端末で回路ラボや磁界ラボを映し、全員で予想してから操作すると、一斉授業でも使えます。</li>
 </ul>
 
@@ -166,5 +218,5 @@ video{width:100%;border-radius:14px;background:#000;display:block}
 <p>はい。ファイル一式をそのままコピーすれば動きます。特別なサーバーの設定は必要ありません。</p>
 </div>
 </main>
-<footer class="sf"><div class="sf-in"><p class="sf-h">中学理科「電気」シリーズ</p><div class="sf-g"><div><p class="sf-l">学習アプリ</p><ul class="sf-u"><li><a class="sf-a" href="../apps/circuit.html">1. 回路シミュレーター＋計器練習</a></li><li><a class="sf-a" href="../apps/ohm.html">2. オームの法則「水流モデル」</a></li><li><a class="sf-a" href="../apps/predict.html">3. 予想→実験→説明クイズ</a></li><li><a class="sf-a" href="../apps/magnet.html">4. 電流と磁界・電磁誘導ラボ</a></li></ul></div><div><p class="sf-l">先生向け・使い方</p><ul class="sf-u"><li><a class="sf-a" href="../index.html">トップページ</a></li><li><a class="sf-a" href="../guide/usage.html" aria-current="page">使い方</a></li><li><a class="sf-a" href="../guide/curriculum.html">学習指導要領との対応</a></li><li><a class="sf-a" href="../guide/lesson.html">学習指導案（例）</a></li><li><a class="sf-a" href="../guide/videos.html">使い方動画</a></li></ul></div></div><p class="sf-c">中学校理科 第2学年「電流とその利用」の学習用教材。ブラウザだけで動きます。</p></div></footer>
+<footer class="sf"><div class="sf-in"><p class="sf-h">中学理科「電気」シリーズ</p><div class="sf-g"><div><p class="sf-l">学習アプリ</p><ul class="sf-u"><li><a class="sf-a" href="../apps/circuit.html">1. 回路シミュレーター＋計器練習</a></li><li><a class="sf-a" href="../apps/ohm.html">2. オームの法則「水流モデル」</a></li><li><a class="sf-a" href="../apps/predict.html">3. 予想→実験→説明クイズ</a></li><li><a class="sf-a" href="../apps/magnet.html">4. 電流と磁界・電磁誘導ラボ</a></li><li><a class="sf-a" href="../apps/tester.html">5. 回路の設計・測定ラボ</a></li><li><a class="sf-a" href="../apps/energy.html">6. エネルギー変換と発電の評価ラボ</a></li></ul></div><div><p class="sf-l">先生向け・使い方</p><ul class="sf-u"><li><a class="sf-a" href="../index.html">トップページ</a></li><li><a class="sf-a" href="../guide/usage.html" aria-current="page">使い方</a></li><li><a class="sf-a" href="../guide/curriculum.html">学習指導要領との対応（理科）</a></li><li><a class="sf-a" href="../guide/joho.html">情報・技術科との対応</a></li><li><a class="sf-a" href="../guide/lesson.html">学習指導案（理科）</a></li><li><a class="sf-a" href="../guide/lesson-it.html">学習指導案（情報・技術科）</a></li><li><a class="sf-a" href="../guide/videos.html">使い方動画</a></li></ul></div></div><p class="sf-c">中学校の理科「電流とその利用」と、情報・技術科（新設予定）の電気・エネルギーの学習に使える教材。ブラウザだけで動きます。</p></div></footer>
 </body></html>
