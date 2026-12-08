@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>センサー・計測・制御ラボ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: ものづくりの作業台。センサーで測り、プログラムで動かし、数字で評価する
+IDEA: 勉強部屋の「自動照明・自動扇風機」をプログラムで制御する実験室
+PICTURE: 1日の部屋の様子（窓・照明・人・扇風機）と、24時間の計測グラフ
+COLOUR/TYPE: 白い方眼、銅色の帯（電気シリーズ共通）、ブロックは条件＝青・動作＝オレンジ。M PLUS Rounded 1c + Noto Sans JP
+LAYOUT: タブ → 図（左・大）＋操作（右、せまい画面では下） → 結果・記録 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#12161c);--ink:light-dark(#1b1d22,#eef1f5);--sub:light-dark(#596170,#a5aebb);--grid:light-dark(#e9eef4,#1c242e);--panel:light-dark(#f4f5f7,#1a2029);--line:light-dark(#d6dbe3,#2f3846);--band:light-dark(#c45a1c,#8a3a12);--copper:light-dark(#c8631f,#e0884a);--ok:light-dark(#18864b,#2f9e64);--ng:light-dark(#c92a2a,#d9483b);--cond:light-dark(#1c7ed6,#4dabf7);--act:light-dark(#e8590c,#ff922b);--lamp:#ffd43b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+header{background:var(--band);color:#fff;padding:22px max(5vw,16px) 0}
+.hw{max-width:1240px;margin:0 auto}
+h1{font:800 clamp(24px,4vw,40px)/1.15 "M PLUS Rounded 1c",sans-serif;margin:0 0 6px;text-wrap:balance}
+header p{margin:0 0 16px;opacity:.95;font-size:15px}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav a{color:#fff;text-decoration:none;padding:10px 16px;border-radius:12px 12px 0 0;font-weight:700;background:rgba(255,255,255,.16);min-height:44px;display:flex;align-items:center}
+nav a.on{background:var(--bg);color:var(--ink)}
+@media(max-width:560px){nav a{padding:8px 11px;font-size:14px}}
+main{padding:24px max(5vw,16px) 56px;max-width:1240px;margin:0 auto}
+h2{font:800 22px/1.35 "M PLUS Rounded 1c",sans-serif;margin:0 0 10px;text-wrap:balance}
+h3{font:800 15px "M PLUS Rounded 1c",sans-serif;margin:0 0 8px;color:var(--sub)}
+.lab{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:22px;align-items:start}
+@media(max-width:960px){.lab{grid-template-columns:minmax(0,1fr)}}
+.board{background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:20px 20px;border:1px solid var(--line);border-radius:16px;padding:6px}
+.board>svg{width:100%;height:auto;display:block}
+.ctrl{background:var(--panel);border-radius:16px;padding:16px;display:grid;gap:14px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button,.btn{flex:1 1 auto;min-height:44px;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:700 15px "Noto Sans JP",sans-serif;cursor:pointer}
+.seg button.on{background:var(--band);border-color:var(--band);color:#fff}
+.primary{background:var(--band);border:0;color:#fff;font:700 16px "Noto Sans JP",sans-serif;padding:12px 20px;border-radius:12px;min-height:48px;cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #1c7ed6;outline-offset:2px}
+select,input[type=number]{font:700 15px "Noto Sans JP",sans-serif;padding:6px 8px;border-radius:9px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:40px}
+input[type=number]{width:5.5em;text-align:right}
+input[type=range]{width:100%;accent-color:var(--band);height:30px}
+.say{background:var(--panel);border-radius:14px;padding:14px 18px;margin-top:14px}.say b{color:var(--band)}
+.big{font:800 clamp(30px,4vw,44px)/1.1 "M PLUS Rounded 1c",sans-serif;color:var(--band);font-variant-numeric:tabular-nums}
+.bits{font:800 22px/1.2 ui-monospace,Menlo,monospace;letter-spacing:.12em;overflow-wrap:anywhere}
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.kv div{background:var(--bg);border-radius:12px;padding:10px 12px}.kv small{display:block;color:var(--sub);font-size:13px}.kv b{font:800 20px "M PLUS Rounded 1c",sans-serif;white-space:nowrap}
+.fig{position:relative;min-height:300px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.gl{stroke:var(--line);stroke-width:1}.at{fill:var(--sub);font:12px "Noto Sans JP",sans-serif}
+.blk{border-radius:14px;padding:12px;background:var(--bg);border:2px solid var(--line);display:grid;gap:8px}
+.blk h4{margin:0;font:800 15px "M PLUS Rounded 1c",sans-serif}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.kw{font:800 14px "M PLUS Rounded 1c",sans-serif;color:#fff;background:var(--cond);border-radius:8px;padding:6px 10px}
+.kw.a{background:var(--act)}
+.act{border-left:4px solid var(--act);padding-left:10px}
+pre{margin:0;background:light-dark(#1e2228,#0b0d10);color:#e9ecef;border-radius:12px;padding:12px 14px;font:14px/1.6 ui-monospace,Menlo,monospace;overflow-x:auto}
+pre .k{color:#ffa94d}pre .c{color:#74c0fc}pre .m{color:#868e96}
+.kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+@media(max-width:700px){.kpi{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi div{background:var(--panel);border-radius:12px;padding:10px 12px}.kpi small{display:block;color:var(--sub);font-size:13px}.kpi b{font:800 22px "M PLUS Rounded 1c",sans-serif;white-space:nowrap}
+.chal{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.chal li{display:flex;gap:10px;align-items:flex-start;background:var(--bg);border-radius:10px;padding:8px 10px;font-size:15px}
+.chal i{flex:none;font-style:normal;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--line);font:800 13px "M PLUS Rounded 1c",sans-serif}
+.chal li.ok i{background:var(--ok);color:#fff}
+.good{color:var(--ok);font-weight:800}.bad{color:var(--ng);font-weight:800}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child,td.l,th.l{text-align:left}th{font-size:12px;color:var(--sub)}
+.note{font-size:13px;color:var(--sub)}
+a{color:light-dark(#b04d12,#f0a46a)}
+#v-prog .lab{grid-template-columns:minmax(0,1fr) 440px}
+@media(max-width:1060px){#v-prog .lab{grid-template-columns:minmax(0,1fr)}}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;margin:6px 4px 2px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+
+/* ---- シリーズ共通（全ページ同一） ---- */
+.crumb{display:inline-block;margin:0 0 8px;color:#fff;opacity:.92;font:700 13px/1.4 "Noto Sans JP",sans-serif;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.5)}
+.crumb:hover{opacity:1}
+.sf{background:var(--panel);border-top:1px solid var(--line);padding:28px max(5vw,16px) 36px;margin:0}
+.sf-in{max-width:1240px;margin:0 auto}
+.sf-h{margin:0 0 14px;font:800 18px/1.4 "M PLUS Rounded 1c",sans-serif;color:var(--ink)}
+.sf-g{display:grid;gap:16px}
+.sf-l{margin:0 0 8px;font:700 13px/1.4 "Noto Sans JP",sans-serif;color:var(--sub)}
+.sf-u{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.sf-a{display:flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);text-decoration:none;font:700 15px/1.3 "Noto Sans JP",sans-serif}
+.sf-a:hover{border-color:var(--band)}
+.sf-a[aria-current]{background:var(--band);border-color:var(--band);color:#fff}
+.sf-c{margin:16px 0 0;font:13px/1.6 "Noto Sans JP",sans-serif;color:var(--sub)}
+</style></head><body>
+<header><div class="hw">
+<a class="crumb" href="../index.html">中学理科「電気」シリーズ</a>
+<h1>センサー・計測・制御ラボ</h1>
+<p>中学2年 情報・技術科「計測・制御のプログラミング」　センサーで測り、プログラムで照明と扇風機を自動で動かし、電気の使い方を評価しよう</p>
+<nav><a id="t-sensor" href="#sensor">センサーと回路</a><a id="t-prog" href="#prog">制御プログラム</a><a id="t-eval" href="#eval">評価と改善</a></nav>
+</div></header>
+<main>
+
+<section id="v-sensor"><div class="lab">
+ <div><h2>明るさセンサーの回路と、数値への変換（デジタル化）</h2>
+  <div class="board"><svg id="sCir" viewBox="0 0 640 300" role="img" aria-label="明るさセンサーの分圧回路"></svg></div>
+  <div class="board" style="margin-top:12px;padding:10px"><h3 style="margin:4px 6px">明るさとセンサーの値の関係</h3><div class="fig" id="sFig" style="min-height:260px"><svg id="sGraph" role="img" aria-label="明るさとセンサーの値のグラフ"></svg></div></div>
+  <div class="say" id="sSay"></div>
+ </div>
+ <aside class="ctrl">
+  <div><h3>部屋の明るさ</h3><input type="range" id="sLux" min="0" max="100" value="55" aria-label="明るさ"><div class="big" id="sLuxO"></div></div>
+  <div><h3>固定抵抗 R（センサーと直列）</h3><div class="seg" id="sRf"><button data-v="1000">1kΩ</button><button data-v="10000">10kΩ</button><button data-v="100000">100kΩ</button></div></div>
+  <div class="kv"><div><small>光センサーの抵抗</small><b id="sRc"></b></div><div><small>流れる電流</small><b id="sI"></b></div><div><small>マイコンに入る電圧</small><b id="sV"></b></div><div><small>センサーの値（0〜1023）</small><b id="sAdc"></b></div></div>
+  <div><h3>マイコンの中の2進数（10ビット）</h3><div class="bits" id="sBits"></div></div>
+  <div class="say" style="margin:0;background:var(--bg)"><b>出力側の回路</b>：マイコンの出力ピン（3.3V）にLEDをつなぐときも、電流を制限する抵抗が必要です。LEDの電圧2.0V・ピンの電流を10mA以下にするなら R ≧ (3.3−2.0)÷0.010 ＝ 130Ω → 150Ω。<a href="tester.html">⑤回路の設計・測定ラボ</a>で同じ考え方を練習できます。</div>
+ </aside>
+</div></section>
+
+<section id="v-prog" hidden>
+ <div class="lab">
+  <div><h2>勉強部屋の照明と扇風機を自動で動かす</h2>
+   <div class="board"><svg id="pRoom" viewBox="0 0 640 250" role="img" aria-label="部屋のようす"></svg></div>
+   <div class="board" style="margin-top:12px;padding:8px"><div class="fig" id="pFig"><svg id="pGraph" role="img" aria-label="24時間の計測と制御のグラフ"></svg></div>
+    <div class="legend"><span><i style="background:#f59f00"></i>窓からの明るさ</span><span><i style="background:var(--lamp)"></i>照明の明るさ</span><span><i style="background:light-dark(#dbe4ff,#26324d)"></i>人がいる</span><span><i style="background:#e03131"></i>暑い／暗いのに動いていない</span><span><i style="background:#4dabf7"></i>扇風機</span></div></div>
+   <div class="kpi" id="pKpi"></div>
+   <div class="say" id="pSay"></div>
+  </div>
+  <aside class="ctrl">
+   <div><h3>プログラムを読みこむ</h3><div class="seg" id="pPre"><button data-v="start">はじめの例</button><button data-v="ai">生成AIの案</button><button data-v="base">つけっぱなし</button></div></div>
+   <div class="blk" id="bLight"></div>
+   <div class="blk" id="bFan"></div>
+   <div class="row"><span class="kw" style="background:#495057">くり返す</span>計測の間隔 <select id="pDt" aria-label="計測の間隔"><option value="1">1分</option><option value="5">5分</option><option value="10">10分</option><option value="30">30分</option></select> ごと</div>
+   <div class="row">天気 <select id="pW" aria-label="天気"><option value="1">晴れ</option><option value="0.4">くもり</option></select> センサーの位置 <select id="pPos" aria-label="センサーの位置"><option value="window">窓ぎわ</option><option value="desk">照明の下</option></select></div>
+   <button class="primary" id="pRun">実行して1日を再生</button>
+   <h3 style="margin:0">課題</h3><ul class="chal" id="pChal"></ul>
+   <h3 style="margin:0">プログラム（コードで表すと）</h3><pre id="pCode"></pre>
+  </aside>
+ </div>
+</section>
+
+<section id="v-eval" hidden>
+ <h2>実行した結果をくらべて、プログラムを評価・改善する</h2>
+ <div class="lab">
+  <div>
+   <div class="board" style="padding:10px"><h3 style="margin:4px 6px">消費電力量と「困った時間」のトレードオフ</h3><div class="fig" id="eFig"><svg id="eGraph" role="img" aria-label="実行結果の散布図"></svg></div></div>
+   <div class="scroll" style="margin-top:12px"><table><thead><tr><th>#</th><th class="l">プログラム</th><th>間隔</th><th class="l">センサー</th><th>電力量/日</th><th>電気代/年</th><th>CO2/年</th><th>暗い</th><th>暑い</th><th>切りかえ</th></tr></thead><tbody id="eTb"></tbody></table></div>
+   <p class="note">電気代は目安単価31円/kWh（全国家庭電気製品公正取引協議会）、CO2は0.46kg-CO2/kWh（資源エネルギー庁 2023年度の電力のCO2原単位・使用端）で計算。照明は最大10W、扇風機は強30W・弱15Wとしたモデルです。くわしい比較は<a href="energy.html">⑥エネルギー変換と発電の評価ラボ</a>の「電気代と省エネ」で。</p>
+  </div>
+  <aside class="ctrl">
+   <div class="say" style="margin:0;background:var(--bg)"><b>生成AIが作ったプログラムを評価する観点</b><ol style="margin:6px 0 0;padding-left:1.3em"><li>目的（人がいて暗いときだけ点ける など）に合っているか</li><li>条件の向き（＜と＞）や数値（しきい値）は正しいか</li><li>いろいろな条件（天気・センサーの位置・計測の間隔）で試したか</li><li>電気の使いすぎや、ちらつき（切りかえが多すぎる）はないか</li><li>安全か（モーターや電熱器を人のいない所で動かし続けないか）</li></ol></div>
+   <div class="say" style="margin:0;background:var(--bg)" id="eSay"></div>
+   <button class="btn" id="eClr">記録を消す</button>
+  </aside>
+ </div>
+</section>
+</main>
+<footer class="sf"><div class="sf-in"><p class="sf-h">中学理科「電気」シリーズ</p><div class="sf-g"><div><p class="sf-l">学習アプリ</p><ul class="sf-u"><li><a class="sf-a" href="../apps/circuit.html">1. 回路シミュレーター＋計器練習</a></li><li><a class="sf-a" href="../apps/ohm.html">2. オームの法則「水流モデル」</a></li><li><a class="sf-a" href="../apps/predict.html">3. 予想→実験→説明クイズ</a></li><li><a class="sf-a" href="../apps/magnet.html">4. 電流と磁界・電磁誘導ラボ</a></li><li><a class="sf-a" href="../apps/tester.html">5. 回路の設計・測定ラボ</a></li><li><a class="sf-a" href="../apps/energy.html">6. エネルギー変換と発電の評価ラボ</a></li><li><a class="sf-a" href="../apps/control.html" aria-current="page">7. センサー・計測・制御ラボ</a></li></ul></div><div><p class="sf-l">先生向け・使い方</p><ul class="sf-u"><li><a class="sf-a" href="../index.html">トップページ</a></li><li><a class="sf-a" href="../guide/usage.html">使い方</a></li><li><a class="sf-a" href="../guide/curriculum.html">学習指導要領との対応（理科）</a></li><li><a class="sf-a" href="../guide/joho.html">情報・技術科との対応</a></li><li><a class="sf-a" href="../guide/lesson.html">学習指導案（理科）</a></li><li><a class="sf-a" href="../guide/lesson-it.html">学習指導案（情報・技術科）</a></li><li><a class="sf-a" href="../guide/videos.html">使い方動画</a></li></ul></div></div><p class="sf-c">中学校の理科「電流とその利用」と、情報・技術科（新設予定）の電気・エネルギーの学習に使える教材。ブラウザだけで動きます。</p></div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const VIEWS=['sensor','prog','eval'];
+function route(){const h=location.hash.slice(1),v=VIEWS.includes(h)?h:'sensor';for(const x of VIEWS){$('#v-'+x).hidden=x!==v;$('#t-'+x).classList.toggle('on',x===v)}requestAnimationFrame(()=>{drawSG();drawGraph();drawEval()})}
+addEventListener('hashchange',route);
+const seg=(el,get,set)=>{el=$(el);const upd=()=>{for(const b of el.querySelectorAll('button'))b.classList.toggle('on',b.dataset.v===String(get()))};el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;set(b.dataset.v);upd()});upd();return upd};
+const fmt=(x,d=0)=>Number.isFinite(x)?x.toLocaleString('ja-JP',{minimumFractionDigits:d,maximumFractionDigits:d}):'―';
+const VCC=3.3;
+const rCds=lux=>10000*Math.pow(10/Math.max(lux,0.1),0.7);
+const adc=(lux,Rf)=>Math.round(1023*Rf/(rCds(lux)+Rf));
+const ohm=r=>r>=1000?fmt(r/1000,r>=100000?0:1)+'kΩ':fmt(r)+'Ω';
+const ENV={Rf:1000,w:1,pos:'window'};
+
+/* ---------- 1 センサーと回路 ---------- */
+const luxOf=v=>Math.round(Math.pow(10,v/100*3));
+function sensorUI(){const lux=luxOf(+$('#sLux').value),Rc=rCds(lux),Rf=ENV.Rf,I=VCC/(Rc+Rf),V=I*Rf,a=adc(lux,Rf);
+ $('#sLuxO').textContent=`${fmt(lux)} lx`;$('#sRc').textContent=ohm(Rc);$('#sI').textContent=`${fmt(I*1000,3)} mA`;$('#sV').textContent=`${fmt(V,2)} V`;$('#sAdc').textContent=a;
+ $('#sBits').textContent=a.toString(2).padStart(10,'0');
+ const g=Math.min(1,lux/800);
+ $('#sCir').innerHTML=`<rect x="460" y="40" width="160" height="220" rx="14" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/><text x="540" y="70" text-anchor="middle" style="font:800 17px 'M PLUS Rounded 1c';fill:var(--ink)">マイコン</text><text x="540" y="130" text-anchor="middle" class="at">アナログ入力（A0）</text><text x="540" y="168" text-anchor="middle" style="font:800 34px 'M PLUS Rounded 1c';fill:var(--band)">${a}</text><text x="540" y="192" text-anchor="middle" class="at">0〜1023の数</text>
+ <circle cx="120" cy="36" r="6" fill="var(--bg)" stroke="var(--ink)" stroke-width="2.5"/><text x="60" y="42" style="font:800 15px 'Noto Sans JP';fill:var(--ink)">3.3V</text><line x1="120" y1="42" x2="120" y2="70" stroke="var(--copper)" stroke-width="5"/>
+ <circle cx="120" cy="105" r="32" fill="rgb(255,${Math.round(240-60*g)},${Math.round(120-100*g)})" opacity="${0.25+0.6*g}"/><rect x="104" y="70" width="32" height="70" rx="4" fill="var(--bg)" stroke="var(--ink)" stroke-width="2.5"/><path d="M110 82l20 14-20 14 20 14" fill="none" stroke="var(--ink)" stroke-width="2"/><path d="M60 70l26 14M60 92l26 14" stroke="#f59f00" stroke-width="3"/><text x="150" y="100" style="font:700 14px 'Noto Sans JP';fill:var(--ink)">光センサー（CdS）</text><text x="150" y="120" class="at">${ohm(Rc)}</text>
+ <line x1="120" y1="140" x2="120" y2="170" stroke="var(--copper)" stroke-width="5"/><circle cx="120" cy="170" r="6" fill="var(--copper)"/><polyline points="120,170 460,170" fill="none" stroke="var(--copper)" stroke-width="5"/><text x="290" y="160" text-anchor="middle" style="font:700 14px 'Noto Sans JP';fill:var(--ink)">${fmt(V,2)} V</text>
+ <line x1="120" y1="170" x2="120" y2="190" stroke="var(--copper)" stroke-width="5"/><rect x="108" y="190" width="24" height="56" fill="var(--bg)" stroke="var(--ink)" stroke-width="2.5"/><text x="150" y="222" style="font:700 14px 'Noto Sans JP';fill:var(--ink)">固定抵抗 R ${ohm(Rf)}</text>
+ <line x1="120" y1="246" x2="120" y2="276" stroke="var(--copper)" stroke-width="5"/><path d="M100 276h40M108 284h24M116 292h8" stroke="var(--ink)" stroke-width="3"/><text x="150" y="288" class="at">GND（0V）</text>`;
+ $('#sSay').innerHTML=`<b>分圧</b>：光センサーと固定抵抗を直列につなぐと、電流はどちらも同じ I ＝ 3.3V ÷（${ohm(Rc)} ＋ ${ohm(Rf)}）＝ ${fmt(I*1000,3)} mA。固定抵抗にかかる電圧 V ＝ R × I ＝ <b>${fmt(V,2)} V</b>（オームの法則）。明るいほど光センサーの抵抗が小さくなり、この電圧が大きくなる。<br><b>デジタル化</b>：マイコンは 0〜3.3V を 0〜1023 の1024段階（10ビット）の数に変える。${fmt(V,2)}V → ${a}（2進数 ${a.toString(2).padStart(10,'0')}）。<br>▶ 固定抵抗を変えると、グラフの形（どの明るさで値が大きく変わるか）が変わる。<b>測りたい明るさの範囲で値がよく変わる抵抗</b>を選ぶのが設計のポイント。`;
+ drawSG()}
+function drawSG(){const s=$('#sGraph'),W=s.clientWidth,H=s.clientHeight;if(!W)return;const L=48,R=12,T=12,B=34,pw=W-L-R,ph=H-T-B,X=lg=>L+lg/3*pw,Y=v=>T+ph-v/1023*ph;let h='';
+ for(const v of [0,256,512,768,1023])h+=`<line class="gl" x1="${L}" y1="${Y(v)}" x2="${L+pw}" y2="${Y(v)}"/><text class="at" x="${L-6}" y="${Y(v)+4}" text-anchor="end">${v}</text>`;
+ for(const [lg,lab] of [[0,'1'],[1,'10'],[2,'100'],[3,'1000']])h+=`<line class="gl" x1="${X(lg)}" y1="${T}" x2="${X(lg)}" y2="${T+ph}"/><text class="at" x="${X(lg)}" y="${T+ph+16}" text-anchor="middle">${lab}</text>`;
+ h+=`<text class="at" x="${L+pw}" y="${H-2}" text-anchor="end">明るさ〔lx〕（目盛りは10倍ずつ）</text>`;
+ const cols={1000:'#1c7ed6',10000:'#e8590c',100000:'#7048e8'};
+ for(const Rf of [1000,10000,100000]){const pts=[];for(let i=0;i<=60;i++){const lg=i/20;pts.push(`${X(lg).toFixed(1)},${Y(adc(Math.pow(10,lg),Rf)).toFixed(1)}`)}h+=`<polyline fill="none" stroke="${cols[Rf]}" stroke-width="${Rf===ENV.Rf?4:1.5}" opacity="${Rf===ENV.Rf?1:.45}" points="${pts.join(' ')}"/>`;const lg=Rf===1000?2.7:Rf===10000?1.7:0.6;h+=`<text x="${X(lg)+6}" y="${Y(adc(Math.pow(10,lg),Rf))+16}" style="font:700 12px 'Noto Sans JP';fill:${cols[Rf]}">${ohm(Rf)}</text>`}
+ const lux=luxOf(+$('#sLux').value);h+=`<circle cx="${X(Math.log10(Math.max(lux,1)))}" cy="${Y(adc(lux,ENV.Rf))}" r="7" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/>`;
+ h+=`<rect x="${X(Math.log10(200))}" y="${T}" width="${X(Math.log10(800))-X(Math.log10(200))}" height="${ph}" fill="#f59f00" opacity=".1"/><text class="at" x="${X(Math.log10(400))}" y="${T+14}" text-anchor="middle">部屋の明るさの範囲</text>`;
+ s.innerHTML=h}
+$('#sLux').addEventListener('input',sensorUI);
+seg('#sRf',()=>ENV.Rf,v=>{ENV.Rf=+v;sensorUI();codeUI()});
+
+/* ---------- 2 制御プログラム ---------- */
+const SENS={light:'明るさセンサーの値',temp:'温度（℃）',pir:'人感センサー',hour:'時刻（時）'};
+const PRE={
+ start:{light:{a:{s:'light',op:'<',v:500},j:'none',b:{s:'pir',op:'=',v:1},on:100,off:0},fan:{a:{s:'temp',op:'>',v:28},j:'none',b:{s:'pir',op:'=',v:1},on:'強',off:'OFF'},dt:10,name:'はじめの例'},
+ ai:{light:{a:{s:'light',op:'>',v:500},j:'none',b:{s:'pir',op:'=',v:1},on:100,off:0},fan:{a:{s:'temp',op:'>',v:25},j:'none',b:{s:'pir',op:'=',v:1},on:'強',off:'OFF'},dt:10,name:'生成AIの案'},
+ base:{light:{a:{s:'hour',op:'>',v:6},j:'none',b:{s:'pir',op:'=',v:1},on:100,off:0},fan:{a:{s:'temp',op:'>',v:28},j:'none',b:{s:'pir',op:'=',v:1},on:'強',off:'OFF'},dt:10,name:'つけっぱなし'}};
+let P=JSON.parse(JSON.stringify(PRE.start)),preKey='start';
+const condUI=(dev,k,c)=>`<select data-d="${dev}" data-k="${k}" data-f="s" aria-label="センサー">${Object.entries(SENS).map(([v,t])=>`<option value="${v}"${v===c.s?' selected':''}>${t}</option>`).join('')}</select>`+
+ (c.s==='pir'?`<span>が</span><select data-d="${dev}" data-k="${k}" data-f="v" aria-label="人感"><option value="1"${c.v==1?' selected':''}>人がいる</option><option value="0"${c.v==0?' selected':''}>人がいない</option></select>`:
+ `<select data-d="${dev}" data-k="${k}" data-f="op" aria-label="くらべ方"><option value="<"${c.op==='<'?' selected':''}>＜</option><option value=">"${c.op==='>'?' selected':''}>＞</option></select><input type="number" data-d="${dev}" data-k="${k}" data-f="v" value="${c.v}" aria-label="しきい値">`);
+function blockUI(){for(const [dev,id,title] of [['light','#bLight','照明'],['fan','#bFan','扇風機']]){const b=P[dev];
+ const act=v=>dev==='light'?`照明の明るさを <input type="number" min="0" max="100" data-d="${dev}" data-f="${v}" value="${b[v]}" aria-label="明るさ">% にする`:`扇風機を <select data-d="${dev}" data-f="${v}" aria-label="扇風機">${['OFF','弱','強'].map(o=>`<option${o===b[v]?' selected':''}>${o}</option>`).join('')}</select> にする`;
+ $(id).innerHTML=`<h4>${title}</h4><div class="row"><span class="kw">もし</span>${condUI(dev,'a',b.a)}</div><div class="row"><select data-d="${dev}" data-f="j" aria-label="条件のつなぎ方"><option value="none"${b.j==='none'?' selected':''}>（条件は1つ）</option><option value="and"${b.j==='and'?' selected':''}>かつ</option><option value="or"${b.j==='or'?' selected':''}>または</option></select>${b.j!=='none'?condUI(dev,'b',b.b):''}<span class="kw">なら</span></div><div class="act">${act('on')}</div><div class="row"><span class="kw">そうでなければ</span></div><div class="act">${act('off')}</div>`}
+ $('#pDt').value=P.dt;codeUI()}
+const luxHint=()=>`# いまのセンサー回路（R=${ohm(ENV.Rf)}）では 300lx ≒ 値 ${adc(300,ENV.Rf)}`;
+function codeUI(){const cs=c=>c.s==='pir'?`<span class="c">motion</span> == ${c.v}`:`<span class="c">${({light:'light',temp:'temp',hour:'hour'})[c.s]}</span> ${c.op==='<'?'&lt;':'&gt;'} ${c.v}`;
+ const cond=b=>cs(b.a)+(b.j==='none'?'':` <span class="k">${b.j}</span> `+cs(b.b));
+ $('#pCode').innerHTML=`<span class="m">${luxHint()}</span>\n<span class="k">while</span> True:\n    <span class="k">if</span> ${cond(P.light)}:\n        led(${P.light.on})\n    <span class="k">else</span>:\n        led(${P.light.off})\n    <span class="k">if</span> ${cond(P.fan)}:\n        fan("${P.fan.on}")\n    <span class="k">else</span>:\n        fan("${P.fan.off}")\n    sleep(${P.dt * 60})  <span class="m"># ${P.dt}分まつ</span>`}
+const onB=document.querySelectorAll('#bLight,#bFan');
+for(const el of onB){el.addEventListener('change',e=>{const t=e.target,d=t.dataset.d,f=t.dataset.f,k=t.dataset.k;if(!d)return;const b=P[d];
+ if(k){const c=b[k];if(f==='s'){c.s=t.value;if(c.s==='pir'){c.op='=';c.v=1}else{c.op=c.s==='light'?'<':'>';c.v=c.s==='light'?500:c.s==='temp'?28:18}}else c[f]=f==='v'?+t.value:t.value}
+ else if(f==='j')b.j=t.value;else b[f]=d==='light'?Math.max(0,Math.min(100,+t.value)):t.value;preKey='custom';P.name='自作';blockUI()})}
+$('#pDt').addEventListener('change',e=>{P.dt=+e.target.value;preKey='custom';P.name='自作';codeUI()});
+$('#pW').addEventListener('change',e=>{ENV.w=+e.target.value});
+$('#pPos').addEventListener('change',e=>{ENV.pos=e.target.value});
+const updPre=seg('#pPre',()=>preKey,v=>{preKey=v;P=JSON.parse(JSON.stringify(PRE[v]));blockUI()});
+
+/* 環境モデル（夏の平日・勉強部屋） */
+const PRES=[[6.5,7.75],[16,19],[19.34,23]];
+const envAt=m=>{const h=m/60,sun=Math.max(0,Math.sin(Math.PI*(h-5)/14)),win=900*sun*ENV.w,temp=28+5*Math.sin(2*Math.PI*(h-9)/24)-(ENV.w<1?1.5:0),pres=PRES.some(([a,b])=>h>=a&&h<b);return {h,win,temp,pres}};
+const test=(c,s)=>c.s==='pir'?s.pir===c.v:c.op==='<'?s[c.s]<c.v:s[c.s]>c.v;
+const ok=(b,s)=>b.j==='none'?test(b.a,s):b.j==='and'?test(b.a,s)&&test(b.b,s):test(b.a,s)||test(b.b,s);
+function simulate(prog){let lamp=0,fan='OFF',sw=0,dark=0,hot=0,wh=0;const rows=[];
+ for(let m=0;m<1440;m++){const e=envAt(m);
+  if(m%prog.dt===0){const sl=e.win+(ENV.pos==='desk'?lamp*5*0.8:0);const s={light:adc(sl,ENV.Rf),temp:e.temp,pir:e.pres?1:0,hour:e.h};const nl=ok(prog.light,s)?prog.light.on:prog.light.off;if(nl!==lamp)sw++;lamp=nl;fan=ok(prog.fan,s)?prog.fan.on:prog.fan.off}
+  const tot=e.win+lamp*5,dk=e.pres&&tot<300,ht=e.pres&&e.temp>28&&!(fan==='強'||(fan==='弱'&&e.temp<=31));if(dk)dark++;if(ht)hot++;
+  wh+=(10*lamp/100+(fan==='強'?30:fan==='弱'?15:0))/60;rows.push({...e,lamp,fan,dk,ht})}
+ return {rows,dark,hot,wh,sw,yen:wh*365/1000*31,co2:wh*365/1000*0.46}}
+let R=null,BASE=null,play=0,playing=false;const LOG=[];
+function run(){BASE=simulate(PRE.base);R=simulate(P);LOG.push({n:LOG.length+1,name:P.name,code:summary(P),dt:P.dt,pos:ENV.pos==='desk'?'照明の下':'窓ぎわ',w:ENV.w<1?'くもり':'晴れ',...R,rows:null});
+ play=0;playing=true;results();drawEval()}
+const summary=p=>{const cs=c=>c.s==='pir'?(c.v?'人がいる':'人がいない'):`${({light:'明るさ',temp:'温度',hour:'時刻'})[c.s]}${c.op==='<'?'<':'>'}${c.v}`;const cd=b=>cs(b.a)+(b.j==='none'?'':(b.j==='and'?' かつ ':' または ')+cs(b.b));return `照明：${cd(p.light)}→${p.light.on}%／扇風機：${cd(p.fan)}→${p.fan.on}`};
+const CH=[{t:'人がいて暗い時間を0分にする',f:r=>r.dark===0},{t:'人がいて暑い時間を0分にする',f:r=>r.hot===0},{t:'消費電力量を「つけっぱなし」の半分以下にする',f:r=>BASE&&r.wh<=BASE.wh*0.5},{t:'照明の切りかえを1日20回以下にする（ちらつかない）',f:r=>r.sw<=20},{t:'発展：センサーを「照明の下」にしても①〜④を満たす',f:r=>ENV.pos==='desk'&&r.dark===0&&r.hot===0&&BASE&&r.wh<=BASE.wh*0.5&&r.sw<=20}];
+function results(){if(!R){$('#pChal').innerHTML=CH.map((c,i)=>`<li><i>${i+1}</i><span>${c.t}</span></li>`).join('');$('#pKpi').innerHTML='';$('#pSay').innerHTML='プログラムを読みこむか作って「実行して1日を再生」を押そう。まず「生成AIの案」を実行して、問題点を見つけてみよう。';return}
+ $('#pChal').innerHTML=CH.map((c,i)=>`<li class="${c.f(R)?'ok':''}"><i>${c.f(R)?'✓':i+1}</i><span>${c.t}</span></li>`).join('');
+ const pct=BASE.wh?R.wh/BASE.wh*100:0;
+ $('#pKpi').innerHTML=`<div><small>消費電力量（1日）</small><b>${fmt(R.wh,0)} Wh</b></div><div><small>つけっぱなしとくらべて</small><b>${fmt(pct,0)} %</b></div><div><small>電気代（1年）</small><b>${fmt(R.yen,0)} 円</b></div><div><small>人がいて暗い時間</small><b class="${R.dark?'bad':'good'}">${R.dark} 分</b></div><div><small>人がいて暑い時間</small><b class="${R.hot?'bad':'good'}">${R.hot} 分</b></div><div><small>照明の切りかえ</small><b class="${R.sw>20?'bad':''}">${R.sw} 回</b></div>`;
+ const tips=[];if(R.dark>0)tips.push('人がいるのに暗い時間があります。明るさの条件の向き（＜と＞）や、しきい値（センサーの値）を見直そう。センサーと回路のタブで「300lx ≒ 値いくつ」かを確かめよう。');
+ if(R.hot>0)tips.push('暑いのに扇風機が止まっている時間があります。温度の条件を見直そう。');
+ if(BASE&&R.wh>BASE.wh*0.5)tips.push('電気の使いすぎです。人がいないときにも動いていないか、グラフで確かめよう（人感センサーを「かつ」で組み合わせる）。');
+ if(R.sw>20)tips.push(ENV.pos==='desk'?'照明がちらついています。センサーが照明の光も受けているため、点ける→明るい→消す→暗い→点ける…をくり返しています（フィードバック）。センサーの置き場所や、明るさ以外の条件の使い方を考えよう。':'切りかえが多すぎます。計測の間隔やしきい値を見直そう。');
+ if(P.dt>=30)tips.push('計測の間隔が長いと、人が来てから照明がつくまでおくれます。');
+ $('#pSay').innerHTML=(tips.length?tips.map(t=>'▶ '+t).join('<br>'):'<span class="good">よくできました！</span> 天気を「くもり」に、センサーを「照明の下」に変えても、うまく動くか試そう。')+'<br><span class="note">「評価と改善」のタブで、これまでの実行結果をくらべられます。</span>'}
+function drawRoom(){const r=R?R.rows[Math.min(1439,Math.floor(play))]:envAt(12*60),m=R?Math.floor(play):720,e=R?r:{...r,lamp:0,fan:'OFF'};
+ const h=m/60,day=Math.min(1,e.win/700),sky=day>0.02?`rgb(${Math.round(40+150*day)},${Math.round(60+150*day)},${Math.round(110+130*day)})`:'#1b2140';
+ let s=`<rect x="0" y="0" width="640" height="250" style="fill:light-dark(#f8f5ee,#1d2129)"/><rect x="0" y="200" width="640" height="50" style="fill:light-dark(#d9c7a8,#3a3328)"/>`;
+ s+=`<rect x="40" y="40" width="160" height="120" fill="${sky}" stroke="var(--ink)" stroke-width="4"/><line x1="120" y1="40" x2="120" y2="160" stroke="var(--ink)" stroke-width="3"/>`;
+ if(e.win>5)s+=`<circle cx="${60+120*((h-5)/14)}" cy="${120-60*Math.sin(Math.PI*(h-5)/14)}" r="12" fill="#ffd43b" opacity="${ENV.w<1?0.5:1}"/>`;
+ const L=e.lamp/100;s+=`<line x1="380" y1="0" x2="380" y2="40" stroke="var(--ink)" stroke-width="3"/><path d="M350 40h60l-10 18h-40z" fill="${L>0?'#ffd43b':'#adb5bd'}" stroke="var(--ink)" stroke-width="2"/>${L>0?`<path d="M355 58L300 200H460L405 58Z" fill="#ffd43b" opacity="${(0.15+0.35*L).toFixed(2)}"/>`:''}`;
+ s+=`<rect x="300" y="140" width="160" height="12" fill="#8d6e63"/><rect x="310" y="152" width="10" height="48" fill="#8d6e63"/><rect x="440" y="152" width="10" height="48" fill="#8d6e63"/>`;
+ if(e.pres)s+=`<circle cx="380" cy="98" r="16" fill="#f1c27d" stroke="var(--ink)" stroke-width="2"/><path d="M356 140q0-28 24-28t24 28z" fill="#4c6ef5" stroke="var(--ink)" stroke-width="2"/>`;
+ const ang=(m*37)%360,fs=e.fan==='強'?1:e.fan==='弱'?0.5:0;s+=`<g transform="translate(540 130)"><line x1="0" y1="0" x2="0" y2="70" stroke="var(--ink)" stroke-width="4"/><circle r="34" fill="none" stroke="var(--ink)" stroke-width="2"/><g transform="rotate(${fs?ang*(1+fs):0})">${[0,120,240].map(a=>`<ellipse rx="8" ry="26" cx="0" cy="-14" transform="rotate(${a})" fill="${fs?'#4dabf7':'#adb5bd'}"/>`).join('')}</g><circle r="5" fill="var(--ink)"/></g>`;
+ s+=`<rect x="20" y="180" width="170" height="54" rx="10" fill="var(--bg)" stroke="var(--line)"/><text x="32" y="203" style="font:800 18px 'M PLUS Rounded 1c';fill:var(--ink)">${String(Math.floor(h)).padStart(2,'0')}:${String(m%60).padStart(2,'0')}</text><text x="32" y="225" class="at">${fmt(e.temp,1)}℃　窓 ${fmt(e.win)}lx</text>`;
+ if(e.dk)s+=`<text x="380" y="30" text-anchor="middle" style="font:800 15px 'Noto Sans JP';fill:#e03131">暗い！</text>`;if(e.ht)s+=`<text x="540" y="80" text-anchor="middle" style="font:800 15px 'Noto Sans JP';fill:#e03131">暑い！</text>`;
+ $('#pRoom').innerHTML=s}
+function drawGraph(){const s=$('#pGraph'),W=s.clientWidth,H=s.clientHeight;if(!W)return;const L=46,Rr=40,T=10,B=26,pw=W-L-Rr,h1=(H-T-B)*0.6,h2=(H-T-B)*0.32,y2=T+h1+(H-T-B)*0.08,X=m=>L+m/1440*pw,Y1=v=>T+h1-v/1400*h1,Y2=t=>y2+h2-(t-22)/14*h2;let g='';
+ for(let hh=0;hh<=24;hh+=W<520?6:3)g+=`<line class="gl" x1="${X(hh*60)}" y1="${T}" x2="${X(hh*60)}" y2="${y2+h2}"/><text class="at" x="${X(hh*60)}" y="${H-6}" text-anchor="middle">${hh}時</text>`;
+ for(const [a,b] of PRES)g+=`<rect x="${X(a*60)}" y="${T}" width="${X(b*60)-X(a*60)}" height="${y2+h2-T}" style="fill:light-dark(#dbe4ff,#26324d)" opacity=".7"/>`;
+ g+=`<text class="at" x="${L-6}" y="${Y1(300)+4}" text-anchor="end">300</text><text class="at" x="${L-6}" y="${Y1(900)+4}" text-anchor="end">900</text><text class="at" x="4" y="${T+10}">lx</text><line x1="${L}" x2="${L+pw}" y1="${Y1(300)}" y2="${Y1(300)}" stroke="var(--sub)" stroke-dasharray="4 4"/>`;
+ g+=`<text class="at" x="${L+pw+4}" y="${Y2(28)+4}">28℃</text><line x1="${L}" x2="${L+pw}" y1="${Y2(28)}" y2="${Y2(28)}" stroke="var(--sub)" stroke-dasharray="4 4"/>`;
+ const rows=R?R.rows:[...Array(1440)].map((_,m)=>({...envAt(m),lamp:0,fan:'OFF'}));
+ const pa=[],pb=[],pt=[];for(let m=0;m<1440;m+=4){const r=rows[m];pa.push(`${X(m).toFixed(1)},${Y1(r.win).toFixed(1)}`);pb.push(`${X(m).toFixed(1)},${Y1(r.win+r.lamp*5).toFixed(1)}`);pt.push(`${X(m).toFixed(1)},${Y2(r.temp).toFixed(1)}`)}
+ g+=`<polygon points="${X(0)},${Y1(0)} ${pb.join(' ')} ${X(1436)},${Y1(0)}" fill="var(--lamp)" opacity=".75"/><polygon points="${X(0)},${Y1(0)} ${pa.join(' ')} ${X(1436)},${Y1(0)}" fill="#f59f00" opacity=".85"/>`;
+ g+=`<polyline points="${pt.join(' ')}" fill="none" stroke="var(--ink)" stroke-width="2"/>`;
+ if(R)for(let m=0;m<1440;m+=2){const r=rows[m];if(r.fan!=='OFF')g+=`<rect x="${X(m)}" y="${y2+h2-6}" width="${pw/720+0.5}" height="6" fill="#4dabf7"/>`;if(r.dk)g+=`<rect x="${X(m)}" y="${T+h1-4}" width="${pw/720+0.5}" height="4" fill="#e03131"/>`;if(r.ht)g+=`<rect x="${X(m)}" y="${y2}" width="${pw/720+0.5}" height="4" fill="#e03131"/>`}
+ if(R)g+=`<line x1="${X(play)}" x2="${X(play)}" y1="${T}" y2="${y2+h2}" stroke="var(--band)" stroke-width="2.5"/>`;
+ g+=`<text class="at" x="${L+4}" y="${y2+12}">温度</text>`;
+ s.innerHTML=g}
+
+/* ---------- 3 評価と改善 ---------- */
+function drawEval(){const tb=$('#eTb');tb.innerHTML=LOG.slice().reverse().map(l=>`<tr><td>${l.n}</td><td class="l" style="white-space:normal;min-width:16em">${l.name}<br><span class="note">${l.code}</span></td><td>${l.dt}分</td><td class="l">${l.pos}・${l.w}</td><td>${fmt(l.wh,0)} Wh</td><td>${fmt(l.yen,0)} 円</td><td>${fmt(l.co2,1)} kg</td><td class="${l.dark?'bad':''}">${l.dark}分</td><td class="${l.hot?'bad':''}">${l.hot}分</td><td>${l.sw}</td></tr>`).join('')||'<tr><td colspan="10" class="l note">「制御プログラム」で実行すると、ここに記録されます。</td></tr>';
+ $('#eSay').innerHTML=LOG.length?(()=>{const best=LOG.filter(l=>!l.dark&&!l.hot).sort((a,b)=>a.wh-b.wh)[0];return best?`<b>いちばん省エネで困った時間がない</b>のは #${best.n}（${fmt(best.wh,0)} Wh/日、年 ${fmt(best.yen,0)} 円）。`:'まだ「困った時間」が0のプログラムがありません。'})()+'<br>グラフの<b>左下</b>ほど、電気を使わずに快適なプログラム。':'実行するたびに記録が残ります。<b>生成AIの案 → 自分で改善した案</b>のように、改善の前と後をくらべよう。';
+ const s=$('#eGraph'),W=s.clientWidth,H=s.clientHeight;if(!W)return;const L=52,Rr=14,T=30,B=36,pw=W-L-Rr,ph=H-T-B,mx=Math.max(400,...LOG.map(l=>l.wh))*1.1,my=Math.max(60,...LOG.map(l=>l.dark+l.hot))*1.15,X=v=>L+v/mx*pw,Y=v=>T+ph-v/my*ph;let g='';
+ for(let i=0;i<=4;i++){const v=mx*i/4,u=my*i/4;g+=`<line class="gl" x1="${X(v)}" y1="${T}" x2="${X(v)}" y2="${T+ph}"/><text class="at" x="${X(v)}" y="${T+ph+16}" text-anchor="middle">${fmt(v)}</text><line class="gl" x1="${L}" y1="${Y(u)}" x2="${L+pw}" y2="${Y(u)}"/><text class="at" x="${L-6}" y="${Y(u)+4}" text-anchor="end">${fmt(u)}</text>`}
+ g+=`<text class="at" x="${L+pw}" y="${H-2}" text-anchor="end">消費電力量〔Wh/日〕</text><text class="at" x="4" y="14">困った時間（暗い＋暑い）〔分〕</text>`;
+ for(const l of LOG)g+=`<circle cx="${X(l.wh)}" cy="${Y(l.dark+l.hot)}" r="9" fill="${!l.dark&&!l.hot?'var(--ok)':'var(--band)'}" opacity=".85"/><text x="${X(l.wh)}" y="${Y(l.dark+l.hot)+4}" text-anchor="middle" style="font:800 11px sans-serif;fill:#fff">${l.n}</text>`;
+ s.innerHTML=g}
+$('#eClr').addEventListener('click',()=>{LOG.length=0;drawEval()});
+
+$('#pRun').addEventListener('click',run);
+let last=performance.now();
+function tick(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(playing&&R){play+=dt*180;if(play>=1439){play=1439;playing=false}drawRoom();drawGraph()}requestAnimationFrame(tick)}
+const ro=new ResizeObserver(()=>{drawSG();drawGraph();drawEval()});for(const id of ['#sGraph','#pGraph','#eGraph'])ro.observe($(id));
+sensorUI();blockUI();results();drawRoom();route();requestAnimationFrame(tick);
+}
+</script>
+</body></html>

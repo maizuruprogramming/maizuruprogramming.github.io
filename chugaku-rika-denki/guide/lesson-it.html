@@ -75,38 +75,39 @@ video{width:100%;border-radius:14px;background:#000;display:block}
 </style></head><body>
 <header><div class="hw"><a class="crumb" href="../index.html">中学理科「電気」シリーズ</a>
 <h1>学習指導案（情報・技術科）</h1>
-<p>情報・技術科「エネルギー変換とスマート化」で使う指導計画と本時の展開の例（答申（案）にもとづく暫定版）</p>
+<p>情報・技術科の電気回路・計測と制御・エネルギー変換で使う指導計画と本時の展開の例（答申（案）にもとづく暫定版）</p>
 </div></header>
 <main><div class="doc">
 <ul class="toc">
  <li><a href="#unit">題材の概要</a></li>
  <li><a href="#goal">題材の目標と評価</a></li>
- <li><a href="#plan">指導計画（全8時間）</a></li>
+ <li><a href="#plan">指導計画（全11時間）</a></li>
  <li><a href="#h1">本時の例①（LED回路の設計）</a></li>
  <li><a href="#h2">本時の例②（発電方式の評価）</a></li>
+ <li><a href="#h3">本時の例③（制御プログラムの評価・改善）</a></li>
 </ul>
 <p class="note">情報・技術科は答申（案）の段階のため、この指導案は<b>暫定の例</b>です。領域名・学年・時数は今後の学習指導要領と解説に合わせて見直してください。理科で学ぶ内容（電流・電圧・抵抗の関係、電力量）を前提にしています。</p>
 
 <h2 id="unit">題材の概要</h2>
 <div class="scroll"><table><tbody>
- <tr><th style="width:9em">学年・領域</th><td>中学校 第2学年　情報・技術科「情報を基盤とした生産技術」領域　エネルギー変換とスマート化（予定）</td></tr>
+ <tr><th style="width:9em">学年・領域</th><td>中学校 第2学年　情報・技術科「情報を基盤とした生産技術」領域（エネルギー変換とスマート化）と「情報技術」領域（プログラミングと自動化）を結びつける題材（予定）</td></tr>
  <tr><th>題材名</th><td>安全で省エネな電気の使い方を設計・評価しよう</td></tr>
- <tr><th>使用する教材</th><td>5 回路の設計・測定ラボ／6 エネルギー変換と発電の評価ラボ（1人1台端末）、テスター・ブレッドボード・LED・抵抗器などの実物</td></tr>
- <tr><th>題材について</th><td>理科で学んだ電流・電圧・抵抗のきまりを使って、条件を満たす回路を設計し、テスターで測って確かめ、改善する。さらに、身近な製品や発電の方法を、効率・経済性・環境・安定性などの観点から比べ、社会の中で技術をどう選ぶかを考える。</td></tr>
+ <tr><th>使用する教材</th><td>5 回路の設計・測定ラボ／7 センサー・計測・制御ラボ／6 エネルギー変換と発電の評価ラボ（1人1台端末）、テスター・ブレッドボード・LED・抵抗器・光センサー・マイコンボードなどの実物</td></tr>
+ <tr><th>題材について</th><td>理科で学んだ電流・電圧・抵抗のきまりを使って、条件を満たす回路を設計し、テスターで測って確かめ、改善する。次に、センサーで計測して照明や扇風機を自動で動かすプログラムをつくり、生成AIの案も含めて評価・改善する。さらに、身近な製品や発電の方法を、効率・経済性・環境・安定性などの観点から比べ、社会の中で技術をどう選ぶかを考える。</td></tr>
 </tbody></table></div>
 
 <h2 id="goal">題材の目標と評価</h2>
 <div class="scroll"><table>
  <thead><tr><th>資質・能力</th><th>目標</th><th>主な評価の場面</th></tr></thead>
  <tbody>
-  <tr><td>知識及び技能</td><td>電気回路の構成要素とテスターの使い方を理解し、電圧・電流・抵抗を正しく測定できる。エネルギー変換の効率の考え方を理解する。</td><td>第1・3時（測定の操作、ワークシート）</td></tr>
-  <tr><td>思考力、判断力、表現力等</td><td>条件をもとに回路を設計し、測定結果から評価・改善できる。技術を複数の観点から比べ、根拠をもって選び、説明できる。</td><td>第2・4・7・8時（設計シート、評価表、発表）</td></tr>
+  <tr><td>知識及び技能</td><td>電気回路の構成要素とテスターの使い方、センサーによる計測とデジタル化のしくみを理解し、電圧・電流・抵抗を正しく測定できる。エネルギー変換の効率の考え方を理解する。</td><td>第1・3・5時（測定の操作、ワークシート）</td></tr>
+  <tr><td>思考力、判断力、表現力等</td><td>条件をもとに回路や制御プログラムを設計し、測定・実行の結果から評価・改善できる。技術を複数の観点から比べ、根拠をもって選び、説明できる。</td><td>第2・4・6・10・11時（設計シート、プログラムの評価シート、評価表、発表）</td></tr>
   <tr><td>学びに向かう力、人間性等</td><td>よりよい生活や持続可能な社会のために、技術を工夫し活用しようとする。</td><td>全体を通して（ふり返り）</td></tr>
  </tbody>
 </table></div>
 <p class="note">答申（案）では、「学びに向かう力、人間性等」は評定（ABC）に入れず、所見欄に記述する方向が示されています。</p>
 
-<h2 id="plan">指導計画（全8時間）</h2>
+<h2 id="plan">指導計画（全11時間）</h2>
 <div class="scroll"><table>
  <thead><tr><th>まとまり</th><th class="c">時</th><th>学習内容</th><th>使うアプリと場面</th><th>学習過程</th></tr></thead>
  <tbody>
@@ -114,10 +115,13 @@ video{width:100%;border-radius:14px;background:#000;display:block}
   <tr><td class="c"><b>2</b></td><td><b>条件を満たすLED回路の設計と試作</b></td><td><b>5「LED回路の設計」課題①〜③（本時の例①）</b></td><td>問題解決</td></tr>
   <tr><td class="c">3</td><td>ブレッドボードで試作し、テスターで測定して設計とくらべる</td><td>実物 → 5の試作の記録と比較</td><td>問題解決</td></tr>
   <tr><td class="c">4</td><td>動かない回路の原因を測定で見つけて直す</td><td>5「故障さがし」</td><td>問題解決</td></tr>
-  <tr><td rowspan="4">B エネルギー変換技術の評価<br>（4時間）</td><td class="c">5</td><td>エネルギー変換と効率（モーター・電熱線）</td><td>6「変換の効率」</td><td>原理と仕組み</td></tr>
-  <tr><td class="c">6</td><td>製品の消費電力・電気代・CO2をくらべる（照明など）</td><td>6「電気代と省エネ」</td><td>吟味と活用</td></tr>
-  <tr><td class="c"><b>7</b></td><td><b>発電方式を複数の観点で評価する</b></td><td><b>6「発電方式の比較」評価表（本時の例②）</b></td><td>吟味と活用</td></tr>
-  <tr><td class="c">8</td><td>天気や設備の組み合わせと安定供給。提案をまとめて発表する</td><td>6「1日の需給バランス」</td><td>吟味と活用</td></tr>
+  <tr><td rowspan="3">B 計測・制御のプログラミング<br>（3時間）</td><td class="c">5</td><td>明るさセンサーの回路（分圧）と、電圧を数（0〜1023）に変えるしくみ</td><td>7「センサーと回路」→ 実物のマイコンでセンサーの値を表示</td><td>原理と仕組み</td></tr>
+  <tr><td class="c"><b>6</b></td><td><b>生成AIが作った制御プログラムを評価・改善する</b></td><td><b>7「制御プログラム」「評価と改善」（本時の例③）</b></td><td>問題解決</td></tr>
+  <tr><td class="c">7</td><td>実物のマイコンで自動照明をつくり、テスターで回路を確かめる</td><td>実物 → 5の考え方で抵抗を選ぶ</td><td>問題解決</td></tr>
+  <tr><td rowspan="4">C エネルギー変換技術の評価<br>（4時間）</td><td class="c">8</td><td>エネルギー変換と効率（モーター・電熱線）</td><td>6「変換の効率」</td><td>原理と仕組み</td></tr>
+  <tr><td class="c">9</td><td>製品の消費電力・電気代・CO2をくらべる（照明など）</td><td>6「電気代と省エネ」</td><td>吟味と活用</td></tr>
+  <tr><td class="c"><b>10</b></td><td><b>発電方式を複数の観点で評価する</b></td><td><b>6「発電方式の比較」評価表（本時の例②）</b></td><td>吟味と活用</td></tr>
+  <tr><td class="c">11</td><td>天気や設備の組み合わせと安定供給。提案をまとめて発表する</td><td>6「1日の需給バランス」</td><td>吟味と活用</td></tr>
  </tbody>
 </table></div>
 
@@ -134,7 +138,7 @@ video{width:100%;border-radius:14px;background:#000;display:block}
  </tbody>
 </table></div>
 
-<h2 id="h2">本時の例②　第7時「発電方式を評価しよう」</h2>
+<h2 id="h2">本時の例②　第10時「発電方式を評価しよう」</h2>
 <div class="box"><h3>本時の目標</h3><p>発電方式の特徴を複数の観点から比べ、重みづけの考え方を使って評価し、根拠をもって自分の考えを説明できる。</p></div>
 <div class="scroll"><table>
  <thead><tr><th class="c">時間</th><th>学習活動</th><th>指導上の留意点（○）と評価（◆）</th><th>アプリ</th></tr></thead>
@@ -146,7 +150,20 @@ video{width:100%;border-radius:14px;background:#000;display:block}
   <tr><td class="c">まとめ<br>5分</td><td>技術を評価するときに大切なことをふり返る。</td><td>○ トレードオフ（あちらを立てればこちらが立たず）という見方を確認する。</td><td>―</td></tr>
  </tbody>
 </table></div>
+
+<h2 id="h3">本時の例③　第6時「生成AIが作った制御プログラムを評価・改善しよう」</h2>
+<div class="box"><h3>本時の目標</h3><p>目的と評価の観点にもとづいて、生成AIが作った制御プログラムをテストして問題点を見つけ、条件分岐・計測の間隔などを改善できる。</p></div>
+<div class="scroll"><table>
+ <thead><tr><th class="c">時間</th><th>学習活動</th><th>指導上の留意点（○）と評価（◆）</th><th>アプリ</th></tr></thead>
+ <tbody>
+  <tr><td class="c">導入<br>5分</td><td>「勉強部屋の照明と扇風機を自動で動かすプログラムを作って」と生成AIにたのんだ案を見る。<br><b>課題：AIの案は目的に合っているだろうか。テストして改善しよう。</b></td><td>○ AIの案は「たたき台」であり、そのまま使わず人が評価することを確認する。</td><td>7「生成AIの案」を読みこむ</td></tr>
+  <tr><td class="c">テスト<br>10分</td><td>AIの案を実行し、1日の再生とグラフ、結果（暗い時間・暑い時間・電力量・切りかえ回数）から問題点を見つける。</td><td>○「評価と改善」の観点（目的・条件の向き・いろいろな条件・使いすぎ・安全）を示す。<br>○ 明るさの条件の向き（＞と＜）が逆、人感センサーを使っていない、などに気づかせる。</td><td>7「制御プログラム」・評価の観点</td></tr>
+  <tr><td class="c">改善<br>20分</td><td>ブロックを組みかえて改善し、課題①〜④を満たすまで実行をくり返す。しきい値は「センサーと回路」で「300lx ≒ 値いくつ」かを確かめて決める。計測の間隔を変えたときのちがいも調べる。</td><td>○ 1か所ずつ変えて結果を比べる（変える条件を1つにする）よう助言する。<br>◆ 実行結果をもとに問題点を見つけ、条件や計測の間隔を改善している。（思・判・表：評価シート、実行の記録）</td><td>7 ブロック・コード表示・課題</td></tr>
+  <tr><td class="c">比較<br>10分</td><td>「評価と改善」タブで、AIの案・はじめの例・改善した案を、消費電力量と困った時間でくらべる。天気「くもり」、センサー「照明の下」でも試す。</td><td>○ 省エネと快適さのトレードオフ、センサーの置き場所によるフィードバック（ちらつき）に気づかせる。</td><td>7「評価と改善」の散布図と記録表</td></tr>
+  <tr><td class="c">まとめ<br>5分</td><td>生成AIを使うときに人が確かめるべきことをまとめる。次時は実物のマイコンで同じ制御をつくることを知る。</td><td>○ 電気代・CO2は⑥と同じ単価・係数で計算していることにふれる。</td><td>―</td></tr>
+ </tbody>
+</table></div>
 </div>
 </main>
-<footer class="sf"><div class="sf-in"><p class="sf-h">中学理科「電気」シリーズ</p><div class="sf-g"><div><p class="sf-l">学習アプリ</p><ul class="sf-u"><li><a class="sf-a" href="../apps/circuit.html">1. 回路シミュレーター＋計器練習</a></li><li><a class="sf-a" href="../apps/ohm.html">2. オームの法則「水流モデル」</a></li><li><a class="sf-a" href="../apps/predict.html">3. 予想→実験→説明クイズ</a></li><li><a class="sf-a" href="../apps/magnet.html">4. 電流と磁界・電磁誘導ラボ</a></li><li><a class="sf-a" href="../apps/tester.html">5. 回路の設計・測定ラボ</a></li><li><a class="sf-a" href="../apps/energy.html">6. エネルギー変換と発電の評価ラボ</a></li></ul></div><div><p class="sf-l">先生向け・使い方</p><ul class="sf-u"><li><a class="sf-a" href="../index.html">トップページ</a></li><li><a class="sf-a" href="../guide/usage.html">使い方</a></li><li><a class="sf-a" href="../guide/curriculum.html">学習指導要領との対応（理科）</a></li><li><a class="sf-a" href="../guide/joho.html">情報・技術科との対応</a></li><li><a class="sf-a" href="../guide/lesson.html">学習指導案（理科）</a></li><li><a class="sf-a" href="../guide/lesson-it.html" aria-current="page">学習指導案（情報・技術科）</a></li><li><a class="sf-a" href="../guide/videos.html">使い方動画</a></li></ul></div></div><p class="sf-c">中学校の理科「電流とその利用」と、情報・技術科（新設予定）の電気・エネルギーの学習に使える教材。ブラウザだけで動きます。</p></div></footer>
+<footer class="sf"><div class="sf-in"><p class="sf-h">中学理科「電気」シリーズ</p><div class="sf-g"><div><p class="sf-l">学習アプリ</p><ul class="sf-u"><li><a class="sf-a" href="../apps/circuit.html">1. 回路シミュレーター＋計器練習</a></li><li><a class="sf-a" href="../apps/ohm.html">2. オームの法則「水流モデル」</a></li><li><a class="sf-a" href="../apps/predict.html">3. 予想→実験→説明クイズ</a></li><li><a class="sf-a" href="../apps/magnet.html">4. 電流と磁界・電磁誘導ラボ</a></li><li><a class="sf-a" href="../apps/tester.html">5. 回路の設計・測定ラボ</a></li><li><a class="sf-a" href="../apps/energy.html">6. エネルギー変換と発電の評価ラボ</a></li><li><a class="sf-a" href="../apps/control.html">7. センサー・計測・制御ラボ</a></li></ul></div><div><p class="sf-l">先生向け・使い方</p><ul class="sf-u"><li><a class="sf-a" href="../index.html">トップページ</a></li><li><a class="sf-a" href="../guide/usage.html">使い方</a></li><li><a class="sf-a" href="../guide/curriculum.html">学習指導要領との対応（理科）</a></li><li><a class="sf-a" href="../guide/joho.html">情報・技術科との対応</a></li><li><a class="sf-a" href="../guide/lesson.html">学習指導案（理科）</a></li><li><a class="sf-a" href="../guide/lesson-it.html" aria-current="page">学習指導案（情報・技術科）</a></li><li><a class="sf-a" href="../guide/videos.html">使い方動画</a></li></ul></div></div><p class="sf-c">中学校の理科「電流とその利用」と、情報・技術科（新設予定）の電気・エネルギーの学習に使える教材。ブラウザだけで動きます。</p></div></footer>
 </body></html>

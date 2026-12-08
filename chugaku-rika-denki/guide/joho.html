@@ -97,7 +97,7 @@ video{width:100%;border-radius:14px;background:#000;display:block}
   <tr><td>情報を基盤とした生産技術</td><td>材料加工とデジタル製作／生物育成とデータ活用／<b>エネルギー変換とスマート化</b>／技術の統合（新設）</td></tr>
  </tbody>
 </table></div>
-<p>第2学年では、センサー・計測・制御のプログラミングなどとあわせて、<b>電気回路・エネルギー変換</b>を扱うことが示されています。</p>
+<p>第2学年では、<b>センサー・計測・制御のプログラミング</b>、AIの補助的な利用、<b>電気回路・エネルギー変換</b>などを扱うことが示されています。また、「プログラミング的思考」を、AIが生成したコードを評価・改善することまで含めてとらえ直す方向も示されています。</p>
 
 <h2 id="share">理科との役割分担（電気の扱い）</h2>
 <p>参考資料3では、理科と情報・技術科が<b>同じ電気の現象を別の視点から扱う（分担）</b>と整理されています。理科は電気のはたらきや法則の理解に重点を置き、情報・技術科は回路をつくって測り、技術として評価することに重点を置きます。</p>
@@ -105,6 +105,7 @@ video{width:100%;border-radius:14px;background:#000;display:block}
  <thead><tr><th>学年</th><th>情報・技術科で扱うこと</th><th>理科で扱うこと</th><th>このシリーズ</th></tr></thead>
  <tbody>
   <tr><td>中2</td><td>回路を試行・設計し、テスターで測定・修正する</td><td>電流の道すじ、電流・電圧の測定、電圧と電流・抵抗の関係</td><td>情報・技術科：<a href="../apps/tester.html">5 回路の設計・測定ラボ</a><br>理科：<a href="../apps/circuit.html">1</a>〜<a href="../apps/predict.html">3</a></td></tr>
+  <tr><td>中2</td><td>（情報技術領域）センサー・計測・制御のプログラミング</td><td>（理科では制御のプログラミングは扱わず、電気のはたらきや法則の理解に重点）</td><td>情報・技術科：<a href="../apps/control.html">7 センサー・計測・制御ラボ</a>（センサーの回路は理科の分圧・オームの法則とつながる）</td></tr>
   <tr><td>中2・3</td><td>発電などの変換技術の安全性・効率性・環境への影響、エネルギーの安定供給</td><td>電力・電力量、エネルギーの変換と保存、エネルギーの有効利用</td><td>両方：<a href="../apps/energy.html">6 エネルギー変換と発電の評価ラボ</a><br>理科：<a href="../apps/magnet.html">4</a>（発電のしくみ）</td></tr>
  </tbody>
 </table></div>
@@ -121,6 +122,7 @@ video{width:100%;border-radius:14px;background:#000;display:block}
   <tr><td>4 電流と磁界・電磁誘導ラボ</td><td class="c mark">◎</td><td class="c mark">○</td><td>モーター・発電機のしくみ（エネルギー変換の原理）</td></tr>
   <tr><td>5 回路の設計・測定ラボ</td><td class="c mark">○</td><td class="c mark">◎</td><td>テスターによる電圧・電流・抵抗・導通の測定、LED回路の設計→試作→測定→評価→改善、故障の原因を測定で見つけて修正</td></tr>
   <tr><td>6 エネルギー変換と発電の評価ラボ</td><td class="c mark">◎</td><td class="c mark">◎</td><td>変換効率の計算、電気代・CO2による製品の比較、発電方式の多面的な評価、1日の需給バランス（安定供給）のシミュレーション</td></tr>
+  <tr><td>7 センサー・計測・制御ラボ</td><td class="c mark">○</td><td class="c mark">◎</td><td>明るさセンサーの分圧回路とAD変換（10ビット）、照明・扇風機の制御プログラム（条件分岐・くり返し・計測の間隔）、生成AIが作ったプログラムの評価・改善、消費電力量・電気代・CO2による評価</td></tr>
  </tbody>
 </table></div>
 
@@ -129,19 +131,20 @@ video{width:100%;border-radius:14px;background:#000;display:block}
 <div class="scroll"><table>
  <thead><tr><th>学習過程</th><th>このシリーズでの活動</th></tr></thead>
  <tbody>
-  <tr><td><b>技術の原理と仕組み</b></td><td>テスターの使い方（5「テスターで測る」）、モーター・発電機のしくみ（4）、エネルギーの変換効率（6「変換の効率」）</td></tr>
-  <tr><td><b>技術による問題解決</b></td><td>条件を満たすLED回路を設計し、試作・測定・評価・改善をくり返す（5「LED回路の設計」）。測定で故障を見つけて修正し、動作を確かめる（5「故障さがし」）</td></tr>
-  <tr><td><b>社会における技術の吟味と活用</b></td><td>製品を電気代・CO2・価格で比べる（6「電気代と省エネ」）。発電方式を複数の観点と重みで評価する（6「発電方式の比較」）。天気や設備の組み合わせを変えて安定供給を考える（6「1日の需給バランス」）</td></tr>
+  <tr><td><b>技術の原理と仕組み</b></td><td>テスターの使い方（5「テスターで測る」）、センサーの回路とデジタル化（7「センサーと回路」）、モーター・発電機のしくみ（4）、エネルギーの変換効率（6「変換の効率」）</td></tr>
+  <tr><td><b>技術による問題解決</b></td><td>条件を満たすLED回路を設計し、試作・測定・評価・改善をくり返す（5「LED回路の設計」）。測定で故障を見つけて修正し、動作を確かめる（5「故障さがし」）。センサーで計測して照明と扇風機を自動で動かすプログラムをつくり、課題（快適さ・省エネ・ちらつき）を満たすまで改善する（7「制御プログラム」）</td></tr>
+  <tr><td><b>社会における技術の吟味と活用</b></td><td>製品を電気代・CO2・価格で比べる（6「電気代と省エネ」）。発電方式を複数の観点と重みで評価する（6「発電方式の比較」）。天気や設備の組み合わせを変えて安定供給を考える（6「1日の需給バランス」）。生成AIが作ったプログラムを観点にそって評価し、改善前後を電力量と快適さで比べる（7「評価と改善」）</td></tr>
  </tbody>
 </table></div>
 
 <h2 id="note">注意</h2>
 <ul>
+ <li>小学校（第4・5学年）でセンサーを使った制御のプログラミングは、理科から総合的な探究の時間の「情報の領域」へ移る方向が示されています。アプリ7は、その学習を中学校で発展させる位置づけでも使えます。</li>
  <li>答申（案）の段階のため、教科名・内容・学年配当は今後変わる可能性があります。</li>
  <li>アプリの計算は学習用に簡単にしたモデルです。テスターの実物の操作（レンジの切りかえ、プローブの差しかえ）は、必ず実物でも練習してください。</li>
  <li>発電方式の評価表の「安全性・環境への影響」「発電コスト」は、初期値をすべて3にしています。生徒が資料を調べ、根拠をもって点数を決めるようにしてください。</li>
 </ul>
 </div>
 </main>
-<footer class="sf"><div class="sf-in"><p class="sf-h">中学理科「電気」シリーズ</p><div class="sf-g"><div><p class="sf-l">学習アプリ</p><ul class="sf-u"><li><a class="sf-a" href="../apps/circuit.html">1. 回路シミュレーター＋計器練習</a></li><li><a class="sf-a" href="../apps/ohm.html">2. オームの法則「水流モデル」</a></li><li><a class="sf-a" href="../apps/predict.html">3. 予想→実験→説明クイズ</a></li><li><a class="sf-a" href="../apps/magnet.html">4. 電流と磁界・電磁誘導ラボ</a></li><li><a class="sf-a" href="../apps/tester.html">5. 回路の設計・測定ラボ</a></li><li><a class="sf-a" href="../apps/energy.html">6. エネルギー変換と発電の評価ラボ</a></li></ul></div><div><p class="sf-l">先生向け・使い方</p><ul class="sf-u"><li><a class="sf-a" href="../index.html">トップページ</a></li><li><a class="sf-a" href="../guide/usage.html">使い方</a></li><li><a class="sf-a" href="../guide/curriculum.html">学習指導要領との対応（理科）</a></li><li><a class="sf-a" href="../guide/joho.html" aria-current="page">情報・技術科との対応</a></li><li><a class="sf-a" href="../guide/lesson.html">学習指導案（理科）</a></li><li><a class="sf-a" href="../guide/lesson-it.html">学習指導案（情報・技術科）</a></li><li><a class="sf-a" href="../guide/videos.html">使い方動画</a></li></ul></div></div><p class="sf-c">中学校の理科「電流とその利用」と、情報・技術科（新設予定）の電気・エネルギーの学習に使える教材。ブラウザだけで動きます。</p></div></footer>
+<footer class="sf"><div class="sf-in"><p class="sf-h">中学理科「電気」シリーズ</p><div class="sf-g"><div><p class="sf-l">学習アプリ</p><ul class="sf-u"><li><a class="sf-a" href="../apps/circuit.html">1. 回路シミュレーター＋計器練習</a></li><li><a class="sf-a" href="../apps/ohm.html">2. オームの法則「水流モデル」</a></li><li><a class="sf-a" href="../apps/predict.html">3. 予想→実験→説明クイズ</a></li><li><a class="sf-a" href="../apps/magnet.html">4. 電流と磁界・電磁誘導ラボ</a></li><li><a class="sf-a" href="../apps/tester.html">5. 回路の設計・測定ラボ</a></li><li><a class="sf-a" href="../apps/energy.html">6. エネルギー変換と発電の評価ラボ</a></li><li><a class="sf-a" href="../apps/control.html">7. センサー・計測・制御ラボ</a></li></ul></div><div><p class="sf-l">先生向け・使い方</p><ul class="sf-u"><li><a class="sf-a" href="../index.html">トップページ</a></li><li><a class="sf-a" href="../guide/usage.html">使い方</a></li><li><a class="sf-a" href="../guide/curriculum.html">学習指導要領との対応（理科）</a></li><li><a class="sf-a" href="../guide/joho.html" aria-current="page">情報・技術科との対応</a></li><li><a class="sf-a" href="../guide/lesson.html">学習指導案（理科）</a></li><li><a class="sf-a" href="../guide/lesson-it.html">学習指導案（情報・技術科）</a></li><li><a class="sf-a" href="../guide/videos.html">使い方動画</a></li></ul></div></div><p class="sf-c">中学校の理科「電流とその利用」と、情報・技術科（新設予定）の電気・エネルギーの学習に使える教材。ブラウザだけで動きます。</p></div></footer>
 </body></html>
