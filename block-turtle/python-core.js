@@ -343,11 +343,7 @@ function nodeJs(n, d) {
   if (n.type === 'def') return `${at(n.no)}function u_${n.name}(${n.param ? 'p_' + n.param : ''}){if(++__depth>30)throw new Error(t('eDeep'));try{\n${toJs(n.body, d + 1)}}finally{__depth--;}}\n`;
   if (n.type === 'call') return `${at(n.no)}u_${n.name}(${n.arg != null ? n.arg : ''});\n`;
   if (n.type === 'for' && n.pvar) return `${at(n.no)}for(let i${d}=0;i${d}<p_${n.pvar};i${d}++){loopGuard();${at(n.no)}\n${toJs(n.body, d + 1)}}\n`;
-<<<<<<< HEAD
   if (n.type === 'assign') return `${at(n.no)}v_${n.name}${n.op}${exprJs(n.e)};if(typeof noteVar==='function')noteVar('${n.name}',v_${n.name});\n`;
-=======
-  if (n.type === 'assign') return `${at(n.no)}v_${n.name}${n.op}${exprJs(n.e)};\n`;
->>>>>>> 0fee1a698892d5b0235f6ac392be667a6edea799
   if (n.type === 'for' && n.args) {   // for へんすう in range(はじめ, おわり, ふやす かず)
     const [a0, a1, a2] = n.args;
     const start = n.args.length === 1 ? '0' : exprJs(a0), end = exprJs(n.args.length === 1 ? a0 : a1), step = a2 ? exprJs(a2) : '1';
@@ -482,7 +478,6 @@ function blocksToLines(first, depth, out, scope = []) {
     } else if (b.type === 'w_repeat_p') {
       out.push({ text: `${pad}for i in range(${pyName(f.VAR, 'n')}):`, id: b.id });
       sub(inp.DO && inp.DO.block, depth + 1, b.id);
-<<<<<<< HEAD
     } else if (b.type === 'w_set' || b.type === 'w_add' || b.type === 'w_sub') {
       out.push({ text: `${pad}${pyName(f.VAR, 'count')} ${b.type === 'w_set' ? '=' : b.type === 'w_sub' ? '-=' : '+='} ${fmtNum(f.N ?? 0)}`, id: b.id });
     } else if (b.type === 'w_setcall') {
@@ -493,10 +488,6 @@ function blocksToLines(first, depth, out, scope = []) {
       const side = (x, d) => /^-?\d+(\.\d+)?$/.test(String(x || '').trim()) ? String(x).trim() : pyName(x, d);
       out.push({ text: `${pad}if ${side(f.A, 'd')} ${f.OP || '>'} ${side(f.B, 'best')}:`, id: b.id });
       sub(inp.DO && inp.DO.block, depth + 1, b.id);
-=======
-    } else if (b.type === 'w_set' || b.type === 'w_add') {
-      out.push({ text: `${pad}${pyName(f.VAR, 'count')} ${b.type === 'w_set' ? '=' : '+='} ${fmtNum(f.N ?? 0)}`, id: b.id });
->>>>>>> 0fee1a698892d5b0235f6ac392be667a6edea799
     } else if (b.type === 'w_while_cmp') {
       out.push({ text: `${pad}while ${pyName(f.VAR, 'count')} ${f.OP || '<'} ${fmtNum(f.N ?? 0)}:`, id: b.id });
       sub(inp.DO && inp.DO.block, depth + 1, b.id);

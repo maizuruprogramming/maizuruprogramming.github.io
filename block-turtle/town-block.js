@@ -105,15 +105,11 @@ gen.addReservedWords('highlight');
 const q = (s) => JSON.stringify(String(s));
 const SIMPLE = { tw_forward: 'forward()', tw_right: 'turnRight()', tw_left: 'turnLeft()', tw_up: 'go(0)', tw_goright: 'go(1)', tw_down: 'go(2)', tw_goleft: 'go(3)',
   tw_stamp: 'stamp()', tw_check: 'check()', tw_pick: 'pickUp()', tw_inc: 'incCount()', tw_wait: 'wait()', tw_read: 'readSign()',
-<<<<<<< HEAD
   tw_pray: 'pray()', tw_herb: 'pickHerb()', tw_weed: 'pullWeed()', tw_climb: 'climbUp()', tw_descend: 'climbDown()',
   tw_uturn: 'uTurn()', tw_tree: 'plantTree()', tw_sow: 'sow()', tw_cow: 'callCow()', tw_swim: 'swim()', tw_rest: 'rest()', tw_photo: 'photo()',
   tw_dec: 'decCount()', tw_launch: 'launch()', tw_next: 'nextDay()',
   tw_put: 'put()', tw_look: 'look()', tw_around: 'goAround()', tw_report: 'reportCount()', tw_best0: 'bestZero()', tw_measure: 'measureIt()',
   tw_setbest: 'setBest()', tw_reportbest: 'reportBest()', tw_bow: 'bow()', tw_jump: 'jump()', tw_flap: 'flap()' };
-=======
-  tw_pray: 'pray()', tw_herb: 'pickHerb()', tw_weed: 'pullWeed()', tw_climb: 'climbUp()', tw_descend: 'climbDown()' };
->>>>>>> 0fee1a698892d5b0235f6ac392be667a6edea799
 Object.keys(SIMPLE).forEach((k) => { gen.forBlock[k] = () => SIMPLE[k] + ';\n'; });
 gen.forBlock['tw_if_trash'] = (b, g) => `if (isTrash()) {\n${g.statementToCode(b, 'DO')}}\n`;
 gen.forBlock['tw_set'] = (b) => `setCount(${Number(b.getFieldValue('N')) || 0});\n`;
@@ -125,7 +121,6 @@ gen.forBlock['tw_if_herb'] = (b, g) => `if (isHerb()) {\n${g.statementToCode(b, 
 gen.forBlock['tw_if_slope'] = (b, g) => `if (isSlope()) {\n${g.statementToCode(b, 'DO')}}\n`;
 gen.forBlock['tw_ifelse_herb'] = (b, g) => `if (isHerb()) {\n${g.statementToCode(b, 'DO')}} else {\n${g.statementToCode(b, 'ELSE')}}\n`;
 gen.forBlock['tw_ifelse_slope'] = (b, g) => `if (isSlope()) {\n${g.statementToCode(b, 'DO')}} else {\n${g.statementToCode(b, 'ELSE')}}\n`;
-<<<<<<< HEAD
 const IFB = { tw_if_tired: 'power() < 2', tw_if_ice: 'isIce()', tw_if_sunny: 'isSunny()', tw_if_icesun: 'isIce() && isSunny()', tw_if_tancho: 'isTancho()', tw_if_deeper: 'isDeeper()' };
 const IFELSE = { tw_ifelse_ahead: 'isPathAhead()', tw_ifelse_right: 'isPathRight()', tw_ifelse_obst: 'isMarimo() || isShallow()' };
 Object.keys(IFELSE).forEach((k) => { gen.forBlock[k] = (b, g) => `if (${IFELSE[k]}) {\n${g.statementToCode(b, 'DO')}} else {\n${g.statementToCode(b, 'ELSE')}}\n`; });
@@ -137,8 +132,6 @@ gen.forBlock['tw_ifelse_go'] = (b, g) => `if (isSunny() && isCalm()) {\n${g.stat
 gen.forBlock['tw_until_launch'] = (b, g) => `while (!launched()) {\n  loopGuard();\n${g.statementToCode(b, 'DO')}}\n`;
 gen.forBlock['tw_until_zero'] = (b, g) => `while (countGt0()) {\n  loopGuard();\n${g.statementToCode(b, 'DO')}}\n`;
 gen.forBlock['tw_cset'] = (b) => `setCount(${Number(b.getFieldValue('N')) || 0});\n`;
-=======
->>>>>>> 0fee1a698892d5b0235f6ac392be667a6edea799
 gen.forBlock['tw_until_top'] = (b, g) => `while (!atTop()) {\n  loopGuard();\n${g.statementToCode(b, 'DO')}}\n`;
 // ひきすうの「だん」は __n（「つくる」の そとで つかうと 0 かい）
 gen.forBlock['tw_repn'] = (b, g) => `for (let __i = 0; __i < (typeof __n === 'number' ? __n : 0); __i++) {\n  loopGuard();\n${g.statementToCode(b, 'DO')}}\n`;
@@ -158,14 +151,10 @@ function workspaceCode() {
 const LEVELS = TOWN.levels[GRADE];
 const TYPE = { f: 'tw_forward', r: 'tw_right', l: 'tw_left', U: 'tw_up', D: 'tw_down', LT: 'tw_goleft', RT: 'tw_goright',
   stamp: 'tw_stamp', check: 'tw_check', pick: 'tw_pick', wait: 'tw_wait', read: 'tw_read', inc: 'tw_inc',
-<<<<<<< HEAD
   pray: 'tw_pray', herb: 'tw_herb', weed: 'tw_weed', cu: 'tw_climb', cd: 'tw_descend',
   ut: 'tw_uturn', tree: 'tw_tree', sow: 'tw_sow', cow: 'tw_cow', swim: 'tw_swim', rest: 'tw_rest', photo: 'tw_photo', dec: 'tw_dec', launch: 'tw_launch', next: 'tw_next',
   put: 'tw_put', look: 'tw_look', around: 'tw_around', report: 'tw_report', best0: 'tw_best0', measure: 'tw_measure', setbest: 'tw_setbest', reportbest: 'tw_reportbest',
   bow: 'tw_bow', jump: 'tw_jump', flap: 'tw_flap' };
-=======
-  pray: 'tw_pray', herb: 'tw_herb', weed: 'tw_weed', cu: 'tw_climb', cd: 'tw_descend' };
->>>>>>> 0fee1a698892d5b0235f6ac392be667a6edea799
 function specToBlocks(spec, def, defp) {
   const chain = (list) => list.reduceRight((next, b) => next ? { ...b, next: { block: next } } : b, null);
   const one = (x) => {
@@ -185,14 +174,11 @@ function specToBlocks(spec, def, defp) {
     if (x[0] === 'ifelse') return { type: 'tw_ifelse_' + x[1], inputs: { DO: body(x[2]), ELSE: body(x[3]) } };
     if (x[0] === 'top') return { type: 'tw_until_top', inputs: { DO: body(x[1]) } };
     if (x[0] === 'repn') return { type: 'tw_repn', inputs: { DO: body(x[1]) } };
-<<<<<<< HEAD
     if (x[0] === 'ifc' && /^crop\d$/.test(x[1])) return { type: 'tw_ifelse_crop', fields: { CROP: TOWN.crops[Number(x[1].slice(4)) - 1] }, inputs: { DO: body(x[2]), ELSE: body(x[3]) } };
     if (x[0] === 'ifc') return { type: 'tw_ifelse_' + x[1], inputs: { DO: body(x[2]), ELSE: body(x[3]) } };
     if (x[0] === 'ifn') return { type: 'tw_if_' + x[1], inputs: { DO: body(x[2]) } };
     if (x[0] === 'untilc') return { type: x[1] === 'launched' ? 'tw_until_launch' : 'tw_until_' + x[1], inputs: { DO: body(x[2]) } };
     if (x[0] === 'wgt0') return { type: 'tw_until_zero', inputs: { DO: body(x[1]) } };
-=======
->>>>>>> 0fee1a698892d5b0235f6ac392be667a6edea799
     if (x[0] === 'callp') return { type: 'tw_callp', fields: { NAME: t('defName'), N: x[1] } };
     return null;
   };

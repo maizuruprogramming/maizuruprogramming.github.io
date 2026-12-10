@@ -209,13 +209,9 @@ const GROUPS = [
   ['🧱', ['こわす・おく', 'Break & Build'], ['craft'], ['pycraft']],
   ['🚢', ['まいづる（ふるさと）', 'Maizuru (hometown)'], ['maizurujr', 'maizuru'], ['pymaizuru']],
   ['🌉', ['みやづ（ふるさと）', 'Miyazu (hometown)'], ['miyazujr', 'miyazu'], ['pymiyazu']],
-<<<<<<< HEAD
   ['⛰️', ['たかはま（ふるさと）', 'Takahama (hometown)'], ['takahamajr', 'takahama'], ['pytakahama']],
   ['🌾', ['とかち（ふるさと）', 'Tokachi (hometown)'], ['tokachijr', 'tokachi'], ['pytokachi']],
   ['🌫️', ['くしろ（ふるさと）', 'Kushiro (hometown)'], ['kushirojr', 'kushiro'], ['pykushiro']]
-=======
-  ['⛰️', ['たかはま（ふるさと）', 'Takahama (hometown)'], ['takahamajr', 'takahama'], ['pytakahama']]
->>>>>>> 0fee1a698892d5b0235f6ac392be667a6edea799
 ];
 {
   const byKey = Object.fromEntries(G.apps.map((a) => [a.key, a]));
@@ -229,24 +225,15 @@ const GROUPS = [
 
 // まなびの つながり（ひょう）
 // ブロック版と Python版を 1つの 列に まとめる。「🔢 ばんごうで みる」⇄「● で みる（ヒートマップ）」を きりかえられる
-<<<<<<< HEAD
 const order = ['seq', 'dir', 'loop', 'nest', 'pattern', 'angle', 'count', 'if', 'elif', 'and', 'or', 'cmp', 'sense', 'max', 'until', 'state', 'timing', 'rev', 'var', 'math', 'decomp', 'func', 'param', 'algo', 'py'];
 const PAIRS = [['draw', 'pydraw'], ['maze', 'python'], ['mazejr', 'pymazejr'], ['mazekey', 'pymazekey'], ['mazeenemy', 'pymazeenemy'], ['space', 'pyspace'], ['farm', 'pyfarm'], ['craft', 'pycraft'], ['maizuru', 'pymaizuru'], ['maizurujr', null], ['miyazu', 'pymiyazu'], ['miyazujr', null], ['takahama', 'pytakahama'], ['takahamajr', null], ['tokachi', 'pytokachi'], ['tokachijr', null], ['kushiro', 'pykushiro'], ['kushirojr', null]];
-=======
-const order = ['seq', 'dir', 'loop', 'nest', 'pattern', 'angle', 'count', 'if', 'until', 'state', 'timing', 'rev', 'var', 'math', 'decomp', 'func', 'param', 'algo', 'py'];
-const PAIRS = [['draw', 'pydraw'], ['maze', 'python'], ['mazejr', 'pymazejr'], ['mazekey', 'pymazekey'], ['mazeenemy', 'pymazeenemy'], ['space', 'pyspace'], ['farm', 'pyfarm'], ['craft', 'pycraft'], ['maizuru', 'pymaizuru'], ['maizurujr', null], ['miyazu', 'pymiyazu'], ['miyazujr', null], ['takahama', 'pytakahama'], ['takahamajr', null]];
->>>>>>> 0fee1a698892d5b0235f6ac392be667a6edea799
 const APPK = Object.fromEntries(G.apps.map((a) => [a.key, a]));
 const SHORT = { draw: ['おえかき', 'Drawing'], maze: ['めいろ', 'Maze'], mazejr: ['やじるし', 'Arrow'], mazekey: ['かぎと とびら', 'Keys & Doors'],
   mazeenemy: ['てきを よける', 'Slime'], space: ['うちゅう', 'Space'], farm: ['はたけ', 'Farm'], craft: ['こわす・おく', 'Break & Build'],
   maizuru: ['まいづる', 'Maizuru'], maizurujr: ['まいづる（やじるし）', 'Maizuru (arrows)'], miyazu: ['みやづ', 'Miyazu'], miyazujr: ['みやづ（やじるし）', 'Miyazu (arrows)'],
-<<<<<<< HEAD
   takahama: ['たかはま', 'Takahama'], takahamajr: ['たかはま（やじるし）', 'Takahama (arrows)'],
   tokachi: ['とかち', 'Tokachi'], tokachijr: ['とかち（やじるし）', 'Tokachi (arrows)'],
   kushiro: ['くしろ', 'Kushiro'], kushirojr: ['くしろ（やじるし）', 'Kushiro (arrows)'] };
-=======
-  takahama: ['たかはま', 'Takahama'], takahamajr: ['たかはま（やじるし）', 'Takahama (arrows)'] };
->>>>>>> 0fee1a698892d5b0235f6ac392be667a6edea799
 const hitsOf = (k, c) => !k ? [] : APPK[k].items.filter((it) => it.tags.includes(c)).map((it) => it.n);
 const numLinks = (k, ns, cls) => ns.map((n) => `<a class="mn ${cls}" href="#${k}-${n}">${n}</a>`).join('');
 const dotHtml = (n, view, label) => n
@@ -297,7 +284,6 @@ document.getElementById('mapBox').innerHTML = map + '</table></div></div>';
 // ワークシート（PDF）：アプリ → シート
 const WS = { draw: 'ws2-draw', maze: 'ws3-maze', mazejr: 'ws4-arrow', mazekey: 'ws6-key-enemy', mazeenemy: 'ws6-key-enemy',
   space: 'ws5-space-craft', craft: 'ws5-space-craft', farm: 'ws9-farm',
-<<<<<<< HEAD
   maizuru: 'ws10-maizuru', maizurujr: 'ws10-maizuru', pymaizuru: 'ws10-maizuru', miyazu: 'ws11-miyazu', miyazujr: 'ws11-miyazu', pymiyazu: 'ws11-miyazu', takahama: 'ws12-takahama', takahamajr: 'ws12-takahama', pytakahama: 'ws12-takahama', tokachi: 'ws13-tokachi', tokachijr: 'ws13-tokachi', pytokachi: 'ws13-tokachi', kushiro: 'ws14-kushiro', kushirojr: 'ws14-kushiro', pykushiro: 'ws14-kushiro' };
 // 学習指導案（PDF・日本語）：アプリ → 指導案
 const LP = { draw: 'lp-draw', mazejr: 'lp-arrow', maze: 'lp-maze', mazekey: 'lp-key-enemy', mazeenemy: 'lp-key-enemy', space: 'lp-space', craft: 'lp-craft', farm: 'lp-farm',
@@ -306,16 +292,6 @@ const LP = { draw: 'lp-draw', mazejr: 'lp-arrow', maze: 'lp-maze', mazekey: 'lp-
 const NO_SHEET = (k) => false;
 // 📘 ほん（PDF）：アプリ → ほん
 const BOOKOF = (k) => /maizuru|miyazu|takahama|tokachi|kushiro/.test(k) ? 'furusato' : /draw/.test(k) ? 'draw' : /space/.test(k) ? 'space' : /farm/.test(k) ? 'farm' : /craft/.test(k) ? 'craft' : 'maze';
-=======
-  maizuru: 'ws10-maizuru', maizurujr: 'ws10-maizuru', pymaizuru: 'ws10-maizuru', miyazu: 'ws11-miyazu', miyazujr: 'ws11-miyazu', pymiyazu: 'ws11-miyazu', takahama: 'ws12-takahama', takahamajr: 'ws12-takahama', pytakahama: 'ws12-takahama' };
-// 学習指導案（PDF・日本語）：アプリ → 指導案
-const LP = { draw: 'lp-draw', mazejr: 'lp-arrow', maze: 'lp-maze', mazekey: 'lp-key-enemy', mazeenemy: 'lp-key-enemy', space: 'lp-space', craft: 'lp-craft', farm: 'lp-farm',
-  maizuru: 'lp-maizuru', maizurujr: 'lp-maizuru', pymaizuru: 'lp-maizuru', miyazu: 'lp-miyazu', miyazujr: 'lp-miyazu', pymiyazu: 'lp-miyazu', takahama: 'lp-takahama', takahamajr: 'lp-takahama', pytakahama: 'lp-takahama' };
-// たかはま：せんようの ワークシート・指導案・ほん・どうがは まだ ないので、きょうつうの シートだけ
-const NO_SHEET = (k) => false;
-// 📘 ほん（PDF）：アプリ → ほん
-const BOOKOF = (k) => /maizuru|miyazu|takahama/.test(k) ? 'furusato' : /draw/.test(k) ? 'draw' : /space/.test(k) ? 'space' : /farm/.test(k) ? 'farm' : /craft/.test(k) ? 'craft' : 'maze';
->>>>>>> 0fee1a698892d5b0235f6ac392be667a6edea799
 const BOOKNAME = { maze: ['📘 めいろの ほん', '📘 Maze book'], draw: ['📘 おえかきの ほん', '📘 Drawing book'], space: ['📘 うちゅうの ほん', '📘 Space book'], farm: ['📘 はたけの ほん', '📘 Farm book'], craft: ['📘 ぼうけんの ほん', '📘 Adventure book'], furusato: ['📘 ふるさとの ほん', '📘 Hometown book'] };
 const bookLink = (k) => NO_SHEET(k) ? '' : `<a class="bk" href="${J ? 'book/' : 'book/en/'}${BOOKOF(k)}-book.pdf" target="_blank" rel="noopener">${esc(BOOKNAME[BOOKOF(k)][J ? 0 : 1])}</a>`;
 const WSDIR = J ? 'worksheets/' : 'worksheets/en/';

@@ -532,7 +532,6 @@ releases.html         📝 リリースノート（変更の一覧。データ�
 - Python：`pray()` `pick_up()` `pick_herb()` `pull_weed()` `climb_up()` `climb_down()`、`is_trash()` `is_herb()` `is_slope()`、`at_top()`。`def climb(n):`・`for i in range(n):`・`climb(2)` は WORLD の `funcArg` が true の世界だけで使える（python-core.js。ブロック表示は `def climb ( n ):`・`climb ( 2 )`・`for i in range( n ):`）。
 - 解説書：3アプリと考え方「ひきすう」を追加。こたえの画像（日英 24枚）、解説動画（ふつう 7・やじるし 5・Python 7 × 日英 = 38本）、ワークシート⑫（日英。ハーブ／ざっそうの表・のぼる くだる すすむ の手順）、学習指導案 `lp-takahama.pdf`（4時間、本時3）、本 `book/furusato-book.pdf` に「やじるしで たかはま」「たかはま ぐるっと たんけん」「Python で たかはま」の3章と、まめちしき・指導編（進め方・つまずきと支援）を追加。
 
-<<<<<<< HEAD
 ### 5.3.4 🌾 とかち ひろびろ たんけん（tokachi.html）
 
 - 北海道十勝地方を題材にする。ふつう版（7）、やじるし版（5、低学年）、Python版（7、ふつう版と同じ問題）を日本語・英語で用意する。クリアで「📖 まめちしき」（晩成社・防風林・殖民地区画のパッチワーク・畑作4品と輪作・十勝川のサケと魚道・ジュエリーアイス・北海道スペースポート。やじるし版3はナイタイ高原牧場）。ばんえい競馬は扱わない（ユーザーの指摘）。
@@ -556,8 +555,6 @@ releases.html         📝 リリースノート（変更の一覧。データ�
 - Python：`put()` `go_around()` `bow()` `jump()` `flap()`、`is_path_ahead()` `is_path_right()` `is_tancho()` `is_marimo()` `is_shallow()`、決まった形の条件 `is_marimo() or is_shallow()`、`while not at_goal():`、`report(count)`（命令の `arg: 'var'`：へんすうの名前を渡す）、値を返す `measure()`（WORLD の `vals`。式の中で使える。単独で書くと「d = measure() の ように」と案内）、`best = d`・`if d > best:`（`w_setcall`・`w_copy`・`w_if_cmp` ブロック）、`def step():`。
 - 解説書：3アプリと考え方「まわりを しらべる」「または」「いちばん おおきい ものを さがす」を追加。こたえの画像（日英 24枚）、解説動画（ふつう 7・やじるし 5・Python 7 × 日英 = 38本）、ワークシート⑭（日英）、学習指導案 `lp-kushiro.pdf`（4時間、本時3）、本 `book/furusato-book.pdf` に「やじるしで くしろ」「くしろ きりの なかの たんけん」「Python で くしろ」の3章と、まめちしき・指導編を追加。
 
-=======
->>>>>>> 0fee1a698892d5b0235f6ac392be667a6edea799
 ### 5.4 🧱 こわして つくる ぼうけん（craft.html）
 
 **基本ルール**
@@ -1012,11 +1009,8 @@ rooms/
 | 58 | 解説書の「みる ものを えらぶ」を整理、「まなびの つながり」は「● で みる」をデフォルトに | 切り替えボタンともくじを1つの枠にまとめ、もくじをテーマ×（ブロック版｜Python版）の表に。課題の並びもテーマ順（ブロック版→Python版）。● を初期表示にし、保存キーを guide-map2 に変更（以前の「ばんごう」設定を引き継がない） |
 | 59 | 福井県高浜町版（青葉山・和田海岸のブルーフラッグ・青葉山ハーバルビレッジ・佐伎治神社）を、英語版・低学年版（矢印）・Python版で作成 | takahama.js（データ・まめちしき・ドット絵）と takahama.html／takahama-junior.html／python-takahama.html。town-world.js に 横から見た山（のぼる・くだる）・おまいり・ハーブ／ざっそう・もし〜でなければ・ひきすう付きの呼び出し、town-block.js にブロック、python-core.js に def なまえ(n):（funcArg の世界だけ）。i18n.js のメニュー・Python切り替え・やじるし版切り替え、解説書（3アプリ・考え方 param）、あそびかた、README・ANSWERS。リリースノート 1.24、本書 1.25 |
 | 60 | 高浜版の解説動画、こたえの画像、ワークシート、学習指導案、「ほん」の章を作成 | 動画 38本（videos/{ja,en}/takahama-01〜07・takahamajr-01〜05・pytakahama-01〜07）、images/answers/takahama1〜7・takahamajr1〜5（日英）、ワークシート⑫ ws12-takahama（日英）、lp-takahama、本 furusato-book.pdf（日英、160ページ）に3章。かいせつしょから シート・指導案・本・動画を開けるようにした。videos.html・VIDEOS.md・ANSWERS.md・リリースノート 1.24 |
-<<<<<<< HEAD
 | 61 | 北海道十勝地方版のモック（ばんえい競馬を十勝川のサケと魚道に変更）と、十勝版（英語版・低学年版・Python版）、解説動画・こたえの画像・ワークシート・学習指導案・「ほん」の章 | tokachi.js、tokachi.html・tokachi-junior.html・python-tokachi.html（各日英）。town-world.js・town-block.js・town-python.js・python-core.js を拡張（Uターン・輪作・ちから・かつ・日づけ・カウントダウン・決まった形の条件・-=）。動画 38本、こたえの画像 24枚、ワークシート⑬、lp-tokachi、本 furusato-book.pdf（日本語 206・英語 207ページ）に3章。かいせつしょ・videos.html・VIDEOS.md・ANSWERS.md・howto・リリースノート 1.25 |
 | 62 | 北海道釧路地方版のモックと、釧路版（英語版・低学年版・Python版）、解説動画・こたえの画像・ワークシート・学習指導案・「ほん」の章 | kushiro.js、kushiro.html・kushiro-junior.html・python-kushiro.html。town-world.js に霧・センサー・報告・最大・ダンス・`TOWN.check`、python-core.js に値を返す命令（`vals`）・`report(count)`・`w_setcall`／`w_copy`／`w_if_cmp`。動画 38本、こたえの画像 24枚、ワークシート⑭、`lp-kushiro.pdf`、furusato-book に3章 |
-=======
->>>>>>> 0fee1a698892d5b0235f6ac392be667a6edea799
 
 ---
 

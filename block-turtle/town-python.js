@@ -19,11 +19,7 @@ const WORLD_BASE = {
   resetView() { resetTownView(); draw(); },
   apply(f, i, frames) { applyFrame(f, i > 1 ? frames[i - 2].dir : START.dir); }
 };
-<<<<<<< HEAD
 let WORLD = IS_T || TOWN.id === 'tokachi' || TOWN.id === 'kushiro' ? null : {
-=======
-let WORLD = IS_T ? null : {
->>>>>>> 0fee1a698892d5b0235f6ac392be667a6edea799
   icons: ['🐍', IS_M ? '🚢' : '🌉'], theme: townTheme, renderer: 'zelos', gridLength: 2, gridColour: '#3d5266', loopColour: COL.loop,
   cmds: [
     { py: 'forward', js: 'forward()', label: t('bForward'), colour: COL.move },
@@ -111,7 +107,6 @@ if (IS_T) {
     load: WORLD_BASE.load, onGoal: WORLD_BASE.onGoal, resetView: WORLD_BASE.resetView, apply: WORLD_BASE.apply
   };
 }
-<<<<<<< HEAD
 // とかち：for の なかに for、if・elif・else、power() < 2、and、count -= 1、while not launched():
 if (TOWN.id === 'tokachi') {
   const REP = LANG === 'en' ? 'repeat 〇 times' : '〇かい くりかえす';
@@ -206,8 +201,6 @@ if (TOWN.id === 'kushiro') {
     load: WORLD_BASE.load, onGoal: WORLD_BASE.onGoal, resetView: WORLD_BASE.resetView, apply: WORLD_BASE.apply
   };
 }
-=======
->>>>>>> 0fee1a698892d5b0235f6ac392be667a6edea799
 const LEVELS = TOWN.py.map((p, i) => {
   const sr = TOWN.levels.sr[i];
   return { ...sr, ...p, limit: undefined, answer: specToPy(sr.spec, sr.def) };
