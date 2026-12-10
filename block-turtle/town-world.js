@@ -66,7 +66,10 @@ const COL = { move: '#2a7fbd', arrow: '#2a7fbd', town: TOWN.colour, loop: '#b56d
 /* ========== 1. ちずの じょうたい ========== */
 const DR = [-1, 0, 1, 0], DC = [0, 1, 0, -1];   // 0:うえ 1:みぎ 2:した 3:ひだり
 const DONE = { R: 'r', H: 'h', F: 'q', k: 'c', g: 'x', n: 'm', J: 'j', O: 'o', e: 'E', z: 'Z' };
+<<<<<<< HEAD
 Object.assign(DONE, TOWN.done || {});   // まちごとの「できた」しるし（とかち）
+=======
+>>>>>>> 0fee1a698892d5b0235f6ac392be667a6edea799
 let ST = null, TMAP = null, N = 8, CELL = 50, START = { r: 0, c: 0, dir: 1 };
 const key = (r, c) => r * N + c;
 function inside(r, c) { return r >= 0 && r < N && c >= 0 && c < N; }
@@ -79,12 +82,18 @@ function loadTown(stage, map) {
 }
 // いかだを あるく ステージ（walk）は、スタートも あしば（w）。うみ（.）と りく（L）には すすめない
 const walking = () => !!(ST && ST.walk);
+<<<<<<< HEAD
 // まちごとの うごきの きろく（とかち・くしろ）。もじれつに して おくと フレームごとに コピー しやすい
 const tkInit = (startKey) => ({ p: ST.power || 0, rests: 0, day: 0, armed: false, counted: false, launched: false,
   seen: ',' + startKey + ',', reported: null, best: null, last: null, measured: ',', poses: '', pose: '' });
 // よこから みた やまの ステージ（side）：すすむ は みぎへ。のぼる・くだる で 1だん うごく
 const sideView = () => !!(ST && ST.side);
 const cellsOf = (map) => map.join('').replace('S', walking() ? 'w' : (ST && ST.floor) || TOWN.floor).split('');
+=======
+// よこから みた やまの ステージ（side）：すすむ は みぎへ。のぼる・くだる で 1だん うごく
+const sideView = () => !!(ST && ST.side);
+const cellsOf = (map) => map.join('').replace('S', walking() ? 'w' : TOWN.floor).split('');
+>>>>>>> 0fee1a698892d5b0235f6ac392be667a6edea799
 const targetsOf = (cells) => cells.filter((c) => TOWN.targets.includes(c)).length;
 function doneCount(orig, cur) { let n = 0; orig.forEach((o, k) => { if (TOWN.targets.includes(o) && cur[k] === DONE[o]) n++; }); return n; }
 const hasGoal = (map) => map.some((r) => r.includes('G'));
@@ -128,6 +137,20 @@ function simulateOne(code, map, close) {
     if (k >= N) miss('danceMore');
     if (orig[k] !== p) miss('wrongPose', k + 1, t('poses')[orig[k]]);
     tk.poses += p; tk.pose = p; time++; rec('pose');
+  };
+  // よこから みた やま：dr＝0 まっすぐ・-1 のぼる・1 くだる（いつも みぎへ 1マス）
+  const climb = (dr) => {
+    s.dir = 1;
+    const c2 = s.c + 1, r2 = s.r + dr;
+    const solid = (r, c) => !inside(r, c) || cells[key(r, c)] === 'M';
+    const ground = (r, c) => r + 1 >= N || cells[key(r + 1, c)] === 'M';
+    if (c2 >= N || r2 < 0 || r2 >= N) { rec('bump'); throw new Stop('ng', t('outside'), 'crash'); }
+    let why = null;
+    if (dr === 0) why = solid(s.r, c2) ? 'slopeUp' : !ground(s.r, c2) ? 'slopeDown' : null;
+    else if (dr < 0) why = !solid(s.r, c2) ? (ground(s.r, c2) ? 'flat' : 'slopeDown') : solid(r2, c2) ? 'cliff' : null;
+    else why = solid(s.r, c2) ? 'slopeUp' : solid(r2, c2) ? 'flat' : !ground(r2, c2) ? 'tooDeep' : null;
+    if (why) { rec('bump'); throw new Stop('ng', t(why), 'crash'); }
+    s.r = r2; s.c = c2; time++; rec(dr ? 'climb' : 'move');
   };
   // よこから みた やま：dr＝0 まっすぐ・-1 のぼる・1 くだる（いつも みぎへ 1マス）
   const climb = (dr) => {
@@ -362,8 +385,12 @@ function drawAgent(pos = agent, kind = walking() ? 'walker' : (ST && ST.agent) |
   const cx = pos.c * CELL + CELL / 2, cy = pos.r * CELL + CELL / 2;
   const col = crashed ? { W: '#b71c1c', Y: '#ff8a80', B: '#ffcdd2', A: '#ffffff', H: '#ff8a80', R: '#b71c1c', S: '#c62828', K: '#333333', F: '#ffcdd2', P: '#b71c1c' }
                       : { W: '#5a3d00', Y: '#ffd45a', B: '#2f7fc1', A: '#ffffff', H: '#f2cf6b', R: '#c0392b', S: '#3c5aa6', K: '#333333', F: '#f6d0a8', P: '#5a4a3a' };
+<<<<<<< HEAD
   if (sideView() && kind === 'walker') kind = 'hiker';
   if (TOWN.agentFor) kind = TOWN.agentFor(kind) || kind;   // くしろ：タンチョウの ポーズ   // よこから みた やまでは よこむきの ひと
+=======
+  if (sideView() && kind === 'walker') kind = 'hiker';   // よこから みた やまでは よこむきの ひと
+>>>>>>> 0fee1a698892d5b0235f6ac392be667a6edea799
   ctx.save(); ctx.translate(cx, cy); ctx.rotate(sideView() ? 0 : pos.dir * Math.PI / 2);   // よこから みた やまでは たったまま
   ctx.fillStyle = pos === agent && !sideView() ? 'rgba(255,255,255,.25)' : 'rgba(0,0,0,0)';
   ctx.beginPath(); ctx.moveTo(-PX, -PX * 5); ctx.lineTo(PX, -PX * 5); ctx.lineTo(PX * 3, -CELL * 0.78); ctx.lineTo(-PX * 3, -CELL * 0.78); ctx.fill();
@@ -423,7 +450,11 @@ function draw() {
     const orig = cellsOf(TMAP);
     const info = { done: doneCount(orig, view), total: targetsOf(orig), bag: viewBag, cap: ST.cap, v: window.PY_TOWN ? null : viewVar, time: viewTime,
       bridge: TMAP.some((r) => r.includes('B')) ? (isOpen ? 'open' : 'shut') : '', secret: ST.mode === 'bridge' && viewTime === 0, goal: ST.goal,
+<<<<<<< HEAD
       side: sideView(), level: sideView() ? N - 2 - agent.r : 0, test: ST.mode === 'test', tk: viewTk, v2: viewVar };
+=======
+      side: sideView(), level: sideView() ? N - 2 - agent.r : 0, test: ST.mode === 'test' };
+>>>>>>> 0fee1a698892d5b0235f6ac392be667a6edea799
     box.textContent = TOWN.status(info);
     box.className = (ST.goal === 'count' ? viewBag === ST.cap : info.done === info.total) ? 'done' : '';
   }
@@ -529,10 +560,13 @@ const PY_CMD = { f: 'forward()', r: 'turn_right()', l: 'turn_left()', U: 'up()',
 // たかはま：['ifelse', 'herb'|'slope', [...], [...]]  ['top', [...]]（さんちょうに つくまで）  ['callp', n]（じぶんの ブロック(n)）  ['repn', [...]]（ひきすうの かずだけ）
 const PY_COND = { trash: 'is_trash()', herb: 'is_herb()', slope: 'is_slope()' };
 const JS_COND = { trash: 'isTrash()', herb: 'isHerb()', slope: 'isSlope()' };
+<<<<<<< HEAD
 // とかち：['ifc', じょうけん, [...], [...]]（もし〜なら … でなければ …。でなければの なかが ifc 1こ なら elif）
 //         ['ifn', じょうけん, [...]]（もし〜なら）  ['untilc', じょうけん, [...]]（〜するまで）  ['wgt0', [...]]（count > 0 の あいだ）
 Object.assign(PY_CMD, TOWN.pyCmd || {}); Object.assign(PY_COND, TOWN.pyCond || {});
 Object.assign(JS_COND, TOWN.jsCond || {});
+=======
+>>>>>>> 0fee1a698892d5b0235f6ac392be667a6edea799
 function specToPy(spec, def) {
   const out = [];
   const walk = (list, pad) => list.forEach((x) => {
@@ -567,7 +601,10 @@ function specToPy(spec, def) {
 const JS_CMD = { f: 'forward()', r: 'turnRight()', l: 'turnLeft()', U: 'go(0)', D: 'go(2)', LT: 'go(3)', RT: 'go(1)',
   stamp: 'stamp()', check: 'check()', pick: 'pickUp()', wait: 'wait()', read: 'readSign()', set0: 'setCount(0)', inc: 'incCount()',
   pray: 'pray()', herb: 'pickHerb()', weed: 'pullWeed()', cu: 'climbUp()', cd: 'climbDown()' };
+<<<<<<< HEAD
 Object.assign(JS_CMD, TOWN.jsCmd || {});
+=======
+>>>>>>> 0fee1a698892d5b0235f6ac392be667a6edea799
 function specToJs(spec, def) {
   const walk = (list) => list.map((x) => {
     if (typeof x === 'string') return x === 'call' ? 'callBlock("d");' : JS_CMD[x] + ';';
@@ -580,10 +617,13 @@ function specToJs(spec, def) {
     if (k === 'top') return `while (!atTop()){loopGuard();${walk(x[1])}}`;
     if (k === 'callp') return `callBlock("d", ${x[1]});`;
     if (k === 'repn') return `for (let i=0;i<n;i++){loopGuard();${walk(x[1])}}`;
+<<<<<<< HEAD
     if (k === 'ifc') return `if (${JS_COND[x[1]]}){${walk(x[2])}} else {${walk(x[3])}}`;
     if (k === 'ifn') return `if (${JS_COND[x[1]]}){${walk(x[2])}}`;
     if (k === 'untilc') return `while (!${JS_COND[x[1]]}){loopGuard();${walk(x[2])}}`;
     if (k === 'wgt0') return `while (countGt0()){loopGuard();${walk(x[1])}}`;
+=======
+>>>>>>> 0fee1a698892d5b0235f6ac392be667a6edea799
     return '';
   }).join('');
   return (def ? `defBlock("d", (n) => {${walk(def)}});` : '') + walk(spec);

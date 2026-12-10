@@ -7,7 +7,11 @@ Short explanation videos for every stage (1280×720, 30 fps, captions + sound ef
 
 **動画の流れ / Structure**：タイトル（めあて）→ 盤面の紹介 → かんがえかた（ヒント）→ 解答ブロックを1つずつ並べる → 実行（いま動いているブロックが光る）→ クリア！とポイント → 次のステージの予告
 
+<<<<<<< HEAD
 🐍 Python版は、解答ブロックの代わりに解答の Python コードを1行ずつ表示し、実行中は動いている行を黄色で光らせます（おえかき 9・めいろ 5・うちゅう 6・はたけ 7・こわす・おく 7・やじるし 6・かぎと とびら 4・てき 4・まいづる 7・みやづ 7・たかはま 7・とかち 7・くしろ 7 ＝ 83ステージ × 日英 166本）。
+=======
+🐍 Python版は、解答ブロックの代わりに解答の Python コードを1行ずつ表示し、実行中は動いている行を黄色で光らせます（おえかき 9・めいろ 5・うちゅう 6・はたけ 7・こわす・おく 7・やじるし 6・かぎと とびら 4・てき 4・まいづる 7・みやづ 7・たかはま 7 ＝ 69ステージ × 日英 138本）。
+>>>>>>> 0fee1a698892d5b0235f6ac392be667a6edea799
 
 ## 🎮 あそびかた ／ 🎮 How to play
 
@@ -174,6 +178,7 @@ Short explanation videos for every stage (1280×720, 30 fps, captions + sound ef
 | 4 | [ハーブを つもう](videos/ja/takahamajr-04.mp4) | [Pick the herbs](videos/en/takahamajr-04.mp4) | 25秒 |
 | 5 | [やまに のぼろう](videos/ja/takahamajr-05.mp4) | [Up the mountain](videos/en/takahamajr-05.mp4) | 24秒 |
 
+<<<<<<< HEAD
 ## 🌾 とかち ひろびろ たんけん ／ 🌾 Wide Tokachi Explorer
 
 | ステージ | 日本語 | English | 長さ |
@@ -218,6 +223,8 @@ Short explanation videos for every stage (1280×720, 30 fps, captions + sound ef
 | 4 | [タンチョウを みよう](videos/ja/kushirojr-04.mp4) | [Watch the cranes](videos/en/kushirojr-04.mp4) | 24秒 |
 | 5 | [マリモを よけよう](videos/ja/kushirojr-05.mp4) | [Go around the marimo](videos/en/kushirojr-05.mp4) | 27秒 |
 
+=======
+>>>>>>> 0fee1a698892d5b0235f6ac392be667a6edea799
 ## 🐍 Pythonで おえかき ／ 🐍 Python Drawing
 
 | おだい | 日本語 | English | 長さ |
@@ -341,6 +348,7 @@ Short explanation videos for every stage (1280×720, 30 fps, captions + sound ef
 | 5 | [def climb(n):](videos/ja/pytakahama-05.mp4) | [def climb(n):](videos/en/pytakahama-05.mp4) | 36秒 |
 | 6 | [ふたつの ピーク](videos/ja/pytakahama-06.mp4) | [Two peaks](videos/en/pytakahama-06.mp4) | 30秒 |
 | 7 | [while not at_top():](videos/ja/pytakahama-07.mp4) | [while not at_top():](videos/en/pytakahama-07.mp4) | 36秒 |
+<<<<<<< HEAD
 
 ## 🐍 Pythonで とかち ／ 🐍 Python Tokachi
 
@@ -365,3 +373,5 @@ Short explanation videos for every stage (1280×720, 30 fps, captions + sound ef
 | 5 | [or（または）](videos/ja/pykushiro-05.mp4) | [or](videos/en/pykushiro-05.mp4) | 40秒 |
 | 6 | [いちばん おおきい あたい](videos/ja/pykushiro-06.mp4) | [The biggest value](videos/en/pykushiro-06.mp4) | 44秒 |
 | 7 | [def step(): で ダンス](videos/ja/pykushiro-07.mp4) | [Dance with def step():](videos/en/pykushiro-07.mp4) | 36秒 |
+=======
+>>>>>>> 0fee1a698892d5b0235f6ac392be667a6edea799

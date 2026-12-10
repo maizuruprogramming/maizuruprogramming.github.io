@@ -76,6 +76,7 @@ window.GUIDE = {
   "param": {
    "ja": "ひきすう（ブロックに かずを わたす）",
    "en": "Parameters"
+<<<<<<< HEAD
   },
   "elif": {
    "ja": "いくつかに わかれる（もし … でなければ もし）",
@@ -100,6 +101,8 @@ window.GUIDE = {
   "max": {
    "ja": "いちばん おおきい ものを さがす",
    "en": "Finding the biggest"
+=======
+>>>>>>> 0fee1a698892d5b0235f6ac392be667a6edea799
   }
  },
  "apps": [
@@ -6925,6 +6928,7 @@ window.GUIDE = {
      }
     }
    ]
+<<<<<<< HEAD
   },
   {
    "key": "tokachi",
@@ -8686,6 +8690,8 @@ window.GUIDE = {
      }
     }
    ]
+=======
+>>>>>>> 0fee1a698892d5b0235f6ac392be667a6edea799
   }
  ]
 };

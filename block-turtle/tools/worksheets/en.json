@@ -243,6 +243,7 @@
  "12種類のシートを、授業の内容に合わせて選んで印刷します。①は毎時間使える共通シート、②〜⑦と⑨〜⑫はアプリ別、⑧は全体を通したチェックカードです。": "Choose and print the 12 sheets that fit your lesson. Sheet 1 is a general sheet for every lesson, sheets 2–7 and 9–12 are for each app, and sheet 8 is a check card for the whole unit.",
  "小1〜（やじるし版）・小4〜": "Grade 1+ (arrow version) / Grade 4+",
  "ハーブ？ ざっそう？": "Herb or weed?",
+<<<<<<< HEAD
  "する こと（つむ・ぬく）": "What to do (pick / pull)",
  "⑬ とかち：くりかえしの なかの くりかえし・いくつかに わかれる もし・かつ": "13 Tokachi: loops inside loops, else if, and “and”",
  "なまえ（　　　　　　　　　　）　アプリ（とかち・やじるしで とかち・Pythonで とかち）　ステージ（　　）": "Name (                    )　App (Tokachi / Tokachi with Arrows / Python Tokachi)　Stage (    )",
@@ -293,4 +294,7 @@
  "⑭ くしろ": "14 Kushiro",
  "センサー（まわりを調べる）・変数で数える・または・最大値・まめちしきを調べる": "sensing, counting with a variable, “or”, the maximum, researching facts",
  "14種類のシートを、授業の内容に合わせて選んで印刷します。①は毎時間使える共通シート、②〜⑦と⑨〜⑭はアプリ別、⑧は全体を通したチェックカードです。": "Choose and print the 14 sheets that fit your lesson. Sheet 1 is a general sheet for every lesson, sheets 2–7 and 9–14 are for each app, and sheet 8 is a check card for the whole unit."
+=======
+ "する こと（つむ・ぬく）": "What to do (pick / pull)"
+>>>>>>> 0fee1a698892d5b0235f6ac392be667a6edea799
 }

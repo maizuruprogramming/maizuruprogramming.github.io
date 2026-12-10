@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>学習指導案（情報・技術科）｜中学理科「電気」</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#12161c);--ink:light-dark(#1b1d22,#eef1f5);--sub:light-dark(#596170,#a5aebb);--grid:light-dark(#e9eef4,#1c242e);--panel:light-dark(#f4f5f7,#1a2029);--line:light-dark(#d6dbe3,#2f3846);--band:light-dark(#c45a1c,#8a3a12);--copper:light-dark(#c8631f,#e0884a);--N:#e03131;--S:light-dark(#1c5fd6,#6a9cff);--ok:light-dark(#18864b,#2f9e64)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+header{background:var(--band);color:#fff;padding:22px max(5vw,16px) 20px}
+.hw{max-width:1240px;margin:0 auto}
+h1{font:800 clamp(24px,4vw,40px)/1.15 "M PLUS Rounded 1c",sans-serif;margin:0 0 6px;text-wrap:balance}
+header p{margin:0;opacity:.95;font-size:15px}
+main{padding:28px max(5vw,16px) 64px;max-width:1240px;margin:0 auto}
+.doc{max-width:900px}
+h2{font:800 26px/1.35 "M PLUS Rounded 1c",sans-serif;margin:44px 0 14px;text-wrap:balance}
+h2:first-child{margin-top:0}
+h3{font:800 19px/1.4 "M PLUS Rounded 1c",sans-serif;margin:28px 0 10px}
+p,li{max-width:70em}
+a{color:light-dark(#b04d12,#f0a46a)}
+.lead{font-size:17px}
+.pdfs{background:var(--panel);border-radius:16px;padding:16px 20px;margin:0 0 22px}
+.pdfs h3{margin:0 0 10px}
+.pdfg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px}
+a.pdf{display:block;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:10px 14px 10px 50px;color:var(--ink);text-decoration:none;position:relative;min-height:64px}
+a.pdf::before{content:"PDF";position:absolute;left:10px;top:12px;width:32px;height:38px;border-radius:4px;background:#c92a2a;color:#fff;font:800 10px/38px sans-serif;text-align:center}
+a.pdf:hover{border-color:var(--band)}
+a.pdf b{display:block;font-size:15px;line-height:1.4}a.pdf span{display:block;font-size:13px;color:var(--sub);line-height:1.5}
+.pdfl{background:var(--panel);border-radius:10px;padding:8px 14px;font-size:15px}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px;padding:0;list-style:none}
+.toc a{display:flex;align-items:center;min-height:40px;padding:6px 12px;border-radius:999px;background:var(--panel);color:var(--ink);text-decoration:none;font-weight:700;font-size:14px}
+.box{background:var(--panel);border-radius:16px;padding:18px 22px;margin:16px 0}
+.box h3{margin-top:0}
+.note{font-size:14px;color:var(--sub)}
+.scroll{overflow-x:auto;margin:14px 0}
+table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.6}
+th,td{padding:10px 12px;border:1px solid var(--line);text-align:left;vertical-align:top}
+thead th{background:var(--panel);font-size:14px}
+td.c,th.c{text-align:center;white-space:nowrap}
+.mark{font:800 18px "M PLUS Rounded 1c",sans-serif;color:var(--band)}
+.sub{color:var(--sub)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:12px 0}
+.steps li{counter-increment:s;position:relative;padding:4px 0 10px 44px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--band);color:#fff;display:grid;place-items:center;font:800 15px "M PLUS Rounded 1c",sans-serif}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin:16px 0}
+.card{display:flex;flex-direction:column;background:var(--panel);border-radius:16px;overflow:hidden;color:var(--ink);text-decoration:none;border:1.5px solid transparent}
+.card:hover{border-color:var(--band)}
+.card img{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:top;display:block;background:var(--bg);border-bottom:1px solid var(--line)}
+.card div{padding:14px 18px 18px}
+.card b{display:block;font:800 18px/1.4 "M PLUS Rounded 1c",sans-serif;margin-bottom:4px}
+.card span{font-size:14px;color:var(--sub);line-height:1.6;display:block}
+.tags{margin:2px 0 6px;display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-style:normal;font:700 12px/1 "Noto Sans JP",sans-serif;padding:5px 8px;border-radius:999px;background:light-dark(#fde8dc,#3a2416);color:light-dark(#9a3f0e,#f0a46a)}
+.tag.it{background:light-dark(#dbeafe,#14243a);color:light-dark(#1c4f9c,#8ab8ff)}
+.course{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;margin:0 0 8px}
+.course>div{background:var(--panel);border-radius:16px;padding:16px 20px}
+.course b{display:block;font:800 19px/1.4 "M PLUS Rounded 1c",sans-serif;margin-bottom:4px}
+.course p{margin:0;font-size:15px}
+.card span.num{display:inline-grid;color:#fff;font-size:14px;line-height:1}
+.num{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--band);color:#fff;font:800 14px "M PLUS Rounded 1c",sans-serif;margin-right:8px;vertical-align:2px}
+video{width:100%;border-radius:14px;background:#000;display:block}
+.vid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:22px;align-items:start;margin:14px 0 40px}
+@media(max-width:860px){.vid{grid-template-columns:minmax(0,1fr)}}
+.vid ol{margin:0;padding-left:1.4em}.vid li{margin:4px 0}
+.ts{font-variant-numeric:tabular-nums;color:var(--sub);font-size:14px;margin-right:6px}
+@media(max-width:600px){table{font-size:14px}th,td{padding:8px}}
+
+/* ---- シリーズ共通（全ページ同一） ---- */
+.crumb{display:inline-block;margin:0 0 8px;color:#fff;opacity:.92;font:700 13px/1.4 "Noto Sans JP",sans-serif;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.5)}
+.crumb:hover{opacity:1}
+.sf{background:var(--panel);border-top:1px solid var(--line);padding:28px max(5vw,16px) 36px;margin:0}
+.sf-in{max-width:1240px;margin:0 auto}
+.sf-h{margin:0 0 14px;font:800 18px/1.4 "M PLUS Rounded 1c",sans-serif;color:var(--ink)}
+.sf-g{display:grid;gap:16px}
+.sf-l{margin:0 0 8px;font:700 13px/1.4 "Noto Sans JP",sans-serif;color:var(--sub)}
+.sf-u{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.sf-a{display:flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);text-decoration:none;font:700 15px/1.3 "Noto Sans JP",sans-serif}
+.sf-a:hover{border-color:var(--band)}
+.sf-a[aria-current]{background:var(--band);border-color:var(--band);color:#fff}
+.sf-c{margin:16px 0 0;font:13px/1.6 "Noto Sans JP",sans-serif;color:var(--sub)}
+</style></head><body>
+<header><div class="hw"><a class="crumb" href="../index.html">中学理科「電気」シリーズ</a>
+<h1>学習指導案（情報・技術科）</h1>
+<p>情報・技術科の電気回路・計測と制御・エネルギー変換で使う指導計画と本時の展開の例（答申（案）にもとづく暫定版）</p>
+</div></header>
+<main><div class="doc">
+<ul class="toc">
+ <li><a href="#unit">題材の概要</a></li>
+ <li><a href="#goal">題材の目標と評価</a></li>
+ <li><a href="#plan">指導計画（全11時間）</a></li>
+ <li><a href="#h1">本時の例①（LED回路の設計）</a></li>
+ <li><a href="#h2">本時の例②（発電方式の評価）</a></li>
+ <li><a href="#h3">本時の例③（制御プログラムの評価・改善）</a></li>
+</ul>
+<div class="pdfs"><h3>印刷用PDF（A4）</h3><div class="pdfg"><a class="pdf" href="../pdf/lesson-joho.pdf" download><b>学習指導案（情報・技術科）</b><span>この指導案の全体（4ページ）。日時・学級・授業者を書きこめます。</span></a><a class="pdf" href="../pdf/ws-joho-led.pdf" download><b>ワークシート：LED回路の設計シート</b><span>本時の例①・第3時で使用（2ページ）</span></a><a class="pdf" href="../pdf/ws-joho-control.pdf" download><b>ワークシート：制御プログラムの評価・改善シート</b><span>本時の例③で使用（2ページ）</span></a><a class="pdf" href="../pdf/ws-joho-power.pdf" download><b>ワークシート：発電方式の評価表</b><span>本時の例②で使用（2ページ）</span></a></div></div>
+<p class="note">情報・技術科は答申（案）の段階のため、この指導案は<b>暫定の例</b>です。領域名・学年・時数は今後の学習指導要領と解説に合わせて見直してください。理科で学ぶ内容（電流・電圧・抵抗の関係、電力量）を前提にしています。</p>
+
+<h2 id="unit">題材の概要</h2>
+<div class="scroll"><table><tbody>
+ <tr><th style="width:9em">学年・領域</th><td>中学校 第2学年　情報・技術科「情報を基盤とした生産技術」領域（エネルギー変換とスマート化）と「情報技術」領域（プログラミングと自動化）を結びつける題材（予定）</td></tr>
+ <tr><th>題材名</th><td>安全で省エネな電気の使い方を設計・評価しよう</td></tr>
+ <tr><th>使用する教材</th><td>5 回路の設計・測定ラボ／7 センサー・計測・制御ラボ／6 エネルギー変換と発電の評価ラボ（1人1台端末）、テスター・ブレッドボード・LED・抵抗器・光センサー・マイコンボードなどの実物</td></tr>
+ <tr><th>題材について</th><td>理科で学んだ電流・電圧・抵抗のきまりを使って、条件を満たす回路を設計し、テスターで測って確かめ、改善する。次に、センサーで計測して照明や扇風機を自動で動かすプログラムをつくり、生成AIの案も含めて評価・改善する。さらに、身近な製品や発電の方法を、効率・経済性・環境・安定性などの観点から比べ、社会の中で技術をどう選ぶかを考える。</td></tr>
+</tbody></table></div>
+
+<h2 id="goal">題材の目標と評価</h2>
+<div class="scroll"><table>
+ <thead><tr><th>資質・能力</th><th>目標</th><th>主な評価の場面</th></tr></thead>
+ <tbody>
+  <tr><td>知識及び技能</td><td>電気回路の構成要素とテスターの使い方、センサーによる計測とデジタル化のしくみを理解し、電圧・電流・抵抗を正しく測定できる。エネルギー変換の効率の考え方を理解する。</td><td>第1・3・5時（測定の操作、ワークシート）</td></tr>
+  <tr><td>思考力、判断力、表現力等</td><td>条件をもとに回路や制御プログラムを設計し、測定・実行の結果から評価・改善できる。技術を複数の観点から比べ、根拠をもって選び、説明できる。</td><td>第2・4・6・10・11時（設計シート、プログラムの評価シート、評価表、発表）</td></tr>
+  <tr><td>学びに向かう力、人間性等</td><td>よりよい生活や持続可能な社会のために、技術を工夫し活用しようとする。</td><td>全体を通して（ふり返り）</td></tr>
+ </tbody>
+</table></div>
+<p class="note">答申（案）では、「学びに向かう力、人間性等」は評定（ABC）に入れず、所見欄に記述する方向が示されています。</p>
+
+<h2 id="plan">指導計画（全11時間）</h2>
+<div class="scroll"><table>
+ <thead><tr><th>まとまり</th><th class="c">時</th><th>学習内容</th><th>使うアプリと場面</th><th>学習過程</th></tr></thead>
+ <tbody>
+  <tr><td rowspan="4">A 回路の設計・測定・修正<br>（4時間）</td><td class="c">1</td><td>テスターの使い方（電圧・電流・抵抗・導通）。電流モードでのまちがった当て方の危険</td><td>5「テスターで測る」の課題6つ → 実物のテスター</td><td>原理と仕組み</td></tr>
+  <tr><td class="c"><b>2</b></td><td><b>条件を満たすLED回路の設計と試作</b></td><td><b>5「LED回路の設計」課題①〜③（本時の例①）</b></td><td>問題解決</td></tr>
+  <tr><td class="c">3</td><td>ブレッドボードで試作し、テスターで測定して設計とくらべる</td><td>実物 → 5の試作の記録と比較</td><td>問題解決</td></tr>
+  <tr><td class="c">4</td><td>動かない回路の原因を測定で見つけて直す</td><td>5「故障さがし」</td><td>問題解決</td></tr>
+  <tr><td rowspan="3">B 計測・制御のプログラミング<br>（3時間）</td><td class="c">5</td><td>明るさセンサーの回路（分圧）と、電圧を数（0〜1023）に変えるしくみ</td><td>7「センサーと回路」→ 実物のマイコンでセンサーの値を表示</td><td>原理と仕組み</td></tr>
+  <tr><td class="c"><b>6</b></td><td><b>生成AIが作った制御プログラムを評価・改善する</b></td><td><b>7「制御プログラム」「評価と改善」（本時の例③）</b></td><td>問題解決</td></tr>
+  <tr><td class="c">7</td><td>実物のマイコンで自動照明をつくり、テスターで回路を確かめる</td><td>実物 → 5の考え方で抵抗を選ぶ</td><td>問題解決</td></tr>
+  <tr><td rowspan="4">C エネルギー変換技術の評価<br>（4時間）</td><td class="c">8</td><td>エネルギー変換と効率（モーター・電熱線）</td><td>6「変換の効率」</td><td>原理と仕組み</td></tr>
+  <tr><td class="c">9</td><td>製品の消費電力・電気代・CO2をくらべる（照明など）</td><td>6「電気代と省エネ」</td><td>吟味と活用</td></tr>
+  <tr><td class="c"><b>10</b></td><td><b>発電方式を複数の観点で評価する</b></td><td><b>6「発電方式の比較」評価表（本時の例②）</b></td><td>吟味と活用</td></tr>
+  <tr><td class="c">11</td><td>天気や設備の組み合わせと安定供給。提案をまとめて発表する</td><td>6「1日の需給バランス」</td><td>吟味と活用</td></tr>
+ </tbody>
+</table></div>
+
+<h2 id="h1">本時の例①　第2時「条件を満たすLED回路を設計しよう」</h2>
+<p class="pdfl">この時間のワークシート：<a href="../pdf/ws-joho-led.pdf">LED回路の設計シート（PDF）</a></p>
+<div class="box"><h3>本時の目標</h3><p>電源の電圧とLEDの特性から、必要な抵抗の値を計算して部品を選び、試作・測定の結果をもとに設計を評価・改善できる。</p></div>
+<div class="scroll"><table>
+ <thead><tr><th class="c">時間</th><th>学習活動</th><th>指導上の留意点（○）と評価（◆）</th><th>アプリ</th></tr></thead>
+ <tbody>
+  <tr><td class="c">導入<br>5分</td><td>LEDを電池に直接つなぐとどうなるかを考える。<br><b>課題：LEDを安全に、目的の明るさで光らせる回路を設計しよう。</b></td><td>○ 抵抗なしで試作するとLEDがこわれる様子をアプリで見せる（実物では行わない）。</td><td>5「LED回路の設計」課題①・抵抗なし</td></tr>
+  <tr><td class="c">設計<br>12分</td><td>条件（電源5V、LEDの電圧2.0V、電流10〜15mA）から、R＝(V−Vf)÷I で抵抗の範囲を計算し、E12系列から部品を選ぶ。</td><td>○ 単位（mA→A）の換算に注意させる。<br>○ 抵抗の電力（I×I×R）と定格も確かめさせる。</td><td>―（設計シート）</td></tr>
+  <tr><td class="c">試作・評価<br>15分</td><td>選んだ抵抗で試作し、測定結果を3つの条件で評価する。合格しなければ原因を考えて改善し、もう一度試作する。</td><td>○ 抵抗の誤差（±5%）で測定値が変わることに気づかせる。<br>◆ 条件をもとに抵抗値を計算して選び、測定結果から設計を評価・改善している。（思・判・表：設計シート、試作の記録）</td><td>5 試作して測定する・試作の記録</td></tr>
+  <tr><td class="c">発展<br>10分</td><td>課題②（直列）・課題④（並列）に取り組み、部品の数・消費電力のちがいを比べる。</td><td>○ 同じ明るさなら、どちらが省エネかを考えさせる。</td><td>5 課題②・④</td></tr>
+  <tr><td class="c">まとめ<br>8分</td><td>設計の手順（計算→選定→試作→測定→評価→改善）をまとめ、次時の実物の試作の計画を立てる。</td><td>○ 次時は実物で同じ回路を組み、テスターで測ることを伝える。</td><td>―</td></tr>
+ </tbody>
+</table></div>
+
+<h2 id="h2">本時の例②　第10時「発電方式を評価しよう」</h2>
+<p class="pdfl">この時間のワークシート：<a href="../pdf/ws-joho-power.pdf">発電方式の評価表（PDF）</a></p>
+<div class="box"><h3>本時の目標</h3><p>発電方式の特徴を複数の観点から比べ、重みづけの考え方を使って評価し、根拠をもって自分の考えを説明できる。</p></div>
+<div class="scroll"><table>
+ <thead><tr><th class="c">時間</th><th>学習活動</th><th>指導上の留意点（○）と評価（◆）</th><th>アプリ</th></tr></thead>
+ <tbody>
+  <tr><td class="c">導入<br>5分</td><td>日本の発電電力量の構成（2023年度）を見る。<br><b>課題：これからの発電の組み合わせを、どんな観点で考えればよいだろうか。</b></td><td>○ 火力が約7割であることを確認する。</td><td>6「発電方式の比較」</td></tr>
+  <tr><td class="c">調べる<br>15分</td><td>CO2排出量のデータと発電のしくみから、各方式の長所・短所を整理する。班で「安全性・環境」「コスト」を分担して資料で調べる。</td><td>○ 資料の出典と年を必ず記録させる。<br>○ 特定の発電方式の良し悪しを教師が示さず、根拠にもとづく議論にする。</td><td>6 CO2の表、教科書・公的資料</td></tr>
+  <tr><td class="c">評価<br>15分</td><td>評価表の点数を根拠とともに決め、観点の重みを班で話し合って設定し、順位を出す。重みを変えると結果がどう変わるか確かめる。</td><td>◆ 複数の観点から発電方式を比べ、重みづけの理由を示して評価している。（思・判・表：評価表・根拠メモ）</td><td>6 評価表・重み・根拠メモ</td></tr>
+  <tr><td class="c">共有<br>10分</td><td>班ごとに重みと結果を発表し、ちがいの理由を話し合う。</td><td>○ 1つの方式だけでなく「組み合わせ」で考える視点に気づかせる（次時の需給シミュレーションへ）。</td><td>―</td></tr>
+  <tr><td class="c">まとめ<br>5分</td><td>技術を評価するときに大切なことをふり返る。</td><td>○ トレードオフ（あちらを立てればこちらが立たず）という見方を確認する。</td><td>―</td></tr>
+ </tbody>
+</table></div>
+
+<h2 id="h3">本時の例③　第6時「生成AIが作った制御プログラムを評価・改善しよう」</h2>
+<p class="pdfl">この時間のワークシート：<a href="../pdf/ws-joho-control.pdf">制御プログラムの評価・改善シート（PDF）</a></p>
+<div class="box"><h3>本時の目標</h3><p>目的と評価の観点にもとづいて、生成AIが作った制御プログラムをテストして問題点を見つけ、条件分岐・計測の間隔などを改善できる。</p></div>
+<div class="scroll"><table>
+ <thead><tr><th class="c">時間</th><th>学習活動</th><th>指導上の留意点（○）と評価（◆）</th><th>アプリ</th></tr></thead>
+ <tbody>
+  <tr><td class="c">導入<br>5分</td><td>「勉強部屋の照明と扇風機を自動で動かすプログラムを作って」と生成AIにたのんだ案を見る。<br><b>課題：AIの案は目的に合っているだろうか。テストして改善しよう。</b></td><td>○ AIの案は「たたき台」であり、そのまま使わず人が評価することを確認する。</td><td>7「生成AIの案」を読みこむ</td></tr>
+  <tr><td class="c">テスト<br>10分</td><td>AIの案を実行し、1日の再生とグラフ、結果（暗い時間・暑い時間・電力量・切りかえ回数）から問題点を見つける。</td><td>○「評価と改善」の観点（目的・条件の向き・いろいろな条件・使いすぎ・安全）を示す。<br>○ 明るさの条件の向き（＞と＜）が逆、人感センサーを使っていない、などに気づかせる。</td><td>7「制御プログラム」・評価の観点</td></tr>
+  <tr><td class="c">改善<br>20分</td><td>ブロックを組みかえて改善し、課題①〜④を満たすまで実行をくり返す。しきい値は「センサーと回路」で「300lx ≒ 値いくつ」かを確かめて決める。計測の間隔を変えたときのちがいも調べる。</td><td>○ 1か所ずつ変えて結果を比べる（変える条件を1つにする）よう助言する。<br>◆ 実行結果をもとに問題点を見つけ、条件や計測の間隔を改善している。（思・判・表：評価シート、実行の記録）</td><td>7 ブロック・コード表示・課題</td></tr>
+  <tr><td class="c">比較<br>10分</td><td>「評価と改善」タブで、AIの案・はじめの例・改善した案を、消費電力量と困った時間でくらべる。天気「くもり」、センサー「照明の下」でも試す。</td><td>○ 省エネと快適さのトレードオフ、センサーの置き場所によるフィードバック（ちらつき）に気づかせる。</td><td>7「評価と改善」の散布図と記録表</td></tr>
+  <tr><td class="c">まとめ<br>5分</td><td>生成AIを使うときに人が確かめるべきことをまとめる。次時は実物のマイコンで同じ制御をつくることを知る。</td><td>○ 電気代・CO2は⑥と同じ単価・係数で計算していることにふれる。</td><td>―</td></tr>
+ </tbody>
+</table></div>
+</div>
+</main>
+<footer class="sf"><div class="sf-in"><p class="sf-h">中学理科「電気」シリーズ</p><div class="sf-g"><div><p class="sf-l">学習アプリ</p><ul class="sf-u"><li><a class="sf-a" href="../apps/circuit.html">1. 回路シミュレーター＋計器練習</a></li><li><a class="sf-a" href="../apps/ohm.html">2. オームの法則「水流モデル」</a></li><li><a class="sf-a" href="../apps/predict.html">3. 予想→実験→説明クイズ</a></li><li><a class="sf-a" href="../apps/magnet.html">4. 電流と磁界・電磁誘導ラボ</a></li><li><a class="sf-a" href="../apps/tester.html">5. 回路の設計・測定ラボ</a></li><li><a class="sf-a" href="../apps/energy.html">6. エネルギー変換と発電の評価ラボ</a></li><li><a class="sf-a" href="../apps/control.html">7. センサー・計測・制御ラボ</a></li></ul></div><div><p class="sf-l">先生向け・使い方</p><ul class="sf-u"><li><a class="sf-a" href="../index.html">トップページ</a></li><li><a class="sf-a" href="../guide/usage.html">使い方</a></li><li><a class="sf-a" href="../guide/curriculum.html">学習指導要領との対応（理科）</a></li><li><a class="sf-a" href="../guide/joho.html">情報・技術科との対応</a></li><li><a class="sf-a" href="../guide/lesson.html">学習指導案（理科）</a></li><li><a class="sf-a" href="../guide/lesson-it.html" aria-current="page">学習指導案（情報・技術科）</a></li><li><a class="sf-a" href="../guide/videos.html">使い方動画</a></li></ul></div></div><p class="sf-c">中学校の理科「電流とその利用」と、情報・技術科（新設予定）の電気・エネルギーの学習に使える教材。ブラウザだけで動きます。</p></div></footer>
+</body></html>

@@ -24,8 +24,11 @@
 - 🚢 **ふねで めぐろう まいづるこう**（maizuru.html）：ステージ 1〜7、🧭 **やじるしで まいづるこう**（maizuru-junior.html）：ステージ 1〜5
 - 🌉 **あるいて わたろう あまのはしだて**（miyazu.html）：ステージ 1〜7、🧭 **やじるしで あまのはしだて**（miyazu-junior.html）：ステージ 1〜5
 - ⛰️ **たかはま ぐるっと たんけん**（takahama.html）：ステージ 1〜7、🧭 **やじるしで たかはま**（takahama-junior.html）：ステージ 1〜5、🐍 **Pythonで たかはま**（python-takahama.html）：ステージ 1〜7
+<<<<<<< HEAD
 - 🌾 **とかち ひろびろ たんけん**（tokachi.html）：ステージ 1〜7、🧭 **やじるしで とかち**（tokachi-junior.html）：ステージ 1〜5、🐍 **Pythonで とかち**（python-tokachi.html）：ステージ 1〜7
 - 🌫️ **くしろ きりの なかの たんけん**（kushiro.html）：ステージ 1〜7、🧭 **やじるしで くしろ**（kushiro-junior.html）：ステージ 1〜5、🐍 **Pythonで くしろ**（python-kushiro.html）：ステージ 1〜7
+=======
+>>>>>>> 0fee1a698892d5b0235f6ac392be667a6edea799
 - 🐍 **Pythonで まいづるこう・あまのはしだて**（python-maizuru.html ／ python-miyazu.html）：ステージ 1〜7・1〜7
 - 🐍 **Pythonで やじるし めいろ・かぎと とびら・てきを よける**（python-maze-junior.html ／ python-maze-key.html ／ python-maze-enemy.html）：ステージ 1〜6・1〜4・1〜4
 
@@ -1517,6 +1520,7 @@ while not at_top():
         forward()
 ```
 
+<<<<<<< HEAD
 # 🧭 やじるしで とかち（tokachi-junior.html）
 
 やじるしで うごく、ていがくねん むけの とかち。はたけ・なえぎ・ぼくじょうの うし・サケの 魚道・ジュエリーアイス。
@@ -1825,6 +1829,8 @@ for i in range(2):
     bow()
     step()
 ```
+=======
+>>>>>>> 0fee1a698892d5b0235f6ac392be667a6edea799
 # English answers
 
 This section has the answers for the four block apps and the four 🐍 Python apps. In every image, the blocks are on the left and the result is on the right (🐍 Python shows the answer code).
@@ -1843,8 +1849,11 @@ These images show the English block labels. To see the same blocks in the app, s
 - 🚢 **Maizuru Port Boat Tour** (maizuru.html): stages 1–7, 🧭 **Maizuru Port with Arrows** (maizuru-junior.html): stages 1–5
 - 🌉 **Walk Across Amanohashidate** (miyazu.html): stages 1–7, 🧭 **Amanohashidate with Arrows** (miyazu-junior.html): stages 1–5
 - ⛰️ **Takahama Explorer** (takahama.html): stages 1–7, 🧭 **Takahama with Arrows** (takahama-junior.html): stages 1–5, 🐍 **Python Takahama** (python-takahama.html): stages 1–7
+<<<<<<< HEAD
 - 🌾 **Wide Tokachi Explorer** (tokachi.html): stages 1–7, 🧭 **Tokachi with Arrows** (tokachi-junior.html): stages 1–5, 🐍 **Python Tokachi** (python-tokachi.html): stages 1–7
 - 🌫️ **Kushiro Through the Fog** (kushiro.html): stages 1–7, 🧭 **Kushiro with Arrows** (kushiro-junior.html): stages 1–5, 🐍 **Python Kushiro** (python-kushiro.html): stages 1–7
+=======
+>>>>>>> 0fee1a698892d5b0235f6ac392be667a6edea799
 - 🐍 **Python Maizuru Port / Python Amanohashidate** (python-maizuru.html / python-miyazu.html): stages 1–7 each
 
 ## 📖 Teacher mode (load the answer blocks)
@@ -3255,6 +3264,7 @@ while not at_top():
         forward()
 ```
 
+<<<<<<< HEAD
 # 🧭 Tokachi with Arrows (tokachi-junior.html)
 
 Tokachi for younger kids, with arrows: the farm, saplings, cows at the ranch, the salmon fish ladder and Jewelry Ice.
@@ -3563,3 +3573,5 @@ for i in range(2):
     bow()
     step()
 ```
+=======
+>>>>>>> 0fee1a698892d5b0235f6ac392be667a6edea799

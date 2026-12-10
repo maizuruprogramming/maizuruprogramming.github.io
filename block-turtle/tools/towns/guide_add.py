@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 # かいせつしょ（guide-data.js）に ふるさと（まいづる・みやづ・たかはま・とかち・くしろ）の 15の アプリを たす（なんど うごかしても おなじ けっか）
+=======
+# かいせつしょ（guide-data.js）に ふるさと（まいづる・みやづ・たかはま）の 9つの アプリを たす（なんど うごかしても おなじ けっか）
+>>>>>>> 0fee1a698892d5b0235f6ac392be667a6edea799
 # つかいかた：python3 tools/towns/guide_add.py
 # ステージの もんだい・ヒントは maizuru.js・miyazu.js から よみ、ねらい・ポイント・よくある まちがい は この ファイルに かく
 import json, os, subprocess
@@ -7,7 +11,11 @@ GD = os.path.join(ROOT, 'guide-data.js')
 
 NODE = r"""
 const fs=require('fs'), vm=require('vm'); const out={};
+<<<<<<< HEAD
 for (const town of ['maizuru','miyazu','takahama','tokachi','kushiro']) for (const g of ['sr','jr']) {
+=======
+for (const town of ['maizuru','miyazu','takahama']) for (const g of ['sr','jr']) {
+>>>>>>> 0fee1a698892d5b0235f6ac392be667a6edea799
   const sb={GRADE:g, LANG:'ja'}; vm.createContext(sb);
   vm.runInContext(fs.readFileSync(process.argv[1]+'/'+town+'.js','utf8')+';this.TOWN=TOWN;', sb);
   out[town+'-'+g]=sb.TOWN;
@@ -20,8 +28,11 @@ PY_CMD = {'f': 'forward()', 'r': 'turn_right()', 'l': 'turn_left()', 'stamp': 's
           'wait': 'wait()', 'read': 'read_sign()', 'set0': 'count = 0', 'inc': 'count += 1',
           'pray': 'pray()', 'herb': 'pick_herb()', 'weed': 'pull_weed()', 'cu': 'climb_up()', 'cd': 'climb_down()'}
 PY_COND = {'trash': 'is_trash()', 'herb': 'is_herb()', 'slope': 'is_slope()'}
+<<<<<<< HEAD
 PY_CMD.update(T['tokachi-sr']['pyCmd']); PY_COND.update(T['tokachi-sr']['pyCond'])
 PY_CMD.update(T['kushiro-sr']['pyCmd']); PY_COND.update(T['kushiro-sr']['pyCond'])
+=======
+>>>>>>> 0fee1a698892d5b0235f6ac392be667a6edea799
 def spec_to_py(spec, d, name):
     out = []
     def walk(lst, pad):
@@ -36,6 +47,7 @@ def spec_to_py(spec, d, name):
             if k == 'top': out.append(f'{pad}while not at_top():'); walk(x[1], pad + '    ')
             if k == 'callp': out.append(f'{pad}{name}({x[1]})')
             if k == 'repn': out.append(f'{pad}for i in range(n):'); walk(x[1], pad + '    ')
+<<<<<<< HEAD
             if k == 'ifc':
                 cur, kw = x, 'if'
                 while True:
@@ -46,6 +58,8 @@ def spec_to_py(spec, d, name):
             if k == 'ifn': out.append(f'{pad}if {PY_COND[x[1]]}:'); walk(x[2], pad + '    ')
             if k == 'untilc': out.append(f'{pad}while not {PY_COND[x[1]]}:'); walk(x[2], pad + '    ')
             if k == 'wgt0': out.append(f'{pad}while count > 0:'); walk(x[1], pad + '    ')
+=======
+>>>>>>> 0fee1a698892d5b0235f6ac392be667a6edea799
     if d: out.append(f"def {name}({'n' if any(isinstance(x, list) and x[0] == 'repn' for x in d) else ''}):"); walk(d, '    '); out.append('')
     walk(spec, '')
     return '\n'.join(out)
@@ -120,7 +134,12 @@ NOTES = {
   (['for で かいだん', 'Stairs with for'], ['for の なかに 4ぎょう：forward・turn_left・forward・turn_right。', 'Four lines inside for: forward, turn_left, forward, turn_right.'], ['turn_left と turn_right が ぎゃくだと うみに おちる。', 'Swapping turn_left and turn_right falls into the sea.']),
   (['def step_up():', 'def step_up():'], ['step_up() を 2かい → forward() 2かい → step_up() を 2かい。', 'step_up() twice → forward() twice → step_up() twice.'], ['def の なかを じさげ しないと SyntaxError。', 'Not indenting inside def gives SyntaxError.']),
   (['while not 〜():', 'while not …():'], ['while not bridge_closed(): の なかに wait()。とじたら つぎの ぎょうへ。', 'wait() inside while not bridge_closed():. When it closes, the next line runs.'], ['not を わすれると、はしが とじている あいだ まつ ことに なる。', 'Forgetting not waits while the bridge is closed.']),
+<<<<<<< HEAD
   (['ぎゃくに たどろう', 'Trace it backwards'], ['いきの 4ぎょうを したから よんで、left と right を いれかえる。', 'Read the 4 lines bottom-up and swap left and right.'], ['いきと おなじ コードだと うみに おちる。', 'The same code as the way there falls into the sea.'])],
+=======
+  (['ぎゃくに たどろう', 'Trace it backwards'], ['いきの 4ぎょうを したから よんで、left と right を いれかえる。', 'Read the 4 lines bottom-up and swap left and right.'], ['いきと おなじ コードだと うみに おちる。', 'The same code as the way there falls into the sea.'])]
+,
+>>>>>>> 0fee1a698892d5b0235f6ac392be667a6edea799
  'takahama': [
   (['じゅんばんに あるこう', 'Walk in order'], ['すすむ 3かい → ひだりを むく → すすむ 2かい → おまいり。', 'Forward ×3 → turn left → forward ×2 → pray.'], ['みぎを むくと いえに ぶつかる。', 'Turning right walks into a house.']),
   (['くりかえしで まとめよう', 'Use a loop'], ['「すすむ・すすむ・おまいり」が 3かい。さいごに すすむ で はたへ。', '“Forward, forward, pray” 3 times, then one more forward to the flag.'], ['さいごの すすむ を くりかえしの なかに いれると、おまいり する ところが ずれる。', 'Putting the last forward inside the loop shifts the praying spots.']),
@@ -143,6 +162,7 @@ NOTES = {
   (['def climb(n):', 'def climb(n):'], ['def climb(n): の なかで for i in range(n): climb_up()。つかう ときは climb(2)。', 'Inside def climb(n): for i in range(n): climb_up(). Call it as climb(2).'], ['climb() の () に かずを わすれると TypeError。', 'Forgetting the number in climb() gives TypeError.']),
   (['ひきすうを かえて つかう', 'Change the argument'], ['climb(4) → climb_down() → climb(1)。', 'climb(4) → climb_down() → climb(1).'], ['climb(5) に すると がけで とまる。', 'climb(5) stops at a cliff.']),
   (['while not at_top():', 'while not at_top():'], ['while not at_top(): の なかで if is_slope(): climb_up() else: forward()。', 'Inside while not at_top(): if is_slope(): climb_up() else: forward().'], ['for i in range(7): だと、さんちょうが ちかい やまで いきすぎる。', 'for i in range(7): overshoots when the summit is closer.'])],
+<<<<<<< HEAD
  'tokachi': [
   (['じゅんばんに すすもう', 'Move in order'], ['すすむ 3かい → ひだり → すすむ 2かい → みぎ → すすむ 2かい。', 'Forward ×3 → left → forward ×2 → right → forward ×2.'], ['みぎ と ひだりを まちがえると むぎばたけに はいって とまる。', 'Mixing up left and right drives into the wheat and stops.']),
   (['くりかえしで まとめよう', 'Use a loop'], ['「すすむ・うえる・すすむ」が 3かい。さいごに すすむ で はたへ。', '“Forward, plant, forward” 3 times, then forward to the flag.'], ['うえる を くりかえしの そとに おくと 1ぽんしか うえられない。', 'With “plant” outside the loop you plant only one.']),
@@ -187,6 +207,8 @@ NOTES = {
   (['or（または）', 'or'], ['if is_marimo() or is_shallow(): go_around()  else: forward()。or は「どちらか 1つ でも ほんとう」。', 'if is_marimo() or is_shallow(): go_around()  else: forward(). or means at least one is true.'], ['and に すると、マリモと あさせが どうじに ない かぎり よけない。', 'With and, it never goes around unless both are there at once.']),
   (['あたいを かえす めいれい と さいだい', 'Commands that give back a value, and the maximum'], ['d = measure() で あたいを へんすうに いれ、if d > best: best = d。さいごに report(best)。', 'd = measure() puts the value in a variable; if d > best: best = d. Then report(best).'], ['best = 0 を for の なかに いれると、まいかい 0 に もどる。', 'Putting best = 0 inside for resets it every time.']),
   (['def で めいれいを つくる', 'Make a command with def'], ['def step(): の なかに jump()・flap()・jump()。for i in range(2): の なかで bow() → step()。', 'Inside def step(): jump(), flap(), jump(). Inside for i in range(2): bow() → step().'], ['def の なかみを じさげ しないと SyntaxError（IndentationError）。', 'Not indenting the body of def gives an IndentationError.'])]
+=======
+>>>>>>> 0fee1a698892d5b0235f6ac392be667a6edea799
 }
 TAGS = {
  'maizuru': [['seq'], ['seq', 'dir'], ['loop'], ['loop', 'pattern'], ['func', 'decomp'], ['if', 'loop'], ['var', 'until', 'if']],
@@ -197,12 +219,15 @@ TAGS = {
 TAGS['takahama'] = [['seq', 'dir'], ['loop'], ['if', 'loop', 'algo'], ['if', 'loop', 'algo'], ['func', 'param', 'loop'], ['func', 'param'], ['until', 'if', 'algo']]
 TAGS['takahamajr'] = [['seq'], ['loop'], ['loop'], ['loop'], ['loop']]
 TAGS['pytakahama'] = [t + ['py'] for t in TAGS['takahama']]
+<<<<<<< HEAD
 TAGS['tokachi'] = [['seq', 'dir'], ['loop'], ['nest', 'loop'], ['elif', 'if', 'algo'], ['cmp', 'var', 'if'], ['and', 'if', 'algo'], ['until', 'var', 'count', 'algo']]
 TAGS['tokachijr'] = [['seq'], ['loop'], ['loop', 'pattern'], ['loop'], ['loop']]
 TAGS['pytokachi'] = [t + ['py'] for t in TAGS['tokachi']]
 TAGS['kushiro'] = [['seq', 'dir'], ['loop'], ['sense', 'elif', 'until', 'algo'], ['var', 'count', 'if'], ['or', 'if', 'until'], ['max', 'var', 'cmp', 'algo'], ['func', 'decomp', 'pattern']]
 TAGS['kushirojr'] = [['seq'], ['loop'], ['seq', 'dir'], ['loop'], ['seq', 'dir']]
 TAGS['pykushiro'] = [t + ['py'] for t in TAGS['kushiro']]
+=======
+>>>>>>> 0fee1a698892d5b0235f6ac392be667a6edea799
 TAGS['pymaizuru'] = [t + ['py'] for t in TAGS['maizuru']]
 TAGS['pymiyazu'] = [t + ['py'] for t in TAGS['miyazu']]
 
@@ -225,6 +250,7 @@ APPS = [
   ['やじるしで あるく、ていがくねん むけの たかはま。じゅんばん と くりかえし、さいごは やまのぼり。', 'Takahama for younger kids, with arrows: order and loops, ending with a mountain climb.']),
  ('pytakahama', 'takahama-sr', 'python-takahama.html', '🐍', 'py',
   ['たかはまを Python で。if・else、ひきすう つきの def climb(n):、while not at_top(): を かきます。', 'Takahama in Python: if / else, def climb(n): with a parameter, and while not at_top():.']),
+<<<<<<< HEAD
  ('tokachi', 'tokachi-sr', 'tokachi.html', '🌾', 'sr',
   ['北海道 十勝地方を めぐります。帯広から トラクターで はたけへ、ぼうふうりんを うえ、パッチワークの はたけに たねまき、りんさく、十勝川の 魚道を のぼる サケ、ジュエリーアイス、そして 大樹町から ロケットの うちあげ。「くりかえしの なかの くりかえし」「もし … でなければ もし …」「へんすうを くらべる」「かつ」「カウントダウン」を まなびます。', 'Explore the Tokachi region of Hokkaido: drive a tractor from Obihiro to the farm, plant a windbreak, sow a patchwork field, rotate crops, help salmon up the Tokachi River fish ladder, photograph Jewelry Ice, and launch a rocket from Taiki. Learn loops inside loops, “else if”, comparing a variable, “and”, and counting down.']),
  ('tokachijr', 'tokachi-jr', 'tokachi-junior.html', '🧭', 'jr',
@@ -237,17 +263,22 @@ APPS = [
   ['やじるしで うごく、ていがくねん むけの くしろ。幣舞橋・勝手丼・湿原の 木道・タンチョウ・阿寒湖の マリモ。', 'Kushiro for younger kids, with arrows: Nusamai Bridge, katte-don, the marsh boardwalk, red-crowned cranes and the marimo of Lake Akan.']),
  ('pykushiro', 'kushiro-sr', 'python-kushiro.html', '🐍', 'py',
   ['くしろを Python で。is_path_ahead() などの しらべる めいれい、count += 1 と report(count)、or、d = measure() と さいだい、def step(): を かきます。', 'Kushiro in Python: sensor commands such as is_path_ahead(), count += 1 and report(count), or, d = measure() and the maximum, and def step():.']),
+=======
+>>>>>>> 0fee1a698892d5b0235f6ac392be667a6edea799
 ]
 
 g = json.loads(open(GD, encoding='utf-8').read().split('window.GUIDE = ', 1)[1].strip().rstrip(';'))
 g['concepts']['rev'] = {'ja': 'ぎゃくに たどる', 'en': 'Reversing'}
 g['concepts']['param'] = {'ja': 'ひきすう（ブロックに かずを わたす）', 'en': 'Parameters'}
+<<<<<<< HEAD
 g['concepts']['elif'] = {'ja': 'いくつかに わかれる（もし … でなければ もし）', 'en': 'Many branches (else if)'}
 g['concepts']['cmp'] = {'ja': 'くらべる（＜）', 'en': 'Comparing (<)'}
 g['concepts']['sense'] = {'ja': 'まわりを しらべる（センサー）', 'en': 'Sensing'}
 g['concepts']['or'] = {'ja': 'または', 'en': 'Or'}
 g['concepts']['max'] = {'ja': 'いちばん おおきい ものを さがす', 'en': 'Finding the biggest'}
 g['concepts']['and'] = {'ja': 'かつ（2つの じょうけん）', 'en': 'And (two conditions)'}
+=======
+>>>>>>> 0fee1a698892d5b0235f6ac392be667a6edea799
 g['apps'] = [a for a in g['apps'] if a['key'] not in [x[0] for x in APPS]]
 for key, src, file, icon, kind, intro in APPS:
     town = src.split('-')[0]

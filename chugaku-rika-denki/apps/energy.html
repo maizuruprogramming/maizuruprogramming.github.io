@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>エネルギー変換と発電の評価ラボ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 技術を「比べて・選ぶ」会議室。数字と根拠で話し合う
+IDEA: エネルギーの流れ図と、電源の評価表と、1日の電気の需給グラフ
+PICTURE: 入力と損失に分かれるエネルギーの帯、発電方式ごとのCO2の棒、24時間の積み上げグラフ
+COLOUR/TYPE: 白い方眼、銅色の帯（電気シリーズ共通）、電源ごとに区別できる色。M PLUS Rounded 1c + Noto Sans JP
+LAYOUT: タブ → 図（左・大）＋入力（右、せまい画面では下） → 解説・出典 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#12161c);--ink:light-dark(#1b1d22,#eef1f5);--sub:light-dark(#596170,#a5aebb);--grid:light-dark(#e9eef4,#1c242e);--panel:light-dark(#f4f5f7,#1a2029);--line:light-dark(#d6dbe3,#2f3846);--band:light-dark(#c45a1c,#8a3a12);--copper:light-dark(#c8631f,#e0884a);--ok:light-dark(#18864b,#2f9e64);--ng:light-dark(#c92a2a,#d9483b);--use:#1c7ed6;--loss:light-dark(#adb5bd,#5c6672)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+header{background:var(--band);color:#fff;padding:22px max(5vw,16px) 0}
+.hw{max-width:1240px;margin:0 auto}
+h1{font:800 clamp(24px,4vw,40px)/1.15 "M PLUS Rounded 1c",sans-serif;margin:0 0 6px;text-wrap:balance}
+header p{margin:0 0 16px;opacity:.95;font-size:15px}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav a{color:#fff;text-decoration:none;padding:10px 16px;border-radius:12px 12px 0 0;font-weight:700;background:rgba(255,255,255,.16);min-height:44px;display:flex;align-items:center}
+nav a.on{background:var(--bg);color:var(--ink)}
+@media(max-width:560px){nav a{padding:8px 11px;font-size:14px}}
+main{padding:24px max(5vw,16px) 56px;max-width:1240px;margin:0 auto}
+h2{font:800 22px/1.35 "M PLUS Rounded 1c",sans-serif;margin:0 0 10px;text-wrap:balance}
+h3{font:800 15px "M PLUS Rounded 1c",sans-serif;margin:0 0 8px;color:var(--sub)}
+.lab{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:22px;align-items:start}
+@media(max-width:900px){.lab{grid-template-columns:minmax(0,1fr)}}
+.board{background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:20px 20px;border:1px solid var(--line);border-radius:16px;padding:16px}
+.ctrl{background:var(--panel);border-radius:16px;padding:18px;display:grid;gap:14px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button,.btn{flex:1 1 auto;min-height:44px;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:700 15px "Noto Sans JP",sans-serif;cursor:pointer}
+.seg button.on{background:var(--band);border-color:var(--band);color:#fff}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid #1c7ed6;outline-offset:2px}
+.f{display:grid;grid-template-columns:minmax(0,1fr) 110px auto;gap:8px;align-items:center;font-size:15px}
+.f input,.f select{font:700 16px "Noto Sans JP",sans-serif;padding:6px 8px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px;width:100%;text-align:right}
+.f span:last-child{color:var(--sub);font-size:14px;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--band);height:30px}
+.flow{display:flex;height:64px;border-radius:12px;overflow:hidden;margin:10px 0 6px}
+.flow div{display:flex;align-items:center;justify-content:center;color:#fff;font:800 15px "Noto Sans JP",sans-serif;white-space:nowrap;overflow:hidden;transition:flex-basis .4s}
+.big{font:800 clamp(34px,5vw,52px)/1.1 "M PLUS Rounded 1c",sans-serif;color:var(--band)}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:6px 0 16px}
+.chain span{background:var(--panel);border-radius:999px;padding:6px 14px;font-weight:700;font-size:15px}.chain b{color:var(--sub)}
+.say{background:var(--panel);border-radius:14px;padding:14px 18px;margin-top:14px}.say b{color:var(--band)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{font-size:13px;color:var(--sub)}
+td.n,th.n{text-align:right;white-space:nowrap}
+.bar{height:16px;border-radius:4px;display:inline-block;vertical-align:middle}
+.cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
+.cmp>div{background:var(--panel);border-radius:14px;padding:12px 14px}
+.cmp b{font:800 17px "M PLUS Rounded 1c",sans-serif}
+.cmp .v{font:800 26px "M PLUS Rounded 1c",sans-serif;white-space:nowrap}
+.mx td:first-child{min-width:7.5em;white-space:nowrap}
+.mx select{font:700 15px "Noto Sans JP",sans-serif;padding:4px 6px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:40px}
+.wrow{display:grid;grid-template-columns:minmax(0,1fr) 120px 28px;gap:8px;align-items:center;font-size:15px}
+.wrow output{font-weight:800;text-align:right}
+.fig{position:relative;min-height:340px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.ax{stroke:var(--sub);stroke-width:1}.gl{stroke:var(--line);stroke-width:1}.at{fill:var(--sub);font:12px "Noto Sans JP",sans-serif}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;margin:8px 0 0}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}
+@media(max-width:700px){.kpi{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi div{background:var(--panel);border-radius:12px;padding:10px 12px}.kpi small{display:block;color:var(--sub);font-size:13px}.kpi b{font:800 22px "M PLUS Rounded 1c",sans-serif;white-space:nowrap}
+.good{color:var(--ok);font-weight:800}.bad{color:var(--ng);font-weight:800}
+.src{font-size:13px;color:var(--sub);margin-top:14px}.src a{color:inherit}
+.note{font-size:13px;color:var(--sub)}
+textarea{width:100%;min-height:70px;font:15px/1.5 "Noto Sans JP",sans-serif;padding:8px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+
+/* ---- シリーズ共通（全ページ同一） ---- */
+.crumb{display:inline-block;margin:0 0 8px;color:#fff;opacity:.92;font:700 13px/1.4 "Noto Sans JP",sans-serif;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.5)}
+.crumb:hover{opacity:1}
+.sf{background:var(--panel);border-top:1px solid var(--line);padding:28px max(5vw,16px) 36px;margin:0}
+.sf-in{max-width:1240px;margin:0 auto}
+.sf-h{margin:0 0 14px;font:800 18px/1.4 "M PLUS Rounded 1c",sans-serif;color:var(--ink)}
+.sf-g{display:grid;gap:16px}
+.sf-l{margin:0 0 8px;font:700 13px/1.4 "Noto Sans JP",sans-serif;color:var(--sub)}
+.sf-u{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.sf-a{display:flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);text-decoration:none;font:700 15px/1.3 "Noto Sans JP",sans-serif}
+.sf-a:hover{border-color:var(--band)}
+.sf-a[aria-current]{background:var(--band);border-color:var(--band);color:#fff}
+.sf-c{margin:16px 0 0;font:13px/1.6 "Noto Sans JP",sans-serif;color:var(--sub)}
+</style></head><body>
+<header><div class="hw">
+<a class="crumb" href="../index.html">中学理科「電気」シリーズ</a>
+<h1>エネルギー変換と発電の評価ラボ</h1>
+<p>中学2〜3年 理科・情報・技術科「電気とエネルギー」　変換の効率を測り、電気代とCO2を比べ、発電の方法を評価しよう</p>
+<nav><a id="t-eff" href="#eff">変換の効率</a><a id="t-cost" href="#cost">電気代と省エネ</a><a id="t-gen" href="#gen">発電方式の比較</a><a id="t-grid" href="#grid">1日の需給バランス</a></nav>
+</div></header>
+<main>
+
+<section id="v-eff"><div class="lab">
+ <div><h2 id="eTitle">エネルギーの変換効率を求める</h2>
+  <div class="board">
+   <div class="chain" id="eChain"></div>
+   <h3>入力した電気エネルギー（電力量）</h3><div class="big" id="eIn"></div>
+   <div class="flow" id="eFlow"></div>
+   <div class="legend"><span><i style="background:var(--use)"></i>目的のエネルギーに変わった</span><span><i style="background:var(--loss)"></i>熱や音などになって逃げた</span></div>
+   <h3 style="margin-top:18px">変換効率</h3><div class="big" id="eEff"></div>
+  </div>
+  <div class="say" id="eSay"></div></div>
+ <aside class="ctrl">
+  <div><h3>実験</h3><div class="seg" id="eExp"><button data-v="motor">モーターでおもりを持ち上げる</button><button data-v="heat">電熱線で水をあたためる</button></div></div>
+  <div id="eIns" style="display:grid;gap:8px"></div>
+  <p class="note">数値は例です。自分の実験の測定値を入れてみよう。</p>
+ </aside>
+</div></section>
+
+<section id="v-cost" hidden><div class="lab">
+ <div><h2>使う電気の量・電気代・CO2をくらべる</h2>
+  <div class="board">
+   <div class="cmp" id="cCmp"></div>
+   <div class="scroll"><table><thead><tr><th></th><th class="n">1年の電力量</th><th class="n">1年の電気代</th><th class="n">1年のCO2</th></tr></thead><tbody id="cTb"></tbody></table></div>
+  </div>
+  <div class="say" id="cSay"></div>
+  <p class="src">電気料金の目安単価31円/kWh（税込）は、公益社団法人 全国家庭電気製品公正取引協議会の公表値（<a href="https://www.eftc.or.jp/qa/">よくある質問</a>）。CO2の係数0.46kg-CO2/kWhは、資源エネルギー庁「令和5年度（2023年度）エネルギー需給実績（確報）」の電力のCO2原単位（使用端）。消費電力と本体価格は例なので、製品の表示を調べて入れかえよう。</p>
+ </div>
+ <aside class="ctrl">
+  <div><h3>くらべる製品</h3><div class="seg" id="cPre"><button data-v="light">照明（白熱電球とLED電球）</button><button data-v="free">自分で入力</button></div></div>
+  <div id="cIns" style="display:grid;gap:8px"></div>
+ </aside>
+</div></section>
+
+<section id="v-gen" hidden>
+ <h2>発電方式をくらべて評価する</h2>
+ <div class="lab">
+  <div class="board">
+   <h3>発電量1kWhあたりのCO2排出量（ライフサイクル）</h3>
+   <div class="scroll"><table><thead><tr><th>発電方式</th><th>エネルギーの変換</th><th class="n">g-CO2/kWh</th><th style="width:34%"></th></tr></thead><tbody id="gTb"></tbody></table></div>
+   <p class="note">LNG火力（複合）はコンバインドサイクル発電。燃料を燃やすときだけでなく、設備の建設・燃料の採掘や輸送・運用・保守などまで含めた量。</p>
+   <h3 style="margin-top:18px">日本の発電電力量の構成（2023年度）</h3>
+   <div class="flow" style="height:44px"><div style="flex-basis:68.6%;background:#868e96">火力 68.6%</div><div style="flex-basis:22.9%;background:#2b8a3e">再エネ 22.9%</div><div style="flex-basis:8.5%;background:#7048e8">原子力</div></div>
+   <p class="note">再エネは水力を含む。原子力 8.5%。火力はバイオマスを除く。</p>
+  </div>
+  <aside class="ctrl">
+   <div class="say" style="margin:0;background:var(--bg)"><b>技術を評価するとは？</b><br>1つの物差しだけでなく、<b>環境・安定性・資源・安全性・経済性</b>など、いくつもの観点から長所と短所をくらべ、何を大切にするか（重み）を決めて選ぶこと。正解は1つではありません。</div>
+   <p class="src" style="margin:0">CO2：電力中央研究所報告書（九州電力「環境アクションレポート」に掲載された値）。電源構成：資源エネルギー庁「令和5年度（2023年度）エネルギー需給実績（確報）」。</p>
+  </aside>
+ </div>
+ <h2 style="margin-top:28px">評価表をつくろう</h2>
+ <p>各観点の点数（5がよい）は、調べたことをもとにグループで話し合って変えられます。<b>CO2</b>は上の値から、<b>天候の影響</b>と<b>燃料の輸入</b>は発電のしくみから初期値を入れてあります。<b>安全性・環境</b>と<b>コスト</b>は、自分たちで調べて決めよう。</p>
+ <div class="lab">
+  <div class="scroll mx"><table><thead id="xHd"></thead><tbody id="xTb"></tbody></table></div>
+  <aside class="ctrl">
+   <h3>観点の重み（大切さ）</h3>
+   <div id="xW" style="display:grid;gap:6px"></div>
+   <h3>評価の根拠メモ</h3>
+   <textarea id="xMemo" placeholder="例：太陽光は昼しか発電できないので、安定性を2にした。"></textarea>
+  </aside>
+ </div>
+</section>
+
+<section id="v-grid" hidden><div class="lab">
+ <div><h2>1日の電気の需要と供給（ある地域のモデル）</h2>
+  <div class="board" style="padding:10px"><div class="fig" id="gFig"><svg id="gSvg" role="img" aria-label="24時間の需要と発電量のグラフ"></svg></div>
+   <div class="legend" id="gLeg"></div></div>
+  <div class="kpi" id="gKpi"></div>
+  <div class="say" id="gSay"></div>
+  <p class="note">需要の形や発電の動き方は、考え方を学ぶための簡単なモデルです（夏の平日をイメージ、需要のピークを100とした値）。CO2はライフサイクルの値で計算しています。</p>
+ </div>
+ <aside class="ctrl">
+  <div><h3>天気</h3><div class="seg" id="gSun"><button data-v="1">晴れ</button><button data-v="0.4">くもり</button><button data-v="0.1">雨</button></div></div>
+  <div><h3>風</h3><div class="seg" id="gWind"><button data-v="0.45">強い</button><button data-v="0.25">ふつう</button><button data-v="0.08">弱い</button></div></div>
+  <h3>発電設備の大きさ（需要ピーク＝100）</h3>
+  <div id="gCap" style="display:grid;gap:4px"></div>
+  <button class="btn" id="gReset">はじめの設定にもどす</button>
+ </aside>
+</div></section>
+</main>
+<footer class="sf"><div class="sf-in"><p class="sf-h">中学理科「電気」シリーズ</p><div class="sf-g"><div><p class="sf-l">学習アプリ</p><ul class="sf-u"><li><a class="sf-a" href="../apps/circuit.html">1. 回路シミュレーター＋計器練習</a></li><li><a class="sf-a" href="../apps/ohm.html">2. オームの法則「水流モデル」</a></li><li><a class="sf-a" href="../apps/predict.html">3. 予想→実験→説明クイズ</a></li><li><a class="sf-a" href="../apps/magnet.html">4. 電流と磁界・電磁誘導ラボ</a></li><li><a class="sf-a" href="../apps/tester.html">5. 回路の設計・測定ラボ</a></li><li><a class="sf-a" href="../apps/energy.html" aria-current="page">6. エネルギー変換と発電の評価ラボ</a></li><li><a class="sf-a" href="../apps/control.html">7. センサー・計測・制御ラボ</a></li></ul></div><div><p class="sf-l">先生向け・使い方</p><ul class="sf-u"><li><a class="sf-a" href="../index.html">トップページ</a></li><li><a class="sf-a" href="../guide/usage.html">使い方</a></li><li><a class="sf-a" href="../guide/curriculum.html">学習指導要領との対応（理科）</a></li><li><a class="sf-a" href="../guide/joho.html">情報・技術科との対応</a></li><li><a class="sf-a" href="../guide/lesson.html">学習指導案（理科）</a></li><li><a class="sf-a" href="../guide/lesson-it.html">学習指導案（情報・技術科）</a></li><li><a class="sf-a" href="../guide/videos.html">使い方動画</a></li></ul></div></div><p class="sf-c">中学校の理科「電流とその利用」と、情報・技術科（新設予定）の電気・エネルギーの学習に使える教材。ブラウザだけで動きます。</p></div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const VIEWS=['eff','cost','gen','grid'];
+function route(){const h=location.hash.slice(1),v=VIEWS.includes(h)?h:'eff';for(const x of VIEWS){$('#v-'+x).hidden=x!==v;$('#t-'+x).classList.toggle('on',x===v)}if(v==='grid')drawGrid()}
+addEventListener('hashchange',route);
+const seg=(el,get,set)=>{el=$(el);const upd=()=>{for(const b of el.querySelectorAll('button'))b.classList.toggle('on',b.dataset.v===String(get()))};el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;set(b.dataset.v);upd()});upd();return upd};
+const fmt=(x,d=0)=>Number.isFinite(x)?x.toLocaleString('ja-JP',{minimumFractionDigits:d,maximumFractionDigits:d}):'―';
+const num=v=>{const x=parseFloat(String(v).replace(/[０-９．]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0)));return Number.isFinite(x)?x:0};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const field=(id,lab,val,unit,step='any')=>`<label class="f"><span>${lab}</span><input id="${id}" type="number" inputmode="decimal" step="${step}" value="${val}"><span>${unit}</span></label>`;
+
+/* ---------- 1 変換効率 ---------- */
+const E={exp:'motor',motor:{V:3,I:0.5,t:4,m:200,h:0.5},heat:{V:6,I:1.5,t:300,w:100,dT:5}};
+function effUI(){const x=E[E.exp];
+ $('#eIns').innerHTML=E.exp==='motor'?field('eV','電圧',x.V,'V')+field('eI','電流',x.I,'A')+field('et','時間',x.t,'秒')+field('em','おもりの質量',x.m,'g')+field('eh','持ち上げた高さ',x.h,'m'):field('eV','電圧',x.V,'V')+field('eI','電流',x.I,'A')+field('et','時間',x.t,'秒')+field('ew','水の質量',x.w,'g')+field('edT','上がった温度',x.dT,'℃');effCalc()}
+function effCalc(){const g=id=>num($('#'+id).value),Vv=g('eV'),Iv=g('eI'),tv=g('et'),Ein=Vv*Iv*tv;let Eout,name,chain,form;
+ if(E.exp==='motor'){E.motor={V:Vv,I:Iv,t:tv,m:g('em'),h:g('eh')};Eout=E.motor.m/1000*9.8*E.motor.h;name='位置エネルギー';chain=['電気エネルギー','運動エネルギー（モーター）','位置エネルギー（おもり）'];form=`位置エネルギー ＝ 質量${fmt(E.motor.m/1000,3)}kg × 9.8 × 高さ${fmt(E.motor.h,2)}m ＝ ${fmt(Eout,2)} J（1kgの物体にはたらく重力を9.8Nとした）`}
+ else{E.heat={V:Vv,I:Iv,t:tv,w:g('ew'),dT:g('edT')};Eout=4.2*E.heat.w*E.heat.dT;name='熱（水の温度上昇）';chain=['電気エネルギー','熱エネルギー（電熱線）','水の温度上昇'];form=`水が得た熱量 ＝ 4.2 × 水の質量${fmt(E.heat.w)}g × 上がった温度${fmt(E.heat.dT,1)}℃ ＝ ${fmt(Eout)} J（水1gを1℃上げる熱量を4.2Jとした）`}
+ const eff=Ein>0?Eout/Ein*100:0,ok=Eout<=Ein;
+ $('#eChain').innerHTML=chain.map(c=>`<span>${c}</span>`).join('<b>→</b>');
+ $('#eIn').textContent=`${fmt(Ein,Ein<100?2:0)} J`;
+ const u=Math.max(0,Math.min(100,eff));$('#eFlow').innerHTML=`<div style="flex-basis:${u}%;background:var(--use)">${u>14?name+' '+fmt(Eout,Eout<100?2:0)+' J':''}</div><div style="flex-basis:${100-u}%;background:var(--loss);color:var(--ink)">${100-u>14?'逃げた '+fmt(Math.max(0,Ein-Eout),Ein<100?2:0)+' J':''}</div>`;
+ $('#eEff').textContent=`${fmt(eff,1)} %`;
+ $('#eSay').innerHTML=`<b>計算：</b>電力量 ＝ 電圧${fmt(Vv,2)}V × 電流${fmt(Iv,2)}A × 時間${fmt(tv)}秒 ＝ ${fmt(Ein,2)} J<br>${form}<br>変換効率 ＝ 目的のエネルギー ÷ 入力したエネルギー × 100 ＝ <b>${fmt(eff,1)}%</b>`+(ok?`<br><br>${E.exp==='motor'?'モーターでは、電気エネルギーの多くが、導線やモーターの熱、まさつ、音などになって逃げる。':'電熱線では、電気エネルギーの多くが熱になるが、容器やまわりの空気をあたためる分が逃げる。'}<b>エネルギーの総量は変わらない（エネルギーの保存）</b>が、目的に使えるエネルギーの割合（効率）を高めることが、技術の工夫になる。`:`<br><br><span class="bad">目的のエネルギーが入力より大きくなっています。</span>エネルギーは増えないので、測定値や単位（g と kg、秒など）を見直そう。`)}
+seg('#eExp',()=>E.exp,v=>{E.exp=v;effUI()});
+$('#eIns').addEventListener('input',effCalc);
+effUI();
+
+/* ---------- 2 電気代と省エネ ---------- */
+const C={pre:'light',a:{n:'白熱電球',w:54,p:200,life:1000},b:{n:'LED電球',w:7.5,p:1000,life:40000},h:5.5,d:365,yen:31,co2:0.46};
+function costUI(){const free=C.pre==='free';
+ $('#cIns').innerHTML=`<h3>製品A</h3>${free?`<label class="f"><span>名前</span><input id="cAn" type="text" value="${esc(C.a.n)}" style="text-align:left"><span></span></label>`:''}${field('cAw','消費電力',C.a.w,'W')}${field('cAp','本体価格（例）',C.a.p,'円')}
+ <h3>製品B</h3>${free?`<label class="f"><span>名前</span><input id="cBn" type="text" value="${esc(C.b.n)}" style="text-align:left"><span></span></label>`:''}${field('cBw','消費電力',C.b.w,'W')}${field('cBp','本体価格（例）',C.b.p,'円')}
+ <h3>使い方と単価</h3>${field('ch','1日に使う時間',C.h,'時間')}${field('cd','1年に使う日数',C.d,'日')}${field('cy','電気料金の目安',C.yen,'円/kWh')}${field('cc','CO2の係数',C.co2,'kg/kWh')}`;costCalc()}
+function costCalc(){const g=id=>$('#'+id)?num($('#'+id).value):0;
+ if($('#cAn'))C.a.n=$('#cAn').value||'製品A';if($('#cBn'))C.b.n=$('#cBn').value||'製品B';
+ C.a.w=g('cAw');C.a.p=g('cAp');C.b.w=g('cBw');C.b.p=g('cBp');C.h=g('ch');C.d=g('cd');C.yen=g('cy');C.co2=g('cc');
+ const k=x=>x.w*C.h*C.d/1000,A={kwh:k(C.a)},B={kwh:k(C.b)};for(const o of [A,B]){o.yen=o.kwh*C.yen;o.co2=o.kwh*C.co2}
+ const mx=Math.max(A.yen,B.yen,1);
+ $('#cCmp').innerHTML=[[C.a,A],[C.b,B]].map(([p,o])=>`<div><b>${esc(p.n)}</b>（${fmt(p.w,1)}W）<div class="v">${fmt(o.yen)} 円/年</div><span class="bar" style="width:${Math.max(2,o.yen/mx*100)}%;background:${o===A?'var(--loss)':'var(--use)'}"></span></div>`).join('');
+ $('#cTb').innerHTML=[[C.a,A],[C.b,B]].map(([p,o])=>`<tr><td>${esc(p.n)}</td><td class="n">${fmt(o.kwh,1)} kWh</td><td class="n">${fmt(o.yen)} 円</td><td class="n">${fmt(o.co2,1)} kg</td></tr>`).join('')+`<tr><td><b>差（A − B）</b></td><td class="n"><b>${fmt(A.kwh-B.kwh,1)} kWh</b></td><td class="n"><b>${fmt(A.yen-B.yen)} 円</b></td><td class="n"><b>${fmt(A.co2-B.co2,1)} kg</b></td></tr>`;
+ const save=A.yen-B.yen,extra=C.b.p-C.a.p,yrs=save>0?extra/save:Infinity;
+ $('#cSay').innerHTML=`<b>電力量（kWh）＝ 消費電力（kW）× 使った時間（h）</b>。${esc(C.a.n)}は ${fmt(C.a.w,1)}W ＝ ${fmt(C.a.w/1000,4)}kW を1日${fmt(C.h,1)}時間、${fmt(C.d)}日使うと ${fmt(A.kwh,1)} kWh。<br>`+
+  (save>0?`${esc(C.b.n)}にかえると、1年で約<b>${fmt(save)}円</b>、CO2を約<b>${fmt(A.co2-B.co2,1)}kg</b>減らせる。本体価格の差（${fmt(extra)}円）は、${extra<=0?'はじめから'+esc(C.b.n)+'の方が安い。':'約<b>'+fmt(yrs,1)+'年</b>で取りもどせる計算。'}`:`この条件では${esc(C.b.n)}の方が電気代が高くなる。`)+
+  `<br>▶ 技術を選ぶときは、電気代やCO2だけでなく、<b>寿命・明るさ・使いやすさ・廃棄のしやすさ</b>なども考えよう。`}
+seg('#cPre',()=>C.pre,v=>{C.pre=v;if(v==='light'){C.a={n:'白熱電球',w:54,p:200};C.b={n:'LED電球',w:7.5,p:1000}}costUI()});
+$('#cIns').addEventListener('input',costCalc);
+costUI();
+
+/* ---------- 3 発電方式の比較 ---------- */
+const GEN=[
+ {k:'coal',n:'石炭火力',c:943,ch:'化学→熱→運動→電気',sta:5,imp:1,col:'#495057'},
+ {k:'oil',n:'石油火力',c:738,ch:'化学→熱→運動→電気',sta:5,imp:1,col:'#868e96'},
+ {k:'lng',n:'LNG火力（複合）',c:474,ch:'化学→熱→運動→電気',sta:5,imp:1,col:'#fd7e14'},
+ {k:'nuc',n:'原子力',c:20,ch:'核→熱→運動→電気',sta:5,imp:2,col:'#7048e8'},
+ {k:'hyd',n:'水力',c:11,ch:'位置→運動→電気',sta:4,imp:5,col:'#1c7ed6'},
+ {k:'sol',n:'太陽光',c:38,ch:'光→電気',sta:2,imp:5,col:'#f59f00'},
+ {k:'win',n:'風力',c:25,ch:'運動（風）→電気',sta:2,imp:5,col:'#12b886'},
+ {k:'geo',n:'地熱',c:13,ch:'熱→運動→電気',sta:5,imp:5,col:'#c2255c'}];
+const CRIT=[{k:'co2',n:'CO2の少なさ'},{k:'sta',n:'天候に左右されず安定'},{k:'imp',n:'燃料を輸入にたよらない'},{k:'safe',n:'安全性・環境への影響'},{k:'cost',n:'発電コスト'}];
+const co2s=c=>c<=30?5:c<=100?4:c<=500?3:c<=800?2:1;
+const X={w:{co2:2,sta:2,imp:1,safe:2,cost:1},s:{}};
+for(const g of GEN)X.s[g.k]={co2:co2s(g.c),sta:g.sta,imp:g.imp,safe:3,cost:3};
+$('#gTb').innerHTML=GEN.map(g=>`<tr><td>${g.n}</td><td style="font-size:14px">${g.ch}</td><td class="n">${g.c}</td><td><span class="bar" style="width:${Math.max(1,g.c/943*100)}%;background:${g.col}"></span></td></tr>`).join('');
+function mxUI(){
+ $('#xHd').innerHTML=`<tr><th>発電方式</th>${CRIT.map(c=>`<th class="n">${c.n}</th>`).join('')}<th class="n">合計</th><th style="min-width:120px"></th></tr>`;
+ $('#xW').innerHTML=CRIT.map(c=>`<label class="wrow"><span>${c.n}</span><input type="range" min="0" max="3" step="1" value="${X.w[c.k]}" data-w="${c.k}" aria-label="${c.n}の重み"><output>${X.w[c.k]}</output></label>`).join('');mxCalc()}
+function mxCalc(){const tot=g=>CRIT.reduce((a,c)=>a+X.w[c.k]*X.s[g.k][c.k],0),max=CRIT.reduce((a,c)=>a+X.w[c.k]*5,0)||1;
+ const rows=GEN.map(g=>({g,t:tot(g)})).sort((a,b)=>b.t-a.t);
+ $('#xTb').innerHTML=rows.map(({g,t})=>`<tr><td>${g.n}</td>${CRIT.map(c=>`<td class="n"><select data-g="${g.k}" data-c="${c.k}" aria-label="${g.n}・${c.n}">${[1,2,3,4,5].map(v=>`<option${v===X.s[g.k][c.k]?' selected':''}>${v}</option>`).join('')}</select></td>`).join('')}<td class="n"><b>${t}</b></td><td><span class="bar" style="width:${t/max*100}%;background:${g.col}"></span></td></tr>`).join('')}
+$('#xTb').addEventListener('change',e=>{const s=e.target;if(!s.dataset.g)return;X.s[s.dataset.g][s.dataset.c]=+s.value;mxCalc()});
+$('#xW').addEventListener('input',e=>{const r=e.target;if(!r.dataset.w)return;X.w[r.dataset.w]=+r.value;r.nextElementSibling.textContent=r.value;mxCalc()});
+mxUI();
+
+/* ---------- 4 1日の需給バランス ---------- */
+const DEM=[70,67,65,64,64,66,72,80,88,93,96,98,98,99,100,99,97,95,93,90,86,82,77,73];
+const SRC=[{k:'nuc',n:'原子力',col:'#7048e8',max:40,f:20},{k:'coal',n:'石炭火力',col:'#495057',max:60,f:943},{k:'hyd',n:'水力',col:'#1c7ed6',max:20,f:11},{k:'win',n:'風力',col:'#12b886',max:40,f:25},{k:'sol',n:'太陽光',col:'#f59f00',max:80,f:38},{k:'lng',n:'LNG火力',col:'#fd7e14',max:80,f:474},{k:'bat',n:'蓄電池・揚水（放電）',col:'#d6336c',max:30,f:0}];
+const G0={sun:1,wind:0.25,cap:{nuc:10,coal:30,hyd:8,win:5,sol:25,lng:45,bat:5}};
+const G=JSON.parse(JSON.stringify(G0));
+function capUI(){$('#gCap').innerHTML=SRC.map(s=>`<label class="wrow" style="grid-template-columns:minmax(0,1fr) 120px 34px"><span><i style="display:inline-block;width:10px;height:10px;border-radius:2px;background:${s.col};margin-right:6px"></i>${s.n}</span><input type="range" min="0" max="${s.max}" step="1" value="${G.cap[s.k]}" data-c="${s.k}" aria-label="${s.n}"><output>${G.cap[s.k]}</output></label>`).join('')}
+function sim(){const c=G.cap,out=[];let soc=c.bat*4*0.5,short=0,shortH=0,curt=0;const tot={};SRC.forEach(s=>tot[s.k]=0);
+ for(let h=0;h<24;h++){const D=DEM[h],solar=c.sol*Math.max(0,Math.sin(Math.PI*(h-5.5)/13))*G.sun,wind=c.win*G.wind*(0.85+0.3*Math.sin(h/24*2*Math.PI+1)),hyd=c.hyd*0.6;
+  const g={nuc:c.nuc,coal:c.coal*0.5,hyd,win:wind,sol:solar,lng:0,bat:0,cur:0,sh:0,chg:0};
+  let net=D-(g.nuc+g.coal+g.hyd+g.win+g.sol);
+  if(net>0){let a=Math.min(net,c.coal*0.5);g.coal+=a;net-=a;a=Math.min(net,c.lng);g.lng=a;net-=a;a=Math.min(net,c.bat,soc);g.bat=a;soc-=a;net-=a;if(net>0.01){g.sh=net;short+=net;shortH++}}
+  else if(net<0){let sur=-net;const a=Math.min(sur,c.bat,c.bat*4-soc);g.chg=a;soc+=a*0.8;sur-=a;const re=g.sol+g.win;const cut=Math.min(sur,re);if(re>0){g.sol-=cut*g.sol/re;g.win-=cut*g.win/re}g.cur=cut;curt+=cut;sur-=cut;}
+  for(const s of SRC)tot[s.k]+=g[s.k];out.push({h,D,g})}
+ const gen=SRC.reduce((a,s)=>a+tot[s.k],0),co2=SRC.reduce((a,s)=>a+tot[s.k]*s.f,0);
+ return {out,short,shortH,curt,tot,gen,co2,re:(tot.hyd+tot.win+tot.sol)/Math.max(gen,1)*100,imp:(tot.coal+tot.lng)/Math.max(gen,1)*100}}
+function drawGrid(){const svg=$('#gSvg'),W=svg.clientWidth,H=svg.clientHeight;if(!W)return;const r=sim();
+ const L=40,R=10,T=14,B=34,pw=W-L-R,ph=H-T-B,ym=Math.max(130,...r.out.map(o=>o.D+o.g.cur+5)),X=h=>L+(h+0.5)/24*pw,Y=v=>T+ph-v/ym*ph,bw=pw/24*0.84,narrow=W<520;let s='';
+ for(let v=0;v<=ym;v+=20)s+=`<line class="gl" x1="${L}" y1="${Y(v)}" x2="${L+pw}" y2="${Y(v)}"/><text class="at" x="${L-6}" y="${Y(v)+4}" text-anchor="end">${v}</text>`;
+ for(let h=0;h<24;h+=narrow?6:3)s+=`<text class="at" x="${X(h)}" y="${T+ph+18}" text-anchor="middle">${h}時</text>`;
+ for(const o of r.out){let y0=0;for(const sc of SRC){const v=o.g[sc.k];if(v<=0.01)continue;s+=`<rect x="${(X(o.h)-bw/2).toFixed(1)}" y="${Y(y0+v).toFixed(1)}" width="${bw.toFixed(1)}" height="${(Y(y0)-Y(y0+v)).toFixed(1)}" fill="${sc.col}"/>`;y0+=v}
+  if(o.g.cur>0.1)s+=`<rect x="${(X(o.h)-bw/2).toFixed(1)}" y="${Y(y0+o.g.cur).toFixed(1)}" width="${bw.toFixed(1)}" height="${(Y(y0)-Y(y0+o.g.cur)).toFixed(1)}" fill="none" stroke="#f59f00" stroke-dasharray="3 2" stroke-width="1.5"/>`;
+  if(o.g.sh>0.01)s+=`<rect x="${(X(o.h)-bw/2).toFixed(1)}" y="${Y(o.D).toFixed(1)}" width="${bw.toFixed(1)}" height="${(Y(y0)-Y(o.D)).toFixed(1)}" fill="var(--ng)" opacity=".85"/>`}
+ s+=`<polyline fill="none" stroke="var(--ink)" stroke-width="3" points="${r.out.map(o=>`${X(o.h).toFixed(1)},${Y(o.D).toFixed(1)}`).join(' ')}"/><text class="at" x="${X(1)}" y="${Y(DEM[1])-8}" style="fill:var(--ink);font-weight:700">需要</text>`;
+ s+=`<line class="ax" x1="${L}" y1="${T+ph}" x2="${L+pw}" y2="${T+ph}"/>`;
+ svg.innerHTML=s;
+ $('#gLeg').innerHTML=SRC.map(s=>`<span><i style="background:${s.col}"></i>${s.n}</span>`).join('')+`<span><i style="background:var(--ng)"></i>電気が足りない</span><span><i style="border:1.5px dashed #f59f00"></i>出力制御（使えず止めた分）</span>`;
+ $('#gKpi').innerHTML=`<div><small>電気が足りない時間</small><b class="${r.shortH?'bad':'good'}">${r.shortH} 時間</b></div><div><small>出力制御した再エネ</small><b>${fmt(r.curt,0)}</b></div><div><small>再エネの割合</small><b>${fmt(r.re,1)} %</b></div><div><small>CO2（1日・相対値）</small><b>${fmt(r.co2/1000,1)}</b></div>`;
+ $('#gSay').innerHTML=r.shortH?`<span class="bad">${r.shortH}時間、電気が足りません。</span>需要（黒い線）に供給が追いつかないと、停電のおそれがあります。出力を調整できるLNG火力や蓄電池を増やすか、天気がよくない日にも備える必要があります。`:`<span class="good">1日中、需要をまかなえています。</span>${r.curt>1?'ただし昼の太陽光が余って、出力制御（使えずに止めた分）が出ています。蓄電池・揚水をふやすとどうなるか試そう。':''}CO2を減らしながら、天気が悪い日（雨・風が弱い）でも足りるかを確かめよう。<br>▶ 電気はためにくいので、<b>需要と供給をいつも同じにする（同時同量）</b>必要がある。安定供給・環境・経済性のバランスをとるのが技術の課題。`}
+seg('#gSun',()=>G.sun,v=>{G.sun=+v;drawGrid()});seg('#gWind',()=>G.wind,v=>{G.wind=+v;drawGrid()});
+$('#gCap').addEventListener('input',e=>{const r=e.target;if(!r.dataset.c)return;G.cap[r.dataset.c]=+r.value;r.nextElementSibling.textContent=r.value;drawGrid()});
+$('#gReset').addEventListener('click',()=>{Object.assign(G,JSON.parse(JSON.stringify(G0)));capUI();document.querySelectorAll('#gSun button').forEach(b=>b.classList.toggle('on',b.dataset.v==='1'));document.querySelectorAll('#gWind button').forEach(b=>b.classList.toggle('on',b.dataset.v==='0.25'));drawGrid()});
+capUI();const ro=new ResizeObserver(drawGrid);ro.observe($('#gSvg'));
+route();
+}
+</script>
+</body></html>
