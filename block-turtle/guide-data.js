@@ -72,6 +72,34 @@ window.GUIDE = {
   "rev": {
    "ja": "ぎゃくに たどる",
    "en": "Reversing"
+  },
+  "param": {
+   "ja": "ひきすう（ブロックに かずを わたす）",
+   "en": "Parameters"
+  },
+  "elif": {
+   "ja": "いくつかに わかれる（もし … でなければ もし）",
+   "en": "Many branches (else if)"
+  },
+  "cmp": {
+   "ja": "くらべる（＜）",
+   "en": "Comparing (<)"
+  },
+  "and": {
+   "ja": "かつ（2つの じょうけん）",
+   "en": "And (two conditions)"
+  },
+  "sense": {
+   "ja": "まわりを しらべる（センサー）",
+   "en": "Sensing"
+  },
+  "or": {
+   "ja": "または",
+   "en": "Or"
+  },
+  "max": {
+   "ja": "いちばん おおきい ものを さがす",
+   "en": "Finding the biggest"
   }
  },
  "apps": [
@@ -6019,6 +6047,2642 @@ window.GUIDE = {
      "video": {
       "ja": "videos/ja/pymiyazu-07.mp4",
       "en": "videos/en/pymiyazu-07.mp4"
+     }
+    }
+   ]
+  },
+  {
+   "key": "takahama",
+   "file": "takahama.html",
+   "icon": "⛰️",
+   "name": {
+    "ja": "たかはま ぐるっと たんけん",
+    "en": "Takahama Explorer"
+   },
+   "intro": {
+    "ja": "福井県高浜町を めぐります。佐伎治神社で おまいり、和田海岸で ゴミひろい、ハーバルビレッジで ハーブつみ、そして 青葉山へ。「もし〜なら／でなければ」「かずを わたす じぶんの ブロック」「〜まで くりかえす ＋ もし」を まなびます。ステージ5〜7 は やまを よこから みた ばんめんです。",
+    "en": "Explore Takahama in Fukui: pray at Sakichi Shrine, clean up Wada Beach, pick herbs at the Herbal Village, then climb Mt. Aoba. Learn “if … else”, blocks that take a number, and “repeat until” with “if”. Stages 5–7 show the mountain from the side."
+   },
+   "items": [
+    {
+     "n": 1,
+     "tags": [
+      "seq",
+      "dir"
+     ],
+     "limit": 7,
+     "img": {
+      "ja": "images/answers/takahama1.png",
+      "en": "images/answers/en/takahama1.png"
+     },
+     "title": {
+      "ja": "ステージ1　佐伎治神社へ おまいり",
+      "en": "Stage 1: Visit Sakichi Shrine"
+     },
+     "text": {
+      "ja": "えきから じんじゃまで あるいて、とりいの マスで「おまいり する ⛩️」。",
+      "en": "Walk from the station to the shrine and “pray ⛩️” at the torii gate."
+     },
+     "hint": {
+      "ja": "まえに すすむ 3かい → ひだりを むく → まえに すすむ 2かい → おまいり する",
+      "en": "forward ×3 → turn left → forward ×2 → pray"
+     },
+     "goal": {
+      "ja": "じゅんばんに あるこう",
+      "en": "Walk in order"
+     },
+     "point": {
+      "ja": "すすむ 3かい → ひだりを むく → すすむ 2かい → おまいり。",
+      "en": "Forward ×3 → turn left → forward ×2 → pray."
+     },
+     "mistake": {
+      "ja": "みぎを むくと いえに ぶつかる。",
+      "en": "Turning right walks into a house."
+     },
+     "fact": {
+      "ja": "佐伎治神社",
+      "en": "Sakichi Shrine"
+     },
+     "video": {
+      "ja": "videos/ja/takahama-01.mp4",
+      "en": "videos/en/takahama-01.mp4"
+     }
+    },
+    {
+     "n": 2,
+     "tags": [
+      "loop"
+     ],
+     "limit": 5,
+     "img": {
+      "ja": "images/answers/takahama2.png",
+      "en": "images/answers/en/takahama2.png"
+     },
+     "title": {
+      "ja": "ステージ2　七年祭の おたびしょ めぐり",
+      "en": "Stage 2: The festival stops"
+     },
+     "text": {
+      "ja": "みこしと いっしょに あるき、3つの おたびしょ 🏮 で「おまいり する」。おなじ うごきを くりかえそう。",
+      "en": "Walk with the portable shrine and “pray” at the 3 resting places 🏮. Find the part that repeats."
+     },
+     "hint": {
+      "ja": "3かい くりかえす（すすむ → すすむ → おまいり）→ すすむ",
+      "en": "repeat 3 (forward → forward → pray) → forward"
+     },
+     "goal": {
+      "ja": "くりかえしで まとめよう",
+      "en": "Use a loop"
+     },
+     "point": {
+      "ja": "「すすむ・すすむ・おまいり」が 3かい。さいごに すすむ で はたへ。",
+      "en": "“Forward, forward, pray” 3 times, then one more forward to the flag."
+     },
+     "mistake": {
+      "ja": "さいごの すすむ を くりかえしの なかに いれると、おまいり する ところが ずれる。",
+      "en": "Putting the last forward inside the loop shifts the praying spots."
+     },
+     "fact": {
+      "ja": "高浜七年祭",
+      "en": "The Takahama Seven-Year Festival"
+     },
+     "video": {
+      "ja": "videos/ja/takahama-02.mp4",
+      "en": "videos/en/takahama-02.mp4"
+     }
+    },
+    {
+     "n": 3,
+     "tags": [
+      "if",
+      "loop",
+      "algo"
+     ],
+     "limit": 4,
+     "img": {
+      "ja": "images/answers/takahama3.png",
+      "en": "images/answers/en/takahama3.png"
+     },
+     "title": {
+      "ja": "ステージ3　和田海岸の ビーチクリーン",
+      "en": "Stage 3: Beach clean-up at Wada"
+     },
+     "text": {
+      "ja": "すなはまの ゴミを ひろおう。ゴミの ばしょは じっこう する たびに かわるよ。20この はまで テストするよ！",
+      "en": "Pick up the trash on the beach. The trash moves every time you run! Tested on 20 beaches."
+     },
+     "hint": {
+      "ja": "7かい くりかえす（すすむ → もし ゴミが あったら［ひろう］）",
+      "en": "repeat 7 (forward → if there is trash: pick up)"
+     },
+     "goal": {
+      "ja": "ゴミが ある ときだけ ひろう",
+      "en": "Pick up only when there is trash"
+     },
+     "point": {
+      "ja": "くりかえしの なかで「すすむ」の あとに「もし ゴミが あったら［ひろう］」。",
+      "en": "Inside the loop: forward, then “if there is trash: pick up”."
+     },
+     "mistake": {
+      "ja": "「もし」を つかわず ひろう と、ゴミの ない マスで とまる。ばしょを きめうち すると テストで しっぱい。",
+      "en": "Picking without “if” stops on an empty square; fixing the places fails the tests."
+     },
+     "fact": {
+      "ja": "ブルーフラッグの ビーチ",
+      "en": "A Blue Flag beach"
+     },
+     "video": {
+      "ja": "videos/ja/takahama-03.mp4",
+      "en": "videos/en/takahama-03.mp4"
+     }
+    },
+    {
+     "n": 4,
+     "tags": [
+      "if",
+      "loop",
+      "algo"
+     ],
+     "limit": 5,
+     "img": {
+      "ja": "images/answers/takahama4.png",
+      "en": "images/answers/en/takahama4.png"
+     },
+     "title": {
+      "ja": "ステージ4　ハーバルビレッジの はたけ",
+      "en": "Stage 4: The herb garden"
+     },
+     "text": {
+      "ja": "ハーブ 🌿 は「つむ」、ざっそう 🍂 は「ぬく」。どちらが くるか わからないので「もし 〜なら … でなければ …」を つかおう。20この はたけで テストするよ！",
+      "en": "Pick the herbs 🌿 and pull the weeds 🍂. You don’t know which comes next, so use “if … else”. Tested on 20 gardens!"
+     },
+     "hint": {
+      "ja": "7かい くりかえす（すすむ → もし ハーブ なら［つむ］でなければ［ぬく］）",
+      "en": "repeat 7 (forward → if herb: pick it, else: pull the weed)"
+     },
+     "goal": {
+      "ja": "もし 〜なら／でなければ",
+      "en": "If … else"
+     },
+     "point": {
+      "ja": "どの マスも ハーブ か ざっそう。「でなければ」で かならず どちらかを する。",
+      "en": "Every square is a herb or a weed, so “else” always does one of the two."
+     },
+     "mistake": {
+      "ja": "「もし」だけ だと ざっそうが のこる。ぎゃくに すると ハーブを ぬいて しまう。",
+      "en": "With only “if”, the weeds stay; swapping them pulls out the herbs."
+     },
+     "fact": {
+      "ja": "青葉山ハーバルビレッジ",
+      "en": "Aobayama Herbal Village"
+     },
+     "video": {
+      "ja": "videos/ja/takahama-04.mp4",
+      "en": "videos/en/takahama-04.mp4"
+     }
+    },
+    {
+     "n": 5,
+     "tags": [
+      "func",
+      "param",
+      "loop"
+     ],
+     "limit": 8,
+     "img": {
+      "ja": "images/answers/takahama5.png",
+      "en": "images/answers/en/takahama5.png"
+     },
+     "title": {
+      "ja": "ステージ5　青葉山を のぼろう",
+      "en": "Stage 5: Climb Mt. Aoba"
+     },
+     "text": {
+      "ja": "「のぼる（だん）」を じぶんの ブロックに しよう。2だん・2だん と かずを かえて つかえるよ。",
+      "en": "Make your own block “climb” that takes a number of steps, then use it with 2 and 2."
+     },
+     "hint": {
+      "ja": "「つくる」の なか：「だん」の かずだけ くりかえす（のぼる）。うごかす ほう：のぼる 2だん → すすむ 2かい → のぼる 2だん → すすむ",
+      "en": "In “make”: repeat “steps” times (climb up). Main: climb 2 → forward ×2 → climb 2 → forward"
+     },
+     "goal": {
+      "ja": "かずを わたす じぶんの ブロック",
+      "en": "A block that takes a number"
+     },
+     "point": {
+      "ja": "「のぼる（だん）」の なかは「だん」の かずだけ くりかえす（のぼる）。つかう ときに 2 を いれる。",
+      "en": "Inside “climb (steps)”: repeat “steps” times (climb up). Put 2 in when you use it."
+     },
+     "mistake": {
+      "ja": "のぼる 3だん だと、たいらな ところで「のぼる」に なって とまる。",
+      "en": "Climbing 3 steps tries to climb on flat ground and stops."
+     },
+     "fact": {
+      "ja": "青葉山（若狭富士）",
+      "en": "Mt. Aoba (Wakasa Fuji)"
+     },
+     "video": {
+      "ja": "videos/ja/takahama-05.mp4",
+      "en": "videos/en/takahama-05.mp4"
+     }
+    },
+    {
+     "n": 6,
+     "tags": [
+      "func",
+      "param"
+     ],
+     "limit": 6,
+     "img": {
+      "ja": "images/answers/takahama6.png",
+      "en": "images/answers/en/takahama6.png"
+     },
+     "title": {
+      "ja": "ステージ6　ふたつの ピーク",
+      "en": "Stage 6: Two peaks"
+     },
+     "text": {
+      "ja": "西峰に のぼって、すこし くだって、東峰 🚩 へ。",
+      "en": "Climb to the West Peak, go down a little, then up to the East Peak 🚩."
+     },
+     "hint": {
+      "ja": "のぼる 4だん → くだる → のぼる 1だん",
+      "en": "climb 4 → climb down → climb 1"
+     },
+     "goal": {
+      "ja": "かずを かえて つかう",
+      "en": "Use it with different numbers"
+     },
+     "point": {
+      "ja": "のぼる 4だん → くだる → のぼる 1だん。おなじ ブロックを ちがう かずで つかう。",
+      "en": "Climb 4 → climb down → climb 1: the same block with different numbers."
+     },
+     "mistake": {
+      "ja": "西峰の あとで「すすむ」に すると「くだりざかだよ」と とまる。",
+      "en": "Using “forward” after the West Peak stops with “the path goes down”."
+     },
+     "fact": {
+      "ja": "東峰と 西峰",
+      "en": "East Peak and West Peak"
+     },
+     "video": {
+      "ja": "videos/ja/takahama-06.mp4",
+      "en": "videos/en/takahama-06.mp4"
+     }
+    },
+    {
+     "n": 7,
+     "tags": [
+      "until",
+      "if",
+      "algo"
+     ],
+     "limit": 5,
+     "img": {
+      "ja": "images/answers/takahama7.png",
+      "en": "images/answers/en/takahama7.png"
+     },
+     "title": {
+      "ja": "ステージ7　どんな やまでも さんちょうへ",
+      "en": "Stage 7: Any mountain"
+     },
+     "text": {
+      "ja": "やまの かたちは じっこう する たびに かわる。「さんちょうに つくまで くりかえす」と「もし」で、どの やまでも のぼれる プログラムに しよう。20この やまで テストするよ！",
+      "en": "The mountain changes every time. Use “repeat until the summit” and “if … else” so you can climb any mountain. Tested on 20 mountains!"
+     },
+     "hint": {
+      "ja": "さんちょうに つくまで くりかえす（もし のぼりざか なら［のぼる］でなければ［すすむ］）",
+      "en": "repeat until the summit (if the path ahead goes up: climb up, else: move forward)"
+     },
+     "goal": {
+      "ja": "どんな やまでも のぼれる",
+      "en": "Climb any mountain"
+     },
+     "point": {
+      "ja": "さんちょうに つくまで くりかえす（もし のぼりざか なら のぼる、でなければ すすむ）。",
+      "en": "Repeat until the summit (if the path goes up: climb up, else: forward)."
+     },
+     "mistake": {
+      "ja": "「7かい くりかえす」に すると、さんちょうが ちかい やまで いきすぎて しっぱい する。",
+      "en": "“Repeat 7 times” overshoots when the summit is closer."
+     },
+     "fact": {
+      "ja": "オオキンレイカ",
+      "en": "Ōkinreika"
+     },
+     "video": {
+      "ja": "videos/ja/takahama-07.mp4",
+      "en": "videos/en/takahama-07.mp4"
+     }
+    }
+   ]
+  },
+  {
+   "key": "takahamajr",
+   "file": "takahama-junior.html",
+   "icon": "🧭",
+   "name": {
+    "ja": "やじるしで たかはま",
+    "en": "Takahama with Arrows"
+   },
+   "intro": {
+    "ja": "やじるしで あるく、ていがくねん むけの たかはま。じゅんばん と くりかえし、さいごは やまのぼり。",
+    "en": "Takahama for younger kids, with arrows: order and loops, ending with a mountain climb."
+   },
+   "items": [
+    {
+     "n": 1,
+     "tags": [
+      "seq"
+     ],
+     "limit": null,
+     "img": {
+      "ja": "images/answers/takahamajr1.png",
+      "en": "images/answers/en/takahamajr1.png"
+     },
+     "title": {
+      "ja": "ステージ1　じんじゃへ いこう",
+      "en": "Stage 1: To the shrine"
+     },
+     "text": {
+      "ja": "「みぎへ ➡」を 2かい、「うえへ ⬆」を 2かい。とりいで「おまいり ⛩️」。",
+      "en": "Go right ➡ 2 times and up ⬆ 2 times, then pray ⛩️."
+     },
+     "hint": {
+      "ja": "みぎへ 2つ → うえへ 2つ → おまいり",
+      "en": "right ×2 → up ×2 → pray"
+     },
+     "goal": {
+      "ja": "やじるしを ならべよう",
+      "en": "Line up arrows"
+     },
+     "point": {
+      "ja": "みぎへ 2つ → うえへ 2つ → おまいり。",
+      "en": "Right ×2 → up ×2 → pray."
+     },
+     "mistake": {
+      "ja": "うえへ を さきに すると いえに ぶつかる。",
+      "en": "Going up first walks into a house."
+     },
+     "fact": {
+      "ja": "佐伎治神社",
+      "en": "Sakichi Shrine"
+     },
+     "video": {
+      "ja": "videos/ja/takahamajr-01.mp4",
+      "en": "videos/en/takahamajr-01.mp4"
+     }
+    },
+    {
+     "n": 2,
+     "tags": [
+      "loop"
+     ],
+     "limit": 4,
+     "img": {
+      "ja": "images/answers/takahamajr2.png",
+      "en": "images/answers/en/takahamajr2.png"
+     },
+     "title": {
+      "ja": "ステージ2　おまつりの みち",
+      "en": "Stage 2: The festival road"
+     },
+     "text": {
+      "ja": "2つの おたびしょ 🏮 で おまいり して、はたまで いこう。くりかえしを つかおう。",
+      "en": "Pray at the 2 resting places 🏮 and reach the flag. Use a loop."
+     },
+     "hint": {
+      "ja": "2かい くりかえす（みぎへ → おまいり → みぎへ）",
+      "en": "repeat 2 (right → pray → right)"
+     },
+     "goal": {
+      "ja": "くりかえしを つかおう",
+      "en": "Use a loop"
+     },
+     "point": {
+      "ja": "「みぎへ・おまいり・みぎへ」が 2かい。",
+      "en": "“Right, pray, right” twice."
+     },
+     "mistake": {
+      "ja": "おまいり の ばしょが 1マス ずれると しっぱい。",
+      "en": "Praying one square off fails."
+     },
+     "fact": {
+      "ja": "高浜七年祭",
+      "en": "The Takahama Seven-Year Festival"
+     },
+     "video": {
+      "ja": "videos/ja/takahamajr-02.mp4",
+      "en": "videos/en/takahamajr-02.mp4"
+     }
+    },
+    {
+     "n": 3,
+     "tags": [
+      "loop"
+     ],
+     "limit": 4,
+     "img": {
+      "ja": "images/answers/takahamajr3.png",
+      "en": "images/answers/en/takahamajr3.png"
+     },
+     "title": {
+      "ja": "ステージ3　はまべの ゴミひろい",
+      "en": "Stage 3: Beach clean-up"
+     },
+     "text": {
+      "ja": "すなはまの ゴミ 🗑 を ひろおう。おなじ うごきを みつけよう。",
+      "en": "Pick up the trash 🗑 on the beach. Find the part that repeats."
+     },
+     "hint": {
+      "ja": "2かい くりかえす（みぎへ → ひろう → みぎへ）",
+      "en": "repeat 2 (right → pick up → right)"
+     },
+     "goal": {
+      "ja": "ゴミひろいの くりかえし",
+      "en": "Clean-up loop"
+     },
+     "point": {
+      "ja": "「みぎへ・ひろう・みぎへ」が 2かい。",
+      "en": "“Right, pick up, right” twice."
+     },
+     "mistake": {
+      "ja": "ゴミの ない マスで ひろうと とまる。",
+      "en": "Picking up on an empty square stops."
+     },
+     "fact": {
+      "ja": "ブルーフラッグの ビーチ",
+      "en": "A Blue Flag beach"
+     },
+     "video": {
+      "ja": "videos/ja/takahamajr-03.mp4",
+      "en": "videos/en/takahamajr-03.mp4"
+     }
+    },
+    {
+     "n": 4,
+     "tags": [
+      "loop"
+     ],
+     "limit": 3,
+     "img": {
+      "ja": "images/answers/takahamajr4.png",
+      "en": "images/answers/en/takahamajr4.png"
+     },
+     "title": {
+      "ja": "ステージ4　ハーブを つもう",
+      "en": "Stage 4: Pick the herbs"
+     },
+     "text": {
+      "ja": "ハーブ 🌿 を 4つ つもう。くりかえしで まとめよう。",
+      "en": "Pick all 4 herbs 🌿 with a loop."
+     },
+     "hint": {
+      "ja": "4かい くりかえす（みぎへ → ハーブを つむ）",
+      "en": "repeat 4 (right → pick the herb)"
+     },
+     "goal": {
+      "ja": "ハーブつみの くりかえし",
+      "en": "Herb-picking loop"
+     },
+     "point": {
+      "ja": "「みぎへ → つむ」を 4かい。",
+      "en": "Repeat “right → pick” 4 times."
+     },
+     "mistake": {
+      "ja": "つむ が くりかえしの そとだと 1つしか つめない。",
+      "en": "With “pick” outside the loop you pick only one."
+     },
+     "fact": {
+      "ja": "青葉山ハーバルビレッジ",
+      "en": "Aobayama Herbal Village"
+     },
+     "video": {
+      "ja": "videos/ja/takahamajr-04.mp4",
+      "en": "videos/en/takahamajr-04.mp4"
+     }
+    },
+    {
+     "n": 5,
+     "tags": [
+      "loop"
+     ],
+     "limit": 3,
+     "img": {
+      "ja": "images/answers/takahamajr5.png",
+      "en": "images/answers/en/takahamajr5.png"
+     },
+     "title": {
+      "ja": "ステージ5　やまに のぼろう",
+      "en": "Stage 5: Up the mountain"
+     },
+     "text": {
+      "ja": "「のぼる ⛰️」で 3だん のぼって、「みぎへ ➡」で はた 🚩 まで。",
+      "en": "Climb ⛰️ 3 steps, then go right ➡ to the flag 🚩."
+     },
+     "hint": {
+      "ja": "3かい くりかえす（のぼる）→ みぎへ",
+      "en": "repeat 3 (climb up) → right"
+     },
+     "goal": {
+      "ja": "やまに のぼろう",
+      "en": "Climb the mountain"
+     },
+     "point": {
+      "ja": "のぼる を 3かい くりかえして、みぎへ。",
+      "en": "Repeat “climb up” 3 times, then right."
+     },
+     "mistake": {
+      "ja": "のぼる が 4かい だと、たいらな ところで とまる。",
+      "en": "Climbing 4 times stops on flat ground."
+     },
+     "fact": {
+      "ja": "青葉山（若狭富士）",
+      "en": "Mt. Aoba (Wakasa Fuji)"
+     },
+     "video": {
+      "ja": "videos/ja/takahamajr-05.mp4",
+      "en": "videos/en/takahamajr-05.mp4"
+     }
+    }
+   ]
+  },
+  {
+   "key": "pytakahama",
+   "file": "python-takahama.html",
+   "icon": "🐍",
+   "name": {
+    "ja": "Pythonで たかはま",
+    "en": "Python Takahama"
+   },
+   "intro": {
+    "ja": "たかはまを Python で。if・else、ひきすう つきの def climb(n):、while not at_top(): を かきます。",
+    "en": "Takahama in Python: if / else, def climb(n): with a parameter, and while not at_top():."
+   },
+   "items": [
+    {
+     "n": 1,
+     "tags": [
+      "seq",
+      "dir",
+      "py"
+     ],
+     "limit": null,
+     "img": null,
+     "code": "forward()\nforward()\nforward()\nturn_left()\nforward()\nforward()\npray()",
+     "title": {
+      "ja": "ステージ1　forward() と pray()",
+      "en": "Stage 1: forward() and pray()"
+     },
+     "text": {
+      "ja": "じんじゃまで あるいて pray()。",
+      "en": "Walk to the shrine and pray()."
+     },
+     "hint": {
+      "ja": "forward() ×3 → turn_left() → forward() ×2 → pray()",
+      "en": "forward() ×3 → turn_left() → forward() ×2 → pray()"
+     },
+     "goal": {
+      "ja": "pray() を つかおう",
+      "en": "Use pray()"
+     },
+     "point": {
+      "ja": "forward() 3ぎょう → turn_left() → forward() 2ぎょう → pray()。",
+      "en": "Three forward(), turn_left(), two forward(), pray()."
+     },
+     "mistake": {
+      "ja": "turn_right() だと いえに ぶつかる。",
+      "en": "turn_right() walks into a house."
+     },
+     "fact": {
+      "ja": "佐伎治神社",
+      "en": "Sakichi Shrine"
+     },
+     "video": {
+      "ja": "videos/ja/pytakahama-01.mp4",
+      "en": "videos/en/pytakahama-01.mp4"
+     }
+    },
+    {
+     "n": 2,
+     "tags": [
+      "loop",
+      "py"
+     ],
+     "limit": null,
+     "img": null,
+     "code": "for i in range(3):\n    forward()\n    forward()\n    pray()\nforward()",
+     "title": {
+      "ja": "ステージ2　for で おたびしょ",
+      "en": "Stage 2: for and the festival stops"
+     },
+     "text": {
+      "ja": "3つの おたびしょで pray()。くりかえす ところを for で かこう。",
+      "en": "pray() at the 3 resting places. Use for for the part that repeats."
+     },
+     "hint": {
+      "ja": "for i in range(3): の なかで forward() forward() pray() → さいごに forward()",
+      "en": "for i in range(3): forward(), forward(), pray() → forward()"
+     },
+     "goal": {
+      "ja": "for で くりかえす",
+      "en": "Repeat with for"
+     },
+     "point": {
+      "ja": "for の なかに forward() 2ぎょうと pray()。さいごの forward() は じさげ しない。",
+      "en": "Two forward() and pray() inside for; the last forward() is not indented."
+     },
+     "mistake": {
+      "ja": "さいごの forward() を じさげ すると 3かい すすんで しまう。",
+      "en": "Indenting the last forward() runs it 3 times."
+     },
+     "fact": {
+      "ja": "高浜七年祭",
+      "en": "The Takahama Seven-Year Festival"
+     },
+     "video": {
+      "ja": "videos/ja/pytakahama-02.mp4",
+      "en": "videos/en/pytakahama-02.mp4"
+     }
+    },
+    {
+     "n": 3,
+     "tags": [
+      "if",
+      "loop",
+      "algo",
+      "py"
+     ],
+     "limit": null,
+     "img": null,
+     "code": "for i in range(7):\n    forward()\n    if is_trash():\n        pick_up()",
+     "title": {
+      "ja": "ステージ3　if is_trash():",
+      "en": "Stage 3: if is_trash():"
+     },
+     "text": {
+      "ja": "ゴミを ひろおう。ばしょは まいかい かわるので if で しらべよう。20この はまで テストするよ！",
+      "en": "Pick up the trash. It moves every run, so check with if. Tested on 20 beaches!"
+     },
+     "hint": {
+      "ja": "for i in range(7): の なかで forward()、そのあと if is_trash(): pick_up()",
+      "en": "for i in range(7): forward(), then if is_trash(): pick_up()"
+     },
+     "goal": {
+      "ja": "if is_trash():",
+      "en": "if is_trash():"
+     },
+     "point": {
+      "ja": "for の なかで forward() の あとに if is_trash(): pick_up()。",
+      "en": "Inside for: forward(), then if is_trash(): pick_up()."
+     },
+     "mistake": {
+      "ja": "pick_up() を if の なかに じさげ しないと、ゴミが ない マスで とまる。",
+      "en": "If pick_up() is not indented inside if, it stops on an empty square."
+     },
+     "fact": {
+      "ja": "ブルーフラッグの ビーチ",
+      "en": "A Blue Flag beach"
+     },
+     "video": {
+      "ja": "videos/ja/pytakahama-03.mp4",
+      "en": "videos/en/pytakahama-03.mp4"
+     }
+    },
+    {
+     "n": 4,
+     "tags": [
+      "if",
+      "loop",
+      "algo",
+      "py"
+     ],
+     "limit": null,
+     "img": null,
+     "code": "for i in range(7):\n    forward()\n    if is_herb():\n        pick_herb()\n    else:\n        pull_weed()",
+     "title": {
+      "ja": "ステージ4　if ・ else",
+      "en": "Stage 4: if / else"
+     },
+     "text": {
+      "ja": "ハーブ なら pick_herb()、そうで なければ pull_weed()。20この はたけで テストするよ！",
+      "en": "If it is a herb, pick_herb(); else pull_weed(). Tested on 20 gardens!"
+     },
+     "hint": {
+      "ja": "for i in range(7): の なかで forward()、if is_herb(): pick_herb()  else: pull_weed()",
+      "en": "for i in range(7): forward(), if is_herb(): pick_herb()  else: pull_weed()"
+     },
+     "goal": {
+      "ja": "if と else",
+      "en": "if and else"
+     },
+     "point": {
+      "ja": "if is_herb(): pick_herb() と else: pull_weed()。else は if と おなじ じさげ。",
+      "en": "if is_herb(): pick_herb() and else: pull_weed(). else has the same indent as if."
+     },
+     "mistake": {
+      "ja": "else の あとの : を わすれると SyntaxError。",
+      "en": "Forgetting the colon after else gives SyntaxError."
+     },
+     "fact": {
+      "ja": "青葉山ハーバルビレッジ",
+      "en": "Aobayama Herbal Village"
+     },
+     "video": {
+      "ja": "videos/ja/pytakahama-04.mp4",
+      "en": "videos/en/pytakahama-04.mp4"
+     }
+    },
+    {
+     "n": 5,
+     "tags": [
+      "func",
+      "param",
+      "loop",
+      "py"
+     ],
+     "limit": null,
+     "img": null,
+     "code": "def climb(n):\n    for i in range(n):\n        climb_up()\n\nclimb(2)\nforward()\nforward()\nclimb(2)\nforward()",
+     "title": {
+      "ja": "ステージ5　def climb(n):",
+      "en": "Stage 5: def climb(n):"
+     },
+     "text": {
+      "ja": "「def climb(n):」で n だん のぼる めいれいを つくって、climb(2) を 2かい つかおう。",
+      "en": "Make “def climb(n):” that climbs n steps, and use climb(2) twice."
+     },
+     "hint": {
+      "ja": "def climb(n): の なかで for i in range(n): climb_up()。そのあと climb(2) → forward() ×2 → climb(2) → forward()",
+      "en": "def climb(n): for i in range(n): climb_up(). Then climb(2) → forward() ×2 → climb(2) → forward()"
+     },
+     "goal": {
+      "ja": "def climb(n):",
+      "en": "def climb(n):"
+     },
+     "point": {
+      "ja": "def climb(n): の なかで for i in range(n): climb_up()。つかう ときは climb(2)。",
+      "en": "Inside def climb(n): for i in range(n): climb_up(). Call it as climb(2)."
+     },
+     "mistake": {
+      "ja": "climb() の () に かずを わすれると TypeError。",
+      "en": "Forgetting the number in climb() gives TypeError."
+     },
+     "fact": {
+      "ja": "青葉山（若狭富士）",
+      "en": "Mt. Aoba (Wakasa Fuji)"
+     },
+     "video": {
+      "ja": "videos/ja/pytakahama-05.mp4",
+      "en": "videos/en/pytakahama-05.mp4"
+     }
+    },
+    {
+     "n": 6,
+     "tags": [
+      "func",
+      "param",
+      "py"
+     ],
+     "limit": null,
+     "img": null,
+     "code": "def climb(n):\n    for i in range(n):\n        climb_up()\n\nclimb(4)\nclimb_down()\nclimb(1)",
+     "title": {
+      "ja": "ステージ6　ふたつの ピーク",
+      "en": "Stage 6: Two peaks"
+     },
+     "text": {
+      "ja": "climb(4) で 西峰、climb_down() で くだって、climb(1) で 東峰へ。",
+      "en": "climb(4) to the West Peak, climb_down(), then climb(1) to the East Peak."
+     },
+     "hint": {
+      "ja": "def climb(n): … → climb(4) → climb_down() → climb(1)",
+      "en": "def climb(n): … → climb(4) → climb_down() → climb(1)"
+     },
+     "goal": {
+      "ja": "ひきすうを かえて つかう",
+      "en": "Change the argument"
+     },
+     "point": {
+      "ja": "climb(4) → climb_down() → climb(1)。",
+      "en": "climb(4) → climb_down() → climb(1)."
+     },
+     "mistake": {
+      "ja": "climb(5) に すると がけで とまる。",
+      "en": "climb(5) stops at a cliff."
+     },
+     "fact": {
+      "ja": "東峰と 西峰",
+      "en": "East Peak and West Peak"
+     },
+     "video": {
+      "ja": "videos/ja/pytakahama-06.mp4",
+      "en": "videos/en/pytakahama-06.mp4"
+     }
+    },
+    {
+     "n": 7,
+     "tags": [
+      "until",
+      "if",
+      "algo",
+      "py"
+     ],
+     "limit": null,
+     "img": null,
+     "code": "while not at_top():\n    if is_slope():\n        climb_up()\n    else:\n        forward()",
+     "title": {
+      "ja": "ステージ7　while not at_top():",
+      "en": "Stage 7: while not at_top():"
+     },
+     "text": {
+      "ja": "やまの かたちは まいかい かわる。さんちょうで ない あいだ、is_slope() なら climb_up()、ちがえば forward()。20この やまで テストするよ！",
+      "en": "The mountain changes every run. Repeat while you are not at the top: if is_slope() climb_up(), else forward(). Tested on 20 mountains!"
+     },
+     "hint": {
+      "ja": "while not at_top(): の なかで if is_slope(): climb_up()  else: forward()",
+      "en": "while not at_top(): if is_slope(): climb_up()  else: forward()"
+     },
+     "goal": {
+      "ja": "while not at_top():",
+      "en": "while not at_top():"
+     },
+     "point": {
+      "ja": "while not at_top(): の なかで if is_slope(): climb_up() else: forward()。",
+      "en": "Inside while not at_top(): if is_slope(): climb_up() else: forward()."
+     },
+     "mistake": {
+      "ja": "for i in range(7): だと、さんちょうが ちかい やまで いきすぎる。",
+      "en": "for i in range(7): overshoots when the summit is closer."
+     },
+     "fact": {
+      "ja": "オオキンレイカ",
+      "en": "Ōkinreika"
+     },
+     "video": {
+      "ja": "videos/ja/pytakahama-07.mp4",
+      "en": "videos/en/pytakahama-07.mp4"
+     }
+    }
+   ]
+  },
+  {
+   "key": "tokachi",
+   "file": "tokachi.html",
+   "icon": "🌾",
+   "name": {
+    "ja": "とかち ひろびろ たんけん",
+    "en": "Wide Tokachi Explorer"
+   },
+   "intro": {
+    "ja": "北海道 十勝地方を めぐります。帯広から トラクターで はたけへ、ぼうふうりんを うえ、パッチワークの はたけに たねまき、りんさく、十勝川の 魚道を のぼる サケ、ジュエリーアイス、そして 大樹町から ロケットの うちあげ。「くりかえしの なかの くりかえし」「もし … でなければ もし …」「へんすうを くらべる」「かつ」「カウントダウン」を まなびます。",
+    "en": "Explore the Tokachi region of Hokkaido: drive a tractor from Obihiro to the farm, plant a windbreak, sow a patchwork field, rotate crops, help salmon up the Tokachi River fish ladder, photograph Jewelry Ice, and launch a rocket from Taiki. Learn loops inside loops, “else if”, comparing a variable, “and”, and counting down."
+   },
+   "items": [
+    {
+     "n": 1,
+     "tags": [
+      "seq",
+      "dir"
+     ],
+     "limit": 9,
+     "img": {
+      "ja": "images/answers/tokachi1.png",
+      "en": "images/answers/en/tokachi1.png"
+     },
+     "title": {
+      "ja": "ステージ1　帯広から はたけへ",
+      "en": "Stage 1: From Obihiro to the farm"
+     },
+     "text": {
+      "ja": "おびひろの まちから トラクターで、むぎばたけの あいだの みちを とおって はたけの いりぐち 🚩 へ。",
+      "en": "Drive the tractor from the town along the road to the field gate 🚩."
+     },
+     "hint": {
+      "ja": "まえに すすむ 3かい → ひだりを むく → まえに すすむ 2かい → みぎを むく → まえに すすむ 2かい",
+      "en": "forward ×3 → turn left → forward ×2 → turn right → forward ×2"
+     },
+     "goal": {
+      "ja": "じゅんばんに すすもう",
+      "en": "Move in order"
+     },
+     "point": {
+      "ja": "すすむ 3かい → ひだり → すすむ 2かい → みぎ → すすむ 2かい。",
+      "en": "Forward ×3 → left → forward ×2 → right → forward ×2."
+     },
+     "mistake": {
+      "ja": "みぎ と ひだりを まちがえると むぎばたけに はいって とまる。",
+      "en": "Mixing up left and right drives into the wheat and stops."
+     },
+     "fact": {
+      "ja": "晩成社と 十勝の かいたく",
+      "en": "Banseisha and the opening of Tokachi"
+     },
+     "video": {
+      "ja": "videos/ja/tokachi-01.mp4",
+      "en": "videos/en/tokachi-01.mp4"
+     }
+    },
+    {
+     "n": 2,
+     "tags": [
+      "loop"
+     ],
+     "limit": 5,
+     "img": {
+      "ja": "images/answers/tokachi2.png",
+      "en": "images/answers/en/tokachi2.png"
+     },
+     "title": {
+      "ja": "ステージ2　ぼうふうりんの なえぎ",
+      "en": "Stage 2: Windbreak saplings"
+     },
+     "text": {
+      "ja": "3つの くいの ところに カラマツの なえぎ 🌲 を うえよう。おなじ うごきを くりかえそう。",
+      "en": "Plant a larch sapling 🌲 at each of the 3 stakes. Find the part that repeats."
+     },
+     "hint": {
+      "ja": "3かい くりかえす（すすむ → うえる → すすむ）→ すすむ",
+      "en": "repeat 3 (forward → plant → forward) → forward"
+     },
+     "goal": {
+      "ja": "くりかえしで まとめよう",
+      "en": "Use a loop"
+     },
+     "point": {
+      "ja": "「すすむ・うえる・すすむ」が 3かい。さいごに すすむ で はたへ。",
+      "en": "“Forward, plant, forward” 3 times, then forward to the flag."
+     },
+     "mistake": {
+      "ja": "うえる を くりかえしの そとに おくと 1ぽんしか うえられない。",
+      "en": "With “plant” outside the loop you plant only one."
+     },
+     "fact": {
+      "ja": "防風林",
+      "en": "Windbreaks"
+     },
+     "video": {
+      "ja": "videos/ja/tokachi-02.mp4",
+      "en": "videos/en/tokachi-02.mp4"
+     }
+    },
+    {
+     "n": 3,
+     "tags": [
+      "nest",
+      "loop"
+     ],
+     "limit": 5,
+     "img": {
+      "ja": "images/answers/tokachi3.png",
+      "en": "images/answers/en/tokachi3.png"
+     },
+     "title": {
+      "ja": "ステージ3　パッチワークの はたけ",
+      "en": "Stage 3: The patchwork field"
+     },
+     "text": {
+      "ja": "3れつ × 6マスの はたけに たね 🌱 を まこう。1れつ まいたら「Uターン」。くりかえしの なかに くりかえしを いれよう。",
+      "en": "Sow seeds 🌱 in all 3 rows × 6 squares. After each row, make a “U-turn”. Put a loop inside a loop!"
+     },
+     "hint": {
+      "ja": "3かい くりかえす（6かい くりかえす（すすむ → まく）→ Uターン）",
+      "en": "repeat 3 (repeat 6 (forward → sow) → U-turn)"
+     },
+     "goal": {
+      "ja": "くりかえしの なかの くりかえし",
+      "en": "A loop inside a loop"
+     },
+     "point": {
+      "ja": "なかの くりかえし（6かい：すすむ・まく）で 1れつ。そとの くりかえし（3かい）で 3れつ。Uターン は なかの くりかえしの あと。",
+      "en": "The inner loop (6: forward, sow) does one row; the outer loop (3) does three rows. The U-turn comes after the inner loop."
+     },
+     "mistake": {
+      "ja": "Uターン を なかの くりかえしに いれると、1マス ごとに まがって ぼうふうりんに ぶつかる。",
+      "en": "Putting the U-turn inside the inner loop turns every square and hits the windbreak."
+     },
+     "fact": {
+      "ja": "パッチワークの けしき",
+      "en": "A patchwork landscape"
+     },
+     "video": {
+      "ja": "videos/ja/tokachi-03.mp4",
+      "en": "videos/en/tokachi-03.mp4"
+     }
+    },
+    {
+     "n": 4,
+     "tags": [
+      "elif",
+      "if",
+      "algo"
+     ],
+     "limit": 9,
+     "img": {
+      "ja": "images/answers/tokachi4.png",
+      "en": "images/answers/en/tokachi4.png"
+     },
+     "title": {
+      "ja": "ステージ4　りんさくで うえよう",
+      "en": "Stage 4: Crop rotation"
+     },
+     "text": {
+      "ja": "きょねんの さくもつの つぎを うえよう：こむぎ → てんさい → まめ → じゃがいも → こむぎ。きょねんの さくもつは まいかい かわるので「もし … でなければ もし …」で えらぼう。20この はたけで テストするよ！",
+      "en": "Plant the next crop after last year’s: wheat → sugar beet → beans → potatoes → wheat. Last year’s crops change every run, so use “if … else if …”. Tested on 20 farms!"
+     },
+     "hint": {
+      "ja": "7かい くりかえす（すすむ → もし きょねんが こむぎ なら［てんさい］でなければ もし てんさい なら［まめ］でなければ もし まめ なら［じゃがいも］でなければ［こむぎ］）",
+      "en": "repeat 7 (forward → if last year was wheat: plant sugar beet, else if sugar beet: beans, else if beans: potatoes, else: wheat)"
+     },
+     "goal": {
+      "ja": "いくつかに わかれる もし",
+      "en": "Many branches"
+     },
+     "point": {
+      "ja": "きょねんが こむぎ・てんさい・まめ なら その つぎ、どれでも なければ（じゃがいも）こむぎ。「でなければ」の なかに また「もし」。",
+      "en": "If last year was wheat, beet or beans, plant the next; otherwise (potatoes) plant wheat. Put another “if” inside “else”."
+     },
+     "mistake": {
+      "ja": "いつも おなじ さくもつを うえると、きょねんと おなじ はたけで とまる。テストで ばしょが かわる。",
+      "en": "Always planting the same crop stops at a field that grew it last year; the tests change the fields."
+     },
+     "fact": {
+      "ja": "畑作4品と りんさく",
+      "en": "Four crops in rotation"
+     },
+     "video": {
+      "ja": "videos/ja/tokachi-04.mp4",
+      "en": "videos/en/tokachi-04.mp4"
+     }
+    },
+    {
+     "n": 5,
+     "tags": [
+      "cmp",
+      "var",
+      "if"
+     ],
+     "limit": 4,
+     "img": {
+      "ja": "images/answers/tokachi5.png",
+      "en": "images/answers/en/tokachi5.png"
+     },
+     "title": {
+      "ja": "ステージ5　サケの ぼうけん（十勝川の 魚道）",
+      "en": "Stage 5: Salmon on the fish ladder"
+     },
+     "text": {
+      "ja": "サケ 🐟 が だんだんの 魚道を のぼって 川の 上流へ。たいらは ちから 1、だんを とびこえるのは ちから 2。ちからが 2より すくない ときだけ プールで ひと いき いれよう（やすめるのは 3かい まで）。",
+      "en": "Help the salmon 🐟 swim up the fish ladder. Flat costs 1 power, jumping a step costs 2. Rest in a pool only when power is less than 2 (3 rests at most)."
+     },
+     "hint": {
+      "ja": "7かい くりかえす（もし ちから ＜ 2 なら［やすむ］→ およいで すすむ）",
+      "en": "repeat 7 (if power < 2: rest → swim forward)"
+     },
+     "goal": {
+      "ja": "へんすうを くらべよう",
+      "en": "Compare a variable"
+     },
+     "point": {
+      "ja": "ちからが 2より すくない ときだけ やすむ。たいら 1、だん 2 つかう。",
+      "en": "Rest only when power is less than 2. Flat uses 1, a step uses 2."
+     },
+     "mistake": {
+      "ja": "やすまないと とちゅうで ながされる。まいかい やすむと「やすみ すぎ」。",
+      "en": "Never resting gets washed back; resting every time is too many rests."
+     },
+     "fact": {
+      "ja": "十勝川の サケと 魚道",
+      "en": "Salmon and the fish ladder"
+     },
+     "video": {
+      "ja": "videos/ja/tokachi-05.mp4",
+      "en": "videos/en/tokachi-05.mp4"
+     }
+    },
+    {
+     "n": 6,
+     "tags": [
+      "and",
+      "if",
+      "algo"
+     ],
+     "limit": 4,
+     "img": {
+      "ja": "images/answers/tokachi6.png",
+      "en": "images/answers/en/tokachi6.png"
+     },
+     "title": {
+      "ja": "ステージ6　ジュエリーアイスを とろう",
+      "en": "Stage 6: Photograph the Jewelry Ice"
+     },
+     "text": {
+      "ja": "はまべを あるいて ジュエリーアイス 💎 の しゃしんを とろう。こおりが ある「かつ」はれて いる ときだけ きれいに うつる。そらも こおりも まいかい かわるよ。20この はまで テストするよ！",
+      "en": "Walk along the beach and photograph the Jewelry Ice 💎. A photo only looks good where there is ice AND it is sunny. The sky and the ice change every run. Tested on 20 beaches!"
+     },
+     "hint": {
+      "ja": "7かい くりかえす（すすむ → もし こおりが ある かつ はれ なら［とる］）",
+      "en": "repeat 7 (forward → if there is ice and it is sunny: take a photo)"
+     },
+     "goal": {
+      "ja": "かつ（2つの じょうけん）",
+      "en": "And (two conditions)"
+     },
+     "point": {
+      "ja": "こおりが ある「かつ」はれ の ときだけ とる。どちらか 1つ では たりない。",
+      "en": "Take a photo only when there is ice AND it is sunny. One of them is not enough."
+     },
+     "mistake": {
+      "ja": "「もし こおりが ある なら」だけ だと、くもりの こおりで しっぱい。",
+      "en": "With only “if there is ice”, a cloudy piece of ice fails."
+     },
+     "fact": {
+      "ja": "ジュエリーアイス",
+      "en": "Jewelry Ice"
+     },
+     "video": {
+      "ja": "videos/ja/tokachi-06.mp4",
+      "en": "videos/en/tokachi-06.mp4"
+     }
+    },
+    {
+     "n": 7,
+     "tags": [
+      "until",
+      "var",
+      "count",
+      "algo"
+     ],
+     "limit": 7,
+     "img": {
+      "ja": "images/answers/tokachi7.png",
+      "en": "images/answers/en/tokachi7.png"
+     },
+     "title": {
+      "ja": "ステージ7　大樹町から うちあげ",
+      "en": "Stage 7: Launch from Taiki"
+     },
+     "text": {
+      "ja": "はれて「かつ」かぜが よわい 日を まって、5 から 0 まで カウントダウン して うちあげ 🚀。いちばん うえの れつが 日づけ（したの もじが かぜ：つよい／よわい）。てんきは まいかい かわるよ。20しゅうかんで テストするよ！",
+      "en": "Wait for a day that is sunny AND calm, count down from 5 to 0, then launch 🚀. The top row shows the days (the word at the bottom is the wind: windy / calm). The weather changes every run. Tested on 20 weeks!"
+     },
+     "hint": {
+      "ja": "うちあげ するまで くりかえす（もし はれ かつ かぜが よわい なら［カウントを 5 に する → カウントが 0 に なるまで くりかえす（1 へらす）→ うちあげ］でなければ［つぎの 日へ］）",
+      "en": "repeat until launched (if sunny and calm: set count to 5 → repeat until count is 0 (count down by 1) → launch!  else: next day)"
+     },
+     "goal": {
+      "ja": "〜まで くりかえす と カウントダウン",
+      "en": "Repeat until, and count down"
+     },
+     "point": {
+      "ja": "うちあげ するまで くりかえす。はれ かつ かぜ よわい 日に カウントを 5 に して、0 に なるまで 1 へらしてから うちあげ。でなければ つぎの 日へ。",
+      "en": "Repeat until launched. On a sunny and calm day, set the count to 5, count down to 0, then launch; otherwise go to the next day."
+     },
+     "mistake": {
+      "ja": "日にちを きめうち すると、てんきが かわる テストで しっぱい。カウントダウンを わすれると うちあげ できない。",
+      "en": "Fixing the day fails when the weather changes. Forgetting the countdown means no launch."
+     },
+     "fact": {
+      "ja": "北海道スペースポート",
+      "en": "Hokkaido Spaceport"
+     },
+     "video": {
+      "ja": "videos/ja/tokachi-07.mp4",
+      "en": "videos/en/tokachi-07.mp4"
+     }
+    }
+   ]
+  },
+  {
+   "key": "tokachijr",
+   "file": "tokachi-junior.html",
+   "icon": "🧭",
+   "name": {
+    "ja": "やじるしで とかち",
+    "en": "Tokachi with Arrows"
+   },
+   "intro": {
+    "ja": "やじるしで うごく、ていがくねん むけの とかち。はたけ・なえぎ・ぼくじょうの うし・サケの 魚道・ジュエリーアイス。",
+    "en": "Tokachi for younger kids, with arrows: the farm, saplings, cows at the ranch, the salmon fish ladder and Jewelry Ice."
+   },
+   "items": [
+    {
+     "n": 1,
+     "tags": [
+      "seq"
+     ],
+     "limit": null,
+     "img": {
+      "ja": "images/answers/tokachijr1.png",
+      "en": "images/answers/en/tokachijr1.png"
+     },
+     "title": {
+      "ja": "ステージ1　はたけへ いこう",
+      "en": "Stage 1: To the farm"
+     },
+     "text": {
+      "ja": "「みぎへ ➡」を 2かい、「うえへ ⬆」を 2かい。はた 🚩 まで いこう。",
+      "en": "Go right ➡ 2 times and up ⬆ 2 times to the flag 🚩."
+     },
+     "hint": {
+      "ja": "みぎへ 2つ → うえへ 2つ",
+      "en": "right ×2 → up ×2"
+     },
+     "goal": {
+      "ja": "やじるしを ならべよう",
+      "en": "Line up arrows"
+     },
+     "point": {
+      "ja": "みぎへ 2つ → うえへ 2つ。",
+      "en": "Right ×2 → up ×2."
+     },
+     "mistake": {
+      "ja": "うえへ を さきに すると いえに ぶつかる。",
+      "en": "Going up first hits a house."
+     },
+     "fact": {
+      "ja": "晩成社と 十勝の かいたく",
+      "en": "Banseisha and the opening of Tokachi"
+     },
+     "video": {
+      "ja": "videos/ja/tokachijr-01.mp4",
+      "en": "videos/en/tokachijr-01.mp4"
+     }
+    },
+    {
+     "n": 2,
+     "tags": [
+      "loop"
+     ],
+     "limit": 4,
+     "img": {
+      "ja": "images/answers/tokachijr2.png",
+      "en": "images/answers/en/tokachijr2.png"
+     },
+     "title": {
+      "ja": "ステージ2　なえぎを うえよう",
+      "en": "Stage 2: Plant saplings"
+     },
+     "text": {
+      "ja": "3つの くいに なえぎ 🌲 を うえて、はたまで いこう。くりかえしを つかおう。",
+      "en": "Plant a sapling 🌲 at each of the 3 stakes, then go to the flag. Use a loop."
+     },
+     "hint": {
+      "ja": "3かい くりかえす（みぎへ → うえる）→ みぎへ",
+      "en": "repeat 3 (right → plant) → right"
+     },
+     "goal": {
+      "ja": "くりかえしで うえよう",
+      "en": "Plant with a loop"
+     },
+     "point": {
+      "ja": "「みぎへ → うえる」を 3かい、さいごに みぎへ。",
+      "en": "Repeat “right → plant” 3 times, then right."
+     },
+     "mistake": {
+      "ja": "くりかえす かずが 2 だと、くいが 1つ のこる。",
+      "en": "Repeating twice leaves one stake."
+     },
+     "fact": {
+      "ja": "防風林",
+      "en": "Windbreaks"
+     },
+     "video": {
+      "ja": "videos/ja/tokachijr-02.mp4",
+      "en": "videos/en/tokachijr-02.mp4"
+     }
+    },
+    {
+     "n": 3,
+     "tags": [
+      "loop",
+      "pattern"
+     ],
+     "limit": 4,
+     "img": {
+      "ja": "images/answers/tokachijr3.png",
+      "en": "images/answers/en/tokachijr3.png"
+     },
+     "title": {
+      "ja": "ステージ3　ぼくじょうの うし",
+      "en": "Stage 3: Cows at the ranch"
+     },
+     "text": {
+      "ja": "ぼくじょうで 2とうの うし 🐄 を よんで、はたまで いこう。おなじ うごきを みつけよう。",
+      "en": "At the ranch, call the 2 cows 🐄 and go to the flag. Find the part that repeats."
+     },
+     "hint": {
+      "ja": "2かい くりかえす（みぎへ → よぶ → みぎへ）",
+      "en": "repeat 2 (right → call → right)"
+     },
+     "goal": {
+      "ja": "おなじ うごきを みつけよう",
+      "en": "Find what repeats"
+     },
+     "point": {
+      "ja": "「みぎへ・よぶ・みぎへ」が 2かい。",
+      "en": "“Right, call, right” twice."
+     },
+     "mistake": {
+      "ja": "うしの いない マスで よぶと とまる。",
+      "en": "Calling on a square with no cow stops."
+     },
+     "fact": {
+      "ja": "ナイタイ高原牧場",
+      "en": "Naitai Highland Ranch"
+     },
+     "video": {
+      "ja": "videos/ja/tokachijr-03.mp4",
+      "en": "videos/en/tokachijr-03.mp4"
+     }
+    },
+    {
+     "n": 4,
+     "tags": [
+      "loop"
+     ],
+     "limit": 3,
+     "img": {
+      "ja": "images/answers/tokachijr4.png",
+      "en": "images/answers/en/tokachijr4.png"
+     },
+     "title": {
+      "ja": "ステージ4　サケの 魚道",
+      "en": "Stage 4: The fish ladder"
+     },
+     "text": {
+      "ja": "サケ 🐟 が「だんを のぼる ↗」と「みぎへ ➡」で はた 🚩 まで。",
+      "en": "Help the salmon 🐟 climb ↗ the steps and swim right ➡ to the flag 🚩."
+     },
+     "hint": {
+      "ja": "2かい くりかえす（のぼる → みぎへ）",
+      "en": "repeat 2 (climb → right)"
+     },
+     "goal": {
+      "ja": "だんを のぼろう",
+      "en": "Climb the steps"
+     },
+     "point": {
+      "ja": "「のぼる → みぎへ」を 2かい。",
+      "en": "Repeat “climb → right” twice."
+     },
+     "mistake": {
+      "ja": "みぎへ から はじめると だんに ぶつかる。",
+      "en": "Starting with “right” bumps into the step."
+     },
+     "fact": {
+      "ja": "十勝川の サケと 魚道",
+      "en": "Salmon and the fish ladder"
+     },
+     "video": {
+      "ja": "videos/ja/tokachijr-04.mp4",
+      "en": "videos/en/tokachijr-04.mp4"
+     }
+    },
+    {
+     "n": 5,
+     "tags": [
+      "loop"
+     ],
+     "limit": 3,
+     "img": {
+      "ja": "images/answers/tokachijr5.png",
+      "en": "images/answers/en/tokachijr5.png"
+     },
+     "title": {
+      "ja": "ステージ5　ジュエリーアイスを とろう",
+      "en": "Stage 5: Jewelry Ice"
+     },
+     "text": {
+      "ja": "こおり 💎 を 4つ ぜんぶ しゃしんに とろう 📷。くりかえしで まとめよう。",
+      "en": "Take a photo 📷 of all 4 pieces of ice 💎 with a loop."
+     },
+     "hint": {
+      "ja": "4かい くりかえす（みぎへ → しゃしんを とる）",
+      "en": "repeat 4 (right → take a photo)"
+     },
+     "goal": {
+      "ja": "くりかえしで とろう",
+      "en": "Photos with a loop"
+     },
+     "point": {
+      "ja": "「みぎへ → とる」を 4かい。",
+      "en": "Repeat “right → photo” 4 times."
+     },
+     "mistake": {
+      "ja": "とる が くりかえしの そとだと 1まいしか とれない。",
+      "en": "With “photo” outside the loop you take only one."
+     },
+     "fact": {
+      "ja": "ジュエリーアイス",
+      "en": "Jewelry Ice"
+     },
+     "video": {
+      "ja": "videos/ja/tokachijr-05.mp4",
+      "en": "videos/en/tokachijr-05.mp4"
+     }
+    }
+   ]
+  },
+  {
+   "key": "pytokachi",
+   "file": "python-tokachi.html",
+   "icon": "🐍",
+   "name": {
+    "ja": "Pythonで とかち",
+    "en": "Python Tokachi"
+   },
+   "intro": {
+    "ja": "とかちを Python で。for の なかの for、if・elif・else、power() < 2、and、count -= 1 と while not launched(): を かきます。",
+    "en": "Tokachi in Python: for inside for, if / elif / else, power() < 2, and, count -= 1, and while not launched():."
+   },
+   "items": [
+    {
+     "n": 1,
+     "tags": [
+      "seq",
+      "dir",
+      "py"
+     ],
+     "limit": null,
+     "img": null,
+     "code": "forward()\nforward()\nforward()\nturn_left()\nforward()\nforward()\nturn_right()\nforward()\nforward()",
+     "title": {
+      "ja": "ステージ1　forward() で はたけへ",
+      "en": "Stage 1: forward() to the farm"
+     },
+     "text": {
+      "ja": "forward()・turn_left()・turn_right() で はたけの いりぐちへ。",
+      "en": "Drive to the field gate with forward(), turn_left() and turn_right()."
+     },
+     "hint": {
+      "ja": "forward() ×3 → turn_left() → forward() ×2 → turn_right() → forward() ×2",
+      "en": "forward() ×3 → turn_left() → forward() ×2 → turn_right() → forward() ×2"
+     },
+     "goal": {
+      "ja": "forward() で すすむ",
+      "en": "Move with forward()"
+     },
+     "point": {
+      "ja": "forward() 3ぎょう → turn_left() → forward() 2ぎょう → turn_right() → forward() 2ぎょう。",
+      "en": "Three forward(), turn_left(), two forward(), turn_right(), two forward()."
+     },
+     "mistake": {
+      "ja": "() を わすれると エラー。",
+      "en": "Forgetting () gives an error."
+     },
+     "fact": {
+      "ja": "晩成社と 十勝の かいたく",
+      "en": "Banseisha and the opening of Tokachi"
+     },
+     "video": {
+      "ja": "videos/ja/pytokachi-01.mp4",
+      "en": "videos/en/pytokachi-01.mp4"
+     }
+    },
+    {
+     "n": 2,
+     "tags": [
+      "loop",
+      "py"
+     ],
+     "limit": null,
+     "img": null,
+     "code": "for i in range(3):\n    forward()\n    plant_tree()\n    forward()\nforward()",
+     "title": {
+      "ja": "ステージ2　for で なえぎ",
+      "en": "Stage 2: for and saplings"
+     },
+     "text": {
+      "ja": "3つの くいで plant_tree()。くりかえす ところを for で かこう。",
+      "en": "plant_tree() at the 3 stakes. Use for for the part that repeats."
+     },
+     "hint": {
+      "ja": "for i in range(3): の なかで forward() plant_tree() forward() → さいごに forward()",
+      "en": "for i in range(3): forward(), plant_tree(), forward() → forward()"
+     },
+     "goal": {
+      "ja": "for で くりかえす",
+      "en": "Repeat with for"
+     },
+     "point": {
+      "ja": "for の なかに forward()・plant_tree()・forward()。さいごの forward() は じさげ しない。",
+      "en": "forward(), plant_tree(), forward() inside for; the last forward() is not indented."
+     },
+     "mistake": {
+      "ja": "plant_tree() を じさげ しないと 1かいしか うえない。",
+      "en": "Without indenting, plant_tree() runs once."
+     },
+     "fact": {
+      "ja": "防風林",
+      "en": "Windbreaks"
+     },
+     "video": {
+      "ja": "videos/ja/pytokachi-02.mp4",
+      "en": "videos/en/pytokachi-02.mp4"
+     }
+    },
+    {
+     "n": 3,
+     "tags": [
+      "nest",
+      "loop",
+      "py"
+     ],
+     "limit": null,
+     "img": null,
+     "code": "for i in range(3):\n    for i in range(6):\n        forward()\n        sow()\n    u_turn()",
+     "title": {
+      "ja": "ステージ3　for の なかに for",
+      "en": "Stage 3: for inside for"
+     },
+     "text": {
+      "ja": "3れつ × 6マスで sow()。for の なかに for を いれて、1れつ ごとに u_turn()。",
+      "en": "sow() in 3 rows × 6 squares. Put a for loop inside a for loop, and u_turn() after each row."
+     },
+     "hint": {
+      "ja": "for row in range(3): の なかに for i in range(6): forward() sow()、そのあと u_turn()",
+      "en": "for row in range(3): for i in range(6): forward(), sow() → u_turn()"
+     },
+     "goal": {
+      "ja": "for の なかに for",
+      "en": "for inside for"
+     },
+     "point": {
+      "ja": "なかの for は スペース 8つ、u_turn() は スペース 4つ。",
+      "en": "The inner for body has 8 spaces; u_turn() has 4."
+     },
+     "mistake": {
+      "ja": "u_turn() を 8つ じさげ すると まいかい Uターン する。",
+      "en": "Indenting u_turn() by 8 makes it U-turn every square."
+     },
+     "fact": {
+      "ja": "パッチワークの けしき",
+      "en": "A patchwork landscape"
+     },
+     "video": {
+      "ja": "videos/ja/pytokachi-03.mp4",
+      "en": "videos/en/pytokachi-03.mp4"
+     }
+    },
+    {
+     "n": 4,
+     "tags": [
+      "elif",
+      "if",
+      "algo",
+      "py"
+     ],
+     "limit": null,
+     "img": null,
+     "code": "for i in range(7):\n    forward()\n    if last_year('wheat'):\n        plant('beet')\n    elif last_year('beet'):\n        plant('beans')\n    elif last_year('beans'):\n        plant('potato')\n    else:\n        plant('wheat')",
+     "title": {
+      "ja": "ステージ4　if ・ elif ・ else",
+      "en": "Stage 4: if / elif / else"
+     },
+     "text": {
+      "ja": "last_year(...) で きょねんを しらべて、つぎの さくもつを plant(...)：wheat → beet → beans → potato → wheat。20この はたけで テストするよ！",
+      "en": "Check last_year(...) and plant(...) the next crop: wheat → beet → beans → potato → wheat. Tested on 20 farms!"
+     },
+     "hint": {
+      "ja": "if last_year('wheat'): plant('beet')  elif last_year('beet'): plant('beans')  elif last_year('beans'): plant('potato')  else: plant('wheat')",
+      "en": "if last_year('wheat'): plant('beet')  elif last_year('beet'): plant('beans')  elif last_year('beans'): plant('potato')  else: plant('wheat')"
+     },
+     "goal": {
+      "ja": "if ・ elif ・ else",
+      "en": "if / elif / else"
+     },
+     "point": {
+      "ja": "if last_year('wheat'): → elif … → else: plant('wheat')。elif は いくつでも つづけられる。",
+      "en": "if last_year('wheat'): → elif … → else: plant('wheat'). You can chain as many elif as you need."
+     },
+     "mistake": {
+      "ja": "plant('wheat') だけ だと、きょねん こむぎ の はたけで とまる。",
+      "en": "Only plant('wheat') stops at a field that grew wheat last year."
+     },
+     "fact": {
+      "ja": "畑作4品と りんさく",
+      "en": "Four crops in rotation"
+     },
+     "video": {
+      "ja": "videos/ja/pytokachi-04.mp4",
+      "en": "videos/en/pytokachi-04.mp4"
+     }
+    },
+    {
+     "n": 5,
+     "tags": [
+      "cmp",
+      "var",
+      "if",
+      "py"
+     ],
+     "limit": null,
+     "img": null,
+     "code": "for i in range(7):\n    if power() < 2:\n        rest()\n    swim()",
+     "title": {
+      "ja": "ステージ5　if power() < 2:",
+      "en": "Stage 5: if power() < 2:"
+     },
+     "text": {
+      "ja": "サケの ちからを かずと くらべよう。power() < 2 なら rest() してから swim()。",
+      "en": "Compare the salmon’s power with a number. If power() < 2, rest() before you swim()."
+     },
+     "hint": {
+      "ja": "for i in range(7): の なかで if power() < 2: rest()、そのあと swim()",
+      "en": "for i in range(7): if power() < 2: rest()  then swim()"
+     },
+     "goal": {
+      "ja": "くらべる（<）",
+      "en": "Compare (<)"
+     },
+     "point": {
+      "ja": "if power() < 2: rest() の あとに swim()。swim() は if の そと。",
+      "en": "if power() < 2: rest(), then swim() outside the if."
+     },
+     "mistake": {
+      "ja": "swim() を if の なかに いれると、ちからが ある ときに すすまない。",
+      "en": "Putting swim() inside the if means it doesn’t swim when it has power."
+     },
+     "fact": {
+      "ja": "十勝川の サケと 魚道",
+      "en": "Salmon and the fish ladder"
+     },
+     "video": {
+      "ja": "videos/ja/pytokachi-05.mp4",
+      "en": "videos/en/pytokachi-05.mp4"
+     }
+    },
+    {
+     "n": 6,
+     "tags": [
+      "and",
+      "if",
+      "algo",
+      "py"
+     ],
+     "limit": null,
+     "img": null,
+     "code": "for i in range(7):\n    forward()\n    if is_ice() and is_sunny():\n        photo()",
+     "title": {
+      "ja": "ステージ6　and（かつ）",
+      "en": "Stage 6: and"
+     },
+     "text": {
+      "ja": "is_ice() と is_sunny() の りょうほうが ほんとうの ときだけ photo()。20この はまで テストするよ！",
+      "en": "photo() only where is_ice() and is_sunny() are both true. Tested on 20 beaches!"
+     },
+     "hint": {
+      "ja": "for i in range(7): の なかで forward()、if is_ice() and is_sunny(): photo()",
+      "en": "for i in range(7): forward(), if is_ice() and is_sunny(): photo()"
+     },
+     "goal": {
+      "ja": "and",
+      "en": "and"
+     },
+     "point": {
+      "ja": "if is_ice() and is_sunny(): photo()。and は「どちらも ほんとう」。",
+      "en": "if is_ice() and is_sunny(): photo(). and means both are true."
+     },
+     "mistake": {
+      "ja": "or に すると、くもりの こおりでも とって しまう。",
+      "en": "Using or takes a photo of cloudy ice too."
+     },
+     "fact": {
+      "ja": "ジュエリーアイス",
+      "en": "Jewelry Ice"
+     },
+     "video": {
+      "ja": "videos/ja/pytokachi-06.mp4",
+      "en": "videos/en/pytokachi-06.mp4"
+     }
+    },
+    {
+     "n": 7,
+     "tags": [
+      "until",
+      "var",
+      "count",
+      "algo",
+      "py"
+     ],
+     "limit": null,
+     "img": null,
+     "code": "while not launched():\n    if is_sunny() and is_calm():\n        count = 5\n        while count > 0:\n            count -= 1\n        launch()\n    else:\n        next_day()",
+     "title": {
+      "ja": "ステージ7　カウントダウン",
+      "en": "Stage 7: Countdown"
+     },
+     "text": {
+      "ja": "はれて かぜが よわい 日を まって、count = 5 から count > 0 の あいだ count -= 1、そして launch()。20しゅうかんで テストするよ！",
+      "en": "Wait for a sunny and calm day. Then set count = 5, count down while count > 0, and launch(). Tested on 20 weeks!"
+     },
+     "hint": {
+      "ja": "while not launched(): の なかで if is_sunny() and is_calm(): count = 5 → while count > 0: count -= 1 → launch()  else: next_day()",
+      "en": "while not launched(): if is_sunny() and is_calm(): count = 5, while count > 0: count -= 1, launch()  else: next_day()"
+     },
+     "goal": {
+      "ja": "while と へんすうを へらす",
+      "en": "while and counting down"
+     },
+     "point": {
+      "ja": "count = 5 → while count > 0: count -= 1 → launch()。そとがわは while not launched():。",
+      "en": "count = 5 → while count > 0: count -= 1 → launch(), inside while not launched():."
+     },
+     "mistake": {
+      "ja": "count -= 1 を わすれると くりかえしが おわらない。",
+      "en": "Forgetting count -= 1 makes the loop never end."
+     },
+     "fact": {
+      "ja": "北海道スペースポート",
+      "en": "Hokkaido Spaceport"
+     },
+     "video": {
+      "ja": "videos/ja/pytokachi-07.mp4",
+      "en": "videos/en/pytokachi-07.mp4"
+     }
+    }
+   ]
+  },
+  {
+   "key": "kushiro",
+   "file": "kushiro.html",
+   "icon": "🌫️",
+   "name": {
+    "ja": "くしろ きりの なかの たんけん",
+    "en": "Kushiro Through the Fog"
+   },
+   "intro": {
+    "ja": "北海道 釧路地方を めぐります。えきから 幣舞橋へ、和商市場で 勝手丼、きりの 釧路湿原を 木道で たんけん、鶴居村で タンチョウを かぞえ、阿寒湖では マリモを よけて、摩周湖で とうめいどを はかり、さいごは タンチョウの ダンス。「まわりを しらべて すすむ（センサー）」「へんすうで かぞえる」「または」「いちばん おおきい あたいを さがす」「じぶんの ブロックを くみあわせる」を まなびます。",
+    "en": "Explore the Kushiro region of Hokkaido: walk to Nusamai Bridge, build a katte-don at Washō Market, cross the foggy Kushiro Marsh on the boardwalk, count red-crowned cranes in Tsurui, steer around the marimo of Lake Akan, measure the clearness of Lake Mashū, and dance like a crane. Learn moving by sensing, counting with a variable, “or”, finding the biggest value, and combining your own blocks."
+   },
+   "items": [
+    {
+     "n": 1,
+     "tags": [
+      "seq",
+      "dir"
+     ],
+     "limit": 8,
+     "img": {
+      "ja": "images/answers/kushiro1.png",
+      "en": "images/answers/en/kushiro1.png"
+     },
+     "title": {
+      "ja": "ステージ1　幣舞橋へ",
+      "en": "Stage 1: To Nusamai Bridge"
+     },
+     "text": {
+      "ja": "えきから あるいて、釧路川に かかる 幣舞橋 🚩 へ。みちを じゅんばんに すすもう。",
+      "en": "Walk from the station to Nusamai Bridge 🚩 over the Kushiro River. Follow the road in order."
+     },
+     "hint": {
+      "ja": "まえに すすむ 4かい → ひだりを むく → まえに すすむ 3かい",
+      "en": "forward ×4 → turn left → forward ×3"
+     },
+     "goal": {
+      "ja": "じゅんばんに すすもう",
+      "en": "Move in order"
+     },
+     "point": {
+      "ja": "すすむ 4かい → ひだりを むく → すすむ 3かい。",
+      "en": "Forward ×4 → turn left → forward ×3."
+     },
+     "mistake": {
+      "ja": "ひだり と みぎを まちがえると たてものに ぶつかる。",
+      "en": "Mixing up left and right bumps into a building."
+     },
+     "fact": {
+      "ja": "幣舞橋",
+      "en": "Nusamai Bridge"
+     },
+     "video": {
+      "ja": "videos/ja/kushiro-01.mp4",
+      "en": "videos/en/kushiro-01.mp4"
+     }
+    },
+    {
+     "n": 2,
+     "tags": [
+      "loop"
+     ],
+     "limit": 5,
+     "img": {
+      "ja": "images/answers/kushiro2.png",
+      "en": "images/answers/en/kushiro2.png"
+     },
+     "title": {
+      "ja": "ステージ2　和商市場の 勝手丼",
+      "en": "Stage 2: Katte-don at Washō Market"
+     },
+     "text": {
+      "ja": "ごはんを もって 市場を あるき、3つの おみせで ネタ 🍣 を「のせる」。おなじ うごきを くりかえそう。",
+      "en": "Carry your bowl of rice through the market and get a topping 🍣 at each of the 3 shops. Find the part that repeats."
+     },
+     "hint": {
+      "ja": "3かい くりかえす（すすむ → すすむ → のせる）→ すすむ",
+      "en": "repeat 3 (forward → forward → add a topping) → forward"
+     },
+     "goal": {
+      "ja": "くりかえしで まとめよう",
+      "en": "Use a loop"
+     },
+     "point": {
+      "ja": "「すすむ・すすむ・のせる」が 3かい。さいごに すすむ で はたへ。",
+      "en": "“Forward, forward, add a topping” 3 times, then forward to the flag."
+     },
+     "mistake": {
+      "ja": "すすむ が 1かい だと、おみせの ない マスで のせようと して とまる。",
+      "en": "With only one forward you try to add a topping where there is no shop."
+     },
+     "fact": {
+      "ja": "和商市場と 勝手丼",
+      "en": "Washō Market and Katte-don"
+     },
+     "video": {
+      "ja": "videos/ja/kushiro-02.mp4",
+      "en": "videos/en/kushiro-02.mp4"
+     }
+    },
+    {
+     "n": 3,
+     "tags": [
+      "sense",
+      "elif",
+      "until",
+      "algo"
+     ],
+     "limit": 6,
+     "img": {
+      "ja": "images/answers/kushiro3.png",
+      "en": "images/answers/en/kushiro3.png"
+     },
+     "title": {
+      "ja": "ステージ3　きりの 釧路湿原",
+      "en": "Stage 3: Kushiro Marsh in the fog"
+     },
+     "text": {
+      "ja": "きりで 1マス さきしか みえない。「もし まえが 木道 なら すすむ、でなければ もし みぎが 木道 なら みぎを むく、でなければ ひだりを むく」を くりかえして 展望台 🗼 まで。木道の かたちは まいかい かわるよ。20この 湿原で テストするよ！",
+      "en": "In the fog you can only see 1 square ahead. “If the boardwalk goes ahead, move; else if it goes right, turn right; else turn left” — repeat until the lookout 🗼. The boardwalk changes every run. Tested on 20 marshes!"
+     },
+     "hint": {
+      "ja": "ゴールに つくまで くりかえす（もし まえが 木道 なら［すすむ］でなければ［もし みぎが 木道 なら［みぎを むく］でなければ［ひだりを むく］］）",
+      "en": "repeat until the goal (if ahead: forward  else: if right: turn right  else: turn left)"
+     },
+     "goal": {
+      "ja": "まわりを しらべて すすむ",
+      "en": "Move by sensing"
+     },
+     "point": {
+      "ja": "「もし まえが 木道 なら すすむ、でなければ もし みぎが 木道 なら みぎ、でなければ ひだり」を ゴールまで くりかえす。みちの かたちを しらなくても すすめる。",
+      "en": "Repeat “if the boardwalk goes ahead, move; else if it goes right, turn right; else turn left” until the goal. You can move without knowing the shape of the path."
+     },
+     "mistake": {
+      "ja": "ばんめんを みて すすむ かずを きめうち すると、木道が かわる テストで しつげんに はいる。",
+      "en": "Fixing the moves by looking at the board walks into the marsh when the tests change the boardwalk."
+     },
+     "fact": {
+      "ja": "釧路湿原",
+      "en": "Kushiro Marsh"
+     },
+     "video": {
+      "ja": "videos/ja/kushiro-03.mp4",
+      "en": "videos/en/kushiro-03.mp4"
+     }
+    },
+    {
+     "n": 4,
+     "tags": [
+      "var",
+      "count",
+      "if"
+     ],
+     "limit": 6,
+     "img": {
+      "ja": "images/answers/kushiro4.png",
+      "en": "images/answers/en/kushiro4.png"
+     },
+     "title": {
+      "ja": "ステージ4　タンチョウを かぞえよう",
+      "en": "Stage 4: Count the cranes"
+     },
+     "text": {
+      "ja": "鶴居村の ゆきの はらを あるいて、となりに いる タンチョウ 🦩 だけを かぞえ、さいごに かずを ほうこく しよう。ハクチョウ 🦢 は かぞえない。ならびは まいかい かわるよ。20この はらで テストするよ！",
+      "en": "Walk across the snow in Tsurui and count only the red-crowned cranes 🦩 next to you (not the swans 🦢). At the end, report the count. The birds change every run. Tested on 20 fields!"
+     },
+     "hint": {
+      "ja": "カウントを 0 に する → 7かい くりかえす（すすむ → もし となりに タンチョウが いたら［カウントを 1 ふやす］）→ ほうこく する",
+      "en": "set count to 0 → repeat 7 (forward → if a crane is next to you: count up by 1) → report the count"
+     },
+     "goal": {
+      "ja": "へんすうで かぞえる",
+      "en": "Count with a variable"
+     },
+     "point": {
+      "ja": "さいしょに カウントを 0 に して、タンチョウが いた ときだけ 1 ふやす。さいごに ほうこく。",
+      "en": "Set the count to 0 first, add 1 only when there is a crane, then report it at the end."
+     },
+     "mistake": {
+      "ja": "0 に する を くりかえしの なかに いれると、まいかい 0 に もどって しまう。ほうこく を わすれると クリアに ならない。",
+      "en": "Putting “set to 0” inside the loop resets it every time. Forgetting to report means no clear."
+     },
+     "fact": {
+      "ja": "タンチョウ",
+      "en": "Red-crowned cranes"
+     },
+     "video": {
+      "ja": "videos/ja/kushiro-04.mp4",
+      "en": "videos/en/kushiro-04.mp4"
+     }
+    },
+    {
+     "n": 5,
+     "tags": [
+      "or",
+      "if",
+      "until"
+     ],
+     "limit": 4,
+     "img": {
+      "ja": "images/answers/kushiro5.png",
+      "en": "images/answers/en/kushiro5.png"
+     },
+     "title": {
+      "ja": "ステージ5　阿寒湖の マリモを まもろう",
+      "en": "Stage 5: Protect the marimo of Lake Akan"
+     },
+     "text": {
+      "ja": "ボートで むこうぎし 🚩 へ。まえが マリモ「または」あさせ なら よけて（まわりみち）、でなければ まっすぐ。ばしょは まいかい かわるよ。20この 湖で テストするよ！",
+      "en": "Take the boat to the far shore 🚩. If there is marimo OR a shallow ahead, go around it; else go straight. Their places change every run. Tested on 20 lakes!"
+     },
+     "hint": {
+      "ja": "ゴールに つくまで くりかえす（もし まえが マリモ または あさせ なら［よける］でなければ［すすむ］）",
+      "en": "repeat until the goal (if there is marimo or a shallow ahead: go around  else: forward)"
+     },
+     "goal": {
+      "ja": "または（どちらか 1つ）",
+      "en": "Or (either one)"
+     },
+     "point": {
+      "ja": "まえが マリモ「または」あさせ なら よける。どちらか 1つ でも ほんとう なら よける。",
+      "en": "Go around when there is marimo OR a shallow ahead. If either one is true, go around."
+     },
+     "mistake": {
+      "ja": "「もし まえが マリモ なら」だけ だと、あさせに のりあげる。",
+      "en": "With only “if there is marimo ahead”, the boat runs onto a shallow."
+     },
+     "fact": {
+      "ja": "阿寒湖の マリモ",
+      "en": "Marimo of Lake Akan"
+     },
+     "video": {
+      "ja": "videos/ja/kushiro-05.mp4",
+      "en": "videos/en/kushiro-05.mp4"
+     }
+    },
+    {
+     "n": 6,
+     "tags": [
+      "max",
+      "var",
+      "cmp",
+      "algo"
+     ],
+     "limit": 7,
+     "img": {
+      "ja": "images/answers/kushiro6.png",
+      "en": "images/answers/en/kushiro6.png"
+     },
+     "title": {
+      "ja": "ステージ6　摩周湖の とうめいど",
+      "en": "Stage 6: How clear is Lake Mashū?"
+     },
+     "text": {
+      "ja": "7か所で 水の とうめいど 📏 を はかり、いちばん ふかく みえた あたいを「さいこう」に のこして、さいごに ほうこく しよう。あたいは まいかい かわるよ。20にちで テストするよ！",
+      "en": "Measure the clearness of the water at 7 places 📏. Keep the deepest value as “best” and report it at the end. The values change every run. Tested on 20 days!"
+     },
+     "hint": {
+      "ja": "さいこうを 0 に する → 7かい くりかえす（すすむ → はかる → もし はかった あたい ＞ さいこう なら［さいこうを はかった あたいに する］）→ さいこうを ほうこく する",
+      "en": "set best to 0 → repeat 7 (forward → measure → if the measured value > best: set best to it) → report the best"
+     },
+     "goal": {
+      "ja": "いちばん おおきい あたいを さがす",
+      "en": "Find the biggest value"
+     },
+     "point": {
+      "ja": "さいこうを 0 に して、はかった あたいが さいこうより おおきい ときだけ いれかえる。さいごに さいこうを ほうこく。",
+      "en": "Set best to 0, and replace it only when the measured value is bigger. Report the best at the end."
+     },
+     "mistake": {
+      "ja": "くらべずに いつも いれかえると、さいごに はかった あたいに なって しまう。",
+      "en": "Replacing it every time without comparing leaves you with the last value measured."
+     },
+     "fact": {
+      "ja": "摩周湖",
+      "en": "Lake Mashū"
+     },
+     "video": {
+      "ja": "videos/ja/kushiro-06.mp4",
+      "en": "videos/en/kushiro-06.mp4"
+     }
+    },
+    {
+     "n": 7,
+     "tags": [
+      "func",
+      "decomp",
+      "pattern"
+     ],
+     "limit": 7,
+     "img": {
+      "ja": "images/answers/kushiro7.png",
+      "en": "images/answers/en/kushiro7.png"
+     },
+     "title": {
+      "ja": "ステージ7　タンチョウの ダンス",
+      "en": "Stage 7: The cranes’ dance"
+     },
+     "text": {
+      "ja": "おてほんの ダンス（いちばん うえの れつ）を おどろう。くりかえす ぶぶんを じぶんの ブロック「ステップ」に まとめて、くみあわせて つかおう。",
+      "en": "Dance like the model in the top row. Put the part that repeats into your own block “step”, then combine it with the other moves."
+     },
+     "hint": {
+      "ja": "じぶんの ブロック「ステップ」を つくる（ジャンプ → はばたく → ジャンプ）、2かい くりかえす（おじぎ → ステップ）",
+      "en": "make my block “step” (jump → flap → jump);  repeat 2 (bow → step)"
+     },
+     "goal": {
+      "ja": "じぶんの ブロックを くみあわせる",
+      "en": "Combine your own block"
+     },
+     "point": {
+      "ja": "「ジャンプ・はばたく・ジャンプ」を「ステップ」に まとめ、「おじぎ → ステップ」を 2かい くりかえす。",
+      "en": "Put “jump, flap, jump” into “step”, then repeat “bow → step” twice."
+     },
+     "mistake": {
+      "ja": "おじぎ と ステップの じゅんばんを ぎゃくに すると、1ばんめから おてほんと ちがう。",
+      "en": "Swapping bow and step is different from the model from the very first move."
+     },
+     "fact": {
+      "ja": "タンチョウの ダンス",
+      "en": "The cranes’ dance"
+     },
+     "video": {
+      "ja": "videos/ja/kushiro-07.mp4",
+      "en": "videos/en/kushiro-07.mp4"
+     }
+    }
+   ]
+  },
+  {
+   "key": "kushirojr",
+   "file": "kushiro-junior.html",
+   "icon": "🧭",
+   "name": {
+    "ja": "やじるしで くしろ",
+    "en": "Kushiro with Arrows"
+   },
+   "intro": {
+    "ja": "やじるしで うごく、ていがくねん むけの くしろ。幣舞橋・勝手丼・湿原の 木道・タンチョウ・阿寒湖の マリモ。",
+    "en": "Kushiro for younger kids, with arrows: Nusamai Bridge, katte-don, the marsh boardwalk, red-crowned cranes and the marimo of Lake Akan."
+   },
+   "items": [
+    {
+     "n": 1,
+     "tags": [
+      "seq"
+     ],
+     "limit": null,
+     "img": {
+      "ja": "images/answers/kushirojr1.png",
+      "en": "images/answers/en/kushirojr1.png"
+     },
+     "title": {
+      "ja": "ステージ1　幣舞橋へ いこう",
+      "en": "Stage 1: To the bridge"
+     },
+     "text": {
+      "ja": "「みぎへ ➡」を 2かい、「うえへ ⬆」を 2かい。はし 🚩 まで いこう。",
+      "en": "Go right ➡ 2 times and up ⬆ 2 times to the bridge 🚩."
+     },
+     "hint": {
+      "ja": "みぎへ 2つ → うえへ 2つ",
+      "en": "right ×2 → up ×2"
+     },
+     "goal": {
+      "ja": "やじるしを ならべよう",
+      "en": "Line up arrows"
+     },
+     "point": {
+      "ja": "みぎへ 2つ → うえへ 2つ。",
+      "en": "Right ×2 → up ×2."
+     },
+     "mistake": {
+      "ja": "うえへ を さきに すると たてものに ぶつかる。",
+      "en": "Going up first hits a building."
+     },
+     "fact": {
+      "ja": "幣舞橋",
+      "en": "Nusamai Bridge"
+     },
+     "video": {
+      "ja": "videos/ja/kushirojr-01.mp4",
+      "en": "videos/en/kushirojr-01.mp4"
+     }
+    },
+    {
+     "n": 2,
+     "tags": [
+      "loop"
+     ],
+     "limit": 4,
+     "img": {
+      "ja": "images/answers/kushirojr2.png",
+      "en": "images/answers/en/kushirojr2.png"
+     },
+     "title": {
+      "ja": "ステージ2　勝手丼を つくろう",
+      "en": "Stage 2: Make a katte-don"
+     },
+     "text": {
+      "ja": "3つの おみせで ネタ 🍣 を のせて、はたまで いこう。くりかえしを つかおう。",
+      "en": "Get a topping 🍣 at each of the 3 shops, then go to the flag. Use a loop."
+     },
+     "hint": {
+      "ja": "3かい くりかえす（みぎへ → のせる）→ みぎへ",
+      "en": "repeat 3 (right → add a topping) → right"
+     },
+     "goal": {
+      "ja": "くりかえしで のせよう",
+      "en": "Toppings with a loop"
+     },
+     "point": {
+      "ja": "「みぎへ → のせる」を 3かい、さいごに みぎへ。",
+      "en": "Repeat “right → add a topping” 3 times, then right."
+     },
+     "mistake": {
+      "ja": "くりかえす かずが 2 だと、おみせが 1つ のこる。",
+      "en": "Repeating twice leaves one shop."
+     },
+     "fact": {
+      "ja": "和商市場と 勝手丼",
+      "en": "Washō Market and Katte-don"
+     },
+     "video": {
+      "ja": "videos/ja/kushirojr-02.mp4",
+      "en": "videos/en/kushirojr-02.mp4"
+     }
+    },
+    {
+     "n": 3,
+     "tags": [
+      "seq",
+      "dir"
+     ],
+     "limit": null,
+     "img": {
+      "ja": "images/answers/kushirojr3.png",
+      "en": "images/answers/en/kushirojr3.png"
+     },
+     "title": {
+      "ja": "ステージ3　湿原の 木道",
+      "en": "Stage 3: The marsh boardwalk"
+     },
+     "text": {
+      "ja": "木道だけを あるいて 展望台 🗼 まで。しつげんに はいらないでね。",
+      "en": "Walk only on the boardwalk to the lookout 🗼. Don’t step into the marsh!"
+     },
+     "hint": {
+      "ja": "みぎへ → うえへ 2つ → みぎへ 2つ",
+      "en": "right → up ×2 → right ×2"
+     },
+     "goal": {
+      "ja": "木道を たどろう",
+      "en": "Follow the boardwalk"
+     },
+     "point": {
+      "ja": "みぎへ → うえへ 2つ → みぎへ 2つ。",
+      "en": "Right → up ×2 → right ×2."
+     },
+     "mistake": {
+      "ja": "みぎへ を 2かい さきに すると しつげんに はいる。",
+      "en": "Going right twice first steps into the marsh."
+     },
+     "fact": {
+      "ja": "釧路湿原",
+      "en": "Kushiro Marsh"
+     },
+     "video": {
+      "ja": "videos/ja/kushirojr-03.mp4",
+      "en": "videos/en/kushirojr-03.mp4"
+     }
+    },
+    {
+     "n": 4,
+     "tags": [
+      "loop"
+     ],
+     "limit": 3,
+     "img": {
+      "ja": "images/answers/kushirojr4.png",
+      "en": "images/answers/en/kushirojr4.png"
+     },
+     "title": {
+      "ja": "ステージ4　タンチョウを みよう",
+      "en": "Stage 4: Watch the cranes"
+     },
+     "text": {
+      "ja": "3わの タンチョウを 🔭 みよう。くりかえしで まとめよう。",
+      "en": "Look at 🔭 each of the 3 red-crowned cranes with a loop."
+     },
+     "hint": {
+      "ja": "3かい くりかえす（みぎへ → みる）",
+      "en": "repeat 3 (right → look)"
+     },
+     "goal": {
+      "ja": "くりかえしで みよう",
+      "en": "Watch with a loop"
+     },
+     "point": {
+      "ja": "「みぎへ → みる」を 3かい。",
+      "en": "Repeat “right → look” 3 times."
+     },
+     "mistake": {
+      "ja": "みる が くりかえしの そとだと 1わしか みられない。",
+      "en": "With “look” outside the loop you see only one crane."
+     },
+     "fact": {
+      "ja": "タンチョウ",
+      "en": "Red-crowned cranes"
+     },
+     "video": {
+      "ja": "videos/ja/kushirojr-04.mp4",
+      "en": "videos/en/kushirojr-04.mp4"
+     }
+    },
+    {
+     "n": 5,
+     "tags": [
+      "seq",
+      "dir"
+     ],
+     "limit": null,
+     "img": {
+      "ja": "images/answers/kushirojr5.png",
+      "en": "images/answers/en/kushirojr5.png"
+     },
+     "title": {
+      "ja": "ステージ5　マリモを よけよう",
+      "en": "Stage 5: Go around the marimo"
+     },
+     "text": {
+      "ja": "マリモ 🟢 に さわらないように、ボートで はた 🚩 まで いこう。",
+      "en": "Take the boat to the flag 🚩 without touching the marimo 🟢."
+     },
+     "hint": {
+      "ja": "みぎへ → うえへ → みぎへ 2つ → したへ → みぎへ",
+      "en": "right → up → right ×2 → down → right"
+     },
+     "goal": {
+      "ja": "まわりみちを しよう",
+      "en": "Go around"
+     },
+     "point": {
+      "ja": "みぎへ → うえへ → みぎへ 2つ → したへ → みぎへ。",
+      "en": "Right → up → right ×2 → down → right."
+     },
+     "mistake": {
+      "ja": "まっすぐ すすむと マリモに ぶつかる。",
+      "en": "Going straight hits the marimo."
+     },
+     "fact": {
+      "ja": "阿寒湖の マリモ",
+      "en": "Marimo of Lake Akan"
+     },
+     "video": {
+      "ja": "videos/ja/kushirojr-05.mp4",
+      "en": "videos/en/kushirojr-05.mp4"
+     }
+    }
+   ]
+  },
+  {
+   "key": "pykushiro",
+   "file": "python-kushiro.html",
+   "icon": "🐍",
+   "name": {
+    "ja": "Pythonで くしろ",
+    "en": "Python Kushiro"
+   },
+   "intro": {
+    "ja": "くしろを Python で。is_path_ahead() などの しらべる めいれい、count += 1 と report(count)、or、d = measure() と さいだい、def step(): を かきます。",
+    "en": "Kushiro in Python: sensor commands such as is_path_ahead(), count += 1 and report(count), or, d = measure() and the maximum, and def step():."
+   },
+   "items": [
+    {
+     "n": 1,
+     "tags": [
+      "seq",
+      "dir",
+      "py"
+     ],
+     "limit": null,
+     "img": null,
+     "code": "forward()\nforward()\nforward()\nforward()\nturn_left()\nforward()\nforward()\nforward()",
+     "title": {
+      "ja": "ステージ1　forward() で 幣舞橋へ",
+      "en": "Stage 1: forward() to the bridge"
+     },
+     "text": {
+      "ja": "forward()・turn_left()・turn_right() で 幣舞橋へ。",
+      "en": "Walk to Nusamai Bridge with forward(), turn_left() and turn_right()."
+     },
+     "hint": {
+      "ja": "forward() ×4 → turn_left() → forward() ×3",
+      "en": "forward() ×4 → turn_left() → forward() ×3"
+     },
+     "goal": {
+      "ja": "forward() で すすむ",
+      "en": "Move with forward()"
+     },
+     "point": {
+      "ja": "forward() 4ぎょう → turn_left() → forward() 3ぎょう。",
+      "en": "Four forward(), turn_left(), three forward()."
+     },
+     "mistake": {
+      "ja": "() を わすれると エラー。",
+      "en": "Forgetting () gives an error."
+     },
+     "fact": {
+      "ja": "幣舞橋",
+      "en": "Nusamai Bridge"
+     },
+     "video": {
+      "ja": "videos/ja/pykushiro-01.mp4",
+      "en": "videos/en/pykushiro-01.mp4"
+     }
+    },
+    {
+     "n": 2,
+     "tags": [
+      "loop",
+      "py"
+     ],
+     "limit": null,
+     "img": null,
+     "code": "for i in range(3):\n    forward()\n    forward()\n    put()\nforward()",
+     "title": {
+      "ja": "ステージ2　for で 勝手丼",
+      "en": "Stage 2: for and katte-don"
+     },
+     "text": {
+      "ja": "3つの おみせで put()。くりかえす ところを for で かこう。",
+      "en": "put() a topping at the 3 shops. Use for for the part that repeats."
+     },
+     "hint": {
+      "ja": "for i in range(3): の なかで forward() forward() put() → さいごに forward()",
+      "en": "for i in range(3): forward(), forward(), put() → forward()"
+     },
+     "goal": {
+      "ja": "for で くりかえす",
+      "en": "Repeat with for"
+     },
+     "point": {
+      "ja": "for の なかに forward()・forward()・put()。さいごの forward() は じさげ しない。",
+      "en": "forward(), forward(), put() inside for; the last forward() is not indented."
+     },
+     "mistake": {
+      "ja": "put() を じさげ しないと 1かいしか のせない。",
+      "en": "Without indenting, put() runs once."
+     },
+     "fact": {
+      "ja": "和商市場と 勝手丼",
+      "en": "Washō Market and Katte-don"
+     },
+     "video": {
+      "ja": "videos/ja/pykushiro-02.mp4",
+      "en": "videos/en/pykushiro-02.mp4"
+     }
+    },
+    {
+     "n": 3,
+     "tags": [
+      "sense",
+      "elif",
+      "until",
+      "algo",
+      "py"
+     ],
+     "limit": null,
+     "img": null,
+     "code": "while not at_goal():\n    if is_path_ahead():\n        forward()\n    elif is_path_right():\n        turn_right()\n    else:\n        turn_left()",
+     "title": {
+      "ja": "ステージ3　センサーで すすむ",
+      "en": "Stage 3: Moving with sensors"
+     },
+     "text": {
+      "ja": "is_path_ahead() と is_path_right() で つぎの うごきを きめて、at_goal() まで くりかえそう。20この 湿原で テストするよ！",
+      "en": "Use is_path_ahead() and is_path_right() to decide each move, until at_goal(). Tested on 20 marshes!"
+     },
+     "hint": {
+      "ja": "while not at_goal(): の なかで if is_path_ahead(): forward()  elif is_path_right(): turn_right()  else: turn_left()",
+      "en": "while not at_goal(): if is_path_ahead(): forward()  elif is_path_right(): turn_right()  else: turn_left()"
+     },
+     "goal": {
+      "ja": "しらべる めいれい（センサー）",
+      "en": "Sensor commands"
+     },
+     "point": {
+      "ja": "while not at_goal(): の なかで if is_path_ahead(): forward() → elif is_path_right(): turn_right() → else: turn_left()。",
+      "en": "Inside while not at_goal(): if is_path_ahead(): forward() → elif is_path_right(): turn_right() → else: turn_left()."
+     },
+     "mistake": {
+      "ja": "elif を わすれて else: turn_left() だけ だと、みぎに まがる ところで ぐるぐる まわる。",
+      "en": "Without the elif, only turning left spins around where the path turns right."
+     },
+     "fact": {
+      "ja": "釧路湿原",
+      "en": "Kushiro Marsh"
+     },
+     "video": {
+      "ja": "videos/ja/pykushiro-03.mp4",
+      "en": "videos/en/pykushiro-03.mp4"
+     }
+    },
+    {
+     "n": 4,
+     "tags": [
+      "var",
+      "count",
+      "if",
+      "py"
+     ],
+     "limit": null,
+     "img": null,
+     "code": "count = 0\nfor i in range(7):\n    forward()\n    if is_tancho():\n        count += 1\nreport(count)",
+     "title": {
+      "ja": "ステージ4　count で かぞえる",
+      "en": "Stage 4: Counting with count"
+     },
+     "text": {
+      "ja": "count = 0 から はじめて、is_tancho() の ときに count += 1。さいごに report(count)。20この はらで テストするよ！",
+      "en": "Start with count = 0. Add 1 with count += 1 each time is_tancho() is true, then report(count). Tested on 20 fields!"
+     },
+     "hint": {
+      "ja": "count = 0 → for i in range(7): の なかで forward()、if is_tancho(): count += 1 → report(count)",
+      "en": "count = 0 → for i in range(7): forward(), if is_tancho(): count += 1 → report(count)"
+     },
+     "goal": {
+      "ja": "count で かぞえる",
+      "en": "Counting with count"
+     },
+     "point": {
+      "ja": "count = 0 → for の なかで if is_tancho(): count += 1 → さいごに report(count)。",
+      "en": "count = 0 → inside for: if is_tancho(): count += 1 → report(count) at the end."
+     },
+     "mistake": {
+      "ja": "report(count) を for の なかに じさげ すると、とちゅうの かずを ほうこく して しまう。",
+      "en": "Indenting report(count) inside for reports the count before you finish."
+     },
+     "fact": {
+      "ja": "タンチョウ",
+      "en": "Red-crowned cranes"
+     },
+     "video": {
+      "ja": "videos/ja/pykushiro-04.mp4",
+      "en": "videos/en/pykushiro-04.mp4"
+     }
+    },
+    {
+     "n": 5,
+     "tags": [
+      "or",
+      "if",
+      "until",
+      "py"
+     ],
+     "limit": null,
+     "img": null,
+     "code": "while not at_goal():\n    if is_marimo() or is_shallow():\n        go_around()\n    else:\n        forward()",
+     "title": {
+      "ja": "ステージ5　or（または）",
+      "en": "Stage 5: or"
+     },
+     "text": {
+      "ja": "is_marimo() か is_shallow() の どちらかが ほんとうなら go_around()、でなければ forward()。20この 湖で テストするよ！",
+      "en": "go_around() when is_marimo() or is_shallow() is true; otherwise forward(). Tested on 20 lakes!"
+     },
+     "hint": {
+      "ja": "while not at_goal(): の なかで if is_marimo() or is_shallow(): go_around()  else: forward()",
+      "en": "while not at_goal(): if is_marimo() or is_shallow(): go_around()  else: forward()"
+     },
+     "goal": {
+      "ja": "or（または）",
+      "en": "or"
+     },
+     "point": {
+      "ja": "if is_marimo() or is_shallow(): go_around()  else: forward()。or は「どちらか 1つ でも ほんとう」。",
+      "en": "if is_marimo() or is_shallow(): go_around()  else: forward(). or means at least one is true."
+     },
+     "mistake": {
+      "ja": "and に すると、マリモと あさせが どうじに ない かぎり よけない。",
+      "en": "With and, it never goes around unless both are there at once."
+     },
+     "fact": {
+      "ja": "阿寒湖の マリモ",
+      "en": "Marimo of Lake Akan"
+     },
+     "video": {
+      "ja": "videos/ja/pykushiro-05.mp4",
+      "en": "videos/en/pykushiro-05.mp4"
+     }
+    },
+    {
+     "n": 6,
+     "tags": [
+      "max",
+      "var",
+      "cmp",
+      "algo",
+      "py"
+     ],
+     "limit": null,
+     "img": null,
+     "code": "best = 0\nfor i in range(7):\n    forward()\n    d = measure()\n    if d > best:\n        best = d\nreport(best)",
+     "title": {
+      "ja": "ステージ6　いちばん おおきい あたい",
+      "en": "Stage 6: The biggest value"
+     },
+     "text": {
+      "ja": "d = measure() で あたいを はかり、d > best なら best = d で のこそう。さいごに report(best)。20にちで テストするよ！",
+      "en": "d = measure() gives the value. If d > best, keep it with best = d. At the end, report(best). Tested on 20 days!"
+     },
+     "hint": {
+      "ja": "best = 0 → for i in range(7): の なかで forward()、d = measure()、if d > best: best = d → report(best)",
+      "en": "best = 0 → for i in range(7): forward(), d = measure(), if d > best: best = d → report(best)"
+     },
+     "goal": {
+      "ja": "あたいを かえす めいれい と さいだい",
+      "en": "Commands that give back a value, and the maximum"
+     },
+     "point": {
+      "ja": "d = measure() で あたいを へんすうに いれ、if d > best: best = d。さいごに report(best)。",
+      "en": "d = measure() puts the value in a variable; if d > best: best = d. Then report(best)."
+     },
+     "mistake": {
+      "ja": "best = 0 を for の なかに いれると、まいかい 0 に もどる。",
+      "en": "Putting best = 0 inside for resets it every time."
+     },
+     "fact": {
+      "ja": "摩周湖",
+      "en": "Lake Mashū"
+     },
+     "video": {
+      "ja": "videos/ja/pykushiro-06.mp4",
+      "en": "videos/en/pykushiro-06.mp4"
+     }
+    },
+    {
+     "n": 7,
+     "tags": [
+      "func",
+      "decomp",
+      "pattern",
+      "py"
+     ],
+     "limit": null,
+     "img": null,
+     "code": "def step():\n    jump()\n    flap()\n    jump()\n\nfor i in range(2):\n    bow()\n    step()",
+     "title": {
+      "ja": "ステージ7　def step(): で ダンス",
+      "en": "Stage 7: Dance with def step():"
+     },
+     "text": {
+      "ja": "def で step()（jump() flap() jump()）を つくって、bow() と くみあわせて for で くりかえそう。",
+      "en": "Make step() with def (jump, flap, jump), then combine it with bow() in a for loop."
+     },
+     "hint": {
+      "ja": "def step(): の なかに jump() flap() jump() → for i in range(2): bow() step()",
+      "en": "def step(): jump(), flap(), jump()  →  for i in range(2): bow(), step()"
+     },
+     "goal": {
+      "ja": "def で めいれいを つくる",
+      "en": "Make a command with def"
+     },
+     "point": {
+      "ja": "def step(): の なかに jump()・flap()・jump()。for i in range(2): の なかで bow() → step()。",
+      "en": "Inside def step(): jump(), flap(), jump(). Inside for i in range(2): bow() → step()."
+     },
+     "mistake": {
+      "ja": "def の なかみを じさげ しないと SyntaxError（IndentationError）。",
+      "en": "Not indenting the body of def gives an IndentationError."
+     },
+     "fact": {
+      "ja": "タンチョウの ダンス",
+      "en": "The cranes’ dance"
+     },
+     "video": {
+      "ja": "videos/ja/pykushiro-07.mp4",
+      "en": "videos/en/pykushiro-07.mp4"
      }
     }
    ]

@@ -105,6 +105,44 @@
 - 🧭 低学年向けの やじるし版（`maizuru-junior.html`・`miyazu-junior.html`、各5ステージ）と、🐍 Python版（`python-maizuru.html`・`python-miyazu.html`、各7ステージ。`if is_trash():`・`while count < 5:`・`while not bridge_closed():` など）があります
 - ページは `tools/towns/build.py` で作ります（データ `maizuru.js`・`miyazu.js`、共通の部品 `town-world.js`・`town-block.js`・`town-python.js`）。解答は [ANSWERS.md](ANSWERS.md)、本は `book/furusato-book.pdf`、ワークシート⑩⑪、学習指導案 `lesson-plans/lp-maizuru.pdf`・`lp-miyazu.pdf`
 
+## ⛰️ たかはま ぐるっと たんけん（takahama.html）
+
+福井県高浜町を題材にした「ふるさと」の課題です（7ステージ）。佐伎治神社 → 和田海岸 → 青葉山ハーバルビレッジ → 青葉山 の順にめぐり、クリアすると「📖 まめちしき」が出ます。
+
+- 1：じゅんばん（佐伎治神社で ⛩ おまいり）、2：くりかえし（七年祭の おたびしょ）、3：もし（和田海岸のゴミひろい。ゴミの場所は毎回変わり 20通りでテスト）
+- 4：もし〜なら／でなければ（ハーバルビレッジで ハーブは つむ・ざっそうは ぬく。20通りでテスト）
+- 5・6：かずを わたす じぶんの ブロック「のぼる（だん）」（青葉山を横から見た盤面。のぼる・くだる・すすむ）、7：「さんちょうに つくまで くりかえす」＋「もし のぼりざか なら」（山の形と山頂の位置が毎回変わり 20通りでテスト）
+- 🧭 低学年向けの やじるし版（`takahama-junior.html`、5ステージ）と、🐍 Python版（`python-takahama.html`、7ステージ。`if is_herb(): … else:`・`def climb(n):`・`climb(2)`・`while not at_top():`）があります
+- データは `takahama.js`、共通の部品は `town-world.js`・`town-block.js`・`town-python.js`（ページは `tools/towns/build.py` で作る）。Python のひきすう（`def なまえ(n):`）は、世界の `funcArg` が true のときだけ使えます（`python-core.js`）
+- 解答は [ANSWERS.md](ANSWERS.md)（こたえの画像つき）、解説動画 38本（日英。`videos.html`）、本は `book/furusato-book.pdf` の「たかはま」の章（3章）、ワークシート⑫ `worksheets/ws12-takahama.pdf`（日英）、学習指導案 `lesson-plans/lp-takahama.pdf`
+
+## 🌾 とかち ひろびろ たんけん（tokachi.html）
+
+北海道十勝地方を題材にした「ふるさと」の課題です（7ステージ）。帯広 → 畑 → 十勝川の魚道 → 豊頃町の大津海岸 → 大樹町 とめぐり、クリアすると「📖 まめちしき」が出ます。
+
+- 1：じゅんばん（帯広から畑へ）、2：くりかえし（防風林の苗木）、3：くりかえしの なかの くりかえし（パッチワークの畑に種まき。1列ごとに ↩ Uターン）
+- 4：もし … でなければ もし …（輪作：こむぎ → てんさい → まめ → じゃがいも。去年の作物は毎回変わり 20通りでテスト）
+- 5：へんすうと くらべる（サケが魚道をのぼる。たいら＝ちから1、段＝2。「ちから ＜ 2」のときだけ休む。休めるのは3回まで）
+- 6：かつ（ジュエリーアイスは「こおりが ある かつ はれ」のときだけ写真。空と氷は毎回変わり 20通りでテスト）
+- 7：〜まで くりかえす と カウントダウン（晴れ かつ 風が弱い日まで待ち、カウントを5から0まで減らして打ち上げ。天気は毎回変わり 20通りでテスト）
+- 🧭 低学年向けの やじるし版（`tokachi-junior.html`、5ステージ：畑・苗木・ナイタイ高原牧場の牛・サケの魚道・ジュエリーアイス）と、🐍 Python版（`python-tokachi.html`、7ステージ。`for` の入れ子・`if … elif … else:`・`if power() < 2:`・`and`・`count -= 1`・`while not launched():`）があります
+- データは `tokachi.js`。共通の部品（`town-world.js`・`town-block.js`・`town-python.js`）に、Uターン・輪作・ちから・空の天気・日づけ・カウントダウンを足しました。Python では、`power() < 2` や `is_ice() and is_sunny()` のような「決まった形の条件」（WORLD の conds の `text`）と `count -= 1` が使えます（`python-core.js`）
+- 解答は [ANSWERS.md](ANSWERS.md)（こたえの画像つき）、解説動画 38本（日英。`videos.html`）、本は `book/furusato-book.pdf` の「とかち」の章（3章）、ワークシート⑬ `worksheets/ws13-tokachi.pdf`（日英）、学習指導案 `lesson-plans/lp-tokachi.pdf`
+
+## 🌫️ くしろ きりの なかの たんけん（kushiro.html）
+
+北海道釧路地方を題材にした「ふるさと」の課題です（7ステージ）。幣舞橋 → 和商市場 → 釧路湿原 → 鶴居村 → 阿寒湖 → 摩周湖 とめぐり、さいごは タンチョウの ダンス。クリアすると「📖 まめちしき」が出ます。
+
+- 1：じゅんばん（駅から幣舞橋へ）、2：くりかえし（和商市場の勝手丼。3つの店で「ネタを のせる」）
+- 3：まわりを しらべて すすむ（きりの釧路湿原。まわり1マスしか見えない。「もし まえが 木道 なら … でなければ もし みぎが 木道 なら … でなければ …」を「ゴールに つくまで くりかえす」。木道の形は毎回変わり 20通りでテスト）
+- 4：へんすうで かぞえる（鶴居村。となりの タンチョウだけを数え、さいごに報告。ハクチョウは数えない。鳥の並びは毎回変わる）
+- 5：または（阿寒湖。前が マリモ または あさせ なら「よける（まわりみち）」。場所は毎回変わる）
+- 6：いちばん おおきい あたいを さがす（摩周湖の透明度を7か所で測り、さいこう を残して報告。値は毎回変わる）
+- 7：じぶんの ブロックを くみあわせる（タンチョウの求愛ダンス。「ステップ」＝ジャンプ・はばたく・ジャンプ、「おじぎ → ステップ」を2回）
+- 🧭 低学年向けの やじるし版（`kushiro-junior.html`、5ステージ：幣舞橋・勝手丼・湿原の木道・タンチョウ・阿寒湖のマリモ）と、🐍 Python版（`python-kushiro.html`、7ステージ。`is_path_ahead()`・`count += 1` と `report(count)`・`or`・`d = measure()` と `if d > best:`・`def step():`）があります
+- データは `kushiro.js`。共通の部品に、霧（`fog`）・まわりを調べる命令・報告（`report`）・最大・ダンス、まちごとの結果チェック（`TOWN.check`）とポーズの絵（`TOWN.agentFor`）を足しました。Python では、値を返す命令（WORLD の `vals`：`d = measure()`）、へんすうを渡す命令（`report(count)`）、`best = d`・`if d > best:` のブロックが使えます（`python-core.js`）
+- 解答は [ANSWERS.md](ANSWERS.md)（こたえの画像つき）、解説動画 38本（日英。`videos.html`）、本は `book/furusato-book.pdf` の「くしろ」の章（3章）、ワークシート⑭ `worksheets/ws14-kushiro.pdf`（日英）、学習指導案 `lesson-plans/lp-kushiro.pdf`
+
 ## 🧱 こわして つくる ぼうけん（craft.html）
 
 「ブロックでめいろ」の、こわす・おく版（マイクラ風）です。つるはしで石ブロックをこわすと、そのブロックが持ち物に入ります。水の上にブロックを置くと、橋になって渡れます。たからばこに着くとクリアです。
@@ -135,7 +173,7 @@
 
 ## 📖 かいせつしょ（guide.html）
 
-全138課題（おえかき 9・めいろ 8・やじるし 6・かぎと とびら 4・てき 4・うちゅう 7・はたけ 7・こわす・おく 7・まいづる 7＋やじるし 5・みやづ 7＋やじるし 5、🐍 Python版 おえかき 9・めいろ 5・うちゅう 6・はたけ 7・こわす・おく 7・やじるし 6・かぎと とびら 4・てき 4・まいづる 7・みやづ 7）の解説書ページです。Python版は解答をコードで表示します。「⚙ きのう」→「📖 かいせつしょ」から開けます。
+全176課題（おえかき 9・めいろ 8・やじるし 6・かぎと とびら 4・てき 4・うちゅう 7・はたけ 7・こわす・おく 7・まいづる 7＋やじるし 5・みやづ 7＋やじるし 5・たかはま 7＋やじるし 5・とかち 7＋やじるし 5、🐍 Python版 おえかき 9・めいろ 5・うちゅう 6・はたけ 7・こわす・おく 7・やじるし 6・かぎと とびら 4・てき 4・まいづる 7・みやづ 7・たかはま 7・とかち 7）の解説書ページです。Python版は解答をコードで表示します。「⚙ きのう」→「📖 かいせつしょ」から開けます。
 - 各課題に「🎯 めあて」「📝 もんだい」「⚠ つまずきやすい ところ」「学べること（タグ）」を表示します
 - 「💡 ヒントを みる」「📖 こたえと ポイントを みる」は押したときだけ開くので、子どもが見ても答えがすぐには見えません
 - 冒頭に「まなびの つながり」表（順次・反復・条件分岐・状態・タイミング・変数・一般化などが、どの課題で出てくるか）があります。ブロック版と Python版を1つの列にまとめ（7列）、「🔢 ばんごうで みる」（課題番号、押すとその課題へ）と「● で みる」（課題数を●の濃さで表示、押すと番号）を切り替えられます（はじめは ●、選択は保存）
@@ -160,6 +198,9 @@
 | 🐍 Pythonで はたけ | `python-farm.html` | 7 | ＋ `plant()` `water()` `harvest()` ／ しらべる：`is_ripe()` ／ `def plant_row():` ／ `count = 0`・`count += 1`・`while count < 5:` |
 | 🐍 Pythonで まいづるこう | `python-maizuru.html` | 7 | `forward()` `turn_right()` `turn_left()` `stamp()` `check()` `pick_up()` ／ しらべる：`is_trash()` ／ `def check_row():` ／ `count = 0`・`count += 1`・`while count < 5:` |
 | 🐍 Pythonで あまのはしだて | `python-miyazu.html` | 7 | `forward()` `turn_right()` `turn_left()` `wait()` `read_sign()` ／ `def step_up():` ／ `while not bridge_closed():` |
+| 🐍 Pythonで たかはま | `python-takahama.html` | 7 | `forward()` `turn_left()` `pray()` `pick_up()` `pick_herb()` `pull_weed()` `climb_up()` `climb_down()` ／ しらべる：`is_trash()` `is_herb()` `is_slope()` ／ `if … else:` ／ `def climb(n):`・`for i in range(n):`・`climb(2)` ／ `while not at_top():` |
+| 🐍 Pythonで とかち | `python-tokachi.html` | 7 | `forward()` `turn_left()` `u_turn()` `plant_tree()` `sow()` `plant('wheat')` `swim()` `rest()` `photo()` `next_day()` `launch()` ／ しらべる：`last_year('wheat')` `power() < 2` `is_ice() and is_sunny()` `is_sunny() and is_calm()` ／ `if … elif … else:` ／ `count = 5`・`while count > 0:`・`count -= 1` ／ `while not launched():` |
+| 🐍 Pythonで くしろ | `python-kushiro.html` | 7 | `forward()` `turn_left()` `put()` `go_around()` `report(count)` `bow()` `jump()` `flap()` ／ しらべる：`is_path_ahead()` `is_path_right()` `is_tancho()` `is_marimo() or is_shallow()` ／ あたい：`d = measure()` ／ `while not at_goal():` ／ `count += 1`・`if d > best:`・`best = d` ／ `def step():` |
 | 🐍 Pythonで こわす・おく | `python-craft.html` | 7 | ＋ `mine()` `place()` ／ しらべる：`front_is('stone'／'water'／'path')` ／ くりかえす：`while not at_goal():` |
 | 🐍 Pythonで やじるし めいろ | `python-maze-junior.html` | 6 | `up()` `down()` `left()` `right()` ／ くりかえす：`for i in range(〇):` |
 | 🐍 Pythonで かぎと とびら | `python-maze-key.html` | 4 | `forward()` `turn_right()` `turn_left()` `pick_up()` `open_door()` ／ しらべる：`key_here()` `door_ahead()` `is_open(…)` ／ `while not at_goal():` |
@@ -312,7 +353,10 @@ farm-world.js         はたけの せかい（ブロック版・Python版で共
 craft.html            🧱 こわして つくる ぼうけん
 maizuru.html / maizuru-junior.html / python-maizuru.html  🚢 まいづるこう（ふつう・やじるし・Python）
 miyazu.html / miyazu-junior.html / python-miyazu.html     🌉 あまのはしだて（ふつう・やじるし・Python）
-maizuru.js / miyazu.js  ふるさとの データ（ステージ・ことば・まめちしき）
+takahama.html / takahama-junior.html / python-takahama.html  ⛰️ たかはま（ふつう・やじるし・Python）
+tokachi.html / tokachi-junior.html / python-tokachi.html  🌾 とかち（ふつう・やじるし・Python）
+kushiro.html / kushiro-junior.html / python-kushiro.html  🌫️ くしろ（ふつう・やじるし・Python）
+maizuru.js / miyazu.js / takahama.js / tokachi.js / kushiro.js  ふるさとの データ（ステージ・ことば・まめちしき）
 town-world.js / town-block.js / town-python.js  ふるさとの 共通部品（せかい・ブロック版・Python版）。ページは tools/towns/build.py で作る
 aquarium.html         🐟 おさかな すいぞくかん
 firebase-config.js    Firebase の設定（からっぽならローカルモード）

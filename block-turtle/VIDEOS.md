@@ -7,7 +7,7 @@ Short explanation videos for every stage (1280×720, 30 fps, captions + sound ef
 
 **動画の流れ / Structure**：タイトル（めあて）→ 盤面の紹介 → かんがえかた（ヒント）→ 解答ブロックを1つずつ並べる → 実行（いま動いているブロックが光る）→ クリア！とポイント → 次のステージの予告
 
-🐍 Python版は、解答ブロックの代わりに解答の Python コードを1行ずつ表示し、実行中は動いている行を黄色で光らせます（おえかき 9・めいろ 5・うちゅう 6・はたけ 7・こわす・おく 7・やじるし 6・かぎと とびら 4・てき 4・まいづる 7・みやづ 7 ＝ 62ステージ × 日英 124本）。
+🐍 Python版は、解答ブロックの代わりに解答の Python コードを1行ずつ表示し、実行中は動いている行を黄色で光らせます（おえかき 9・めいろ 5・うちゅう 6・はたけ 7・こわす・おく 7・やじるし 6・かぎと とびら 4・てき 4・まいづる 7・みやづ 7・たかはま 7・とかち 7・くしろ 7 ＝ 83ステージ × 日英 166本）。
 
 ## 🎮 あそびかた ／ 🎮 How to play
 
@@ -152,6 +152,72 @@ Short explanation videos for every stage (1280×720, 30 fps, captions + sound ef
 | 4 | [かいだんの みち](videos/ja/miyazujr-04.mp4) | [Stairs](videos/en/miyazujr-04.mp4) | 35秒 |
 | 5 | [かえりみち](videos/ja/miyazujr-05.mp4) | [The way back](videos/en/miyazujr-05.mp4) | 36秒 |
 
+## ⛰️ たかはま ぐるっと たんけん ／ ⛰️ Takahama Explorer
+
+| ステージ | 日本語 | English | 長さ |
+|---|---|---|---|
+| 1 | [佐伎治神社へ おまいり](videos/ja/takahama-01.mp4) | [Visit Sakichi Shrine](videos/en/takahama-01.mp4) | 29秒 |
+| 2 | [七年祭の おたびしょ めぐり](videos/ja/takahama-02.mp4) | [The festival stops](videos/en/takahama-02.mp4) | 30秒 |
+| 3 | [和田海岸の ビーチクリーン](videos/ja/takahama-03.mp4) | [Beach clean-up at Wada](videos/en/takahama-03.mp4) | 32秒 |
+| 4 | [ハーバルビレッジの はたけ](videos/ja/takahama-04.mp4) | [The herb garden](videos/en/takahama-04.mp4) | 36秒 |
+| 5 | [青葉山を のぼろう](videos/ja/takahama-05.mp4) | [Climb Mt. Aoba](videos/en/takahama-05.mp4) | 33秒 |
+| 6 | [ふたつの ピーク](videos/ja/takahama-06.mp4) | [Two peaks](videos/en/takahama-06.mp4) | 27秒 |
+| 7 | [どんな やまでも さんちょうへ](videos/ja/takahama-07.mp4) | [Any mountain](videos/en/takahama-07.mp4) | 34秒 |
+
+## 🧭 やじるしで たかはま ／ 🧭 Takahama with Arrows
+
+| ステージ | 日本語 | English | 長さ |
+|---|---|---|---|
+| 1 | [じんじゃへ いこう](videos/ja/takahamajr-01.mp4) | [To the shrine](videos/en/takahamajr-01.mp4) | 26秒 |
+| 2 | [おまつりの みち](videos/ja/takahamajr-02.mp4) | [The festival road](videos/en/takahamajr-02.mp4) | 26秒 |
+| 3 | [はまべの ゴミひろい](videos/ja/takahamajr-03.mp4) | [Beach clean-up](videos/en/takahamajr-03.mp4) | 25秒 |
+| 4 | [ハーブを つもう](videos/ja/takahamajr-04.mp4) | [Pick the herbs](videos/en/takahamajr-04.mp4) | 25秒 |
+| 5 | [やまに のぼろう](videos/ja/takahamajr-05.mp4) | [Up the mountain](videos/en/takahamajr-05.mp4) | 24秒 |
+
+## 🌾 とかち ひろびろ たんけん ／ 🌾 Wide Tokachi Explorer
+
+| ステージ | 日本語 | English | 長さ |
+|---|---|---|---|
+| 1 | [帯広から はたけへ](videos/ja/tokachi-01.mp4) | [From Obihiro to the farm](videos/en/tokachi-01.mp4) | 33秒 |
+| 2 | [ぼうふうりんの なえぎ](videos/ja/tokachi-02.mp4) | [Windbreak saplings](videos/en/tokachi-02.mp4) | 29秒 |
+| 3 | [パッチワークの はたけ](videos/ja/tokachi-03.mp4) | [The patchwork field](videos/en/tokachi-03.mp4) | 41秒 |
+| 4 | [りんさくで うえよう](videos/ja/tokachi-04.mp4) | [Crop rotation](videos/en/tokachi-04.mp4) | 44秒 |
+| 5 | [サケの ぼうけん（十勝川の 魚道）](videos/ja/tokachi-05.mp4) | [Salmon on the fish ladder](videos/en/tokachi-05.mp4) | 33秒 |
+| 6 | [ジュエリーアイスを とろう](videos/ja/tokachi-06.mp4) | [Photograph the Jewelry Ice](videos/en/tokachi-06.mp4) | 35秒 |
+| 7 | [大樹町から うちあげ](videos/ja/tokachi-07.mp4) | [Launch from Taiki](videos/en/tokachi-07.mp4) | 44秒 |
+
+## 🧭 やじるしで とかち ／ 🧭 Tokachi with Arrows
+
+| ステージ | 日本語 | English | 長さ |
+|---|---|---|---|
+| 1 | [はたけへ いこう](videos/ja/tokachijr-01.mp4) | [To the farm](videos/en/tokachijr-01.mp4) | 24秒 |
+| 2 | [なえぎを うえよう](videos/ja/tokachijr-02.mp4) | [Plant saplings](videos/en/tokachijr-02.mp4) | 26秒 |
+| 3 | [ぼくじょうの うし](videos/ja/tokachijr-03.mp4) | [Cows at the ranch](videos/en/tokachijr-03.mp4) | 26秒 |
+| 4 | [サケの 魚道](videos/ja/tokachijr-04.mp4) | [The fish ladder](videos/en/tokachijr-04.mp4) | 23秒 |
+| 5 | [ジュエリーアイスを とろう](videos/ja/tokachijr-05.mp4) | [Jewelry Ice](videos/en/tokachijr-05.mp4) | 26秒 |
+
+## 🌫️ くしろ きりの なかの たんけん ／ 🌫️ Kushiro Through the Fog
+
+| ステージ | 日本語 | English | 長さ |
+|---|---|---|---|
+| 1 | [幣舞橋へ](videos/ja/kushiro-01.mp4) | [To Nusamai Bridge](videos/en/kushiro-01.mp4) | 29秒 |
+| 2 | [和商市場の 勝手丼](videos/ja/kushiro-02.mp4) | [Katte-don at Washō Market](videos/en/kushiro-02.mp4) | 30秒 |
+| 3 | [きりの 釧路湿原](videos/ja/kushiro-03.mp4) | [Kushiro Marsh in the fog](videos/en/kushiro-03.mp4) | 44秒 |
+| 4 | [タンチョウを かぞえよう](videos/ja/kushiro-04.mp4) | [Count the cranes](videos/en/kushiro-04.mp4) | 40秒 |
+| 5 | [阿寒湖の マリモを まもろう](videos/ja/kushiro-05.mp4) | [Protect the marimo of Lake Akan](videos/en/kushiro-05.mp4) | 36秒 |
+| 6 | [摩周湖の とうめいど](videos/ja/kushiro-06.mp4) | [How clear is Lake Mashū?](videos/en/kushiro-06.mp4) | 44秒 |
+| 7 | [タンチョウの ダンス](videos/ja/kushiro-07.mp4) | [The cranes’ dance](videos/en/kushiro-07.mp4) | 34秒 |
+
+## 🧭 やじるしで くしろ ／ 🧭 Kushiro with Arrows
+
+| ステージ | 日本語 | English | 長さ |
+|---|---|---|---|
+| 1 | [幣舞橋へ いこう](videos/ja/kushirojr-01.mp4) | [To the bridge](videos/en/kushirojr-01.mp4) | 24秒 |
+| 2 | [勝手丼を つくろう](videos/ja/kushirojr-02.mp4) | [Make a katte-don](videos/en/kushirojr-02.mp4) | 26秒 |
+| 3 | [湿原の 木道](videos/ja/kushirojr-03.mp4) | [The marsh boardwalk](videos/en/kushirojr-03.mp4) | 25秒 |
+| 4 | [タンチョウを みよう](videos/ja/kushirojr-04.mp4) | [Watch the cranes](videos/en/kushirojr-04.mp4) | 24秒 |
+| 5 | [マリモを よけよう](videos/ja/kushirojr-05.mp4) | [Go around the marimo](videos/en/kushirojr-05.mp4) | 27秒 |
+
 ## 🐍 Pythonで おえかき ／ 🐍 Python Drawing
 
 | おだい | 日本語 | English | 長さ |
@@ -263,3 +329,39 @@ Short explanation videos for every stage (1280×720, 30 fps, captions + sound ef
 | 5 | [def step_up():](videos/ja/pymiyazu-05.mp4) | [def step_up():](videos/en/pymiyazu-05.mp4) | 59秒 |
 | 6 | [while not bridge_closed():](videos/ja/pymiyazu-06.mp4) | [while not bridge_closed():](videos/en/pymiyazu-06.mp4) | 50秒 |
 | 7 | [ぎゃくに たどる](videos/ja/pymiyazu-07.mp4) | [Trace it backwards](videos/en/pymiyazu-07.mp4) | 50秒 |
+
+## 🐍 Pythonで たかはま ／ 🐍 Python Takahama
+
+| ステージ | 日本語 | English | 長さ |
+|---|---|---|---|
+| 1 | [forward() と pray()](videos/ja/pytakahama-01.mp4) | [forward() and pray()](videos/en/pytakahama-01.mp4) | 29秒 |
+| 2 | [for で おたびしょ](videos/ja/pytakahama-02.mp4) | [for and the festival stops](videos/en/pytakahama-02.mp4) | 32秒 |
+| 3 | [if is_trash():](videos/ja/pytakahama-03.mp4) | [if is_trash():](videos/en/pytakahama-03.mp4) | 34秒 |
+| 4 | [if ・ else](videos/ja/pytakahama-04.mp4) | [if / else](videos/en/pytakahama-04.mp4) | 39秒 |
+| 5 | [def climb(n):](videos/ja/pytakahama-05.mp4) | [def climb(n):](videos/en/pytakahama-05.mp4) | 36秒 |
+| 6 | [ふたつの ピーク](videos/ja/pytakahama-06.mp4) | [Two peaks](videos/en/pytakahama-06.mp4) | 30秒 |
+| 7 | [while not at_top():](videos/ja/pytakahama-07.mp4) | [while not at_top():](videos/en/pytakahama-07.mp4) | 36秒 |
+
+## 🐍 Pythonで とかち ／ 🐍 Python Tokachi
+
+| ステージ | 日本語 | English | 長さ |
+|---|---|---|---|
+| 1 | [forward() で はたけへ](videos/ja/pytokachi-01.mp4) | [forward() to the farm](videos/en/pytokachi-01.mp4) | 35秒 |
+| 2 | [for で なえぎ](videos/ja/pytokachi-02.mp4) | [for and saplings](videos/en/pytokachi-02.mp4) | 33秒 |
+| 3 | [for の なかに for](videos/ja/pytokachi-03.mp4) | [for inside for](videos/en/pytokachi-03.mp4) | 42秒 |
+| 4 | [if ・ elif ・ else](videos/ja/pytokachi-04.mp4) | [if / elif / else](videos/en/pytokachi-04.mp4) | 48秒 |
+| 5 | [if power() < 2:](videos/ja/pytokachi-05.mp4) | [if power() < 2:](videos/en/pytokachi-05.mp4) | 32秒 |
+| 6 | [and（かつ）](videos/ja/pytokachi-06.mp4) | [and](videos/en/pytokachi-06.mp4) | 35秒 |
+| 7 | [カウントダウン](videos/ja/pytokachi-07.mp4) | [Countdown](videos/en/pytokachi-07.mp4) | 45秒 |
+
+## 🐍 Pythonで くしろ ／ 🐍 Python Kushiro
+
+| ステージ | 日本語 | English | 長さ |
+|---|---|---|---|
+| 1 | [forward() で 幣舞橋へ](videos/ja/pykushiro-01.mp4) | [forward() to the bridge](videos/en/pykushiro-01.mp4) | 31秒 |
+| 2 | [for で 勝手丼](videos/ja/pykushiro-02.mp4) | [for and katte-don](videos/en/pykushiro-02.mp4) | 32秒 |
+| 3 | [センサーで すすむ](videos/ja/pykushiro-03.mp4) | [Moving with sensors](videos/en/pykushiro-03.mp4) | 45秒 |
+| 4 | [count で かぞえる](videos/ja/pykushiro-04.mp4) | [Counting with count](videos/en/pykushiro-04.mp4) | 40秒 |
+| 5 | [or（または）](videos/ja/pykushiro-05.mp4) | [or](videos/en/pykushiro-05.mp4) | 40秒 |
+| 6 | [いちばん おおきい あたい](videos/ja/pykushiro-06.mp4) | [The biggest value](videos/en/pykushiro-06.mp4) | 44秒 |
+| 7 | [def step(): で ダンス](videos/ja/pykushiro-07.mp4) | [Dance with def step():](videos/en/pykushiro-07.mp4) | 36秒 |

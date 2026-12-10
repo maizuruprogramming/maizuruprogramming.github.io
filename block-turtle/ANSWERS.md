@@ -23,6 +23,9 @@
 - 🐍 **Pythonで こわす・おく**（python-craft.html）：ステージ 1〜7
 - 🚢 **ふねで めぐろう まいづるこう**（maizuru.html）：ステージ 1〜7、🧭 **やじるしで まいづるこう**（maizuru-junior.html）：ステージ 1〜5
 - 🌉 **あるいて わたろう あまのはしだて**（miyazu.html）：ステージ 1〜7、🧭 **やじるしで あまのはしだて**（miyazu-junior.html）：ステージ 1〜5
+- ⛰️ **たかはま ぐるっと たんけん**（takahama.html）：ステージ 1〜7、🧭 **やじるしで たかはま**（takahama-junior.html）：ステージ 1〜5、🐍 **Pythonで たかはま**（python-takahama.html）：ステージ 1〜7
+- 🌾 **とかち ひろびろ たんけん**（tokachi.html）：ステージ 1〜7、🧭 **やじるしで とかち**（tokachi-junior.html）：ステージ 1〜5、🐍 **Pythonで とかち**（python-tokachi.html）：ステージ 1〜7
+- 🌫️ **くしろ きりの なかの たんけん**（kushiro.html）：ステージ 1〜7、🧭 **やじるしで くしろ**（kushiro-junior.html）：ステージ 1〜5、🐍 **Pythonで くしろ**（python-kushiro.html）：ステージ 1〜7
 - 🐍 **Pythonで まいづるこう・あまのはしだて**（python-maizuru.html ／ python-miyazu.html）：ステージ 1〜7・1〜7
 - 🐍 **Pythonで やじるし めいろ・かぎと とびら・てきを よける**（python-maze-junior.html ／ python-maze-key.html ／ python-maze-enemy.html）：ステージ 1〜6・1〜4・1〜4
 
@@ -1362,6 +1365,466 @@ for i in range(4):
     forward()
 ```
 
+# 🧭 やじるしで たかはま（takahama-junior.html）
+
+やじるしで あるく、ていがくねん むけの たかはま。じゅんばん と くりかえし、さいごは やまのぼり。
+
+### ステージ1　じんじゃへ いこう
+![ステージ1　じんじゃへ いこう](images/answers/takahamajr1.png)
+**ポイント**：みぎへ 2つ → うえへ 2つ → おまいり。
+
+### ステージ2　おまつりの みち
+![ステージ2　おまつりの みち](images/answers/takahamajr2.png)
+**ポイント**：「みぎへ・おまいり・みぎへ」が 2かい。
+
+### ステージ3　はまべの ゴミひろい
+![ステージ3　はまべの ゴミひろい](images/answers/takahamajr3.png)
+**ポイント**：「みぎへ・ひろう・みぎへ」が 2かい。
+
+### ステージ4　ハーブを つもう
+![ステージ4　ハーブを つもう](images/answers/takahamajr4.png)
+**ポイント**：「みぎへ → つむ」を 4かい。
+
+### ステージ5　やまに のぼろう
+![ステージ5　やまに のぼろう](images/answers/takahamajr5.png)
+**ポイント**：のぼる を 3かい くりかえして、みぎへ。
+
+# ⛰️ たかはま ぐるっと たんけん（takahama.html）
+
+福井県高浜町を めぐります。佐伎治神社で おまいり、和田海岸で ゴミひろい、ハーバルビレッジで ハーブつみ、そして 青葉山へ。「もし〜なら／でなければ」「かずを わたす じぶんの ブロック」「〜まで くりかえす ＋ もし」を まなびます。ステージ5〜7 は やまを よこから みた ばんめんです。
+
+### ステージ1　佐伎治神社へ おまいり
+![ステージ1　佐伎治神社へ おまいり](images/answers/takahama1.png)
+**ポイント**：すすむ 3かい → ひだりを むく → すすむ 2かい → おまいり。
+
+### ステージ2　七年祭の おたびしょ めぐり
+![ステージ2　七年祭の おたびしょ めぐり](images/answers/takahama2.png)
+**ポイント**：「すすむ・すすむ・おまいり」が 3かい。さいごに すすむ で はたへ。
+
+### ステージ3　和田海岸の ビーチクリーン
+![ステージ3　和田海岸の ビーチクリーン](images/answers/takahama3.png)
+**ポイント**：くりかえしの なかで「すすむ」の あとに「もし ゴミが あったら［ひろう］」。
+
+### ステージ4　ハーバルビレッジの はたけ
+![ステージ4　ハーバルビレッジの はたけ](images/answers/takahama4.png)
+**ポイント**：どの マスも ハーブ か ざっそう。「でなければ」で かならず どちらかを する。
+
+### ステージ5　青葉山を のぼろう
+![ステージ5　青葉山を のぼろう](images/answers/takahama5.png)
+**ポイント**：「のぼる（だん）」の なかは「だん」の かずだけ くりかえす（のぼる）。つかう ときに 2 を いれる。
+
+### ステージ6　ふたつの ピーク
+![ステージ6　ふたつの ピーク](images/answers/takahama6.png)
+**ポイント**：のぼる 4だん → くだる → のぼる 1だん。おなじ ブロックを ちがう かずで つかう。
+
+### ステージ7　どんな やまでも さんちょうへ
+![ステージ7　どんな やまでも さんちょうへ](images/answers/takahama7.png)
+**ポイント**：さんちょうに つくまで くりかえす（もし のぼりざか なら のぼる、でなければ すすむ）。
+
+# 🐍 Pythonで たかはま（python-takahama.html）
+
+たかはまを Python で。if・else、ひきすう つきの def climb(n):、while not at_top(): を かきます。
+
+### ステージ1　forward() と pray()
+
+**ポイント**：forward() 3ぎょう → turn_left() → forward() 2ぎょう → pray()。
+
+```python
+forward()
+forward()
+forward()
+turn_left()
+forward()
+forward()
+pray()
+```
+
+### ステージ2　for で おたびしょ
+
+**ポイント**：for の なかに forward() 2ぎょうと pray()。さいごの forward() は じさげ しない。
+
+```python
+for i in range(3):
+    forward()
+    forward()
+    pray()
+forward()
+```
+
+### ステージ3　if is_trash():
+
+**ポイント**：for の なかで forward() の あとに if is_trash(): pick_up()。
+
+```python
+for i in range(7):
+    forward()
+    if is_trash():
+        pick_up()
+```
+
+### ステージ4　if ・ else
+
+**ポイント**：if is_herb(): pick_herb() と else: pull_weed()。else は if と おなじ じさげ。
+
+```python
+for i in range(7):
+    forward()
+    if is_herb():
+        pick_herb()
+    else:
+        pull_weed()
+```
+
+### ステージ5　def climb(n):
+
+**ポイント**：def climb(n): の なかで for i in range(n): climb_up()。つかう ときは climb(2)。
+
+```python
+def climb(n):
+    for i in range(n):
+        climb_up()
+
+climb(2)
+forward()
+forward()
+climb(2)
+forward()
+```
+
+### ステージ6　ふたつの ピーク
+
+**ポイント**：climb(4) → climb_down() → climb(1)。
+
+```python
+def climb(n):
+    for i in range(n):
+        climb_up()
+
+climb(4)
+climb_down()
+climb(1)
+```
+
+### ステージ7　while not at_top():
+
+**ポイント**：while not at_top(): の なかで if is_slope(): climb_up() else: forward()。
+
+```python
+while not at_top():
+    if is_slope():
+        climb_up()
+    else:
+        forward()
+```
+
+# 🧭 やじるしで とかち（tokachi-junior.html）
+
+やじるしで うごく、ていがくねん むけの とかち。はたけ・なえぎ・ぼくじょうの うし・サケの 魚道・ジュエリーアイス。
+
+### ステージ1　はたけへ いこう
+![ステージ1　はたけへ いこう](images/answers/tokachijr1.png)
+**ポイント**：みぎへ 2つ → うえへ 2つ。
+
+### ステージ2　なえぎを うえよう
+![ステージ2　なえぎを うえよう](images/answers/tokachijr2.png)
+**ポイント**：「みぎへ → うえる」を 3かい、さいごに みぎへ。
+
+### ステージ3　ぼくじょうの うし
+![ステージ3　ぼくじょうの うし](images/answers/tokachijr3.png)
+**ポイント**：「みぎへ・よぶ・みぎへ」が 2かい。
+
+### ステージ4　サケの 魚道
+![ステージ4　サケの 魚道](images/answers/tokachijr4.png)
+**ポイント**：「のぼる → みぎへ」を 2かい。
+
+### ステージ5　ジュエリーアイスを とろう
+![ステージ5　ジュエリーアイスを とろう](images/answers/tokachijr5.png)
+**ポイント**：「みぎへ → とる」を 4かい。
+
+# 🌾 とかち ひろびろ たんけん（tokachi.html）
+
+北海道 十勝地方を めぐります。帯広から トラクターで はたけへ、ぼうふうりんを うえ、パッチワークの はたけに たねまき、りんさく、十勝川の 魚道を のぼる サケ、ジュエリーアイス、そして 大樹町から ロケットの うちあげ。「くりかえしの なかの くりかえし」「もし … でなければ もし …」「へんすうを くらべる」「かつ」「カウントダウン」を まなびます。
+
+### ステージ1　帯広から はたけへ
+![ステージ1　帯広から はたけへ](images/answers/tokachi1.png)
+**ポイント**：すすむ 3かい → ひだり → すすむ 2かい → みぎ → すすむ 2かい。
+
+### ステージ2　ぼうふうりんの なえぎ
+![ステージ2　ぼうふうりんの なえぎ](images/answers/tokachi2.png)
+**ポイント**：「すすむ・うえる・すすむ」が 3かい。さいごに すすむ で はたへ。
+
+### ステージ3　パッチワークの はたけ
+![ステージ3　パッチワークの はたけ](images/answers/tokachi3.png)
+**ポイント**：なかの くりかえし（6かい：すすむ・まく）で 1れつ。そとの くりかえし（3かい）で 3れつ。Uターン は なかの くりかえしの あと。
+
+### ステージ4　りんさくで うえよう
+![ステージ4　りんさくで うえよう](images/answers/tokachi4.png)
+**ポイント**：きょねんが こむぎ・てんさい・まめ なら その つぎ、どれでも なければ（じゃがいも）こむぎ。「でなければ」の なかに また「もし」。
+
+### ステージ5　サケの ぼうけん（十勝川の 魚道）
+![ステージ5　サケの ぼうけん（十勝川の 魚道）](images/answers/tokachi5.png)
+**ポイント**：ちからが 2より すくない ときだけ やすむ。たいら 1、だん 2 つかう。
+
+### ステージ6　ジュエリーアイスを とろう
+![ステージ6　ジュエリーアイスを とろう](images/answers/tokachi6.png)
+**ポイント**：こおりが ある「かつ」はれ の ときだけ とる。どちらか 1つ では たりない。
+
+### ステージ7　大樹町から うちあげ
+![ステージ7　大樹町から うちあげ](images/answers/tokachi7.png)
+**ポイント**：うちあげ するまで くりかえす。はれ かつ かぜ よわい 日に カウントを 5 に して、0 に なるまで 1 へらしてから うちあげ。でなければ つぎの 日へ。
+
+# 🐍 Pythonで とかち（python-tokachi.html）
+
+とかちを Python で。for の なかの for、if・elif・else、power() < 2、and、count -= 1 と while not launched(): を かきます。
+
+### ステージ1　forward() で はたけへ
+
+**ポイント**：forward() 3ぎょう → turn_left() → forward() 2ぎょう → turn_right() → forward() 2ぎょう。
+
+```python
+forward()
+forward()
+forward()
+turn_left()
+forward()
+forward()
+turn_right()
+forward()
+forward()
+```
+
+### ステージ2　for で なえぎ
+
+**ポイント**：for の なかに forward()・plant_tree()・forward()。さいごの forward() は じさげ しない。
+
+```python
+for i in range(3):
+    forward()
+    plant_tree()
+    forward()
+forward()
+```
+
+### ステージ3　for の なかに for
+
+**ポイント**：なかの for は スペース 8つ、u_turn() は スペース 4つ。
+
+```python
+for i in range(3):
+    for i in range(6):
+        forward()
+        sow()
+    u_turn()
+```
+
+### ステージ4　if ・ elif ・ else
+
+**ポイント**：if last_year('wheat'): → elif … → else: plant('wheat')。elif は いくつでも つづけられる。
+
+```python
+for i in range(7):
+    forward()
+    if last_year('wheat'):
+        plant('beet')
+    elif last_year('beet'):
+        plant('beans')
+    elif last_year('beans'):
+        plant('potato')
+    else:
+        plant('wheat')
+```
+
+### ステージ5　if power() < 2:
+
+**ポイント**：if power() < 2: rest() の あとに swim()。swim() は if の そと。
+
+```python
+for i in range(7):
+    if power() < 2:
+        rest()
+    swim()
+```
+
+### ステージ6　and（かつ）
+
+**ポイント**：if is_ice() and is_sunny(): photo()。and は「どちらも ほんとう」。
+
+```python
+for i in range(7):
+    forward()
+    if is_ice() and is_sunny():
+        photo()
+```
+
+### ステージ7　カウントダウン
+
+**ポイント**：count = 5 → while count > 0: count -= 1 → launch()。そとがわは while not launched():。
+
+```python
+while not launched():
+    if is_sunny() and is_calm():
+        count = 5
+        while count > 0:
+            count -= 1
+        launch()
+    else:
+        next_day()
+```
+
+# 🧭 やじるしで くしろ（kushiro-junior.html）
+
+やじるしで うごく、ていがくねん むけの くしろ。幣舞橋・勝手丼・湿原の 木道・タンチョウ・阿寒湖の マリモ。
+
+### ステージ1　幣舞橋へ いこう
+![ステージ1　幣舞橋へ いこう](images/answers/kushirojr1.png)
+**ポイント**：みぎへ 2つ → うえへ 2つ。
+
+### ステージ2　勝手丼を つくろう
+![ステージ2　勝手丼を つくろう](images/answers/kushirojr2.png)
+**ポイント**：「みぎへ → のせる」を 3かい、さいごに みぎへ。
+
+### ステージ3　湿原の 木道
+![ステージ3　湿原の 木道](images/answers/kushirojr3.png)
+**ポイント**：みぎへ → うえへ 2つ → みぎへ 2つ。
+
+### ステージ4　タンチョウを みよう
+![ステージ4　タンチョウを みよう](images/answers/kushirojr4.png)
+**ポイント**：「みぎへ → みる」を 3かい。
+
+### ステージ5　マリモを よけよう
+![ステージ5　マリモを よけよう](images/answers/kushirojr5.png)
+**ポイント**：みぎへ → うえへ → みぎへ 2つ → したへ → みぎへ。
+
+# 🌫️ くしろ きりの なかの たんけん（kushiro.html）
+
+北海道 釧路地方を めぐります。えきから 幣舞橋へ、和商市場で 勝手丼、きりの 釧路湿原を 木道で たんけん、鶴居村で タンチョウを かぞえ、阿寒湖では マリモを よけて、摩周湖で とうめいどを はかり、さいごは タンチョウの ダンス。「まわりを しらべて すすむ（センサー）」「へんすうで かぞえる」「または」「いちばん おおきい あたいを さがす」「じぶんの ブロックを くみあわせる」を まなびます。
+
+### ステージ1　幣舞橋へ
+![ステージ1　幣舞橋へ](images/answers/kushiro1.png)
+**ポイント**：すすむ 4かい → ひだりを むく → すすむ 3かい。
+
+### ステージ2　和商市場の 勝手丼
+![ステージ2　和商市場の 勝手丼](images/answers/kushiro2.png)
+**ポイント**：「すすむ・すすむ・のせる」が 3かい。さいごに すすむ で はたへ。
+
+### ステージ3　きりの 釧路湿原
+![ステージ3　きりの 釧路湿原](images/answers/kushiro3.png)
+**ポイント**：「もし まえが 木道 なら すすむ、でなければ もし みぎが 木道 なら みぎ、でなければ ひだり」を ゴールまで くりかえす。みちの かたちを しらなくても すすめる。
+
+### ステージ4　タンチョウを かぞえよう
+![ステージ4　タンチョウを かぞえよう](images/answers/kushiro4.png)
+**ポイント**：さいしょに カウントを 0 に して、タンチョウが いた ときだけ 1 ふやす。さいごに ほうこく。
+
+### ステージ5　阿寒湖の マリモを まもろう
+![ステージ5　阿寒湖の マリモを まもろう](images/answers/kushiro5.png)
+**ポイント**：まえが マリモ「または」あさせ なら よける。どちらか 1つ でも ほんとう なら よける。
+
+### ステージ6　摩周湖の とうめいど
+![ステージ6　摩周湖の とうめいど](images/answers/kushiro6.png)
+**ポイント**：さいこうを 0 に して、はかった あたいが さいこうより おおきい ときだけ いれかえる。さいごに さいこうを ほうこく。
+
+### ステージ7　タンチョウの ダンス
+![ステージ7　タンチョウの ダンス](images/answers/kushiro7.png)
+**ポイント**：「ジャンプ・はばたく・ジャンプ」を「ステップ」に まとめ、「おじぎ → ステップ」を 2かい くりかえす。
+
+# 🐍 Pythonで くしろ（python-kushiro.html）
+
+くしろを Python で。is_path_ahead() などの しらべる めいれい、count += 1 と report(count)、or、d = measure() と さいだい、def step(): を かきます。
+
+### ステージ1　forward() で 幣舞橋へ
+
+**ポイント**：forward() 4ぎょう → turn_left() → forward() 3ぎょう。
+
+```python
+forward()
+forward()
+forward()
+forward()
+turn_left()
+forward()
+forward()
+forward()
+```
+
+### ステージ2　for で 勝手丼
+
+**ポイント**：for の なかに forward()・forward()・put()。さいごの forward() は じさげ しない。
+
+```python
+for i in range(3):
+    forward()
+    forward()
+    put()
+forward()
+```
+
+### ステージ3　センサーで すすむ
+
+**ポイント**：while not at_goal(): の なかで if is_path_ahead(): forward() → elif is_path_right(): turn_right() → else: turn_left()。
+
+```python
+while not at_goal():
+    if is_path_ahead():
+        forward()
+    elif is_path_right():
+        turn_right()
+    else:
+        turn_left()
+```
+
+### ステージ4　count で かぞえる
+
+**ポイント**：count = 0 → for の なかで if is_tancho(): count += 1 → さいごに report(count)。
+
+```python
+count = 0
+for i in range(7):
+    forward()
+    if is_tancho():
+        count += 1
+report(count)
+```
+
+### ステージ5　or（または）
+
+**ポイント**：if is_marimo() or is_shallow(): go_around()  else: forward()。or は「どちらか 1つ でも ほんとう」。
+
+```python
+while not at_goal():
+    if is_marimo() or is_shallow():
+        go_around()
+    else:
+        forward()
+```
+
+### ステージ6　いちばん おおきい あたい
+
+**ポイント**：d = measure() で あたいを へんすうに いれ、if d > best: best = d。さいごに report(best)。
+
+```python
+best = 0
+for i in range(7):
+    forward()
+    d = measure()
+    if d > best:
+        best = d
+report(best)
+```
+
+### ステージ7　def step(): で ダンス
+
+**ポイント**：def step(): の なかに jump()・flap()・jump()。for i in range(2): の なかで bow() → step()。
+
+```python
+def step():
+    jump()
+    flap()
+    jump()
+
+for i in range(2):
+    bow()
+    step()
+```
 # English answers
 
 This section has the answers for the four block apps and the four 🐍 Python apps. In every image, the blocks are on the left and the result is on the right (🐍 Python shows the answer code).
@@ -1379,6 +1842,9 @@ These images show the English block labels. To see the same blocks in the app, s
 - 🐍 **Python Break & Build** (python-craft.html): stages 1–7
 - 🚢 **Maizuru Port Boat Tour** (maizuru.html): stages 1–7, 🧭 **Maizuru Port with Arrows** (maizuru-junior.html): stages 1–5
 - 🌉 **Walk Across Amanohashidate** (miyazu.html): stages 1–7, 🧭 **Amanohashidate with Arrows** (miyazu-junior.html): stages 1–5
+- ⛰️ **Takahama Explorer** (takahama.html): stages 1–7, 🧭 **Takahama with Arrows** (takahama-junior.html): stages 1–5, 🐍 **Python Takahama** (python-takahama.html): stages 1–7
+- 🌾 **Wide Tokachi Explorer** (tokachi.html): stages 1–7, 🧭 **Tokachi with Arrows** (tokachi-junior.html): stages 1–5, 🐍 **Python Tokachi** (python-tokachi.html): stages 1–7
+- 🌫️ **Kushiro Through the Fog** (kushiro.html): stages 1–7, 🧭 **Kushiro with Arrows** (kushiro-junior.html): stages 1–5, 🐍 **Python Kushiro** (python-kushiro.html): stages 1–7
 - 🐍 **Python Maizuru Port / Python Amanohashidate** (python-maizuru.html / python-miyazu.html): stages 1–7 each
 
 ## 📖 Teacher mode (load the answer blocks)
@@ -2635,4 +3101,465 @@ for i in range(4):
     forward()
     turn_right()
     forward()
+```
+
+# 🧭 Takahama with Arrows (takahama-junior.html)
+
+Takahama for younger kids, with arrows: order and loops, ending with a mountain climb.
+
+### Stage 1: To the shrine
+![Stage 1: To the shrine](images/answers/en/takahamajr1.png)
+**Point**: Right ×2 → up ×2 → pray.
+
+### Stage 2: The festival road
+![Stage 2: The festival road](images/answers/en/takahamajr2.png)
+**Point**: “Right, pray, right” twice.
+
+### Stage 3: Beach clean-up
+![Stage 3: Beach clean-up](images/answers/en/takahamajr3.png)
+**Point**: “Right, pick up, right” twice.
+
+### Stage 4: Pick the herbs
+![Stage 4: Pick the herbs](images/answers/en/takahamajr4.png)
+**Point**: Repeat “right → pick” 4 times.
+
+### Stage 5: Up the mountain
+![Stage 5: Up the mountain](images/answers/en/takahamajr5.png)
+**Point**: Repeat “climb up” 3 times, then right.
+
+# ⛰️ Takahama Explorer (takahama.html)
+
+Explore Takahama in Fukui: pray at Sakichi Shrine, clean up Wada Beach, pick herbs at the Herbal Village, then climb Mt. Aoba. Learn “if … else”, blocks that take a number, and “repeat until” with “if”. Stages 5–7 show the mountain from the side.
+
+### Stage 1: Visit Sakichi Shrine
+![Stage 1: Visit Sakichi Shrine](images/answers/en/takahama1.png)
+**Point**: Forward ×3 → turn left → forward ×2 → pray.
+
+### Stage 2: The festival stops
+![Stage 2: The festival stops](images/answers/en/takahama2.png)
+**Point**: “Forward, forward, pray” 3 times, then one more forward to the flag.
+
+### Stage 3: Beach clean-up at Wada
+![Stage 3: Beach clean-up at Wada](images/answers/en/takahama3.png)
+**Point**: Inside the loop: forward, then “if there is trash: pick up”.
+
+### Stage 4: The herb garden
+![Stage 4: The herb garden](images/answers/en/takahama4.png)
+**Point**: Every square is a herb or a weed, so “else” always does one of the two.
+
+### Stage 5: Climb Mt. Aoba
+![Stage 5: Climb Mt. Aoba](images/answers/en/takahama5.png)
+**Point**: Inside “climb (steps)”: repeat “steps” times (climb up). Put 2 in when you use it.
+
+### Stage 6: Two peaks
+![Stage 6: Two peaks](images/answers/en/takahama6.png)
+**Point**: Climb 4 → climb down → climb 1: the same block with different numbers.
+
+### Stage 7: Any mountain
+![Stage 7: Any mountain](images/answers/en/takahama7.png)
+**Point**: Repeat until the summit (if the path goes up: climb up, else: forward).
+
+# 🐍 Python Takahama (python-takahama.html)
+
+Takahama in Python: if / else, def climb(n): with a parameter, and while not at_top():.
+
+### Stage 1: forward() and pray()
+
+**Point**: Three forward(), turn_left(), two forward(), pray().
+
+```python
+forward()
+forward()
+forward()
+turn_left()
+forward()
+forward()
+pray()
+```
+
+### Stage 2: for and the festival stops
+
+**Point**: Two forward() and pray() inside for; the last forward() is not indented.
+
+```python
+for i in range(3):
+    forward()
+    forward()
+    pray()
+forward()
+```
+
+### Stage 3: if is_trash():
+
+**Point**: Inside for: forward(), then if is_trash(): pick_up().
+
+```python
+for i in range(7):
+    forward()
+    if is_trash():
+        pick_up()
+```
+
+### Stage 4: if / else
+
+**Point**: if is_herb(): pick_herb() and else: pull_weed(). else has the same indent as if.
+
+```python
+for i in range(7):
+    forward()
+    if is_herb():
+        pick_herb()
+    else:
+        pull_weed()
+```
+
+### Stage 5: def climb(n):
+
+**Point**: Inside def climb(n): for i in range(n): climb_up(). Call it as climb(2).
+
+```python
+def climb(n):
+    for i in range(n):
+        climb_up()
+
+climb(2)
+forward()
+forward()
+climb(2)
+forward()
+```
+
+### Stage 6: Two peaks
+
+**Point**: climb(4) → climb_down() → climb(1).
+
+```python
+def climb(n):
+    for i in range(n):
+        climb_up()
+
+climb(4)
+climb_down()
+climb(1)
+```
+
+### Stage 7: while not at_top():
+
+**Point**: Inside while not at_top(): if is_slope(): climb_up() else: forward().
+
+```python
+while not at_top():
+    if is_slope():
+        climb_up()
+    else:
+        forward()
+```
+
+# 🧭 Tokachi with Arrows (tokachi-junior.html)
+
+Tokachi for younger kids, with arrows: the farm, saplings, cows at the ranch, the salmon fish ladder and Jewelry Ice.
+
+### Stage 1: To the farm
+![Stage 1: To the farm](images/answers/en/tokachijr1.png)
+**Point**: Right ×2 → up ×2.
+
+### Stage 2: Plant saplings
+![Stage 2: Plant saplings](images/answers/en/tokachijr2.png)
+**Point**: Repeat “right → plant” 3 times, then right.
+
+### Stage 3: Cows at the ranch
+![Stage 3: Cows at the ranch](images/answers/en/tokachijr3.png)
+**Point**: “Right, call, right” twice.
+
+### Stage 4: The fish ladder
+![Stage 4: The fish ladder](images/answers/en/tokachijr4.png)
+**Point**: Repeat “climb → right” twice.
+
+### Stage 5: Jewelry Ice
+![Stage 5: Jewelry Ice](images/answers/en/tokachijr5.png)
+**Point**: Repeat “right → photo” 4 times.
+
+# 🌾 Wide Tokachi Explorer (tokachi.html)
+
+Explore the Tokachi region of Hokkaido: drive a tractor from Obihiro to the farm, plant a windbreak, sow a patchwork field, rotate crops, help salmon up the Tokachi River fish ladder, photograph Jewelry Ice, and launch a rocket from Taiki. Learn loops inside loops, “else if”, comparing a variable, “and”, and counting down.
+
+### Stage 1: From Obihiro to the farm
+![Stage 1: From Obihiro to the farm](images/answers/en/tokachi1.png)
+**Point**: Forward ×3 → left → forward ×2 → right → forward ×2.
+
+### Stage 2: Windbreak saplings
+![Stage 2: Windbreak saplings](images/answers/en/tokachi2.png)
+**Point**: “Forward, plant, forward” 3 times, then forward to the flag.
+
+### Stage 3: The patchwork field
+![Stage 3: The patchwork field](images/answers/en/tokachi3.png)
+**Point**: The inner loop (6: forward, sow) does one row; the outer loop (3) does three rows. The U-turn comes after the inner loop.
+
+### Stage 4: Crop rotation
+![Stage 4: Crop rotation](images/answers/en/tokachi4.png)
+**Point**: If last year was wheat, beet or beans, plant the next; otherwise (potatoes) plant wheat. Put another “if” inside “else”.
+
+### Stage 5: Salmon on the fish ladder
+![Stage 5: Salmon on the fish ladder](images/answers/en/tokachi5.png)
+**Point**: Rest only when power is less than 2. Flat uses 1, a step uses 2.
+
+### Stage 6: Photograph the Jewelry Ice
+![Stage 6: Photograph the Jewelry Ice](images/answers/en/tokachi6.png)
+**Point**: Take a photo only when there is ice AND it is sunny. One of them is not enough.
+
+### Stage 7: Launch from Taiki
+![Stage 7: Launch from Taiki](images/answers/en/tokachi7.png)
+**Point**: Repeat until launched. On a sunny and calm day, set the count to 5, count down to 0, then launch; otherwise go to the next day.
+
+# 🐍 Python Tokachi (python-tokachi.html)
+
+Tokachi in Python: for inside for, if / elif / else, power() < 2, and, count -= 1, and while not launched():.
+
+### Stage 1: forward() to the farm
+
+**Point**: Three forward(), turn_left(), two forward(), turn_right(), two forward().
+
+```python
+forward()
+forward()
+forward()
+turn_left()
+forward()
+forward()
+turn_right()
+forward()
+forward()
+```
+
+### Stage 2: for and saplings
+
+**Point**: forward(), plant_tree(), forward() inside for; the last forward() is not indented.
+
+```python
+for i in range(3):
+    forward()
+    plant_tree()
+    forward()
+forward()
+```
+
+### Stage 3: for inside for
+
+**Point**: The inner for body has 8 spaces; u_turn() has 4.
+
+```python
+for i in range(3):
+    for i in range(6):
+        forward()
+        sow()
+    u_turn()
+```
+
+### Stage 4: if / elif / else
+
+**Point**: if last_year('wheat'): → elif … → else: plant('wheat'). You can chain as many elif as you need.
+
+```python
+for i in range(7):
+    forward()
+    if last_year('wheat'):
+        plant('beet')
+    elif last_year('beet'):
+        plant('beans')
+    elif last_year('beans'):
+        plant('potato')
+    else:
+        plant('wheat')
+```
+
+### Stage 5: if power() < 2:
+
+**Point**: if power() < 2: rest(), then swim() outside the if.
+
+```python
+for i in range(7):
+    if power() < 2:
+        rest()
+    swim()
+```
+
+### Stage 6: and
+
+**Point**: if is_ice() and is_sunny(): photo(). and means both are true.
+
+```python
+for i in range(7):
+    forward()
+    if is_ice() and is_sunny():
+        photo()
+```
+
+### Stage 7: Countdown
+
+**Point**: count = 5 → while count > 0: count -= 1 → launch(), inside while not launched():.
+
+```python
+while not launched():
+    if is_sunny() and is_calm():
+        count = 5
+        while count > 0:
+            count -= 1
+        launch()
+    else:
+        next_day()
+```
+
+# 🧭 Kushiro with Arrows (kushiro-junior.html)
+
+Kushiro for younger kids, with arrows: Nusamai Bridge, katte-don, the marsh boardwalk, red-crowned cranes and the marimo of Lake Akan.
+
+### Stage 1: To the bridge
+![Stage 1: To the bridge](images/answers/en/kushirojr1.png)
+**Point**: Right ×2 → up ×2.
+
+### Stage 2: Make a katte-don
+![Stage 2: Make a katte-don](images/answers/en/kushirojr2.png)
+**Point**: Repeat “right → add a topping” 3 times, then right.
+
+### Stage 3: The marsh boardwalk
+![Stage 3: The marsh boardwalk](images/answers/en/kushirojr3.png)
+**Point**: Right → up ×2 → right ×2.
+
+### Stage 4: Watch the cranes
+![Stage 4: Watch the cranes](images/answers/en/kushirojr4.png)
+**Point**: Repeat “right → look” 3 times.
+
+### Stage 5: Go around the marimo
+![Stage 5: Go around the marimo](images/answers/en/kushirojr5.png)
+**Point**: Right → up → right ×2 → down → right.
+
+# 🌫️ Kushiro Through the Fog (kushiro.html)
+
+Explore the Kushiro region of Hokkaido: walk to Nusamai Bridge, build a katte-don at Washō Market, cross the foggy Kushiro Marsh on the boardwalk, count red-crowned cranes in Tsurui, steer around the marimo of Lake Akan, measure the clearness of Lake Mashū, and dance like a crane. Learn moving by sensing, counting with a variable, “or”, finding the biggest value, and combining your own blocks.
+
+### Stage 1: To Nusamai Bridge
+![Stage 1: To Nusamai Bridge](images/answers/en/kushiro1.png)
+**Point**: Forward ×4 → turn left → forward ×3.
+
+### Stage 2: Katte-don at Washō Market
+![Stage 2: Katte-don at Washō Market](images/answers/en/kushiro2.png)
+**Point**: “Forward, forward, add a topping” 3 times, then forward to the flag.
+
+### Stage 3: Kushiro Marsh in the fog
+![Stage 3: Kushiro Marsh in the fog](images/answers/en/kushiro3.png)
+**Point**: Repeat “if the boardwalk goes ahead, move; else if it goes right, turn right; else turn left” until the goal. You can move without knowing the shape of the path.
+
+### Stage 4: Count the cranes
+![Stage 4: Count the cranes](images/answers/en/kushiro4.png)
+**Point**: Set the count to 0 first, add 1 only when there is a crane, then report it at the end.
+
+### Stage 5: Protect the marimo of Lake Akan
+![Stage 5: Protect the marimo of Lake Akan](images/answers/en/kushiro5.png)
+**Point**: Go around when there is marimo OR a shallow ahead. If either one is true, go around.
+
+### Stage 6: How clear is Lake Mashū?
+![Stage 6: How clear is Lake Mashū?](images/answers/en/kushiro6.png)
+**Point**: Set best to 0, and replace it only when the measured value is bigger. Report the best at the end.
+
+### Stage 7: The cranes’ dance
+![Stage 7: The cranes’ dance](images/answers/en/kushiro7.png)
+**Point**: Put “jump, flap, jump” into “step”, then repeat “bow → step” twice.
+
+# 🐍 Python Kushiro (python-kushiro.html)
+
+Kushiro in Python: sensor commands such as is_path_ahead(), count += 1 and report(count), or, d = measure() and the maximum, and def step():.
+
+### Stage 1: forward() to the bridge
+
+**Point**: Four forward(), turn_left(), three forward().
+
+```python
+forward()
+forward()
+forward()
+forward()
+turn_left()
+forward()
+forward()
+forward()
+```
+
+### Stage 2: for and katte-don
+
+**Point**: forward(), forward(), put() inside for; the last forward() is not indented.
+
+```python
+for i in range(3):
+    forward()
+    forward()
+    put()
+forward()
+```
+
+### Stage 3: Moving with sensors
+
+**Point**: Inside while not at_goal(): if is_path_ahead(): forward() → elif is_path_right(): turn_right() → else: turn_left().
+
+```python
+while not at_goal():
+    if is_path_ahead():
+        forward()
+    elif is_path_right():
+        turn_right()
+    else:
+        turn_left()
+```
+
+### Stage 4: Counting with count
+
+**Point**: count = 0 → inside for: if is_tancho(): count += 1 → report(count) at the end.
+
+```python
+count = 0
+for i in range(7):
+    forward()
+    if is_tancho():
+        count += 1
+report(count)
+```
+
+### Stage 5: or
+
+**Point**: if is_marimo() or is_shallow(): go_around()  else: forward(). or means at least one is true.
+
+```python
+while not at_goal():
+    if is_marimo() or is_shallow():
+        go_around()
+    else:
+        forward()
+```
+
+### Stage 6: The biggest value
+
+**Point**: d = measure() puts the value in a variable; if d > best: best = d. Then report(best).
+
+```python
+best = 0
+for i in range(7):
+    forward()
+    d = measure()
+    if d > best:
+        best = d
+report(best)
+```
+
+### Stage 7: Dance with def step():
+
+**Point**: Inside def step(): jump(), flap(), jump(). Inside for i in range(2): bow() → step().
+
+```python
+def step():
+    jump()
+    flap()
+    jump()
+
+for i in range(2):
+    bow()
+    step()
 ```

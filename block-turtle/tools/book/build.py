@@ -316,7 +316,7 @@ def build_body_simple(G, pages):
     entries.append(('p1', t(C.PART1), 'tp'))
     entries.append(('ch1', f'{ui("chapter", n=1)}　{t(C.CH1_TITLE)}', 'ch'))
     rows_tbl = ''.join(f'<tr><td>{t(n)}</td><td>{s}</td><td>{t(g)}</td></tr>' for n, f, s, g in C.APPS_TABLE)
-    howto = t(C.HOWTO) + (f'<table class="t"><tr><th>{"アプリ" if L == 0 else "App"}</th><th>{"かず" if L == 0 else "Tasks"}</th>'
+    howto = t(C.HOWTO) + (f'<table class="t{" tight" if len(C.APPS_TABLE) > 12 else ""}"><tr><th>{"アプリ" if L == 0 else "App"}</th><th>{"かず" if L == 0 else "Tasks"}</th>'
                           f'<th>{"めやすの がくねん" if L == 0 else "Grade"}</th></tr>{rows_tbl}</table>')
     parts.append(f'<section class="pg">{mark("howto")}{howto}</section>')
     parts.append(f'<section class="pg part">{mark("p1")}<div class="ptag">PART 1</div><h1>{t(C.PART1)}</h1></section>')
@@ -379,6 +379,8 @@ code { font-family: 'DejaVu Sans Mono', monospace; background: #f3efe6; padding:
 table.t, table.sum { border-collapse: collapse; width: 100%; margin: 3mm 0; font-size: 10.5pt; line-height: 1.5; }
 table.t th, table.t td, table.sum th, table.sum td { border: 1px solid #999; padding: 1.5mm 2.5mm; vertical-align: top; }
 table.t th, table.sum th { background: #f4ead6; text-align: left; }
+table.t.tight, table.sum.tight { font-size: 9.5pt; line-height: 1.35; margin: 2mm 0; }
+table.t.tight th, table.t.tight td, table.sum.tight th, table.sum.tight td { padding: 0.8mm 2mm; }
 table.map { font-size: 8.6pt; line-height: 1.3; } table.map td, table.map th { padding: .8mm 2mm; } table.map tr.first td { border-top: 2px solid #555; }
 .tocp h2 { margin-bottom: 6mm; }
 .tr { display: flex; align-items: baseline; gap: 2mm; margin: 1.6mm 0; font-size: 12pt; }

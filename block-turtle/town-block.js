@@ -1,5 +1,5 @@
 /* =====================================================================
-   🧩 ふるさとの ブロック版（まいづる・みやづ の ふつう版・やじるし版で きょうつう）
+   🧩 ふるさとの ブロック版（まいづる・みやづ・たかはま の ふつう版・やじるし版で きょうつう）
    さきに よみこむ もの：i18n.js / certificate.js / SAVE_KEY・store / GRADE / maizuru.js か miyazu.js / town-world.js
    ===================================================================== */
 if (LANG === 'ja') Object.assign(Blockly.Msg, { CONTROLS_REPEAT_TITLE: '%1 かい くりかえす', CONTROLS_REPEAT_INPUT_DO: '' });
@@ -18,13 +18,57 @@ Blockly.common.defineBlocksWithJsonArray([
     stmt('tw_inc', t('bInc'), COL.vari),
     stmt('tw_while_less', t('bWhile'), COL.loop, { args0: [{ type: 'field_number', name: 'N', value: 5, min: 1, max: 99, precision: 1 }], ...bodyArg })] : []),
   ...(has('bWait') ? [stmt('tw_wait', t('bWait'), COL.time), stmt('tw_read', t('bRead'), COL.town), stmt('tw_until_bridge', t('bUntil'), COL.loop, bodyArg)] : []),
+  // たかはま：おまいり・ゴミ・ハーブ・やまみち・もし〜でなければ・ひきすう つきの じぶんの ブロック
+  ...(has('bPray') ? [stmt('tw_pray', t('bPray'), COL.town), stmt('tw_pick', t('bPick'), COL.town), stmt('tw_herb', t('bHerb'), COL.town), stmt('tw_weed', t('bWeed'), COL.town),
+    stmt('tw_climb', t('bClimb'), COL.move), stmt('tw_descend', t('bDescend'), COL.move),
+    stmt('tw_if_trash', t('bIfTrash'), COL.iff, bodyArg), stmt('tw_if_herb', t('bIfHerb'), COL.iff, bodyArg), stmt('tw_if_slope', t('bIfSlope'), COL.iff, bodyArg),
+    stmt('tw_ifelse_herb', t('bIfHerb'), COL.iff, { ...bodyArg, message2: t('bElse') + ' %1', args2: [{ type: 'input_statement', name: 'ELSE' }] }),
+    stmt('tw_ifelse_slope', t('bIfSlope'), COL.iff, { ...bodyArg, message2: t('bElse') + ' %1', args2: [{ type: 'input_statement', name: 'ELSE' }] }),
+    stmt('tw_until_top', t('bTop'), COL.loop, bodyArg),
+    stmt('tw_repn', t('bRepN'), COL.loop, bodyArg),
+    { type: 'tw_defp', message0: t('bDefP'), args0: [{ type: 'field_input', name: 'NAME', text: t('defName') }], ...bodyArg, colour: COL.func }] : []),
   { type: 'tw_def', message0: t('bDef'), args0: [{ type: 'field_input', name: 'NAME', text: t('defName') }], ...bodyArg, colour: COL.func }
 ]);
+// とかち：Uターン・なえぎ・たねまき・りんさく・サケ・ジュエリーアイス・うちあげ
+if (has('bSow')) {
+  const cropField = { type: 'field_dropdown', name: 'CROP', options: () => TOWN.crops.map((c, i) => [t('crops')[i], c]) };
+  const elseArg = { message2: t('bElse') + ' %1', args2: [{ type: 'input_statement', name: 'ELSE' }] };
+  Blockly.common.defineBlocksWithJsonArray([
+    stmt('tw_uturn', t('bUturn'), COL.move), stmt('tw_tree', t('bTree'), COL.town), stmt('tw_sow', t('bSow'), COL.town), stmt('tw_cow', t('bCow'), COL.town),
+    stmt('tw_climb', t('bClimb'), COL.move),
+    stmt('tw_plant', t('bPlant'), COL.town, { args0: [{ ...cropField, options: TOWN.crops.map((c, i) => [t('crops')[i], c]) }] }),
+    stmt('tw_ifelse_crop', t('bIfCrop'), COL.iff, { args0: [{ ...cropField, options: TOWN.crops.map((c, i) => [t('crops')[i], c]) }], ...bodyArg, ...elseArg }),
+    stmt('tw_swim', t('bSwim'), COL.move), stmt('tw_rest', t('bRest'), COL.town), stmt('tw_if_tired', t('bIfTired'), COL.iff, bodyArg),
+    stmt('tw_photo', t('bPhoto'), COL.town), stmt('tw_if_ice', t('bIfIce'), COL.iff, bodyArg), stmt('tw_if_sunny', t('bIfSunny'), COL.iff, bodyArg),
+    stmt('tw_if_icesun', t('bIfIceSun'), COL.iff, bodyArg),
+    stmt('tw_ifelse_go', t('bIfGo'), COL.iff, { ...bodyArg, ...elseArg }),
+    stmt('tw_until_launch', t('bUntilLaunch'), COL.loop, bodyArg),
+    stmt('tw_cset', t('bCset'), COL.vari, { args0: [{ type: 'field_number', name: 'N', value: 5, min: 0, max: 20, precision: 1 }] }),
+    stmt('tw_dec', t('bDec'), COL.vari), stmt('tw_until_zero', t('bUntilZero'), COL.loop, bodyArg),
+    stmt('tw_launch', t('bLaunch'), COL.town), stmt('tw_next', t('bNext'), COL.time)
+  ]);
+}
+// くしろ：ネタ・センサー・かぞえる・または・さいだい・ダンス
+if (has('bPut')) {
+  const elseArg = { message2: t('bElse') + ' %1', args2: [{ type: 'input_statement', name: 'ELSE' }] };
+  Blockly.common.defineBlocksWithJsonArray([
+    stmt('tw_put', t('bPut'), COL.town), stmt('tw_look', t('bLook'), COL.town), stmt('tw_around', t('bAround'), COL.move),
+    stmt('tw_until_goal', t('bUntilGoal'), COL.loop, bodyArg),
+    stmt('tw_ifelse_ahead', t('bIfAhead'), COL.iff, { ...bodyArg, ...elseArg }), stmt('tw_ifelse_right', t('bIfRight'), COL.iff, { ...bodyArg, ...elseArg }),
+    stmt('tw_if_tancho', t('bIfTancho'), COL.iff, bodyArg),
+    stmt('tw_cset', t('bCset'), COL.vari, { args0: [{ type: 'field_number', name: 'N', value: 0, min: 0, max: 20, precision: 1 }] }),
+    stmt('tw_inc', t('bInc'), COL.vari), stmt('tw_report', t('bReport'), COL.vari),
+    stmt('tw_ifelse_obst', t('bIfObst'), COL.iff, { ...bodyArg, ...elseArg }),
+    stmt('tw_best0', t('bBest0'), COL.vari), stmt('tw_measure', t('bMeasure'), COL.town), stmt('tw_if_deeper', t('bIfDeeper'), COL.iff, bodyArg),
+    stmt('tw_setbest', t('bSetBest'), COL.vari), stmt('tw_reportbest', t('bReportBest'), COL.vari),
+    stmt('tw_bow', t('bBow'), COL.town), stmt('tw_jump', t('bJump'), COL.town), stmt('tw_flap', t('bFlap'), COL.town)
+  ]);
+}
 // じぶんの ブロックを よぶ：なまえは「つくる」ブロックから えらぶ（ワークスペースが まだ ない ときは null）
 let townWs = null;
 const defNames = () => {
   const ws = townWs;
-  const names = ws ? ws.getBlocksByType('tw_def', false).map((b) => b.getFieldValue('NAME')).filter((n) => n && n.trim()) : [];
+  const names = ws ? [...ws.getBlocksByType('tw_def', false), ...ws.getBlocksByType('tw_defp', false)].map((b) => b.getFieldValue('NAME')).filter((n) => n && n.trim()) : [];
   return [...new Set(names.length ? names : [t('defName')])].map((n) => [n, n]);
 };
 Blockly.Blocks['tw_call'] = {
@@ -39,6 +83,20 @@ Blockly.Blocks['tw_call'] = {
     this.setPreviousStatement(true); this.setNextStatement(true); this.setColour(COL.func);
   }
 };
+// ひきすう つき：⭐「のぼる」○ だん
+Blockly.Blocks['tw_callp'] = {
+  init() {
+    const [pre, mid, post] = t('bCallP').split(/%1|%2/);
+    const dd = new Blockly.FieldDropdown(function () {
+      const opts = defNames(), v = this.getValue && this.getValue();
+      if (v && !opts.some((o) => o[1] === v)) opts.unshift([v, v]);
+      return opts;
+    });
+    this.appendDummyInput().appendField(pre.trim()).appendField(dd, 'NAME').appendField(mid.trim())
+      .appendField(new Blockly.FieldNumber(2, 1, 20, 1), 'N').appendField(post.trim());
+    this.setPreviousStatement(true); this.setNextStatement(true); this.setColour(COL.func);
+  }
+};
 
 /* ========== 2. ブロック → JavaScript ========== */
 const gen = javascript.javascriptGenerator;
@@ -46,7 +104,12 @@ gen.STATEMENT_PREFIX = 'highlight(%1);\n';
 gen.addReservedWords('highlight');
 const q = (s) => JSON.stringify(String(s));
 const SIMPLE = { tw_forward: 'forward()', tw_right: 'turnRight()', tw_left: 'turnLeft()', tw_up: 'go(0)', tw_goright: 'go(1)', tw_down: 'go(2)', tw_goleft: 'go(3)',
-  tw_stamp: 'stamp()', tw_check: 'check()', tw_pick: 'pickUp()', tw_inc: 'incCount()', tw_wait: 'wait()', tw_read: 'readSign()' };
+  tw_stamp: 'stamp()', tw_check: 'check()', tw_pick: 'pickUp()', tw_inc: 'incCount()', tw_wait: 'wait()', tw_read: 'readSign()',
+  tw_pray: 'pray()', tw_herb: 'pickHerb()', tw_weed: 'pullWeed()', tw_climb: 'climbUp()', tw_descend: 'climbDown()',
+  tw_uturn: 'uTurn()', tw_tree: 'plantTree()', tw_sow: 'sow()', tw_cow: 'callCow()', tw_swim: 'swim()', tw_rest: 'rest()', tw_photo: 'photo()',
+  tw_dec: 'decCount()', tw_launch: 'launch()', tw_next: 'nextDay()',
+  tw_put: 'put()', tw_look: 'look()', tw_around: 'goAround()', tw_report: 'reportCount()', tw_best0: 'bestZero()', tw_measure: 'measureIt()',
+  tw_setbest: 'setBest()', tw_reportbest: 'reportBest()', tw_bow: 'bow()', tw_jump: 'jump()', tw_flap: 'flap()' };
 Object.keys(SIMPLE).forEach((k) => { gen.forBlock[k] = () => SIMPLE[k] + ';\n'; });
 gen.forBlock['tw_if_trash'] = (b, g) => `if (isTrash()) {\n${g.statementToCode(b, 'DO')}}\n`;
 gen.forBlock['tw_set'] = (b) => `setCount(${Number(b.getFieldValue('N')) || 0});\n`;
@@ -54,10 +117,31 @@ gen.forBlock['tw_while_less'] = (b, g) => `while (countLess(${Number(b.getFieldV
 gen.forBlock['tw_until_bridge'] = (b, g) => `while (!bridgeClosed()) {\n  loopGuard();\n${g.statementToCode(b, 'DO')}}\n`;
 gen.forBlock['tw_def'] = (b, g) => `defBlock(${q(b.getFieldValue('NAME'))}, () => {\n${g.statementToCode(b, 'DO')}});\n`;
 gen.forBlock['tw_call'] = (b) => `callBlock(${q(b.getFieldValue('NAME'))});\n`;
+gen.forBlock['tw_if_herb'] = (b, g) => `if (isHerb()) {\n${g.statementToCode(b, 'DO')}}\n`;
+gen.forBlock['tw_if_slope'] = (b, g) => `if (isSlope()) {\n${g.statementToCode(b, 'DO')}}\n`;
+gen.forBlock['tw_ifelse_herb'] = (b, g) => `if (isHerb()) {\n${g.statementToCode(b, 'DO')}} else {\n${g.statementToCode(b, 'ELSE')}}\n`;
+gen.forBlock['tw_ifelse_slope'] = (b, g) => `if (isSlope()) {\n${g.statementToCode(b, 'DO')}} else {\n${g.statementToCode(b, 'ELSE')}}\n`;
+const IFB = { tw_if_tired: 'power() < 2', tw_if_ice: 'isIce()', tw_if_sunny: 'isSunny()', tw_if_icesun: 'isIce() && isSunny()', tw_if_tancho: 'isTancho()', tw_if_deeper: 'isDeeper()' };
+const IFELSE = { tw_ifelse_ahead: 'isPathAhead()', tw_ifelse_right: 'isPathRight()', tw_ifelse_obst: 'isMarimo() || isShallow()' };
+Object.keys(IFELSE).forEach((k) => { gen.forBlock[k] = (b, g) => `if (${IFELSE[k]}) {\n${g.statementToCode(b, 'DO')}} else {\n${g.statementToCode(b, 'ELSE')}}\n`; });
+gen.forBlock['tw_until_goal'] = (b, g) => `while (!atGoal()) {\n  loopGuard();\n${g.statementToCode(b, 'DO')}}\n`;
+Object.keys(IFB).forEach((k) => { gen.forBlock[k] = (b, g) => `if (${IFB[k]}) {\n${g.statementToCode(b, 'DO')}}\n`; });
+gen.forBlock['tw_plant'] = (b) => `plant(${q(b.getFieldValue('CROP'))});\n`;
+gen.forBlock['tw_ifelse_crop'] = (b, g) => `if (lastYear(${q(b.getFieldValue('CROP'))})) {\n${g.statementToCode(b, 'DO')}} else {\n${g.statementToCode(b, 'ELSE')}}\n`;
+gen.forBlock['tw_ifelse_go'] = (b, g) => `if (isSunny() && isCalm()) {\n${g.statementToCode(b, 'DO')}} else {\n${g.statementToCode(b, 'ELSE')}}\n`;
+gen.forBlock['tw_until_launch'] = (b, g) => `while (!launched()) {\n  loopGuard();\n${g.statementToCode(b, 'DO')}}\n`;
+gen.forBlock['tw_until_zero'] = (b, g) => `while (countGt0()) {\n  loopGuard();\n${g.statementToCode(b, 'DO')}}\n`;
+gen.forBlock['tw_cset'] = (b) => `setCount(${Number(b.getFieldValue('N')) || 0});\n`;
+gen.forBlock['tw_until_top'] = (b, g) => `while (!atTop()) {\n  loopGuard();\n${g.statementToCode(b, 'DO')}}\n`;
+// ひきすうの「だん」は __n（「つくる」の そとで つかうと 0 かい）
+gen.forBlock['tw_repn'] = (b, g) => `for (let __i = 0; __i < (typeof __n === 'number' ? __n : 0); __i++) {\n  loopGuard();\n${g.statementToCode(b, 'DO')}}\n`;
+gen.forBlock['tw_defp'] = (b, g) => `defBlock(${q(b.getFieldValue('NAME'))}, (__n) => {\n${g.statementToCode(b, 'DO')}});\n`;
+gen.forBlock['tw_callp'] = (b) => `callBlock(${q(b.getFieldValue('NAME'))}, ${Number(b.getFieldValue('N')) || 1});\n`;
 function workspaceCode() {
   if (gen.init) gen.init(workspace);
   const tops = workspace.getTopBlocks(true);
-  const order = [...tops.filter((b) => b.type === 'tw_def'), ...tops.filter((b) => b.type !== 'tw_def')];
+  const isDef = (b) => b.type === 'tw_def' || b.type === 'tw_defp';
+  const order = [...tops.filter(isDef), ...tops.filter((b) => !isDef(b))];
   let code = '';
   for (const b of order) { let c = gen.blockToCode(b); if (Array.isArray(c)) c = ''; code += c; }
   return gen.finish ? gen.finish(code) : code;
@@ -66,13 +150,20 @@ function workspaceCode() {
 /* ========== 3. ステージ と こたえ（先生モード ?sensei） ========== */
 const LEVELS = TOWN.levels[GRADE];
 const TYPE = { f: 'tw_forward', r: 'tw_right', l: 'tw_left', U: 'tw_up', D: 'tw_down', LT: 'tw_goleft', RT: 'tw_goright',
-  stamp: 'tw_stamp', check: 'tw_check', pick: 'tw_pick', wait: 'tw_wait', read: 'tw_read', inc: 'tw_inc' };
-function specToBlocks(spec, def) {
+  stamp: 'tw_stamp', check: 'tw_check', pick: 'tw_pick', wait: 'tw_wait', read: 'tw_read', inc: 'tw_inc',
+  pray: 'tw_pray', herb: 'tw_herb', weed: 'tw_weed', cu: 'tw_climb', cd: 'tw_descend',
+  ut: 'tw_uturn', tree: 'tw_tree', sow: 'tw_sow', cow: 'tw_cow', swim: 'tw_swim', rest: 'tw_rest', photo: 'tw_photo', dec: 'tw_dec', launch: 'tw_launch', next: 'tw_next',
+  put: 'tw_put', look: 'tw_look', around: 'tw_around', report: 'tw_report', best0: 'tw_best0', measure: 'tw_measure', setbest: 'tw_setbest', reportbest: 'tw_reportbest',
+  bow: 'tw_bow', jump: 'tw_jump', flap: 'tw_flap' };
+function specToBlocks(spec, def, defp) {
   const chain = (list) => list.reduceRight((next, b) => next ? { ...b, next: { block: next } } : b, null);
   const one = (x) => {
     if (typeof x === 'string') {
       if (x === 'call') return { type: 'tw_call', fields: { NAME: t('defName') } };
       if (x === 'set0') return { type: 'tw_set', fields: { N: 0 } };
+      if (x === 'cset5') return { type: 'tw_cset', fields: { N: 5 } };
+      if (x === 'cset0') return { type: 'tw_cset', fields: { N: 0 } };
+      if (/^plant\d$/.test(x)) return { type: 'tw_plant', fields: { CROP: TOWN.crops[Number(x.slice(5)) - 1] } };
       return { type: TYPE[x] };
     }
     const body = (list) => ({ block: chain(list.map(one)) });
@@ -80,13 +171,22 @@ function specToBlocks(spec, def) {
     if (x[0] === 'if') return { type: 'tw_if_trash', inputs: { DO: body(x[1]) } };
     if (x[0] === 'while') return { type: 'tw_while_less', fields: { N: x[1] }, inputs: { DO: body(x[2]) } };
     if (x[0] === 'until') return { type: 'tw_until_bridge', inputs: { DO: body(x[1]) } };
+    if (x[0] === 'ifelse') return { type: 'tw_ifelse_' + x[1], inputs: { DO: body(x[2]), ELSE: body(x[3]) } };
+    if (x[0] === 'top') return { type: 'tw_until_top', inputs: { DO: body(x[1]) } };
+    if (x[0] === 'repn') return { type: 'tw_repn', inputs: { DO: body(x[1]) } };
+    if (x[0] === 'ifc' && /^crop\d$/.test(x[1])) return { type: 'tw_ifelse_crop', fields: { CROP: TOWN.crops[Number(x[1].slice(4)) - 1] }, inputs: { DO: body(x[2]), ELSE: body(x[3]) } };
+    if (x[0] === 'ifc') return { type: 'tw_ifelse_' + x[1], inputs: { DO: body(x[2]), ELSE: body(x[3]) } };
+    if (x[0] === 'ifn') return { type: 'tw_if_' + x[1], inputs: { DO: body(x[2]) } };
+    if (x[0] === 'untilc') return { type: x[1] === 'launched' ? 'tw_until_launch' : 'tw_until_' + x[1], inputs: { DO: body(x[2]) } };
+    if (x[0] === 'wgt0') return { type: 'tw_until_zero', inputs: { DO: body(x[1]) } };
+    if (x[0] === 'callp') return { type: 'tw_callp', fields: { NAME: t('defName'), N: x[1] } };
     return null;
   };
   const stacks = [spec.map(one)];
-  if (def) stacks.push([{ type: 'tw_def', fields: { NAME: t('defName') }, inputs: { DO: { block: chain(def.map(one)) } } }]);
+  if (def) stacks.push([{ type: defp ? 'tw_defp' : 'tw_def', fields: { NAME: t('defName') }, inputs: { DO: { block: chain(def.map(one)) } } }]);
   return { blocks: { languageVersion: 0, blocks: stacks.map((s, i) => ({ ...chain(s), x: 30 + i * 360, y: 30 })) } };
 }
-LEVELS.forEach((lv) => { lv.answer = specToBlocks(lv.spec, lv.def); });
+LEVELS.forEach((lv) => { lv.answer = specToBlocks(lv.spec, lv.def, lv.defp); });
 
 /* ========== 4. ワークスペース ========== */
 const flyout = (types) => ({

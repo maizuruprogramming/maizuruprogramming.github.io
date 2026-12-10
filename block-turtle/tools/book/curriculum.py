@@ -108,7 +108,7 @@ EN = '''<p class="note">This chapter reflects information as of November 2026. T
 <li>MEXT, Excerpts from the summary of deliberations (15 Oct 2026) https://www.mext.go.jp/content/20261015-mxt_syokyo-000052429_2.pdf</li>
 <li>MEXT, Revision schedule (image) https://www.mext.go.jp/content/20260414-mxt_kyokasyo02-000049010_7.pdf</li>
 <li>Information and Technology WG, Material 1: goals and content of junior high Information and Technology and high school Information (16 Apr 2026) https://www.mext.go.jp/content/20260416-mxt_kyoiku01-000049956-3.pdf</li>
-<li>Special Committee on Digital Learning Infrastructure (11th), Material 2: status of deliberations on improving information literacy (1 Oct 2026) https://www.mext.go.jp/content/20260930-mxt_shuukyo01-000052309_3.pdf</li></ul>'''
+<li>Special Committee on Digital Learning Infrastructure (11th), Material 2 (1 Oct 2026) https://www.mext.go.jp/content/20260930-mxt_shuukyo01-000052309_3.pdf</li></ul>'''
 
 CHAPTER = (TITLE, JA, EN)
 

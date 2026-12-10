@@ -1,7 +1,8 @@
-# ふるさと（まいづる・みやづ）の ページを つくる
+# ふるさと（まいづる・みやづ・たかはま・とかち・くしろ）の ページを つくる
 # つかいかた：python3 tools/towns/build.py
 #   maizuru.html / maizuru-junior.html / python-maizuru.html / miyazu.html / miyazu-junior.html / python-miyazu.html
-# なかみ（ステージ・ことば）は maizuru.js・miyazu.js、うごきは town-world.js・town-block.js・town-python.js に ある
+#   takahama.html / takahama-junior.html / python-takahama.html
+# なかみ（ステージ・ことば）は maizuru.js・miyazu.js・takahama.js、うごきは town-world.js・town-block.js・town-python.js に ある
 import os
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 
@@ -18,6 +19,24 @@ THEME = {
     --hdr-border: #173019; --title-shadow: #10220f; --link: #ffe7a3;
     --btn: #3f8a3a; --btn-light: #9bd38f; --btn-dark: #1f4d1c; --fn: #3c5aa6;
     --board-ring: #3b3220;"""),
+    'takahama': dict(icon='⛰️', title_ja='たかはま ぐるっと たんけん', title_en='Takahama Explorer',
+                     css="""    --page-bg: #173c5e repeating-linear-gradient(135deg, rgba(255,255,255,.04) 0 14px, transparent 14px 28px);
+    --hdr-bg: linear-gradient(#8fd36a 0 10px, #1d5a8c 10px);
+    --hdr-border: #0e2c47; --title-shadow: #0b2238; --link: #ffe7a3;
+    --btn: #3f8a3a; --btn-light: #9bd38f; --btn-dark: #1f4d1c; --fn: #3c5aa6;
+    --board-ring: #3b3220;"""),
+    'tokachi': dict(icon='🌾', title_ja='とかち ひろびろ たんけん', title_en='Wide Tokachi Explorer',
+                    css="""    --page-bg: #1f4466 repeating-linear-gradient(90deg, rgba(255,255,255,.04) 0 18px, transparent 18px 36px);
+    --hdr-bg: linear-gradient(#d9c46a 0 10px, #2f5d8a 10px);
+    --hdr-border: #173554; --title-shadow: #0b2238; --link: #ffe7a3;
+    --btn: #3f8a3a; --btn-light: #9bd38f; --btn-dark: #1f4d1c; --fn: #3c5aa6;
+    --board-ring: #3b3220;"""),
+    'kushiro': dict(icon='🌫️', title_ja='くしろ きりの なかの たんけん', title_en='Kushiro Through the Fog',
+                    css="""    --page-bg: #1d3e4a repeating-linear-gradient(0deg, rgba(255,255,255,.05) 0 10px, transparent 10px 30px);
+    --hdr-bg: linear-gradient(#c8d2da 0 10px, #2f6b6b 10px);
+    --hdr-border: #143434; --title-shadow: #0b2238; --link: #ffe7a3;
+    --btn: #2f7d6b; --btn-light: #8fd0bf; --btn-dark: #164a3f; --fn: #3c5aa6;
+    --board-ring: #33404a;"""),
 }
 COMMON_CSS = """  .board { box-shadow: 0 0 0 4px var(--board-ring), 0 0 0 6px #000; }
   #townCount { font-size: 18px; color: #ffe08a; text-shadow: 2px 2px 0 #000; text-align: center; max-width: 400px; line-height: 1.5; }
@@ -194,6 +213,15 @@ PAGES = [
     ('miyazu', 'sr', 'miyazu.html', 'block-miyazu'),
     ('miyazu', 'jr', 'miyazu-junior.html', 'block-miyazujr'),
     ('miyazu', 'py', 'python-miyazu.html', 'block-pymiyazu'),
+    ('takahama', 'sr', 'takahama.html', 'block-takahama'),
+    ('takahama', 'jr', 'takahama-junior.html', 'block-takahamajr'),
+    ('takahama', 'py', 'python-takahama.html', 'block-pytakahama'),
+    ('tokachi', 'sr', 'tokachi.html', 'block-tokachi'),
+    ('tokachi', 'jr', 'tokachi-junior.html', 'block-tokachijr'),
+    ('tokachi', 'py', 'python-tokachi.html', 'block-pytokachi'),
+    ('kushiro', 'sr', 'kushiro.html', 'block-kushiro'),
+    ('kushiro', 'jr', 'kushiro-junior.html', 'block-kushirojr'),
+    ('kushiro', 'py', 'python-kushiro.html', 'block-pykushiro'),
 ]
 for town, grade, fname, save in PAGES:
     th = THEME[town]
