@@ -71,34 +71,39 @@
     var box = document.createElement('div');
     box.className = 'fnMenu'; box.setAttribute('role', 'menu');
     document.body.appendChild(box);   // ヘッダーの そとに おく（きれないように）
-    // 🐍 Python に きりかえる ／ 🧩 ブロックに もどる：たいおうする ページが ある ときだけ、いちばん うえに だす
+    /* ならびかた（2026-12-10）：
+       ① きりかえ：🔁 やじるし版（ていがくねん）⇄ ふつう版 → ⛏ めいろを えらぶ（めいろだけ）→ 🐍 Python ⇄ 🧩 ブロック
+       ② 🎮 あそびかた・べんきょうの しかた → 🎬 どうが（かいせつ どうが）→ 📖 かいせつしょ
+       ③ 🌐 English → 🌙 ナイトモード → 🎨 おちついた いろ → 👾 ドットもじ → 🔊 おと → 🔄 つぎの ひとへ
+       ④ 📝 リリースノート → ℹ️ この アプリに ついて */
+    var mode = window.mazeFamilyItems();
     var sw = window.pythonMenuItem();
-    if (sw) items = [sw].concat(items);
-    // 📝 リリースノート：どの ページでも ページへ いく こうもくの つぎに だす（リリースノートの ページ いがい）
-    // 🎮 あそびかた・べんきょうの しかた も、ページへ いく こうもくの つぎに ならべる
-    var pages = [];
-    if (!/howto\.html$/.test(location.pathname)) pages.push(window.howtoMenuItem());
-    if (!/videos\.html$/.test(location.pathname)) pages.push(window.pageMenuItem('🎬', 'どうが（かいせつ どうが）', 'Videos', 'videos.html'));
-    if (!/guide\.html$/.test(location.pathname)) pages.push(window.pageMenuItem('📖', 'かいせつしょ', 'Guide book', 'guide.html'));
-    if (!/releases\.html$/.test(location.pathname)) pages.push(window.releaseMenuItem());
-    if (pages.length) {
-      var at = items.length && items[0].cls === 'go' ? 1 : 0;
-      pages.forEach(function (p, k) { p.cls = k === pages.length - 1 ? 'go2' : 'go3'; });
-      items = items.slice(0, at).concat(pages, items.slice(at));
-    }
-    // ⛏ めいろの なかま（ふつう・やじるし・かぎと とびら・てき）：めいろの ページ どうしで いききできる
-    var fam = window.mazeFamilyItems();
-    if (fam.length) {
-      var at2 = (items.length && items[0].cls === 'go' ? 1 : 0) + pages.length;
-      fam.forEach(function (p, k) { p.cls = k === fam.length - 1 ? 'go2' : 'go3'; });
-      items = items.slice(0, at2).concat(fam, items.slice(at2));
-    }
-    // 🔤 フォントを かえる：「おちついた いろ」の つぎに だす（どの ページでも）
+    mode.forEach(function (p) { p.cls = 'go3'; });
+    if (sw) mode = mode.concat([sw]);
+    else if (mode.length) mode[mode.length - 1].cls = 'go2';
+    var learn = [];
+    if (!/howto\.html$/.test(location.pathname)) learn.push(window.howtoMenuItem());
+    if (!/videos\.html$/.test(location.pathname)) learn.push(window.pageMenuItem('🎬', 'どうが（かいせつ どうが）', 'Videos', 'videos.html'));
+    if (!/guide\.html$/.test(location.pathname)) learn.push(window.pageMenuItem('📖', 'かいせつしょ', 'Guide book', 'guide.html'));
+    learn.forEach(function (p, k) { p.cls = k === learn.length - 1 ? 'go2' : 'go3'; });
+    // ③ ページごとの せってい（ことば・ナイトモード・いろ・おと・つぎの ひとへ など）
+    var rest = items.slice();
     var ci = -1;
-    items.forEach(function (it, k) { if (it._calm) ci = k; });
-    if (ci >= 0) items = items.slice(0, ci + 1).concat([window.fontMenuItem()], items.slice(ci + 1));
-    // ℹ️ この アプリに ついて：どの ページでも いちばん したに だす
-    items = items.concat([window.aboutMenuItem()]);
+    rest.forEach(function (it, k) { if (it._calm) ci = k; });
+    if (ci >= 0) rest = rest.slice(0, ci + 1).concat([window.fontMenuItem()], rest.slice(ci + 1));
+    var isSound = function (it) { try { return /^(おと|Sound)/.test(it.label()); } catch (e) { return false; } };
+    var isNext = function (it) { try { return it.icon() === '🔄'; } catch (e) { return false; } };
+    var snd = rest.filter(isSound);
+    if (snd.length) {
+      rest = rest.filter(function (it) { return !isSound(it); });
+      var ni = -1; rest.forEach(function (it, k) { if (isNext(it)) ni = k; });
+      rest = ni >= 0 ? rest.slice(0, ni).concat(snd, rest.slice(ni)) : rest.concat(snd);
+    }
+    var tail = [];
+    if (!/releases\.html$/.test(location.pathname)) tail.push(window.releaseMenuItem());
+    tail.push(window.aboutMenuItem());
+    if (rest.length) rest[rest.length - 1].cls = (rest[rest.length - 1].cls ? rest[rest.length - 1].cls + ' ' : '') + 'go2';
+    items = mode.concat(learn, rest, tail);
     var menu = {
       render: function () {
         box.innerHTML = '';
