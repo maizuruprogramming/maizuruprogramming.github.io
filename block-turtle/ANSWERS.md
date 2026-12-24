@@ -26,6 +26,7 @@
 - ⛰️ **たかはま ぐるっと たんけん**（takahama.html）：ステージ 1〜7、🧭 **やじるしで たかはま**（takahama-junior.html）：ステージ 1〜5、🐍 **Pythonで たかはま**（python-takahama.html）：ステージ 1〜7
 - 🌾 **とかち ひろびろ たんけん**（tokachi.html）：ステージ 1〜7、🧭 **やじるしで とかち**（tokachi-junior.html）：ステージ 1〜5、🐍 **Pythonで とかち**（python-tokachi.html）：ステージ 1〜7
 - 🌫️ **くしろ きりの なかの たんけん**（kushiro.html）：ステージ 1〜7、🧭 **やじるしで くしろ**（kushiro-junior.html）：ステージ 1〜5、🐍 **Pythonで くしろ**（python-kushiro.html）：ステージ 1〜7
+- ⛩️ **れいなん みずうみと みちの たび**（reinan.html）：ステージ 1〜7、🧭 **やじるしで れいなん**（reinan-junior.html）：ステージ 1〜5、🐍 **Pythonで れいなん**（python-reinan.html）：ステージ 1〜7
 - 🐍 **Pythonで まいづるこう・あまのはしだて**（python-maizuru.html ／ python-miyazu.html）：ステージ 1〜7・1〜7
 - 🐍 **Pythonで やじるし めいろ・かぎと とびら・てきを よける**（python-maze-junior.html ／ python-maze-key.html ／ python-maze-enemy.html）：ステージ 1〜6・1〜4・1〜4
 
@@ -1825,6 +1826,158 @@ for i in range(2):
     bow()
     step()
 ```
+# 🧭 やじるしで れいなん（reinan-junior.html）
+
+やじるしで うごく、ていがくねん むけの れいなん。大鳥居・あんないばん・三方五湖の 水路・年縞・貝がらの もよう。
+
+### ステージ1　大鳥居へ いこう
+![ステージ1　大鳥居へ いこう](images/answers/reinanjr1.png)
+**ポイント**：みぎへ 3つ → うえへ 2つ。
+
+### ステージ2　あんないばんを よもう
+![ステージ2　あんないばんを よもう](images/answers/reinanjr2.png)
+**ポイント**：「みぎへ → よむ」を 3かい、さいごに みぎへ。
+
+### ステージ3　水路を とおって 水月湖へ
+![ステージ3　水路を とおって 水月湖へ](images/answers/reinanjr3.png)
+**ポイント**：みぎへ 2つ → うえへ 2つ → みぎへ 2つ。
+
+### ステージ4　年縞を ほろう
+![ステージ4　年縞を ほろう](images/answers/reinanjr4.png)
+**ポイント**：「したへ」を 4かい くりかえす。
+
+### ステージ5　貝がらで もよう
+![ステージ5　貝がらで もよう](images/answers/reinanjr5.png)
+**ポイント**：「みぎへ → うえへ → おく」を 4かい。
+
+# ⛩️ れいなん みずうみと みちの たび（reinan.html）
+
+福井県 嶺南地方を めぐります。新幹線で 敦賀へ ついて 氣比神宮の 大鳥居、敦賀港の 人道の港で あんないばんを よみ、三方五湖の しおからさを しらべ、水月湖の 年縞を かぞえ、小浜で 若狭塗箸の もようを つくり、いちばで はこを ならべかえ、さいごは 鯖街道で 京都へ。「いちらん（リスト）を じゅんばんに つかう」「みつけたら くりかえしを ぬける」「くりかえしの かいすうを へんすう i で かえる」「となりと くらべて ならべかえる」「いちらん ＋ もし」を まなびます。
+
+### ステージ1　新幹線で 敦賀へ
+![ステージ1　新幹線で 敦賀へ](images/answers/reinan1.png)
+**ポイント**：すすむ 5かい → ひだりを むく → すすむ 4かい。
+
+### ステージ2　敦賀港の あんないばん
+![ステージ2　敦賀港の あんないばん](images/answers/reinan2.png)
+**ポイント**：「すすむ・すすむ・よむ」が 3かい。さいごに すすむ で ムゼウムへ。
+
+### ステージ3　三方五湖を しらべよう
+![ステージ3　三方五湖を しらべよう](images/answers/reinan3.png)
+**ポイント**：いちらんから 1つずつ とりだして「その みずうみへ いく → しらべる」。いちらんの じゅんばんが かわっても おなじ プログラムで できる。
+
+### ステージ4　水月湖の 年縞
+![ステージ4　水月湖の 年縞](images/answers/reinan4.png)
+**ポイント**：すすむ たびに ねんすうを 1 ふやし、火山灰の しま なら「くりかえしを ぬける」。ぬけたら ほうこく。
+
+### ステージ5　若狭塗箸の もよう
+![ステージ5　若狭塗箸の もよう](images/answers/reinan5.png)
+**ポイント**：そとの くりかえしで i が 1・2・3・4 に なり、なかの「i かい くりかえす」で 1こ・2こ・3こ・4こ おく。
+
+### ステージ6　小浜の いちば ならべかえ
+![ステージ6　小浜の いちば ならべかえ](images/answers/reinan6.png)
+**ポイント**：「みぎより おもければ いれかえる」を ならびに そって 4かい。それを はじめから 4かい くりかえすと かならず ならぶ（バブルソート）。
+
+### ステージ7　鯖街道で 京都へ
+![ステージ7　鯖街道で 京都へ](images/answers/reinan7.png)
+**ポイント**：とりだした ものが やま なら とうげを こえる、でなければ かわ なら わたる、でなければ すすむ。
+
+# 🐍 Pythonで れいなん（python-reinan.html）
+
+れいなんを Python で。for lake in lakes:（リスト）、break、range(1, 5) と range(i)、is_heavier() と swap() の ならべかえ、part == 'やま' の もじの くらべ を かきます。
+
+### ステージ1　forward() で 大鳥居へ
+
+**ポイント**：forward() 5ぎょう → turn_left() → forward() 4ぎょう。
+
+```python
+forward()
+forward()
+forward()
+forward()
+forward()
+turn_left()
+forward()
+forward()
+forward()
+forward()
+```
+
+### ステージ2　for で あんないばん
+
+**ポイント**：for の なかに forward()・forward()・read_sign()。さいごの forward() は じさげ しない。
+
+```python
+for i in range(3):
+    forward()
+    forward()
+    read_sign()
+forward()
+```
+
+### ステージ3　for lake in lakes:（リスト）
+
+**ポイント**：for lake in lakes: で lake に みずうみの なまえが 1つずつ はいる。go_to(lake) → check_salt()。
+
+```python
+for lake in lakes:
+    go_to(lake)
+    check_salt()
+```
+
+### ステージ4　break で ぬける
+
+**ポイント**：if is_ash(): の なかに break。break は いちばん ちかい for を ぬける。さいごに report(years)。
+
+```python
+years = 0
+for i in range(7):
+    forward()
+    years += 1
+    if is_ash():
+        break
+report(years)
+```
+
+### ステージ5　range(1, 5) と range(i)
+
+**ポイント**：range(1, 5) は 1・2・3・4（5 は はいらない）。なかの for j in range(i): は i かい。next_row() は なかの for の そと。
+
+```python
+for i in range(1, 5):
+    for j in range(i):
+        put_shell()
+        forward()
+    next_row()
+```
+
+### ステージ6　ならべかえ（バブルソート）
+
+**ポイント**：for i in range(4): の なかで go_home() と、for j in range(4): の なかの if is_heavier(): swap() → forward()。
+
+```python
+for i in range(4):
+    go_home()
+    for j in range(4):
+        if is_heavier():
+            swap()
+        forward()
+```
+
+### ステージ7　for と ==（もじを くらべる）
+
+**ポイント**：if part == 'やま': → elif part == 'かわ': → else:。= は いれる、== は くらべる。
+
+```python
+for part in route:
+    if part == 'やま':
+        climb()
+    elif part == 'かわ':
+        cross()
+    else:
+        forward()
+```
+
 # English answers
 
 This section has the answers for the four block apps and the four 🐍 Python apps. In every image, the blocks are on the left and the result is on the right (🐍 Python shows the answer code).
@@ -1845,6 +1998,7 @@ These images show the English block labels. To see the same blocks in the app, s
 - ⛰️ **Takahama Explorer** (takahama.html): stages 1–7, 🧭 **Takahama with Arrows** (takahama-junior.html): stages 1–5, 🐍 **Python Takahama** (python-takahama.html): stages 1–7
 - 🌾 **Wide Tokachi Explorer** (tokachi.html): stages 1–7, 🧭 **Tokachi with Arrows** (tokachi-junior.html): stages 1–5, 🐍 **Python Tokachi** (python-tokachi.html): stages 1–7
 - 🌫️ **Kushiro Through the Fog** (kushiro.html): stages 1–7, 🧭 **Kushiro with Arrows** (kushiro-junior.html): stages 1–5, 🐍 **Python Kushiro** (python-kushiro.html): stages 1–7
+- ⛩️ **Reinan: Lakes and Old Roads** (reinan.html): stages 1–7, 🧭 **Reinan with Arrows** (reinan-junior.html): stages 1–5, 🐍 **Python Reinan** (python-reinan.html): stages 1–7
 - 🐍 **Python Maizuru Port / Python Amanohashidate** (python-maizuru.html / python-miyazu.html): stages 1–7 each
 
 ## 📖 Teacher mode (load the answer blocks)
@@ -3562,4 +3716,156 @@ def step():
 for i in range(2):
     bow()
     step()
+```
+
+# 🧭 Reinan with Arrows (reinan-junior.html)
+
+Reinan for younger kids, with arrows: the great torii, the signs, the waterway of the Five Lakes, the varves and a pattern of shells.
+
+### Stage 1: To the great torii
+![Stage 1: To the great torii](images/answers/en/reinanjr1.png)
+**Point**: Right ×3 → up ×2.
+
+### Stage 2: Read the signs
+![Stage 2: Read the signs](images/answers/en/reinanjr2.png)
+**Point**: Repeat “right → read” 3 times, then right.
+
+### Stage 3: Through the waterway to Lake Suigetsu
+![Stage 3: Through the waterway to Lake Suigetsu](images/answers/en/reinanjr3.png)
+**Point**: Right ×2 → up ×2 → right ×2.
+
+### Stage 4: Dig into the varves
+![Stage 4: Dig into the varves](images/answers/en/reinanjr4.png)
+**Point**: Repeat “down” 4 times.
+
+### Stage 5: A pattern of shells
+![Stage 5: A pattern of shells](images/answers/en/reinanjr5.png)
+**Point**: Repeat “right → up → put a shell” 4 times.
+
+# ⛩️ Reinan: Lakes and Old Roads (reinan.html)
+
+Explore the Reinan region of Fukui: arrive at Tsuruga by Shinkansen and walk to the great torii of Kehi Shrine, read the signs at the Port of Humanity, check the saltiness of the Five Lakes of Mikata, count the varves of Lake Suigetsu, make a Wakasa chopstick pattern in Obama, sort boxes at the market, and travel the Saba Kaidō to Kyoto. Learn using a list in order, leaving a loop when you find something, changing how many times a loop runs with i, sorting by comparing neighbours, and lists with “if”.
+
+### Stage 1: By Shinkansen to Tsuruga
+![Stage 1: By Shinkansen to Tsuruga](images/answers/en/reinan1.png)
+**Point**: Forward ×5 → turn left → forward ×4.
+
+### Stage 2: The signs at Tsuruga Port
+![Stage 2: The signs at Tsuruga Port](images/answers/en/reinan2.png)
+**Point**: “Forward, forward, read” 3 times, then forward to the museum.
+
+### Stage 3: Check the Five Lakes
+![Stage 3: Check the Five Lakes](images/answers/en/reinan3.png)
+**Point**: Take the lakes out of the list one by one: go to that lake, then check. The same program works whatever the order of the list.
+
+### Stage 4: The varves of Lake Suigetsu
+![Stage 4: The varves of Lake Suigetsu](images/answers/en/reinan4.png)
+**Point**: Add 1 to the years at each step, and leave the loop at the ash layer. Then report.
+
+### Stage 5: Wakasa chopstick pattern
+![Stage 5: Wakasa chopstick pattern](images/answers/en/reinan5.png)
+**Point**: The outer loop makes i = 1, 2, 3, 4, and the inner “repeat i times” puts 1, 2, 3, 4 shells.
+
+### Stage 6: Sorting at Obama market
+![Stage 6: Sorting at Obama market](images/answers/en/reinan6.png)
+**Point**: Do “swap if heavier than the right” 4 times along the row; doing the whole row 4 times always sorts it (bubble sort).
+
+### Stage 7: Along the Saba Kaidō to Kyoto
+![Stage 7: Along the Saba Kaidō to Kyoto](images/answers/en/reinan7.png)
+**Point**: If the item is a mountain, climb over the pass; else if it is a river, cross it; else move forward.
+
+# 🐍 Python Reinan (python-reinan.html)
+
+Reinan in Python: for lake in lakes: (lists), break, range(1, 5) and range(i), sorting with is_heavier() and swap(), and comparing words with part == 'mountain'.
+
+### Stage 1: forward() to the torii
+
+**Point**: Five forward(), turn_left(), four forward().
+
+```python
+forward()
+forward()
+forward()
+forward()
+forward()
+turn_left()
+forward()
+forward()
+forward()
+forward()
+```
+
+### Stage 2: for and the signs
+
+**Point**: forward(), forward(), read_sign() inside for; the last forward() is not indented.
+
+```python
+for i in range(3):
+    forward()
+    forward()
+    read_sign()
+forward()
+```
+
+### Stage 3: for lake in lakes: (lists)
+
+**Point**: for lake in lakes: puts each lake name into lake. go_to(lake) → check_salt().
+
+```python
+for lake in lakes:
+    go_to(lake)
+    check_salt()
+```
+
+### Stage 4: Leaving with break
+
+**Point**: Put break inside if is_ash():. break leaves the nearest for loop. Then report(years).
+
+```python
+years = 0
+for i in range(7):
+    forward()
+    years += 1
+    if is_ash():
+        break
+report(years)
+```
+
+### Stage 5: range(1, 5) and range(i)
+
+**Point**: range(1, 5) is 1, 2, 3, 4 (not 5). The inner for j in range(i): runs i times. next_row() is outside the inner for.
+
+```python
+for i in range(1, 5):
+    for j in range(i):
+        put_shell()
+        forward()
+    next_row()
+```
+
+### Stage 6: Sorting (bubble sort)
+
+**Point**: Inside for i in range(4): go_home(), then for j in range(4): if is_heavier(): swap() → forward().
+
+```python
+for i in range(4):
+    go_home()
+    for j in range(4):
+        if is_heavier():
+            swap()
+        forward()
+```
+
+### Stage 7: for and == (comparing words)
+
+**Point**: if part == 'mountain': → elif part == 'river': → else:. = puts a value in, == compares.
+
+```python
+for part in route:
+    if part == 'mountain':
+        climb()
+    elif part == 'river':
+        cross()
+    else:
+        forward()
 ```

@@ -64,6 +64,24 @@ if (has('bPut')) {
     stmt('tw_bow', t('bBow'), COL.town), stmt('tw_jump', t('bJump'), COL.town), stmt('tw_flap', t('bFlap'), COL.town)
   ]);
 }
+// れいなん：あんないばん・いちらん・ぬける・i の くりかえし・塗箸・ならべかえ・鯖街道
+if (has('bShell')) {
+  const elseArg = { message2: t('bElse') + ' %1', args2: [{ type: 'input_statement', name: 'ELSE' }] };
+  Blockly.common.defineBlocksWithJsonArray([
+    stmt('tw_read', t('bRead'), COL.town),
+    stmt('tw_each_lakes', t('bEachLakes'), COL.list, bodyArg), stmt('tw_each_route', t('bEachRoute'), COL.list, bodyArg),
+    stmt('tw_goto', t('bGoto'), COL.move), stmt('tw_salt', t('bSalt'), COL.town),
+    stmt('tw_cset', t('bCset'), COL.vari, { args0: [{ type: 'field_number', name: 'N', value: 0, min: 0, max: 20, precision: 1 }] }),
+    stmt('tw_inc', t('bInc'), COL.vari), stmt('tw_report', t('bReport'), COL.vari),
+    stmt('tw_if_ash', t('bIfAsh'), COL.iff, bodyArg), stmt('tw_break', t('bBreak'), COL.loop),
+    stmt('tw_fori', t('bForI'), COL.loop, { args0: [{ type: 'field_number', name: 'N', value: 4, min: 1, max: 8, precision: 1 }], ...bodyArg }),
+    stmt('tw_repi', t('bRepI'), COL.loop, bodyArg),
+    stmt('tw_shell', t('bShell'), COL.town), stmt('tw_nl', t('bNextRow'), COL.move),
+    stmt('tw_home', t('bHome'), COL.move), stmt('tw_swap', t('bSwap'), COL.town), stmt('tw_if_heavier', t('bIfHeavier'), COL.iff, bodyArg),
+    stmt('tw_ifelse_yama', t('bIfYama'), COL.iff, { ...bodyArg, ...elseArg }), stmt('tw_ifelse_kawa', t('bIfKawa'), COL.iff, { ...bodyArg, ...elseArg }),
+    stmt('tw_toge', t('bToge'), COL.move), stmt('tw_cross', t('bCross'), COL.move)
+  ]);
+}
 // じぶんの ブロックを よぶ：なまえは「つくる」ブロックから えらぶ（ワークスペースが まだ ない ときは null）
 let townWs = null;
 const defNames = () => {
@@ -109,7 +127,9 @@ const SIMPLE = { tw_forward: 'forward()', tw_right: 'turnRight()', tw_left: 'tur
   tw_uturn: 'uTurn()', tw_tree: 'plantTree()', tw_sow: 'sow()', tw_cow: 'callCow()', tw_swim: 'swim()', tw_rest: 'rest()', tw_photo: 'photo()',
   tw_dec: 'decCount()', tw_launch: 'launch()', tw_next: 'nextDay()',
   tw_put: 'put()', tw_look: 'look()', tw_around: 'goAround()', tw_report: 'reportCount()', tw_best0: 'bestZero()', tw_measure: 'measureIt()',
-  tw_setbest: 'setBest()', tw_reportbest: 'reportBest()', tw_bow: 'bow()', tw_jump: 'jump()', tw_flap: 'flap()' };
+  tw_setbest: 'setBest()', tw_reportbest: 'reportBest()', tw_bow: 'bow()', tw_jump: 'jump()', tw_flap: 'flap()',
+  tw_goto: 'goTo()', tw_salt: 'checkSalt()', tw_shell: 'putShell()', tw_nl: 'nextRow()', tw_home: 'goHome()', tw_swap: 'swap()',
+  tw_toge: 'climbPass()', tw_cross: 'crossRiver()' };
 Object.keys(SIMPLE).forEach((k) => { gen.forBlock[k] = () => SIMPLE[k] + ';\n'; });
 gen.forBlock['tw_if_trash'] = (b, g) => `if (isTrash()) {\n${g.statementToCode(b, 'DO')}}\n`;
 gen.forBlock['tw_set'] = (b) => `setCount(${Number(b.getFieldValue('N')) || 0});\n`;
@@ -121,8 +141,12 @@ gen.forBlock['tw_if_herb'] = (b, g) => `if (isHerb()) {\n${g.statementToCode(b, 
 gen.forBlock['tw_if_slope'] = (b, g) => `if (isSlope()) {\n${g.statementToCode(b, 'DO')}}\n`;
 gen.forBlock['tw_ifelse_herb'] = (b, g) => `if (isHerb()) {\n${g.statementToCode(b, 'DO')}} else {\n${g.statementToCode(b, 'ELSE')}}\n`;
 gen.forBlock['tw_ifelse_slope'] = (b, g) => `if (isSlope()) {\n${g.statementToCode(b, 'DO')}} else {\n${g.statementToCode(b, 'ELSE')}}\n`;
-const IFB = { tw_if_tired: 'power() < 2', tw_if_ice: 'isIce()', tw_if_sunny: 'isSunny()', tw_if_icesun: 'isIce() && isSunny()', tw_if_tancho: 'isTancho()', tw_if_deeper: 'isDeeper()' };
-const IFELSE = { tw_ifelse_ahead: 'isPathAhead()', tw_ifelse_right: 'isPathRight()', tw_ifelse_obst: 'isMarimo() || isShallow()' };
+gen.forBlock['tw_break'] = () => 'break;\n';
+['lakes', 'route'].forEach((k) => { gen.forBlock['tw_each_' + k] = (b, g) => `for (const __it of getList("${k}")) {\n  loopGuard(); setItem(__it);\n${g.statementToCode(b, 'DO')}}\n`; });
+gen.forBlock['tw_fori'] = (b, g) => `for (let __i = 1; __i <= ${Number(b.getFieldValue('N')) || 1}; __i++) {\n  loopGuard(); setI(__i);\n${g.statementToCode(b, 'DO')}}\n`;
+gen.forBlock['tw_repi'] = (b, g) => `for (let __j = 0; __j < (typeof __i === 'number' ? __i : 0); __j++) {\n  loopGuard();\n${g.statementToCode(b, 'DO')}}\n`;
+const IFB = { tw_if_ash: 'isAsh()', tw_if_heavier: 'isHeavier()', tw_if_tired: 'power() < 2', tw_if_ice: 'isIce()', tw_if_sunny: 'isSunny()', tw_if_icesun: 'isIce() && isSunny()', tw_if_tancho: 'isTancho()', tw_if_deeper: 'isDeeper()' };
+const IFELSE = { tw_ifelse_yama: 'itemIs("y")', tw_ifelse_kawa: 'itemIs("k")', tw_ifelse_ahead: 'isPathAhead()', tw_ifelse_right: 'isPathRight()', tw_ifelse_obst: 'isMarimo() || isShallow()' };
 Object.keys(IFELSE).forEach((k) => { gen.forBlock[k] = (b, g) => `if (${IFELSE[k]}) {\n${g.statementToCode(b, 'DO')}} else {\n${g.statementToCode(b, 'ELSE')}}\n`; });
 gen.forBlock['tw_until_goal'] = (b, g) => `while (!atGoal()) {\n  loopGuard();\n${g.statementToCode(b, 'DO')}}\n`;
 Object.keys(IFB).forEach((k) => { gen.forBlock[k] = (b, g) => `if (${IFB[k]}) {\n${g.statementToCode(b, 'DO')}}\n`; });
@@ -154,7 +178,8 @@ const TYPE = { f: 'tw_forward', r: 'tw_right', l: 'tw_left', U: 'tw_up', D: 'tw_
   pray: 'tw_pray', herb: 'tw_herb', weed: 'tw_weed', cu: 'tw_climb', cd: 'tw_descend',
   ut: 'tw_uturn', tree: 'tw_tree', sow: 'tw_sow', cow: 'tw_cow', swim: 'tw_swim', rest: 'tw_rest', photo: 'tw_photo', dec: 'tw_dec', launch: 'tw_launch', next: 'tw_next',
   put: 'tw_put', look: 'tw_look', around: 'tw_around', report: 'tw_report', best0: 'tw_best0', measure: 'tw_measure', setbest: 'tw_setbest', reportbest: 'tw_reportbest',
-  bow: 'tw_bow', jump: 'tw_jump', flap: 'tw_flap' };
+  bow: 'tw_bow', jump: 'tw_jump', flap: 'tw_flap',
+  goto: 'tw_goto', salt: 'tw_salt', shell: 'tw_shell', nl: 'tw_nl', home: 'tw_home', swap: 'tw_swap', toge: 'tw_toge', cross: 'tw_cross', brk: 'tw_break' };
 function specToBlocks(spec, def, defp) {
   const chain = (list) => list.reduceRight((next, b) => next ? { ...b, next: { block: next } } : b, null);
   const one = (x) => {
@@ -179,6 +204,9 @@ function specToBlocks(spec, def, defp) {
     if (x[0] === 'ifn') return { type: 'tw_if_' + x[1], inputs: { DO: body(x[2]) } };
     if (x[0] === 'untilc') return { type: x[1] === 'launched' ? 'tw_until_launch' : 'tw_until_' + x[1], inputs: { DO: body(x[2]) } };
     if (x[0] === 'wgt0') return { type: 'tw_until_zero', inputs: { DO: body(x[1]) } };
+    if (x[0] === 'each') return { type: 'tw_each_' + x[1], inputs: { DO: body(x[2]) } };
+    if (x[0] === 'fori') return { type: 'tw_fori', fields: { N: x[1] }, inputs: { DO: body(x[2]) } };
+    if (x[0] === 'repi') return { type: 'tw_repi', inputs: { DO: body(x[1]) } };
     if (x[0] === 'callp') return { type: 'tw_callp', fields: { NAME: t('defName'), N: x[1] } };
     return null;
   };

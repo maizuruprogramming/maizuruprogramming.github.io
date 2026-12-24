@@ -100,6 +100,14 @@ window.GUIDE = {
   "max": {
    "ja": "いちばん おおきい ものを さがす",
    "en": "Finding the biggest"
+  },
+  "list": {
+   "ja": "いちらん（リスト）",
+   "en": "Lists"
+  },
+  "brk": {
+   "ja": "くりかえしを ぬける（break）",
+   "en": "Leaving a loop (break)"
   }
  },
  "apps": [
@@ -5699,7 +5707,7 @@ window.GUIDE = {
      ],
      "limit": null,
      "img": null,
-     "code": "count = 0\nwhile count < 5:\n    forward()\n    if is_trash():\n        pick_up()\n        count += 1",
+     "code": "count = 0\nwhile count < 5:\n    forward()\n    if is_trash():\n        pick_up()\n        years += 1",
      "title": {
       "ja": "ステージ7　while count < 5:",
       "en": "Stage 7: while count < 5:"
@@ -8366,6 +8374,915 @@ window.GUIDE = {
    ]
   },
   {
+   "key": "reinan",
+   "file": "reinan.html",
+   "icon": "⛩️",
+   "name": {
+    "ja": "れいなん みずうみと みちの たび",
+    "en": "Reinan: Lakes and Old Roads"
+   },
+   "intro": {
+    "ja": "福井県 嶺南地方を めぐります。新幹線で 敦賀へ ついて 氣比神宮の 大鳥居、敦賀港の 人道の港で あんないばんを よみ、三方五湖の しおからさを しらべ、水月湖の 年縞を かぞえ、小浜で 若狭塗箸の もようを つくり、いちばで はこを ならべかえ、さいごは 鯖街道で 京都へ。「いちらん（リスト）を じゅんばんに つかう」「みつけたら くりかえしを ぬける」「くりかえしの かいすうを へんすう i で かえる」「となりと くらべて ならべかえる」「いちらん ＋ もし」を まなびます。",
+    "en": "Explore the Reinan region of Fukui: arrive at Tsuruga by Shinkansen and walk to the great torii of Kehi Shrine, read the signs at the Port of Humanity, check the saltiness of the Five Lakes of Mikata, count the varves of Lake Suigetsu, make a Wakasa chopstick pattern in Obama, sort boxes at the market, and travel the Saba Kaidō to Kyoto. Learn using a list in order, leaving a loop when you find something, changing how many times a loop runs with i, sorting by comparing neighbours, and lists with “if”."
+   },
+   "items": [
+    {
+     "n": 1,
+     "tags": [
+      "seq",
+      "dir"
+     ],
+     "limit": 10,
+     "img": {
+      "ja": "images/answers/reinan1.png",
+      "en": "images/answers/en/reinan1.png"
+     },
+     "title": {
+      "ja": "ステージ1　新幹線で 敦賀へ",
+      "en": "Stage 1: By Shinkansen to Tsuruga"
+     },
+     "text": {
+      "ja": "新幹線で ついた 敦賀駅から、氣比神宮の 大鳥居 ⛩️ まで あるこう。みちを じゅんばんに すすもう。",
+      "en": "Get off the Shinkansen at Tsuruga Station and walk to the great torii ⛩️ of Kehi Shrine. Follow the road in order."
+     },
+     "hint": {
+      "ja": "まえに すすむ 5かい → ひだりを むく → まえに すすむ 4かい",
+      "en": "forward ×5 → turn left → forward ×4"
+     },
+     "goal": {
+      "ja": "じゅんばんに すすもう",
+      "en": "Move in order"
+     },
+     "point": {
+      "ja": "すすむ 5かい → ひだりを むく → すすむ 4かい。",
+      "en": "Forward ×5 → turn left → forward ×4."
+     },
+     "mistake": {
+      "ja": "すすむ が 4かい だと、まがった さきが たてもの。",
+      "en": "With only 4 forwards, the turn faces a building."
+     },
+     "fact": {
+      "ja": "氣比神宮の 大鳥居",
+      "en": "The great torii of Kehi Shrine"
+     },
+     "video": {
+      "ja": "videos/ja/reinan-01.mp4",
+      "en": "videos/en/reinan-01.mp4"
+     }
+    },
+    {
+     "n": 2,
+     "tags": [
+      "loop",
+      "pattern"
+     ],
+     "limit": 5,
+     "img": {
+      "ja": "images/answers/reinan2.png",
+      "en": "images/answers/en/reinan2.png"
+     },
+     "title": {
+      "ja": "ステージ2　敦賀港の あんないばん",
+      "en": "Stage 2: The signs at Tsuruga Port"
+     },
+     "text": {
+      "ja": "赤レンガ倉庫の まえを あるいて、3つの あんないばん 📜 を「よむ」。おなじ うごきを くりかえして、人道の港 敦賀ムゼウムへ。",
+      "en": "Walk past the red brick warehouses and read 📜 the 3 signs, then go to the Port of Humanity Tsuruga Museum. Find the part that repeats."
+     },
+     "hint": {
+      "ja": "3かい くりかえす（すすむ → すすむ → よむ）→ すすむ",
+      "en": "repeat 3 (forward → forward → read the sign) → forward"
+     },
+     "goal": {
+      "ja": "くりかえしで まとめよう",
+      "en": "Use a loop"
+     },
+     "point": {
+      "ja": "「すすむ・すすむ・よむ」が 3かい。さいごに すすむ で ムゼウムへ。",
+      "en": "“Forward, forward, read” 3 times, then forward to the museum."
+     },
+     "mistake": {
+      "ja": "すすむ が 1かい だと、あんないばんの ない ところで よもうと して とまる。",
+      "en": "With only one forward you try to read where there is no sign."
+     },
+     "fact": {
+      "ja": "人道の港 敦賀",
+      "en": "Tsuruga, the Port of Humanity"
+     },
+     "video": {
+      "ja": "videos/ja/reinan-02.mp4",
+      "en": "videos/en/reinan-02.mp4"
+     }
+    },
+    {
+     "n": 3,
+     "tags": [
+      "list",
+      "loop"
+     ],
+     "limit": 3,
+     "img": {
+      "ja": "images/answers/reinan3.png",
+      "en": "images/answers/en/reinan3.png"
+     },
+     "title": {
+      "ja": "ステージ3　三方五湖を しらべよう",
+      "en": "Stage 3: Check the Five Lakes"
+     },
+     "text": {
+      "ja": "いちらん「みずうみ」に かいて ある じゅんに、ボートで 湖へ いって、水の しおからさを しらべよう。いちらんの じゅんばんは まいかい かわるよ。20の いちらんで テストするよ！",
+      "en": "Take each lake from the list “lakes” in order, go there by boat and check how salty the water is. The order of the list changes every run. Tested on 20 lists!"
+     },
+     "hint": {
+      "ja": "いちらん「みずうみ」から 1つずつ とりだして くりかえす（その みずうみへ いく → しおからさを しらべる）",
+      "en": "take each item from the list “lakes” and repeat (go to that lake → check how salty it is)"
+     },
+     "goal": {
+      "ja": "いちらんを じゅんばんに つかう",
+      "en": "Use a list in order"
+     },
+     "point": {
+      "ja": "いちらんから 1つずつ とりだして「その みずうみへ いく → しらべる」。いちらんの じゅんばんが かわっても おなじ プログラムで できる。",
+      "en": "Take the lakes out of the list one by one: go to that lake, then check. The same program works whatever the order of the list."
+     },
+     "mistake": {
+      "ja": "ばんめんを みて いく ばしょを きめうち すると、いちらんの じゅんばんが かわる テストで しっぱい。",
+      "en": "Fixing the places by looking at the board fails when the tests change the order of the list."
+     },
+     "fact": {
+      "ja": "三方五湖",
+      "en": "The Five Lakes of Mikata"
+     },
+     "video": {
+      "ja": "videos/ja/reinan-03.mp4",
+      "en": "videos/en/reinan-03.mp4"
+     }
+    },
+    {
+     "n": 4,
+     "tags": [
+      "brk",
+      "var",
+      "count",
+      "if"
+     ],
+     "limit": 7,
+     "img": {
+      "ja": "images/answers/reinan4.png",
+      "en": "images/answers/en/reinan4.png"
+     },
+     "title": {
+      "ja": "ステージ4　水月湖の 年縞",
+      "en": "Stage 4: The varves of Lake Suigetsu"
+     },
+     "text": {
+      "ja": "年縞の サンプルを ルーペで 1ねんずつ 見て、ねんすうを かぞえよう。火山灰の しまを みつけたら くりかえしを ぬけて、なんねん まえか ほうこく しよう。ばしょは まいかい かわるよ。20この サンプルで テストするよ！",
+      "en": "Look at the varve sample one year at a time and count the years. When you find the volcanic ash layer, leave the loop and report how many years back it is. Its place changes every run. Tested on 20 samples!"
+     },
+     "hint": {
+      "ja": "ねんすうを 0 に する → 7かい くりかえす（すすむ → ねんすうを 1 ふやす → もし 火山灰の しま なら［くりかえしを ぬける］）→ ほうこく する",
+      "en": "set years to 0 → repeat 7 (forward → years up by 1 → if ash layer: leave the loop) → report the years"
+     },
+     "goal": {
+      "ja": "みつけたら ぬける",
+      "en": "Leave when you find it"
+     },
+     "point": {
+      "ja": "すすむ たびに ねんすうを 1 ふやし、火山灰の しま なら「くりかえしを ぬける」。ぬけたら ほうこく。",
+      "en": "Add 1 to the years at each step, and leave the loop at the ash layer. Then report."
+     },
+     "mistake": {
+      "ja": "ぬけないと 7ねん まで かぞえて しまう。ねんすうを ふやす まえに しらべると 1 たりない。",
+      "en": "Without leaving, you count to 7. Checking before adding 1 gives one year too few."
+     },
+     "fact": {
+      "ja": "水月湖の 年縞",
+      "en": "The varves of Lake Suigetsu"
+     },
+     "video": {
+      "ja": "videos/ja/reinan-04.mp4",
+      "en": "videos/en/reinan-04.mp4"
+     }
+    },
+    {
+     "n": 5,
+     "tags": [
+      "nest",
+      "var",
+      "loop",
+      "pattern"
+     ],
+     "limit": 5,
+     "img": {
+      "ja": "images/answers/reinan5.png",
+      "en": "images/answers/en/reinan5.png"
+     },
+     "title": {
+      "ja": "ステージ5　若狭塗箸の もよう",
+      "en": "Stage 5: Wakasa chopstick pattern"
+     },
+     "text": {
+      "ja": "1だんめに 1こ、2だんめに 2こ、3だんめに 3こ、4だんめに 4こ 貝がら 🐚 を おいて、もようを つくろう。「i を 1 から 4 まで かえて くりかえす」の i は 1、2、3、4 と かわるよ。「i かい くりかえす」で つかおう。",
+      "en": "Put 1 shell 🐚 in row 1, 2 in row 2, 3 in row 3 and 4 in row 4 to make the pattern. In “repeat with i from 1 to 4”, i becomes 1, 2, 3, 4 — use it in “repeat i times”."
+     },
+     "hint": {
+      "ja": "i を 1 から 4 まで かえて くりかえす（i かい くりかえす（貝がらを おく → すすむ）→ つぎの だんへ）",
+      "en": "repeat with i from 1 to 4 (repeat i times (put a shell → forward) → go to the next row)"
+     },
+     "goal": {
+      "ja": "i で くりかえしの かいすうを かえる",
+      "en": "Change the number of repeats with i"
+     },
+     "point": {
+      "ja": "そとの くりかえしで i が 1・2・3・4 に なり、なかの「i かい くりかえす」で 1こ・2こ・3こ・4こ おく。",
+      "en": "The outer loop makes i = 1, 2, 3, 4, and the inner “repeat i times” puts 1, 2, 3, 4 shells."
+     },
+     "mistake": {
+      "ja": "なかを「4かい くりかえす」に すると、1だんめから おきすぎる。「つぎの だんへ」を なかに いれると 1こずつで だんが かわる。",
+      "en": "Using “repeat 4 times” inside puts too many shells in row 1. Putting “next row” inside the inner loop changes rows after every shell."
+     },
+     "fact": {
+      "ja": "若狭塗箸",
+      "en": "Wakasa lacquered chopsticks"
+     },
+     "video": {
+      "ja": "videos/ja/reinan-05.mp4",
+      "en": "videos/en/reinan-05.mp4"
+     }
+    },
+    {
+     "n": 6,
+     "tags": [
+      "algo",
+      "cmp",
+      "if",
+      "nest"
+     ],
+     "limit": 6,
+     "img": {
+      "ja": "images/answers/reinan6.png",
+      "en": "images/answers/en/reinan6.png"
+     },
+     "title": {
+      "ja": "ステージ6　小浜の いちば ならべかえ",
+      "en": "Stage 6: Sorting at Obama market"
+     },
+     "text": {
+      "ja": "さかなの はこを、かるい じゅんに ならべよう。「もし みぎの はこより おもかったら いれかえる」を ならびに そって くりかえし、また はじめの はこから やりなおそう。おもさは まいかい かわるよ。20の いちばで テストするよ！",
+      "en": "Line up the fish boxes from light to heavy. Repeat “if heavier than the box on the right, swap” along the row, and do the whole row again from the first box. The weights change every run. Tested on 20 markets!"
+     },
+     "hint": {
+      "ja": "4かい くりかえす（はじめの はこへ もどる → 4かい くりかえす（もし みぎより おもかったら［いれかえる］→ すすむ））",
+      "en": "repeat 4 (go back to the first box → repeat 4 (if heavier than the right: swap) → forward)"
+     },
+     "goal": {
+      "ja": "となりと くらべて ならべかえる",
+      "en": "Sort by comparing neighbours"
+     },
+     "point": {
+      "ja": "「みぎより おもければ いれかえる」を ならびに そって 4かい。それを はじめから 4かい くりかえすと かならず ならぶ（バブルソート）。",
+      "en": "Do “swap if heavier than the right” 4 times along the row; doing the whole row 4 times always sorts it (bubble sort)."
+     },
+     "mistake": {
+      "ja": "1かい とおる だけ だと、かるい はこが まえまで こない ことが ある。はじめの はこへ もどるのを わすれると ちずの そとへ でる。",
+      "en": "One pass may leave a light box near the end. Forgetting to go back to the first box walks off the map."
+     },
+     "fact": {
+      "ja": "御食国（みけつくに）若狭",
+      "en": "Wakasa, a “Miketsukuni”"
+     },
+     "video": {
+      "ja": "videos/ja/reinan-06.mp4",
+      "en": "videos/en/reinan-06.mp4"
+     }
+    },
+    {
+     "n": 7,
+     "tags": [
+      "list",
+      "elif",
+      "if",
+      "algo"
+     ],
+     "limit": 6,
+     "img": {
+      "ja": "images/answers/reinan7.png",
+      "en": "images/answers/en/reinan7.png"
+     },
+     "title": {
+      "ja": "ステージ7　鯖街道で 京都へ",
+      "en": "Stage 7: Along the Saba Kaidō to Kyoto"
+     },
+     "text": {
+      "ja": "いちらん「みち」から 1つずつ とりだして、やま なら「とうげを こえる」、でなければ かわ なら「かわを わたる」、でなければ「すすむ」で 京都まで いこう。みちの ならびは まいかい かわるよ。20の みちで テストするよ！",
+      "en": "Take each part from the list “route”. If it is a mountain, climb over the pass; else if it is a river, cross it; else move forward — all the way to Kyoto. The route changes every run. Tested on 20 routes!"
+     },
+     "hint": {
+      "ja": "いちらん「みち」から 1つずつ とりだして くりかえす（もし やま なら［とうげを こえる］でなければ［もし かわ なら［かわを わたる］でなければ［すすむ］］）",
+      "en": "take each item from “route” and repeat (if mountain: climb over the pass  else: if river: cross the river  else: forward)"
+     },
+     "goal": {
+      "ja": "いちらん ＋ もし",
+      "en": "Lists with “if”"
+     },
+     "point": {
+      "ja": "とりだした ものが やま なら とうげを こえる、でなければ かわ なら わたる、でなければ すすむ。",
+      "en": "If the item is a mountain, climb over the pass; else if it is a river, cross it; else move forward."
+     },
+     "mistake": {
+      "ja": "「でなければ」の なかに 2つめの「もし」を いれないと、かわで すすもうと して とまる。",
+      "en": "Without a second “if” inside “else”, you try to walk into the river."
+     },
+     "fact": {
+      "ja": "鯖街道と 熊川宿",
+      "en": "The Saba Kaidō and Kumagawa-juku"
+     },
+     "video": {
+      "ja": "videos/ja/reinan-07.mp4",
+      "en": "videos/en/reinan-07.mp4"
+     }
+    }
+   ]
+  },
+  {
+   "key": "reinanjr",
+   "file": "reinan-junior.html",
+   "icon": "🧭",
+   "name": {
+    "ja": "やじるしで れいなん",
+    "en": "Reinan with Arrows"
+   },
+   "intro": {
+    "ja": "やじるしで うごく、ていがくねん むけの れいなん。大鳥居・あんないばん・三方五湖の 水路・年縞・貝がらの もよう。",
+    "en": "Reinan for younger kids, with arrows: the great torii, the signs, the waterway of the Five Lakes, the varves and a pattern of shells."
+   },
+   "items": [
+    {
+     "n": 1,
+     "tags": [
+      "seq",
+      "dir"
+     ],
+     "limit": null,
+     "img": {
+      "ja": "images/answers/reinanjr1.png",
+      "en": "images/answers/en/reinanjr1.png"
+     },
+     "title": {
+      "ja": "ステージ1　大鳥居へ いこう",
+      "en": "Stage 1: To the great torii"
+     },
+     "text": {
+      "ja": "「みぎへ ➡」を 3かい、「うえへ ⬆」を 2かい。大鳥居 ⛩️ まで いこう。",
+      "en": "Go right ➡ 3 times and up ⬆ 2 times to the torii ⛩️."
+     },
+     "hint": {
+      "ja": "みぎへ 3つ → うえへ 2つ",
+      "en": "right ×3 → up ×2"
+     },
+     "goal": {
+      "ja": "やじるしを ならべよう",
+      "en": "Line up arrows"
+     },
+     "point": {
+      "ja": "みぎへ 3つ → うえへ 2つ。",
+      "en": "Right ×3 → up ×2."
+     },
+     "mistake": {
+      "ja": "うえへ を さきに すると たてものに ぶつかる。",
+      "en": "Going up first hits a building."
+     },
+     "fact": {
+      "ja": "氣比神宮の 大鳥居",
+      "en": "The great torii of Kehi Shrine"
+     },
+     "video": {
+      "ja": "videos/ja/reinanjr-01.mp4",
+      "en": "videos/en/reinanjr-01.mp4"
+     }
+    },
+    {
+     "n": 2,
+     "tags": [
+      "loop"
+     ],
+     "limit": 4,
+     "img": {
+      "ja": "images/answers/reinanjr2.png",
+      "en": "images/answers/en/reinanjr2.png"
+     },
+     "title": {
+      "ja": "ステージ2　あんないばんを よもう",
+      "en": "Stage 2: Read the signs"
+     },
+     "text": {
+      "ja": "3つの あんないばん 📜 を よんで、ムゼウムまで いこう。くりかえしを つかおう。",
+      "en": "Read 📜 the 3 signs, then go to the museum. Use a loop."
+     },
+     "hint": {
+      "ja": "3かい くりかえす（みぎへ → よむ）→ みぎへ",
+      "en": "repeat 3 (right → read the sign) → right"
+     },
+     "goal": {
+      "ja": "くりかえしで よもう",
+      "en": "Read with a loop"
+     },
+     "point": {
+      "ja": "「みぎへ → よむ」を 3かい、さいごに みぎへ。",
+      "en": "Repeat “right → read” 3 times, then right."
+     },
+     "mistake": {
+      "ja": "くりかえす かずが 2 だと、あんないばんが 1つ のこる。",
+      "en": "Repeating twice leaves one sign."
+     },
+     "fact": {
+      "ja": "人道の港 敦賀",
+      "en": "Tsuruga, the Port of Humanity"
+     },
+     "video": {
+      "ja": "videos/ja/reinanjr-02.mp4",
+      "en": "videos/en/reinanjr-02.mp4"
+     }
+    },
+    {
+     "n": 3,
+     "tags": [
+      "seq",
+      "dir"
+     ],
+     "limit": null,
+     "img": {
+      "ja": "images/answers/reinanjr3.png",
+      "en": "images/answers/en/reinanjr3.png"
+     },
+     "title": {
+      "ja": "ステージ3　水路を とおって 水月湖へ",
+      "en": "Stage 3: Through the waterway to Lake Suigetsu"
+     },
+     "text": {
+      "ja": "ボートで 水路を とおって 水月湖 🚩 まで いこう。りくに あがらないでね。",
+      "en": "Take the boat along the waterway to Lake Suigetsu 🚩. Don’t go onto the land!"
+     },
+     "hint": {
+      "ja": "みぎへ 2つ → うえへ 2つ → みぎへ 2つ",
+      "en": "right ×2 → up ×2 → right ×2"
+     },
+     "goal": {
+      "ja": "水路を たどろう",
+      "en": "Follow the waterway"
+     },
+     "point": {
+      "ja": "みぎへ 2つ → うえへ 2つ → みぎへ 2つ。",
+      "en": "Right ×2 → up ×2 → right ×2."
+     },
+     "mistake": {
+      "ja": "みぎへ を 3かい つづけると りくに ぶつかる。",
+      "en": "Going right three times hits the land."
+     },
+     "fact": {
+      "ja": "三方五湖",
+      "en": "The Five Lakes of Mikata"
+     },
+     "video": {
+      "ja": "videos/ja/reinanjr-03.mp4",
+      "en": "videos/en/reinanjr-03.mp4"
+     }
+    },
+    {
+     "n": 4,
+     "tags": [
+      "loop"
+     ],
+     "limit": 2,
+     "img": {
+      "ja": "images/answers/reinanjr4.png",
+      "en": "images/answers/en/reinanjr4.png"
+     },
+     "title": {
+      "ja": "ステージ4　年縞を ほろう",
+      "en": "Stage 4: Dig into the varves"
+     },
+     "text": {
+      "ja": "「したへ ⬇」で 年縞の しまを ほりすすんで、火山灰の しま 🚩 まで いこう。くりかえしを つかおう。",
+      "en": "Go down ⬇ through the layers to the volcanic ash layer 🚩. Use a loop."
+     },
+     "hint": {
+      "ja": "4かい くりかえす（したへ）",
+      "en": "repeat 4 (down)"
+     },
+     "goal": {
+      "ja": "くりかえしで ほろう",
+      "en": "Dig with a loop"
+     },
+     "point": {
+      "ja": "「したへ」を 4かい くりかえす。",
+      "en": "Repeat “down” 4 times."
+     },
+     "mistake": {
+      "ja": "3かい だと 火山灰の しまに とどかない。",
+      "en": "Three times doesn’t reach the ash layer."
+     },
+     "fact": {
+      "ja": "水月湖の 年縞",
+      "en": "The varves of Lake Suigetsu"
+     },
+     "video": {
+      "ja": "videos/ja/reinanjr-04.mp4",
+      "en": "videos/en/reinanjr-04.mp4"
+     }
+    },
+    {
+     "n": 5,
+     "tags": [
+      "loop",
+      "pattern"
+     ],
+     "limit": 4,
+     "img": {
+      "ja": "images/answers/reinanjr5.png",
+      "en": "images/answers/en/reinanjr5.png"
+     },
+     "title": {
+      "ja": "ステージ5　貝がらで もよう",
+      "en": "Stage 5: A pattern of shells"
+     },
+     "text": {
+      "ja": "てんせんの 4つの ところに 貝がら 🐚 を おいて、かいだんの もようを つくろう。くりかえしを つかおう。",
+      "en": "Put shells 🐚 on the 4 dotted squares to make a staircase pattern. Use a loop."
+     },
+     "hint": {
+      "ja": "4かい くりかえす（みぎへ → うえへ → 貝がらを おく）",
+      "en": "repeat 4 (right → up → put a shell)"
+     },
+     "goal": {
+      "ja": "もようの くりかえし",
+      "en": "A repeating pattern"
+     },
+     "point": {
+      "ja": "「みぎへ → うえへ → おく」を 4かい。",
+      "en": "Repeat “right → up → put a shell” 4 times."
+     },
+     "mistake": {
+      "ja": "おく を さきに すると、もようで ない ところに おいて しまう。",
+      "en": "Putting the shell first puts it where the pattern isn’t."
+     },
+     "fact": {
+      "ja": "若狭塗箸",
+      "en": "Wakasa lacquered chopsticks"
+     },
+     "video": {
+      "ja": "videos/ja/reinanjr-05.mp4",
+      "en": "videos/en/reinanjr-05.mp4"
+     }
+    }
+   ]
+  },
+  {
+   "key": "pyreinan",
+   "file": "python-reinan.html",
+   "icon": "🐍",
+   "name": {
+    "ja": "Pythonで れいなん",
+    "en": "Python Reinan"
+   },
+   "intro": {
+    "ja": "れいなんを Python で。for lake in lakes:（リスト）、break、range(1, 5) と range(i)、is_heavier() と swap() の ならべかえ、part == 'やま' の もじの くらべ を かきます。",
+    "en": "Reinan in Python: for lake in lakes: (lists), break, range(1, 5) and range(i), sorting with is_heavier() and swap(), and comparing words with part == 'mountain'."
+   },
+   "items": [
+    {
+     "n": 1,
+     "tags": [
+      "seq",
+      "dir",
+      "py"
+     ],
+     "limit": null,
+     "img": null,
+     "code": {
+      "ja": "forward()\nforward()\nforward()\nforward()\nforward()\nturn_left()\nforward()\nforward()\nforward()\nforward()",
+      "en": "forward()\nforward()\nforward()\nforward()\nforward()\nturn_left()\nforward()\nforward()\nforward()\nforward()"
+     },
+     "title": {
+      "ja": "ステージ1　forward() で 大鳥居へ",
+      "en": "Stage 1: forward() to the torii"
+     },
+     "text": {
+      "ja": "forward()・turn_left()・turn_right() で 氣比神宮の 大鳥居へ。",
+      "en": "Walk to the great torii of Kehi Shrine with forward(), turn_left() and turn_right()."
+     },
+     "hint": {
+      "ja": "forward() ×5 → turn_left() → forward() ×4",
+      "en": "forward() ×5 → turn_left() → forward() ×4"
+     },
+     "goal": {
+      "ja": "forward() で すすむ",
+      "en": "Move with forward()"
+     },
+     "point": {
+      "ja": "forward() 5ぎょう → turn_left() → forward() 4ぎょう。",
+      "en": "Five forward(), turn_left(), four forward()."
+     },
+     "mistake": {
+      "ja": "() を わすれると エラー。",
+      "en": "Forgetting () gives an error."
+     },
+     "fact": {
+      "ja": "氣比神宮の 大鳥居",
+      "en": "The great torii of Kehi Shrine"
+     },
+     "video": {
+      "ja": "videos/ja/pyreinan-01.mp4",
+      "en": "videos/en/pyreinan-01.mp4"
+     }
+    },
+    {
+     "n": 2,
+     "tags": [
+      "loop",
+      "pattern",
+      "py"
+     ],
+     "limit": null,
+     "img": null,
+     "code": {
+      "ja": "for i in range(3):\n    forward()\n    forward()\n    read_sign()\nforward()",
+      "en": "for i in range(3):\n    forward()\n    forward()\n    read_sign()\nforward()"
+     },
+     "title": {
+      "ja": "ステージ2　for で あんないばん",
+      "en": "Stage 2: for and the signs"
+     },
+     "text": {
+      "ja": "3つの あんないばんで read_sign()。くりかえす ところを for で かこう。",
+      "en": "read_sign() at the 3 signs. Put the part that repeats in a for loop."
+     },
+     "hint": {
+      "ja": "for i in range(3): の なかで forward() forward() read_sign() → さいごに forward()",
+      "en": "for i in range(3): forward(), forward(), read_sign() → forward()"
+     },
+     "goal": {
+      "ja": "for で くりかえす",
+      "en": "Repeat with for"
+     },
+     "point": {
+      "ja": "for の なかに forward()・forward()・read_sign()。さいごの forward() は じさげ しない。",
+      "en": "forward(), forward(), read_sign() inside for; the last forward() is not indented."
+     },
+     "mistake": {
+      "ja": "read_sign() を じさげ しないと 1かいしか よまない。",
+      "en": "Without indenting, read_sign() runs once."
+     },
+     "fact": {
+      "ja": "人道の港 敦賀",
+      "en": "Tsuruga, the Port of Humanity"
+     },
+     "video": {
+      "ja": "videos/ja/pyreinan-02.mp4",
+      "en": "videos/en/pyreinan-02.mp4"
+     }
+    },
+    {
+     "n": 3,
+     "tags": [
+      "list",
+      "loop",
+      "py"
+     ],
+     "limit": null,
+     "img": null,
+     "code": {
+      "ja": "for lake in lakes:\n    go_to(lake)\n    check_salt()",
+      "en": "for lake in lakes:\n    go_to(lake)\n    check_salt()"
+     },
+     "title": {
+      "ja": "ステージ3　for lake in lakes:（リスト）",
+      "en": "Stage 3: for lake in lakes: (lists)"
+     },
+     "text": {
+      "ja": "lakes は みずうみの なまえの いちらん（リスト）。for lake in lakes: で 1つずつ lake に とりだせるよ。go_to(lake) と check_salt() を つかおう。20の いちらんで テストするよ！",
+      "en": "lakes is a list of lake names. for lake in lakes: takes them out one by one into lake. Use go_to(lake) and check_salt(). Tested on 20 lists!"
+     },
+     "hint": {
+      "ja": "for lake in lakes: の なかで go_to(lake) → check_salt()",
+      "en": "for lake in lakes: go_to(lake), check_salt()"
+     },
+     "goal": {
+      "ja": "for 〜 in リスト:",
+      "en": "for … in a list:"
+     },
+     "point": {
+      "ja": "for lake in lakes: で lake に みずうみの なまえが 1つずつ はいる。go_to(lake) → check_salt()。",
+      "en": "for lake in lakes: puts each lake name into lake. go_to(lake) → check_salt()."
+     },
+     "mistake": {
+      "ja": "go_to(lake) を for の そとに かくと NameError（lake が まだ ない）。",
+      "en": "Writing go_to(lake) outside the for gives a NameError (lake doesn’t exist yet)."
+     },
+     "fact": {
+      "ja": "三方五湖",
+      "en": "The Five Lakes of Mikata"
+     },
+     "video": {
+      "ja": "videos/ja/pyreinan-03.mp4",
+      "en": "videos/en/pyreinan-03.mp4"
+     }
+    },
+    {
+     "n": 4,
+     "tags": [
+      "brk",
+      "var",
+      "count",
+      "if",
+      "py"
+     ],
+     "limit": null,
+     "img": null,
+     "code": {
+      "ja": "years = 0\nfor i in range(7):\n    forward()\n    years += 1\n    if is_ash():\n        break\nreport(years)",
+      "en": "years = 0\nfor i in range(7):\n    forward()\n    years += 1\n    if is_ash():\n        break\nreport(years)"
+     },
+     "title": {
+      "ja": "ステージ4　break で ぬける",
+      "en": "Stage 4: Leaving with break"
+     },
+     "text": {
+      "ja": "1だん すすむ たびに years を 1 ふやし、is_ash() が ほんとう なら break で くりかえしを ぬけよう。さいごに report(years)。20この サンプルで テストするよ！",
+      "en": "Add 1 to years at each layer. When is_ash() is true, leave the loop with break, then report(years). Tested on 20 samples!"
+     },
+     "hint": {
+      "ja": "years = 0 → for i in range(7): の なかで forward()、years += 1、if is_ash(): break → report(years)",
+      "en": "years = 0 → for i in range(7): forward(), years += 1, if is_ash(): break → report(years)"
+     },
+     "goal": {
+      "ja": "break で ぬける",
+      "en": "Leave with break"
+     },
+     "point": {
+      "ja": "if is_ash(): の なかに break。break は いちばん ちかい for を ぬける。さいごに report(years)。",
+      "en": "Put break inside if is_ash():. break leaves the nearest for loop. Then report(years)."
+     },
+     "mistake": {
+      "ja": "report(years) を for の なかに じさげ すると、まいかい ほうこく して しまう。",
+      "en": "Indenting report(years) inside for reports every time."
+     },
+     "fact": {
+      "ja": "水月湖の 年縞",
+      "en": "The varves of Lake Suigetsu"
+     },
+     "video": {
+      "ja": "videos/ja/pyreinan-04.mp4",
+      "en": "videos/en/pyreinan-04.mp4"
+     }
+    },
+    {
+     "n": 5,
+     "tags": [
+      "nest",
+      "var",
+      "loop",
+      "pattern",
+      "py"
+     ],
+     "limit": null,
+     "img": null,
+     "code": {
+      "ja": "for i in range(1, 5):\n    for j in range(i):\n        put_shell()\n        forward()\n    next_row()",
+      "en": "for i in range(1, 5):\n    for j in range(i):\n        put_shell()\n        forward()\n    next_row()"
+     },
+     "title": {
+      "ja": "ステージ5　range(1, 5) と range(i)",
+      "en": "Stage 5: range(1, 5) and range(i)"
+     },
+     "text": {
+      "ja": "for i in range(1, 5): で i が 1、2、3、4 に なる。その なかの for j in range(i): は i かい くりかえすよ。put_shell() と forward()、そのあと next_row()。",
+      "en": "for i in range(1, 5): makes i = 1, 2, 3, 4. Inside it, for j in range(i): repeats i times. put_shell() and forward(), then next_row()."
+     },
+     "hint": {
+      "ja": "for i in range(1, 5): → for j in range(i): の なかで put_shell()、forward() → next_row()",
+      "en": "for i in range(1, 5): for j in range(i): put_shell(), forward() → next_row()"
+     },
+     "goal": {
+      "ja": "range(1, 5) と range(i)",
+      "en": "range(1, 5) and range(i)"
+     },
+     "point": {
+      "ja": "range(1, 5) は 1・2・3・4（5 は はいらない）。なかの for j in range(i): は i かい。next_row() は なかの for の そと。",
+      "en": "range(1, 5) is 1, 2, 3, 4 (not 5). The inner for j in range(i): runs i times. next_row() is outside the inner for."
+     },
+     "mistake": {
+      "ja": "range(1, 4) に すると 3だんめで おわる。range(5) だと i が 0 から はじまる。",
+      "en": "range(1, 4) stops at row 3. range(5) starts i at 0."
+     },
+     "fact": {
+      "ja": "若狭塗箸",
+      "en": "Wakasa lacquered chopsticks"
+     },
+     "video": {
+      "ja": "videos/ja/pyreinan-05.mp4",
+      "en": "videos/en/pyreinan-05.mp4"
+     }
+    },
+    {
+     "n": 6,
+     "tags": [
+      "algo",
+      "cmp",
+      "if",
+      "nest",
+      "py"
+     ],
+     "limit": null,
+     "img": null,
+     "code": {
+      "ja": "for i in range(4):\n    go_home()\n    for j in range(4):\n        if is_heavier():\n            swap()\n        forward()",
+      "en": "for i in range(4):\n    go_home()\n    for j in range(4):\n        if is_heavier():\n            swap()\n        forward()"
+     },
+     "title": {
+      "ja": "ステージ6　ならべかえ（バブルソート）",
+      "en": "Stage 6: Sorting (bubble sort)"
+     },
+     "text": {
+      "ja": "is_heavier()（みぎの はこより おもい）なら swap()。ならびに そって くりかえし、go_home() で もどって もういちど。20の いちばで テストするよ！",
+      "en": "If is_heavier() (heavier than the box on the right), swap(). Do it along the row, then go_home() and do it again. Tested on 20 markets!"
+     },
+     "hint": {
+      "ja": "for i in range(4): の なかで go_home()、for j in range(4): の なかで if is_heavier(): swap() → forward()",
+      "en": "for i in range(4): go_home(), for j in range(4): if is_heavier(): swap() → forward()"
+     },
+     "goal": {
+      "ja": "ならべかえ（バブルソート）",
+      "en": "Sorting (bubble sort)"
+     },
+     "point": {
+      "ja": "for i in range(4): の なかで go_home() と、for j in range(4): の なかの if is_heavier(): swap() → forward()。",
+      "en": "Inside for i in range(4): go_home(), then for j in range(4): if is_heavier(): swap() → forward()."
+     },
+     "mistake": {
+      "ja": "forward() を if の なかに じさげ すると、おもく ない ときに すすまない。",
+      "en": "Indenting forward() inside the if means it doesn’t move when the box isn’t heavier."
+     },
+     "fact": {
+      "ja": "御食国（みけつくに）若狭",
+      "en": "Wakasa, a “Miketsukuni”"
+     },
+     "video": {
+      "ja": "videos/ja/pyreinan-06.mp4",
+      "en": "videos/en/pyreinan-06.mp4"
+     }
+    },
+    {
+     "n": 7,
+     "tags": [
+      "list",
+      "elif",
+      "if",
+      "algo",
+      "py"
+     ],
+     "limit": null,
+     "img": null,
+     "code": {
+      "ja": "for part in route:\n    if part == 'やま':\n        climb()\n    elif part == 'かわ':\n        cross()\n    else:\n        forward()",
+      "en": "for part in route:\n    if part == 'mountain':\n        climb()\n    elif part == 'river':\n        cross()\n    else:\n        forward()"
+     },
+     "title": {
+      "ja": "ステージ7　for と ==（もじを くらべる）",
+      "en": "Stage 7: for and == (comparing words)"
+     },
+     "text": {
+      "ja": "route から 1つずつ part に とりだして、part == 'やま' なら climb()、part == 'かわ' なら cross()、でなければ forward()。20の みちで テストするよ！",
+      "en": "Take each part from route. If part == 'mountain', climb(); elif part == 'river', cross(); else forward(). Tested on 20 routes!"
+     },
+     "hint": {
+      "ja": "for part in route: の なかで if part == 'やま': climb()  elif part == 'かわ': cross()  else: forward()",
+      "en": "for part in route: if part == 'mountain': climb()  elif part == 'river': cross()  else: forward()"
+     },
+     "goal": {
+      "ja": "== で もじを くらべる",
+      "en": "Compare words with =="
+     },
+     "point": {
+      "ja": "if part == 'やま': → elif part == 'かわ': → else:。= は いれる、== は くらべる。",
+      "en": "if part == 'mountain': → elif part == 'river': → else:. = puts a value in, == compares."
+     },
+     "mistake": {
+      "ja": "= を 1つに すると SyntaxError。'やま' の ' を わすれると NameError。",
+      "en": "A single = gives a SyntaxError. Forgetting the quotes around 'mountain' gives a NameError."
+     },
+     "fact": {
+      "ja": "鯖街道と 熊川宿",
+      "en": "The Saba Kaidō and Kumagawa-juku"
+     },
+     "video": {
+      "ja": "videos/ja/pyreinan-07.mp4",
+      "en": "videos/en/pyreinan-07.mp4"
+     }
+    }
+   ]
+  },
+  {
    "key": "pykushiro",
    "file": "python-kushiro.html",
    "icon": "🐍",
@@ -8518,7 +9435,7 @@ window.GUIDE = {
      ],
      "limit": null,
      "img": null,
-     "code": "count = 0\nfor i in range(7):\n    forward()\n    if is_tancho():\n        count += 1\nreport(count)",
+     "code": "years = 0\nfor i in range(7):\n    forward()\n    if is_tancho():\n        years += 1\nreport(years)",
      "title": {
       "ja": "ステージ4　count で かぞえる",
       "en": "Stage 4: Counting with count"

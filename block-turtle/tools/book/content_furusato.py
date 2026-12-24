@@ -7,7 +7,7 @@ from content_common import UI, AUTHOR, howto, ASSESS, usage  # noqa: F401
 
 FILE = 'furusato-book'
 TITLE = ('ふるさとで まなぶ プログラミング', 'Learn Programming in Our Hometowns')
-SUBTITLE = ('まいづる・みやづ・たかはま・とかち・くしろ ― ブロックから Python まで 95ステージ', 'Maizuru, Miyazu, Takahama, Tokachi & Kushiro — 95 stages from blocks to Python')
+SUBTITLE = ('まいづる・みやづ・たかはま・とかち・くしろ・れいなん ― ブロックから Python まで 114ステージ', 'Maizuru, Miyazu, Takahama, Tokachi, Kushiro & Reinan — 114 stages from blocks to Python')
 COVER_TAG = ('こども と 先生の ための', 'For kids and teachers')
 PART1 = ('だい1ぶ　こどもの ための ふるさとの ほん', 'Part 1　The hometown book for kids')
 PART2 = ('だい2ぶ　先生・保護者の ための 指導編', 'Part 2　Guide for teachers and parents')
@@ -33,12 +33,15 @@ APPS_TABLE = [
     (('やじるしで くしろ', 'Kushiro with Arrows'), 'kushiro-junior.html', 5, ('小1〜', 'Grade 1+')),
     (('くしろ きりの なかの たんけん', 'Kushiro Through the Fog'), 'kushiro.html', 7, ('小5〜', 'Grade 5+')),
     (('Pythonで くしろ', 'Python Kushiro'), 'python-kushiro.html', 7, ('小6〜中学', 'Grade 6 – junior high')),
+    (('やじるしで れいなん', 'Reinan with Arrows'), 'reinan-junior.html', 5, ('小1〜', 'Grade 1+')),
+    (('れいなん みずうみと みちの たび', 'Reinan: Lakes and Old Roads'), 'reinan.html', 7, ('小5〜', 'Grade 5+')),
+    (('Pythonで れいなん', 'Python Reinan'), 'python-reinan.html', 7, ('小6〜中学', 'Grade 6 – junior high')),
 ]
 
 # まめちしき（アプリの データ maizuru.js / miyazu.js から よむ）
 ROOT = Path(__file__).resolve().parents[2]
 _JS = """global.LANG='ja'; global.GRADE='sr'; const fs=require('fs'); const out={};
-for (const t of ['maizuru','miyazu','takahama','tokachi','kushiro']) { eval(fs.readFileSync(t+'.js','utf8').replace('const TOWN','global.TOWN')); out[t]=TOWN.facts; }
+for (const t of ['maizuru','miyazu','takahama','tokachi','kushiro','reinan']) { eval(fs.readFileSync(t+'.js','utf8').replace('const TOWN','global.TOWN')); out[t]=TOWN.facts; }
 console.log(JSON.stringify(out));"""
 FACTS = json.loads(subprocess.run(['node', '-e', _JS], cwd=ROOT, capture_output=True, text=True, check=True).stdout)
 
@@ -60,7 +63,7 @@ def facts_html(town):
 CH1_TITLE = ('ふるさとを めぐる プログラミング', 'Programming around our hometowns')
 CH1 = (
     '''<h2>ふるさとを めぐる プログラミング</h2>
-<p>京都府の 北に ある 舞鶴市・宮津市と、福井県の 高浜町、北海道の 十勝地方・釧路地方を ぶたいに した アプリです。🚢 ふねで 舞鶴湾を めぐったり、🚶 あるいて 天橋立を わたったり、⛰️ 青葉山に のぼったり、🌾 十勝の はたけを トラクターで はしったり、🌫️ きりの 釧路湿原を たんけん したり します。ステージを クリアすると、その まちの「📖 まめちしき」が ひらきます。</p>
+<p>京都府の 北に ある 舞鶴市・宮津市と、福井県の 高浜町・嶺南地方、北海道の 十勝地方・釧路地方を ぶたいに した アプリです。🚢 ふねで 舞鶴湾を めぐったり、🚶 あるいて 天橋立を わたったり、⛰️ 青葉山に のぼったり、🌾 十勝の はたけを トラクターで はしったり、🌫️ きりの 釧路湿原を たんけん したり、⛩️ 三方五湖や 鯖街道を めぐったり します。ステージを クリアすると、その まちの「📖 まめちしき」が ひらきます。</p>
 <table class="t"><tr><th>めいれい</th><th>うごき</th></tr>
 <tr><td>まえに すすむ ／ みぎ・ひだりを むく</td><td>ふつう版。むいている ほうへ 1マス すすむ・その ばで むきを かえる</td></tr>
 <tr><td>➡ みぎへ ／ ⬅ ひだりへ ／ ⬆ うえへ ／ ⬇ したへ</td><td>やじるし版。やじるしの ほうへ 1マス すすむ（むきは かんがえなくて よい）</td></tr>
@@ -81,14 +84,17 @@ CH1 = (
 <tr><td>🐟 およいで すすむ ／ 💤 プールで ひと いき ／ もし 💪 ちから ＜ 2 なら</td><td>サケが 魚道を のぼる。ちからを かずと くらべる（とかち）</td></tr>
 <tr><td>📷 しゃしんを とる ／ もし 💎 こおりが ある かつ ☀ はれ なら</td><td>2つの じょうけんが どちらも ほんとう の ときだけ する（とかち）</td></tr>
 <tr><td>🔢 カウント を ○ に する ／ 1 へらす ／ 🚀 うちあげ！</td><td>へんすうを へらして カウントダウン。はれ かつ かぜが よわい 日に うちあげ（とかち）</td></tr>
-<tr><td>🔢 ひろった かず</td><td>ひろった かずを おぼえて おく「へんすう」（まいづる）</td></tr></table>
+<tr><td>🔢 ひろった かず</td><td>ひろった かずを おぼえて おく「へんすう」（まいづる）</td></tr>
+<tr><td>📋 いちらんから 1つずつ とりだして くりかえす</td><td>いちらん（リスト）の じゅんに 1つずつ とりだして、なかの めいれいを くりかえす（れいなん）</td></tr>
+<tr><td>⏹ くりかえしを ぬける ／ 🔁 i かい くりかえす</td><td>みつけたら くりかえしを やめる。まわる たびに かわる i の かずだけ くりかえす（れいなん）</td></tr>
+<tr><td>🔄 みぎの はこと いれかえる</td><td>となりと くらべて ならべかえる（れいなん）</td></tr></table>
 <h3>この ほんの だいじな かんがえかた</h3>
 <p>まいづるでは「<b>じゅんばん → くりかえし → じぶんの ブロック → もし → へんすう</b>」。みやづでは「<b>じかん（まつ） → くりかえし → じぶんの ブロック → 〜まで くりかえす → ぎゃくに たどる</b>」を つかいます。ブロックを 1つ うごかすと じかんが 1 すすみます。</p>
 <h3>うまく いかない ときは</h3>
 <ul><li>ふねや ひとが どこで とまったか、どの マスが のこって いるかを みよう。🏞 りくや 🌊 うみには すすめないよ。</li>
 <li>ワークシート⑩（まいづる）・⑪（みやづ）に、1つ うごく たびの ようすを かいて みよう。</li></ul>''',
     '''<h2>Programming around our hometowns</h2>
-<p>These apps take place in Maizuru and Miyazu, two cities in northern Kyoto. 🚢 Tour Maizuru Bay by boat, and 🚶 walk across Amanohashidate. Each time you clear a stage, a “📖 fact” about the town opens.</p>
+<p>These apps take place in Maizuru and Miyazu in northern Kyoto, Takahama and the Reinan region of Fukui, and the Tokachi and Kushiro regions of Hokkaido. 🚢 Tour Maizuru Bay by boat, 🚶 walk across Amanohashidate, ⛰️ climb Mt. Aoba, 🌾 drive a tractor in Tokachi, 🌫️ explore the foggy Kushiro Marsh, and ⛩️ visit the Five Lakes and the Saba Kaidō. Each time you clear a stage, a “📖 fact” about the town opens.</p>
 <table class="t"><tr><th>Command</th><th>What it does</th></tr>
 <tr><td>move forward / turn right, left</td><td>Regular version. Moves one square the way it is facing, or turns on the spot</td></tr>
 <tr><td>➡ right / ⬅ left / ⬆ up / ⬇ down</td><td>Arrow version. Moves one square in the arrow’s direction (no need to think about facing)</td></tr>
@@ -109,7 +115,10 @@ CH1 = (
 <tr><td>🐟 swim forward / 💤 rest in a pool / if 💪 power &lt; 2</td><td>Help the salmon up the fish ladder by comparing its power with a number (Tokachi)</td></tr>
 <tr><td>📷 take a photo / if there is 💎 ice and it is ☀ sunny</td><td>Do it only when both conditions are true (Tokachi)</td></tr>
 <tr><td>🔢 set count to ○ / count down by 1 / 🚀 launch!</td><td>Count down with a variable; launch on a sunny and calm day (Tokachi)</td></tr>
-<tr><td>🔢 picked</td><td>A variable that remembers how many you picked up (Maizuru)</td></tr></table>
+<tr><td>🔢 picked</td><td>A variable that remembers how many you picked up (Maizuru)</td></tr>
+<tr><td>📋 take each item from a list and repeat</td><td>Take the items of a list one by one in order and repeat the commands inside (Reinan)</td></tr>
+<tr><td>⏹ leave the loop / 🔁 repeat i times</td><td>Stop the loop when you find something; repeat as many times as i, which changes each time round (Reinan)</td></tr>
+<tr><td>🔄 swap with the box on the right</td><td>Sort by comparing neighbours (Reinan)</td></tr></table>
 <h3>The big ideas in this book</h3>
 <p>Maizuru: <b>order → loops → your own blocks → if → variables</b>. Miyazu: <b>time (wait) → loops → your own blocks → repeat until → retracing steps backwards</b>. Every block you run moves time forward by 1.</p>
 <h3>When it doesn’t work</h3>
@@ -121,6 +130,7 @@ _YF = facts_html('miyazu')
 _TF = facts_html('takahama')
 _KF = facts_html('tokachi')
 _SF = facts_html('kushiro')
+_RF = facts_html('reinan')
 
 CHAPTERS = [
     {'key': 'maizurujr', 'boards': 'maizurujr', 'icon': '🧭',
@@ -303,6 +313,47 @@ CHAPTERS = [
                 'Commands that give back a value',
                 '<p><code>measure()</code> gives back the measured value. Writing <code>d = measure()</code> puts it in the variable <code>d</code>. Compare with <code>if d &gt; best:</code> and set <code>best = d</code> only when it is bigger. <code>or</code> is <code>True</code> if at least one side is <code>True</code>.</p>')},
 ]
+CHAPTERS += [
+    {'key': 'reinanjr', 'boards': 'reinanjr', 'icon': '🧭',
+     'title': ('やじるしで れいなん', 'Reinan with Arrows'),
+     'lead': ('やじるしの ブロックで 福井県の 嶺南を めぐります。大鳥居へ いき、敦賀港の あんないばんを よみ、ボートで 水路を すすみ、年縞を ほって、貝がらで もようを つくります。<b>じゅんばん → くりかえし</b>。',
+              'Explore Reinan in Fukui with arrow blocks: go to the great torii, read the signs at Tsuruga Port, take the boat along the waterway, dig into the varves and make a pattern with shells. <b>Order → loops</b>.'),
+     'blocks': ('➡ みぎへ ／ ⬆ うえへ ／ ⬇ したへ ／ 📜 あんないばんを よむ ／ 🐚 貝がらを おく ／ ○かい くりかえす',
+                '➡ right / ⬆ up / ⬇ down / 📜 read the sign / 🐚 put a shell / repeat ○ times'),
+     'column': ('かいだんの もよう',
+                '<p>ステージ5は「みぎへ → うえへ → おく」を 4かい くりかえすと、かいだんの もようが できます。若狭塗箸の もようも、貝がらや たまごの からを ならべて つくって います。おなじ うごきを くりかえすと、もようが うまれるね。</p>',
+                'A staircase pattern',
+                '<p>In stage 5, repeating “right → up → put a shell” 4 times makes a staircase pattern. The patterns on Wakasa chopsticks are also made by setting shells and eggshells side by side. Repeating the same move makes a pattern.</p>')},
+    {'key': 'reinan', 'boards': 'reinan', 'icon': '⛩️',
+     'title': ('れいなん みずうみと みちの たび', 'Reinan: Lakes and Old Roads'),
+     'lead': ('福井県の 嶺南地方を めぐります。<b>じゅんばん → くりかえし → いちらん（リスト） → みつけたら ぬける → i で かわる くりかえし → ならべかえ → いちらん ＋ もし</b>。ステージ3・4・6・7 は いちらんの じゅんばん・火山灰の ばしょ・はこの おもさ・みちの ならびが まいかい かわり、20とおりで テストされます。',
+              'Explore the Reinan region of Fukui. <b>Order → loops → lists → leaving a loop → loops that change with i → sorting → lists with if</b>. In stages 3, 4, 6 and 7, the order of the list, the ash layer, the weights of the boxes and the route change every run and are tested 20 ways.'),
+     'blocks': ('まえに すすむ ／ みぎ・ひだりを むく ／ 📜 あんないばんを よむ ／ 📋 いちらんから 1つずつ とりだして くりかえす ／ 🚤 その みずうみへ いく ／ 🧪 しおからさを しらべる ／ 🔢 ねんすう を 0 に する・1 ふやす ／ もし 火山灰の しま なら ／ ⏹ くりかえしを ぬける ／ 📣 ほうこく する ／ 🔁 i を 1 から ○ まで かえて くりかえす ／ 🔁 i かい くりかえす ／ 🐚 貝がらを おく ／ ↩ つぎの だんへ ／ ⏮ はじめの はこへ もどる ／ もし みぎの はこより おもかったら ／ 🔄 いれかえる ／ もし やま なら・かわ なら・でなければ ／ ⛰ とうげを こえる ／ 🌉 かわを わたる',
+                'move forward / turn right, left / 📜 read the sign / 📋 take each item from a list and repeat / 🚤 go to that lake / 🧪 check how salty / 🔢 set years to 0, years up by 1 / if this is an ash layer / ⏹ leave the loop / 📣 report / 🔁 repeat with i from 1 to ○ / 🔁 repeat i times / 🐚 put a shell / ↩ next row / ⏮ back to the first box / if heavier than the right / 🔄 swap / if mountain, if river … else / ⛰ climb over the pass / 🌉 cross the river'),
+     'caps': {3: ('れい：テストでは、いちらんの じゅんばんが ちがう 20とおりでも ためすよ', 'Example: the test also uses 20 lists in different orders'),
+              4: ('れい：テストでは、火山灰の ばしょが ちがう サンプル 20こでも ためすよ', 'Example: the test also uses 20 samples with the ash layer in different places'),
+              6: ('れい：テストでは、はこの おもさが ちがう いちば 20こでも ためすよ', 'Example: the test also uses 20 markets with different box weights'),
+              7: ('れい：テストでは、やま・かわ・みちの ならびが ちがう 20とおりでも ためすよ', 'Example: the test also uses 20 routes with mountains, rivers and roads in different orders')},
+     'column': ('いちらんと ならべかえ',
+                '<p>ステージ3の「いちらん」は、ものの なまえを じゅんばんに ならべた もの。1つずつ とりだして おなじ てじゅんを くりかえせば、じゅんばんが かわっても だいじょうぶ。ステージ6の ならべかえは「となりと くらべて、おもい ほうを うしろへ」を くりかえすと、いちばん おもい はこが どんどん うしろへ いきます。コンピュータが テストの てんすうや なまえを ならべる ときも、こんな てじゅんを つかって いるよ。</p>',
+                'Lists and sorting',
+                '<p>The “list” in stage 3 is a row of names in order. Take them out one by one and repeat the same steps, and it works whatever the order. In stage 6, repeating “compare with the next one and move the heavier one back” sends the heaviest box to the end, pass by pass. Computers use steps like these to sort test scores or names.</p>'),
+     'facts': _RF},
+    {'key': 'pyreinan', 'boards': 'pyreinan', 'icon': '🐍', 'py': True,
+     'title': ('Python で れいなん', 'Reinan in Python'),
+     'lead': ('れいなんを <b>Python</b>で かきます。<code>for lake in lakes:</code>（リスト）、<code>break</code>、<code>range(1, 5)</code> と <code>range(i)</code>、<code>is_heavier()</code> と <code>swap()</code> の ならべかえ、<code>part == \'やま\'</code> の もじの くらべ を つかいます。',
+              'Write Reinan in <b>Python</b>: <code>for lake in lakes:</code> (lists), <code>break</code>, <code>range(1, 5)</code> and <code>range(i)</code>, sorting with <code>is_heavier()</code> and <code>swap()</code>, and comparing words with <code>part == \'mountain\'</code>.'),
+     'blocks': ('forward() ／ turn_left() ／ read_sign() ／ for lake in lakes: ／ go_to(lake) ／ check_salt() ／ years = 0 ／ years += 1 ／ if is_ash(): ／ break ／ report(years) ／ for i in range(1, 5): ／ for j in range(i): ／ put_shell() ／ next_row() ／ go_home() ／ if is_heavier(): ／ swap() ／ for part in route: ／ if part == \'やま\': ／ elif ／ climb() ／ cross()',
+                'forward() / turn_left() / read_sign() / for lake in lakes: / go_to(lake) / check_salt() / years = 0 / years += 1 / if is_ash(): / break / report(years) / for i in range(1, 5): / for j in range(i): / put_shell() / next_row() / go_home() / if is_heavier(): / swap() / for part in route: / if part == \'mountain\': / elif / climb() / cross()'),
+     'caps': {3: ('れい：テストでは、いちらんの じゅんばんが ちがう 20とおりでも ためすよ', 'Example: the test also uses 20 lists in different orders'),
+              4: ('れい：テストでは、火山灰の ばしょが ちがう サンプル 20こでも ためすよ', 'Example: the test also uses 20 samples with the ash layer in different places'),
+              6: ('れい：テストでは、はこの おもさが ちがう いちば 20こでも ためすよ', 'Example: the test also uses 20 markets with different box weights'),
+              7: ('れい：テストでは、やま・かわ・みちの ならびが ちがう 20とおりでも ためすよ', 'Example: the test also uses 20 routes with mountains, rivers and roads in different orders')},
+     'column': ('= と ==',
+                '<p><code>years = 0</code> の <code>=</code> は「いれる」、<code>part == \'やま\'</code> の <code>==</code> は「おなじ か くらべる」。<code>\'やま\'</code> のように <code>\'</code> で かこむと「もじ」に なります。<code>break</code> は いちばん ちかい <code>for</code> から ぬけるよ。</p>',
+                '= and ==',
+                '<p>The <code>=</code> in <code>years = 0</code> means “put in”; the <code>==</code> in <code>part == \'mountain\'</code> means “is it the same?”. Putting quotes around <code>\'mountain\'</code> makes it text. <code>break</code> leaves the nearest <code>for</code> loop.</p>')},
+]
 SAME_NOTE = ('ブロック版（ふつう）の ステージ{n}と おなじ もんだい', 'Same task as regular block stage {n}')
 
 OUTRO = (
@@ -325,7 +376,10 @@ OUTRO = (
 <tr><td>まわりを しらべる（センサー）</td><td>きりの 湿原で 木道を たどる（くしろ 3）</td></tr>
 <tr><td>へんすうで かぞえる・または</td><td>タンチョウを かぞえる（くしろ 4）、マリモ または あさせ（くしろ 5）</td></tr>
 <tr><td>いちばん おおきい あたい</td><td>摩周湖の とうめいど（くしろ 6）</td></tr>
-<tr><td>Python</td><td>おなじ ことを ことば（コード）で かく。def・if・elif・else・and・or・while</td></tr></table>
+<tr><td>いちらん（リスト）</td><td>三方五湖を じゅんに しらべる（れいなん 3）、鯖街道の みち（れいなん 7）</td></tr>
+<tr><td>くりかえしを ぬける・i で かわる くりかえし</td><td>年縞の 火山灰で ぬける（れいなん 4）、塗箸の もよう（れいなん 5）</td></tr>
+<tr><td>ならべかえ</td><td>いちばの はこを かるい じゅんに（れいなん 6）</td></tr>
+<tr><td>Python</td><td>おなじ ことを ことば（コード）で かく。def・if・elif・else・and・or・while・for 〜 in・break</td></tr></table>
 <p>まめちしきで きに なった ことを しらべて、「ふるさと しょうかい カード」に まとめて みよう。ぜんぶの ステージを クリアしたら、「⚙ きのう」→「📜 しゅうりょうしょう」で しゅうりょうしょうが もらえます。</p>''',
     '''<h2>Well done!</h2>
 <p>You worked hard to the end! Let’s look back at the ideas you used.</p>
@@ -346,21 +400,24 @@ OUTRO = (
 <tr><td>Sensing</td><td>Following the boardwalk in the fog (Kushiro 3)</td></tr>
 <tr><td>Counting with a variable, or</td><td>Counting cranes (Kushiro 4); marimo or a shallow (Kushiro 5)</td></tr>
 <tr><td>The biggest value</td><td>The clearness of Lake Mashū (Kushiro 6)</td></tr>
-<tr><td>Python</td><td>Write the same thing in words (code): def, if, elif, else, and, or, while</td></tr></table>
+<tr><td>Lists</td><td>Checking the Five Lakes in order (Reinan 3); the Saba Kaidō route (Reinan 7)</td></tr>
+<tr><td>Leaving a loop, loops that change with i</td><td>Leaving at the ash layer (Reinan 4); the chopstick pattern (Reinan 5)</td></tr>
+<tr><td>Sorting</td><td>Boxes from light to heavy at the market (Reinan 6)</td></tr>
+<tr><td>Python</td><td>Write the same thing in words (code): def, if, elif, else, and, or, while, for … in, break</td></tr></table>
 <p>Find out more about a fact you liked and make a “hometown card”. When you clear every stage, get your certificate from “⚙ Settings” → “📜 Certificate”.</p>''')
 
 TEACHER = [
     (('指導編について', 'About this guide'),
-     '''<p>本書は、京都府舞鶴市・宮津市、福井県高浜町、北海道十勝地方・釧路地方を題材にした15のアプリ（やじるし版・ふつう版・Python版 × 5地域、計95ステージ）をまとめたものです。第1部は児童・生徒が自分で読み進められるよう、ひらがな・わかち書きで書いています。</p>
-<p>プログラミングの体験と地域の学習を結び付けることをねらい、ステージをクリアすると、その場所にちなんだ「まめちしき」が表示されます。まめちしきは、舞鶴市・宮津市・高浜町・京都府・福井県、舞鶴引揚記念館、天橋立観光協会、若狭高浜観光協会、北海道・北海道開発局帯広開発建設部・農畜産業振興機構・北海道観光振興機構、環境省・観光庁・釧路市・ILEC（国際湖沼環境委員会）などが公開している資料をもとに、子ども向けにまとめたものです。授業で扱う前に、最新の資料で確認してください。</p>
+     '''<p>本書は、京都府舞鶴市・宮津市、福井県高浜町、福井県嶺南地方、北海道十勝地方・釧路地方を題材にした18のアプリ（やじるし版・ふつう版・Python版 × 6地域、計114ステージ）をまとめたものです。第1部は児童・生徒が自分で読み進められるよう、ひらがな・わかち書きで書いています。</p>
+<p>プログラミングの体験と地域の学習を結び付けることをねらい、ステージをクリアすると、その場所にちなんだ「まめちしき」が表示されます。まめちしきは、舞鶴市・宮津市・高浜町・京都府・福井県、舞鶴引揚記念館、天橋立観光協会、若狭高浜観光協会、北海道・北海道開発局帯広開発建設部・農畜産業振興機構・北海道観光振興機構、環境省・観光庁・釧路市・ILEC（国際湖沼環境委員会）、敦賀市・人道の港 敦賀ムゼウム・福井県年縞博物館・小浜市・若狭町・JR西日本などが公開している資料をもとに、子ども向けにまとめたものです。授業で扱う前に、最新の資料で確認してください。</p>
 <h3>本教材のねらい</h3>
 <ul><li>順序・反復・条件分岐に加え、手順のまとまりに名前を付けて使う（関数）、数を覚えておく（変数）、条件が成り立つまで待つ、手順を逆にたどる、といった考え方を、地域の題材の中で体験する。</li>
 <li>まめちしきをきっかけに、ふるさとの歴史・産業・自然・環境について問いをもち、調べて伝える探究的な学習につなげる。</li>
 <li>Python版で、def・if・while（not）など、ブロックと同じ考え方を言葉で書く方法を知る。</li></ul>
 <h3>やじるし版とふつう版</h3>
 <p>やじるし版は「みぎへ・うえへ」のように画面上の方向で動くため、向きを考える必要がなく、低学年や導入に向いています。ふつう版は「まえに すすむ・みぎを むく」で、自分（ふね・ひと）から見た向きを考えます。Python版はふつう版と同じ問題です。</p>''',
-     '''<p>This book covers fifteen apps set in Maizuru and Miyazu (Kyoto), Takahama (Fukui) and the Tokachi and Kushiro regions (Hokkaido): arrow, regular and Python versions for each area, 95 stages in all. Part 1 is written in simple language for students.</p>
-<p>To link programming with learning about the local area, each cleared stage shows a short fact about the place. The facts are summaries for children based on materials published by Maizuru City, Miyazu City, Takahama Town, Kyoto and Fukui Prefectures, the Maizuru Repatriation Memorial Museum, the Amanohashidate and Wakasa Takahama tourist associations, Hokkaido Prefecture, the Obihiro Development and Construction Department, ALIC, the Hokkaido Tourism Organization, the Ministry of the Environment, the Japan Tourism Agency, Kushiro City and ILEC. Please check them against current materials before class.</p>
+     '''<p>This book covers apps set in Maizuru and Miyazu (Kyoto), Takahama (Fukui), the Reinan region (Fukui) and the Tokachi and Kushiro regions (Hokkaido): eighteen apps — arrow, regular and Python versions for each of six areas, 114 stages in all. Part 1 is written in simple language for students.</p>
+<p>To link programming with learning about the local area, each cleared stage shows a short fact about the place. The facts are summaries for children based on materials published by Maizuru City, Miyazu City, Takahama Town, Kyoto and Fukui Prefectures, the Maizuru Repatriation Memorial Museum, the Amanohashidate and Wakasa Takahama tourist associations, Hokkaido Prefecture, the Obihiro Development and Construction Department, ALIC, the Hokkaido Tourism Organization, the Ministry of the Environment, the Japan Tourism Agency, Kushiro City, ILEC, Tsuruga City, the Port of Humanity Tsuruga Museum, the Fukui Prefectural Varve Museum, Obama City, Wakasa Town and JR West. Please check them against current materials before class.</p>
 <h3>Aims</h3>
 <ul><li>Besides sequence, loops and conditions, experience naming groups of steps (functions), remembering a number (variables), waiting until a condition holds, and retracing steps backwards, all in a local setting.</li>
 <li>Use the facts as a starting point for inquiry: ask questions about the town’s history, industry, nature and environment, then research and share.</li>
@@ -370,13 +427,14 @@ TEACHER = [
     (('学習の全体像', 'Overview of the stages'), '{MAP}', '{MAP}'),
     (('進め方と指導のポイント', 'Suggested order and teaching points'),
      '''<table class="t"><tr><th>対象</th><th>扱うアプリ・ステージ</th><th>時数の目安</th><th>中心となる考え方</th></tr>
-<tr><td>小1〜2</td><td>やじるし版 1〜5（まいづる・みやづ・たかはま・とかち・くしろ）</td><td>各1〜2時間</td><td>順序、反復、待つ、帰り道（逆順）</td></tr>
+<tr><td>小1〜2</td><td>やじるし版 1〜5（まいづる・みやづ・たかはま・とかち・くしろ・れいなん）</td><td>各1〜2時間</td><td>順序、反復、待つ、帰り道（逆順）</td></tr>
 <tr><td>小3〜4</td><td>まいづる 1〜7</td><td>3〜4時間</td><td>順序、反復、関数、条件分岐、変数</td></tr>
 <tr><td>小4〜6</td><td>みやづ 1〜7</td><td>3〜4時間</td><td>時間と待つ、反復、関数、条件まで反復、逆順</td></tr>
 <tr><td>小5〜6</td><td>たかはま 1〜7</td><td>4時間</td><td>条件分岐（でなければ）、引数のある関数、条件まで反復と分岐</td></tr>
 <tr><td>小5〜6</td><td>とかち 1〜7</td><td>4時間</td><td>入れ子の反復、多分岐、変数との比較、かつ、カウントダウン</td></tr>
 <tr><td>小5〜6</td><td>くしろ 1〜7</td><td>4時間</td><td>センサー、変数で数える、または、最大値、関数の組み合わせ</td></tr>
-<tr><td>小6〜中学</td><td>Python版 1〜7（5地域）</td><td>各2〜3時間</td><td>def（引数）、if・elif・else、and・or、while、not、値を返す命令</td></tr></table>
+<tr><td>小5〜6</td><td>れいなん 1〜7</td><td>4時間</td><td>リスト、繰り返しを抜ける、変数 i で変わる反復、並べかえ、リスト＋条件分岐</td></tr>
+<tr><td>小6〜中学</td><td>Python版 1〜7（6地域）</td><td>各2〜3時間</td><td>def（引数）、if・elif・else、and・or、while、not、値を返す命令、for 〜 in リスト、break、==</td></tr></table>
 <h3>つまずきと支援</h3>
 <ul><li><b>陸・海に進めない：</b>ふねは陸（緑）に、人は海に進めない。盤面を指でなぞり、通れるマスを確かめてから組ませる。</li>
 <li><b>まいづる ステージ5（関数）：</b>ステージ4の同じかたまりを丸で囲ませ、「1れつ みまわる」と名前を付ける。「つくる」ブロックはどこにもつながず置く。</li>
@@ -407,15 +465,23 @@ TEACHER = [
 <li><b>ステージ5（または）：</b>「もし マリモ なら」だけではあさせに乗り上げる。ワークシート⑭の3の表で、よけるのは4つのうち3つであることを「かつ」（とかち6）と比べる。</li>
 <li><b>ステージ6（最大値）：</b>比べずに毎回入れ替えると、最後に測った値になる。ワークシート⑭の2で「さいこう」が変わるときを表に書かせる。</li>
 <li><b>ステージ7：</b>お手本の1番めから順に照らし合わせ、くり返す部分（ジャンプ・はばたく・ジャンプ）を見つけさせる。タンチョウやマリモは特別天然記念物で、近づいたり触ったりしないことを伝える。</li></ul>
-<p>学習指導案は「lesson-plans/lp-maizuru.pdf」「lesson-plans/lp-miyazu.pdf」「lesson-plans/lp-takahama.pdf」「lesson-plans/lp-tokachi.pdf」「lesson-plans/lp-kushiro.pdf」（かいせつしょの各アプリから開けます）にあります。</p>''',
+<h3>れいなん の つまずきと支援</h3>
+<ul><li><b>ステージ3（リスト）：</b>盤面を見て行き先を決め打ちすると、いちらんの並びが変わるテストで失敗する。「いちらんから 1つずつ とりだす」と、湖の数が変わっても同じプログラムで動くことに気付かせる。ワークシート⑮の1に順番と結果を書く。</li>
+<li><b>ステージ4（抜ける）：</b>抜けないと7まで数えてしまう。「ふやす → しらべる」の順番を入れかえると1つ足りなくなることも確かめる。</li>
+<li><b>ステージ5（変数 i）：</b>内側を「4かい くりかえす」にすると1段目から置きすぎる。ワークシート⑮の3で、i と置く数の関係を表にする。</li>
+<li><b>ステージ6（並べかえ）：</b>1回通すと一番重い箱が右端へ行く。ワークシート⑮の4で、通すたびの並びを書かせ、4回で必ずそろう理由を考えさせる。</li>
+<li><b>ステージ7：</b>「でなければ」の中に2つめの「もし」を入れる（とかち4と同じ形）。</li>
+<li>「人道の港」は迫害から逃れた人々の歴史に関わる。アプリでは案内板を読むだけにしており、資料館の展示などを通して落ち着いて扱う。三方五湖の水の種類は単純化していることにもふれる。</li></ul>
+<p>学習指導案は「lesson-plans/lp-maizuru.pdf」「lesson-plans/lp-miyazu.pdf」「lesson-plans/lp-takahama.pdf」「lesson-plans/lp-tokachi.pdf」「lesson-plans/lp-kushiro.pdf」「lesson-plans/lp-reinan.pdf」（かいせつしょの各アプリから開けます）にあります。</p>''',
      '''<table class="t"><tr><th>Students</th><th>Apps and stages</th><th>Lessons</th><th>Key ideas</th></tr>
-<tr><td>Grades 1–2</td><td>Arrow versions 1–5 (all five areas)</td><td>1–2 each</td><td>Order, loops, waiting, the way back (reverse order)</td></tr>
+<tr><td>Grades 1–2</td><td>Arrow versions 1–5 (all six areas)</td><td>1–2 each</td><td>Order, loops, waiting, the way back (reverse order)</td></tr>
 <tr><td>Grades 3–4</td><td>Maizuru 1–7</td><td>3–4</td><td>Order, loops, functions, conditions, variables</td></tr>
 <tr><td>Grades 4–6</td><td>Miyazu 1–7</td><td>3–4</td><td>Time and waiting, loops, functions, repeat until, reverse order</td></tr>
 <tr><td>Grades 5–6</td><td>Takahama 1–7</td><td>4</td><td>if … else, functions with a parameter, repeat until with if</td></tr>
 <tr><td>Grades 5–6</td><td>Tokachi 1–7</td><td>4</td><td>nested loops, else if, comparing a variable, and, counting down</td></tr>
 <tr><td>Grades 5–6</td><td>Kushiro 1–7</td><td>4</td><td>sensing, counting with a variable, or, the maximum, combining functions</td></tr>
-<tr><td>Grade 6 – junior high</td><td>Python 1–7 (all five areas)</td><td>2–3 each</td><td>def (parameters), if / elif / else, and / or, while, not, commands that give back a value</td></tr></table>
+<tr><td>Grades 5–6</td><td>Reinan 1–7</td><td>4</td><td>lists, leaving a loop, loops that change with i, sorting, lists with if</td></tr>
+<tr><td>Grade 6 – junior high</td><td>Python 1–7 (all six areas)</td><td>2–3 each</td><td>def (parameters), if / elif / else, and / or, while, not, commands that give back a value, for … in a list, break, ==</td></tr></table>
 <h3>Common difficulties and support</h3>
 <ul><li><b>Land and sea:</b> the boat cannot go onto land (green) and the walker cannot go into the sea. Have students trace the passable squares before building.</li>
 <li><b>Maizuru stage 5 (functions):</b> circle the repeated group from stage 4 and name it “check a row”. “Make my block” is placed on its own, not connected.</li>
@@ -446,7 +512,14 @@ TEACHER = [
 <li><b>Stage 5 (or):</b> with only “if marimo”, the boat runs onto a shallow. In part 3 of Worksheet 14, three of the four cases go around; compare with “and” (Tokachi 6).</li>
 <li><b>Stage 6 (maximum):</b> replacing the value every time without comparing leaves the last value. Use part 2 of Worksheet 14 to see when the best changes.</li>
 <li><b>Stage 7:</b> match the model from the first move and find the part that repeats (jump, flap, jump). Cranes and marimo are Special Natural Monuments: don’t approach or touch them.</li></ul>
-<p>Lesson plans are in lesson-plans/lp-maizuru.pdf, lp-miyazu.pdf, lp-takahama.pdf, lp-tokachi.pdf and lp-kushiro.pdf (Japanese; open them from each app in the guide).</p>'''),
+<h3>Reinan: common difficulties and support</h3>
+<ul><li><b>Stage 3 (lists):</b> fixing the places by looking at the board fails when the tests change the order of the list. Taking items one by one works whatever the order. Record the order and results in part 1 of Worksheet 15.</li>
+<li><b>Stage 4 (leaving a loop):</b> without leaving, you count to 7. Swapping “add 1” and “check” gives one year too few.</li>
+<li><b>Stage 5 (i):</b> “repeat 4 times” inside puts too many shells in row 1. Use part 3 of Worksheet 15 to tabulate i and the shells.</li>
+<li><b>Stage 6 (sorting):</b> one pass sends the heaviest box to the right end. Use part 4 of Worksheet 15 to record each pass and think about why 4 passes are always enough.</li>
+<li><b>Stage 7:</b> put a second “if” inside “else” (the same shape as Tokachi 4).</li>
+<li>The Port of Humanity relates to people fleeing persecution. In the app you only read the signs; handle it calmly, for example through the museum’s exhibits. Mention that the lake water types are simplified.</li></ul>
+<p>Lesson plans are in lesson-plans/lp-maizuru.pdf, lp-miyazu.pdf, lp-takahama.pdf, lp-tokachi.pdf, lp-kushiro.pdf and lp-reinan.pdf (Japanese; open them from each app in the guide).</p>'''),
     ASSESS,
-    usage('（ふるさとのスライドは準備中です）', '(Hometown slides are in preparation)', '⑩まいづる（くり返し・もし・変数）、⑪みやづ（待つ・〜まで・逆順）、⑫たかはま（もし〜でなければ・ひきすう）、⑬とかち（入れ子・多分岐・かつ）、⑭くしろ（センサー・数える・または・最大値）、⑦Python', '10 Maizuru (loops, if, variables), 11 Miyazu (waiting, until, reverse), 12 Takahama (if … else, parameters), 13 Tokachi (nested loops, else if, and), 14 Kushiro (sensing, counting, or, maximum), 7 Python'),
+    usage('（ふるさとのスライドは準備中です）', '(Hometown slides are in preparation)', '⑩まいづる（くり返し・もし・変数）、⑪みやづ（待つ・〜まで・逆順）、⑫たかはま（もし〜でなければ・ひきすう）、⑬とかち（入れ子・多分岐・かつ）、⑭くしろ（センサー・数える・または・最大値）、⑮れいなん（リスト・抜ける・i・並べかえ）、⑦Python', '10 Maizuru (loops, if, variables), 11 Miyazu (waiting, until, reverse), 12 Takahama (if … else, parameters), 13 Tokachi (nested loops, else if, and), 14 Kushiro (sensing, counting, or, maximum), 15 Reinan (lists, break, i, sorting), 7 Python'),
 ]

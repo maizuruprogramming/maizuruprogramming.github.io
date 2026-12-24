@@ -1,4 +1,4 @@
-# ふるさと（まいづる・みやづ・たかはま・とかち・くしろ）の ページを つくる
+# ふるさと（まいづる・みやづ・たかはま・とかち・くしろ・れいなん）の ページを つくる
 # つかいかた：python3 tools/towns/build.py
 #   maizuru.html / maizuru-junior.html / python-maizuru.html / miyazu.html / miyazu-junior.html / python-miyazu.html
 #   takahama.html / takahama-junior.html / python-takahama.html
@@ -37,6 +37,12 @@ THEME = {
     --hdr-border: #143434; --title-shadow: #0b2238; --link: #ffe7a3;
     --btn: #2f7d6b; --btn-light: #8fd0bf; --btn-dark: #164a3f; --fn: #3c5aa6;
     --board-ring: #33404a;"""),
+    'reinan': dict(icon='⛩️', title_ja='れいなん みずうみと みちの たび', title_en='Reinan: Lakes and Old Roads',
+                   css="""    --page-bg: #173a5e repeating-linear-gradient(170deg, rgba(255,255,255,.05) 0 12px, transparent 12px 30px);
+    --hdr-bg: linear-gradient(#e0533a 0 10px, #24507a 10px);
+    --hdr-border: #0e2338; --title-shadow: #0b1c2c; --link: #ffe7a3;
+    --btn: #3f8a3a; --btn-light: #9bd38f; --btn-dark: #1f4d1c; --fn: #3c5aa6;
+    --board-ring: #3b3220;"""),
 }
 COMMON_CSS = """  .board { box-shadow: 0 0 0 4px var(--board-ring), 0 0 0 6px #000; }
   #townCount { font-size: 18px; color: #ffe08a; text-shadow: 2px 2px 0 #000; text-align: center; max-width: 400px; line-height: 1.5; }
@@ -222,6 +228,9 @@ PAGES = [
     ('kushiro', 'sr', 'kushiro.html', 'block-kushiro'),
     ('kushiro', 'jr', 'kushiro-junior.html', 'block-kushirojr'),
     ('kushiro', 'py', 'python-kushiro.html', 'block-pykushiro'),
+    ('reinan', 'sr', 'reinan.html', 'block-reinan'),
+    ('reinan', 'jr', 'reinan-junior.html', 'block-reinanjr'),
+    ('reinan', 'py', 'python-reinan.html', 'block-pyreinan'),
 ]
 for town, grade, fname, save in PAGES:
     th = THEME[town]

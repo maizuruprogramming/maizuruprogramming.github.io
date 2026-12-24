@@ -19,7 +19,7 @@ const WORLD_BASE = {
   resetView() { resetTownView(); draw(); },
   apply(f, i, frames) { applyFrame(f, i > 1 ? frames[i - 2].dir : START.dir); }
 };
-let WORLD = IS_T || TOWN.id === 'tokachi' || TOWN.id === 'kushiro' ? null : {
+let WORLD = IS_T || ['tokachi', 'kushiro', 'reinan'].includes(TOWN.id) ? null : {
   icons: ['🐍', IS_M ? '🚢' : '🌉'], theme: townTheme, renderer: 'zelos', gridLength: 2, gridColour: '#3d5266', loopColour: COL.loop,
   cmds: [
     { py: 'forward', js: 'forward()', label: t('bForward'), colour: COL.move },
@@ -197,6 +197,55 @@ if (TOWN.id === 'kushiro') {
       [COL.vari, t('bSetBest'), 'best = d'], [COL.vari, t('bReportBest'), 'report(best)'],
       [COL.town, t('bBow'), 'bow()'], [COL.town, t('bJump'), 'jump()'], [COL.town, t('bFlap'), 'flap()'],
       [COL.func, t('bDef').replace('%1', t('defName')), 'def step():'], [COL.func, t('bCall').replace('%1', t('defName')), 'step()']
+    ],
+    load: WORLD_BASE.load, onGoal: WORLD_BASE.onGoal, resetView: WORLD_BASE.resetView, apply: WORLD_BASE.apply
+  };
+}
+// れいなん：for lake in lakes:（リスト）・break・range(1, 5) と range(i)・ならべかえ・part == 'やま'
+if (TOWN.id === 'reinan') {
+  const REP = LANG === 'en' ? 'repeat 〇 times' : '〇かい くりかえす';
+  const PN = t('partNames');
+  WORLD = {
+    icons: ['🐍', '⛩️'], theme: townTheme, renderer: 'zelos', gridLength: 2, gridColour: '#3d5266', loopColour: COL.loop,
+    cmds: [
+      { py: 'forward', js: 'forward()', label: t('bForward'), colour: COL.move },
+      { py: 'turn_right', js: 'turnRight()', label: t('bRight'), colour: COL.move },
+      { py: 'turn_left', js: 'turnLeft()', label: t('bLeft'), colour: COL.move },
+      { py: 'read_sign', js: 'readSign()', label: t('bRead'), colour: COL.town },
+      { py: 'go_to', js: (a) => `goTo(${a})`, arg: 'var', varDef: 'lake', label: t('bGotoVar'), colour: COL.move },
+      { py: 'check_salt', js: 'checkSalt()', label: t('bSalt'), colour: COL.town },
+      { py: 'report', js: (a) => `report(${a})`, arg: 'var', varDef: 'years', label: t('bReportVar'), colour: COL.vari },
+      { py: 'put_shell', js: 'putShell()', label: t('bShell'), colour: COL.town },
+      { py: 'next_row', js: 'nextRow()', label: t('bNextRow'), colour: COL.move },
+      { py: 'go_home', js: 'goHome()', label: t('bHome'), colour: COL.move },
+      { py: 'swap', js: 'swap()', label: t('bSwap'), colour: COL.town },
+      { py: 'climb', js: 'climbPass()', label: t('bToge'), colour: COL.move },
+      { py: 'cross', js: 'crossRiver()', label: t('bCross'), colour: COL.move }
+    ],
+    conds: [
+      { py: 'is_ash', js: () => 'isAsh()', label: t('bIfAsh'), colour: COL.iff },
+      { py: 'is_heavier', js: () => 'isHeavier()', label: t('bIfHeavier'), colour: COL.iff }
+    ],
+    lists: TOWN.lists, listColour: COL.list, strVals: [PN.y, PN.k, PN.m], eqVar: 'part',
+    exprs: true, assign: true, varName: 'years', varColour: COL.vari, loopNames: ['i', 'j', 'k', 'm', 'p'],
+    palette: ['forward()', 'turn_right()', 'turn_left()', 'read_sign()', 'for i in range(3):',
+      'for lake in lakes:', 'go_to(lake)', 'check_salt()',
+      'years = 0', 'years += 1', 'if is_ash():', 'break', 'report(years)',
+      'for i in range(1, 5):', 'for j in range(i):', 'put_shell()', 'next_row()',
+      'go_home()', 'if is_heavier():', 'swap()',
+      'for part in route:', `if part == '${PN.y}':`, `elif part == '${PN.k}':`, 'else:', 'climb()', 'cross()'],
+    mapRows: [
+      [COL.move, t('bForward'), 'forward()'], [COL.move, t('bRight'), 'turn_right()'], [COL.move, t('bLeft'), 'turn_left()'],
+      [COL.town, t('bRead'), 'read_sign()'], [COL.loop, REP, 'for i in range(〇):'],
+      [COL.list, t('bEachLakes'), 'for lake in lakes:'], [COL.move, t('bGoto'), 'go_to(lake)'], [COL.town, t('bSalt'), 'check_salt()'],
+      [COL.vari, t('bCset').replace('%1', '0'), 'years = 0'], [COL.vari, t('bInc'), 'years += 1'], [COL.iff, t('bIfAsh'), 'if is_ash():'],
+      [COL.loop, t('bBreak'), 'break'], [COL.vari, t('bReport'), 'report(years)'],
+      [COL.loop, t('bForI').replace('%1', '4'), 'for i in range(1, 5):'], [COL.loop, t('bRepI'), 'for j in range(i):'],
+      [COL.town, t('bShell'), 'put_shell()'], [COL.move, t('bNextRow'), 'next_row()'],
+      [COL.move, t('bHome'), 'go_home()'], [COL.iff, t('bIfHeavier'), 'if is_heavier():'], [COL.town, t('bSwap'), 'swap()'],
+      [COL.list, t('bEachRoute'), 'for part in route:'], [COL.iff, t('bIfYama'), `if part == '${PN.y}':`],
+      [COL.iff, t('bElse') + ' ' + t('bIfKawa'), `elif part == '${PN.k}':`], [COL.iff, t('bElse'), 'else:'],
+      [COL.move, t('bToge'), 'climb()'], [COL.move, t('bCross'), 'cross()']
     ],
     load: WORLD_BASE.load, onGoal: WORLD_BASE.onGoal, resetView: WORLD_BASE.resetView, apply: WORLD_BASE.apply
   };

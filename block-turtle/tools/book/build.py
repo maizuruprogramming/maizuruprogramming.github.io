@@ -179,7 +179,7 @@ def stage_pages(G, app, it, rows, d, label, junior=False, same=None, board_html=
 <div class="nextp">{ui("next")}</div>
 </section>'''
     if it.get('code'):
-        ans = code_html(it['code'])
+        ans = code_html(it['code'] if isinstance(it['code'], str) else it['code']['en' if L else 'ja'])
     else:
         ans = f'<img class="ans" src="{answer_img(it["img"][lang])}">'
     vid = f'<p class="vid">{ui("video")}<code>{it["video"][lang]}</code></p>' if it.get('video') else ''

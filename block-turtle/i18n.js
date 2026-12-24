@@ -142,7 +142,7 @@
   };
 
   // ブロックの アプリ ⇄ Python版 の くみあわせ
-  var PY_PAIRS = { 'index.html': 'python-draw.html', 'maze.html': 'python.html', 'space.html': 'python-space.html', 'craft.html': 'python-craft.html', 'farm.html': 'python-farm.html', 'maizuru.html': 'python-maizuru.html', 'miyazu.html': 'python-miyazu.html', 'takahama.html': 'python-takahama.html', 'tokachi.html': 'python-tokachi.html', 'kushiro.html': 'python-kushiro.html',
+  var PY_PAIRS = { 'index.html': 'python-draw.html', 'maze.html': 'python.html', 'space.html': 'python-space.html', 'craft.html': 'python-craft.html', 'farm.html': 'python-farm.html', 'maizuru.html': 'python-maizuru.html', 'miyazu.html': 'python-miyazu.html', 'takahama.html': 'python-takahama.html', 'tokachi.html': 'python-tokachi.html', 'kushiro.html': 'python-kushiro.html', 'reinan.html': 'python-reinan.html',
     'maze-junior.html': 'python-maze-junior.html', 'maze-key.html': 'python-maze-key.html', 'maze-enemy.html': 'python-maze-enemy.html' };
   // メニューの「🐍 Python に きりかえる」（Python版では「🧩 ブロックに もどる」）の こうもく
   window.pythonMenuItem = function () {
@@ -228,8 +228,8 @@
     var cur = box.querySelector('.mpCell.on') || box.querySelector('.mpCell'); if (cur) cur.focus();
   };
   // ⚙ きのう の こうもく（めいろの ページだけ）
-  // 🗾 ふるさと（まいづる・みやづ・たかはま・とかち）：ふつう版 ⇄ やじるし版（ていがくねん）を いききする
-  var TOWNS = { 'maizuru.html': 'maizuru-junior.html', 'miyazu.html': 'miyazu-junior.html', 'takahama.html': 'takahama-junior.html', 'tokachi.html': 'tokachi-junior.html', 'kushiro.html': 'kushiro-junior.html' };
+  // 🗾 ふるさと（まいづる・みやづ・たかはま・とかち・くしろ・れいなん）：ふつう版 ⇄ やじるし版（ていがくねん）を いききする
+  var TOWNS = { 'maizuru.html': 'maizuru-junior.html', 'miyazu.html': 'miyazu-junior.html', 'takahama.html': 'takahama-junior.html', 'tokachi.html': 'tokachi-junior.html', 'kushiro.html': 'kushiro-junior.html', 'reinan.html': 'reinan-junior.html' };
   function townItems() {
     var here = location.pathname.split('/').pop() || 'index.html', to = null, jr = false;
     Object.keys(TOWNS).forEach(function (sr) { if (here === sr) to = TOWNS[sr]; if (here === TOWNS[sr]) { to = sr; jr = true; } });
@@ -328,8 +328,8 @@
   };
 
   // 📝 リリースノート：あたらしい バージョンを だしたら、ここと releases.html の いちばん うえを そろえる
-  var RELEASE_VERSION = '1.26';
-  var RELEASE_DATE = '2026-12-10';   // リリースノートの ひづけ（「この アプリに ついて」に だす）
+  var RELEASE_VERSION = '1.28';
+  var RELEASE_DATE = '2026-12-24';   // リリースノートの ひづけ（「この アプリに ついて」に だす）
   window.RELEASE_DATE = RELEASE_DATE;
   window.RELEASE_VERSION = RELEASE_VERSION;
   function releaseSeen() { try { return localStorage.getItem('block-release-seen') === RELEASE_VERSION; } catch (e) { return true; } }
@@ -454,6 +454,7 @@
     { href: 'takahama.html', icon: '⛰️', ja: 'たかはま',   en: 'Takahama' },
     { href: 'tokachi.html',  icon: '🌾', ja: 'とかち',     en: 'Tokachi' },
     { href: 'kushiro.html',  icon: '🌫️', ja: 'くしろ',     en: 'Kushiro' },
+    { href: 'reinan.html',   icon: '⛩️', ja: 'れいなん',   en: 'Reinan' },
     { href: 'aquarium.html', icon: '🐟', ja: 'すいぞくかん', en: 'Aquarium' }
     // 🎬 どうが・📖 かいせつしょ は「⚙ きのう」メニューから ひらく（ヘッダーには おかない）
   ];

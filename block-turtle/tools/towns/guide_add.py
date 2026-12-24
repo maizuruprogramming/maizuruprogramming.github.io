@@ -7,10 +7,10 @@ GD = os.path.join(ROOT, 'guide-data.js')
 
 NODE = r"""
 const fs=require('fs'), vm=require('vm'); const out={};
-for (const town of ['maizuru','miyazu','takahama','tokachi','kushiro']) for (const g of ['sr','jr']) {
-  const sb={GRADE:g, LANG:'ja'}; vm.createContext(sb);
+for (const town of ['maizuru','miyazu','takahama','tokachi','kushiro','reinan']) for (const g of ['sr','jr']) for (const lang of ['ja','en']) {
+  const sb={GRADE:g, LANG:lang}; vm.createContext(sb);
   vm.runInContext(fs.readFileSync(process.argv[1]+'/'+town+'.js','utf8')+';this.TOWN=TOWN;', sb);
-  out[town+'-'+g]=sb.TOWN;
+  out[town+'-'+g+(lang==='en'?'-en':'')]=sb.TOWN;
 }
 process.stdout.write(JSON.stringify(out));
 """
@@ -22,29 +22,35 @@ PY_CMD = {'f': 'forward()', 'r': 'turn_right()', 'l': 'turn_left()', 'stamp': 's
 PY_COND = {'trash': 'is_trash()', 'herb': 'is_herb()', 'slope': 'is_slope()'}
 PY_CMD.update(T['tokachi-sr']['pyCmd']); PY_COND.update(T['tokachi-sr']['pyCond'])
 PY_CMD.update(T['kushiro-sr']['pyCmd']); PY_COND.update(T['kushiro-sr']['pyCond'])
-def spec_to_py(spec, d, name):
+PY_CMD.update(T['reinan-sr']['pyCmd'])
+def spec_to_py(spec, d, name, D=None, cond=None):
     out = []
+    COND = {**PY_COND, **(cond or {})}
+    nest = bool(D and D.get('nestNames'))
     def walk(lst, pad):
         for x in lst:
-            if isinstance(x, str): out.append(pad + (name + '()' if x == 'call' else PY_CMD[x])); continue
+            if isinstance(x, str): out.append(pad + (name + '()' if x == 'call' else 'break' if x == 'brk' else PY_CMD[x])); continue
             k = x[0]
-            if k == 'rep': out.append(f'{pad}for i in range({x[1]}):'); walk(x[2], pad + '    ')
+            if k == 'rep': out.append(f"{pad}for {'ijk'[min(2, len(pad) // 4)] if nest else 'i'} in range({x[1]}):"); walk(x[2], pad + '    ')
+            if k == 'each': out.append(f"{pad}for {D['lists'][x[1]]} in {x[1]}:"); walk(x[2], pad + '    ')
+            if k == 'fori': out.append(f'{pad}for i in range(1, {x[1] + 1}):'); walk(x[2], pad + '    ')
+            if k == 'repi': out.append(f'{pad}for j in range(i):'); walk(x[1], pad + '    ')
             if k == 'if': out.append(f'{pad}if is_trash():'); walk(x[1], pad + '    ')
             if k == 'while': out.append(f'{pad}while count < {x[1]}:'); walk(x[2], pad + '    ')
             if k == 'until': out.append(f'{pad}while not bridge_closed():'); walk(x[1], pad + '    ')
-            if k == 'ifelse': out.append(f'{pad}if {PY_COND[x[1]]}:'); walk(x[2], pad + '    '); out.append(f'{pad}else:'); walk(x[3], pad + '    ')
+            if k == 'ifelse': out.append(f'{pad}if {COND[x[1]]}:'); walk(x[2], pad + '    '); out.append(f'{pad}else:'); walk(x[3], pad + '    ')
             if k == 'top': out.append(f'{pad}while not at_top():'); walk(x[1], pad + '    ')
             if k == 'callp': out.append(f'{pad}{name}({x[1]})')
             if k == 'repn': out.append(f'{pad}for i in range(n):'); walk(x[1], pad + '    ')
             if k == 'ifc':
                 cur, kw = x, 'if'
                 while True:
-                    out.append(f'{pad}{kw} {PY_COND[cur[1]]}:'); walk(cur[2], pad + '    ')
+                    out.append(f'{pad}{kw} {COND[cur[1]]}:'); walk(cur[2], pad + '    ')
                     el = cur[3]
                     if len(el) == 1 and isinstance(el[0], list) and el[0][0] == 'ifc': cur, kw = el[0], 'elif'; continue
                     out.append(f'{pad}else:'); walk(el, pad + '    '); break
-            if k == 'ifn': out.append(f'{pad}if {PY_COND[x[1]]}:'); walk(x[2], pad + '    ')
-            if k == 'untilc': out.append(f'{pad}while not {PY_COND[x[1]]}:'); walk(x[2], pad + '    ')
+            if k == 'ifn': out.append(f'{pad}if {COND[x[1]]}:'); walk(x[2], pad + '    ')
+            if k == 'untilc': out.append(f'{pad}while not {COND[x[1]]}:'); walk(x[2], pad + '    ')
             if k == 'wgt0': out.append(f'{pad}while count > 0:'); walk(x[1], pad + '    ')
     if d: out.append(f"def {name}({'n' if any(isinstance(x, list) and x[0] == 'repn' for x in d) else ''}):"); walk(d, '    '); out.append('')
     walk(spec, '')
@@ -179,6 +185,28 @@ NOTES = {
   (['木道を たどろう', 'Follow the boardwalk'], ['みぎへ → うえへ 2つ → みぎへ 2つ。', 'Right → up ×2 → right ×2.'], ['みぎへ を 2かい さきに すると しつげんに はいる。', 'Going right twice first steps into the marsh.']),
   (['くりかえしで みよう', 'Watch with a loop'], ['「みぎへ → みる」を 3かい。', 'Repeat “right → look” 3 times.'], ['みる が くりかえしの そとだと 1わしか みられない。', 'With “look” outside the loop you see only one crane.']),
   (['まわりみちを しよう', 'Go around'], ['みぎへ → うえへ → みぎへ 2つ → したへ → みぎへ。', 'Right → up → right ×2 → down → right.'], ['まっすぐ すすむと マリモに ぶつかる。', 'Going straight hits the marimo.'])],
+ 'reinan': [
+  (['じゅんばんに すすもう', 'Move in order'], ['すすむ 5かい → ひだりを むく → すすむ 4かい。', 'Forward ×5 → turn left → forward ×4.'], ['すすむ が 4かい だと、まがった さきが たてもの。', 'With only 4 forwards, the turn faces a building.']),
+  (['くりかえしで まとめよう', 'Use a loop'], ['「すすむ・すすむ・よむ」が 3かい。さいごに すすむ で ムゼウムへ。', '“Forward, forward, read” 3 times, then forward to the museum.'], ['すすむ が 1かい だと、あんないばんの ない ところで よもうと して とまる。', 'With only one forward you try to read where there is no sign.']),
+  (['いちらんを じゅんばんに つかう', 'Use a list in order'], ['いちらんから 1つずつ とりだして「その みずうみへ いく → しらべる」。いちらんの じゅんばんが かわっても おなじ プログラムで できる。', 'Take the lakes out of the list one by one: go to that lake, then check. The same program works whatever the order of the list.'], ['ばんめんを みて いく ばしょを きめうち すると、いちらんの じゅんばんが かわる テストで しっぱい。', 'Fixing the places by looking at the board fails when the tests change the order of the list.']),
+  (['みつけたら ぬける', 'Leave when you find it'], ['すすむ たびに ねんすうを 1 ふやし、火山灰の しま なら「くりかえしを ぬける」。ぬけたら ほうこく。', 'Add 1 to the years at each step, and leave the loop at the ash layer. Then report.'], ['ぬけないと 7ねん まで かぞえて しまう。ねんすうを ふやす まえに しらべると 1 たりない。', 'Without leaving, you count to 7. Checking before adding 1 gives one year too few.']),
+  (['i で くりかえしの かいすうを かえる', 'Change the number of repeats with i'], ['そとの くりかえしで i が 1・2・3・4 に なり、なかの「i かい くりかえす」で 1こ・2こ・3こ・4こ おく。', 'The outer loop makes i = 1, 2, 3, 4, and the inner “repeat i times” puts 1, 2, 3, 4 shells.'], ['なかを「4かい くりかえす」に すると、1だんめから おきすぎる。「つぎの だんへ」を なかに いれると 1こずつで だんが かわる。', 'Using “repeat 4 times” inside puts too many shells in row 1. Putting “next row” inside the inner loop changes rows after every shell.']),
+  (['となりと くらべて ならべかえる', 'Sort by comparing neighbours'], ['「みぎより おもければ いれかえる」を ならびに そって 4かい。それを はじめから 4かい くりかえすと かならず ならぶ（バブルソート）。', 'Do “swap if heavier than the right” 4 times along the row; doing the whole row 4 times always sorts it (bubble sort).'], ['1かい とおる だけ だと、かるい はこが まえまで こない ことが ある。はじめの はこへ もどるのを わすれると ちずの そとへ でる。', 'One pass may leave a light box near the end. Forgetting to go back to the first box walks off the map.']),
+  (['いちらん ＋ もし', 'Lists with “if”'], ['とりだした ものが やま なら とうげを こえる、でなければ かわ なら わたる、でなければ すすむ。', 'If the item is a mountain, climb over the pass; else if it is a river, cross it; else move forward.'], ['「でなければ」の なかに 2つめの「もし」を いれないと、かわで すすもうと して とまる。', 'Without a second “if” inside “else”, you try to walk into the river.'])],
+ 'reinanjr': [
+  (['やじるしを ならべよう', 'Line up arrows'], ['みぎへ 3つ → うえへ 2つ。', 'Right ×3 → up ×2.'], ['うえへ を さきに すると たてものに ぶつかる。', 'Going up first hits a building.']),
+  (['くりかえしで よもう', 'Read with a loop'], ['「みぎへ → よむ」を 3かい、さいごに みぎへ。', 'Repeat “right → read” 3 times, then right.'], ['くりかえす かずが 2 だと、あんないばんが 1つ のこる。', 'Repeating twice leaves one sign.']),
+  (['水路を たどろう', 'Follow the waterway'], ['みぎへ 2つ → うえへ 2つ → みぎへ 2つ。', 'Right ×2 → up ×2 → right ×2.'], ['みぎへ を 3かい つづけると りくに ぶつかる。', 'Going right three times hits the land.']),
+  (['くりかえしで ほろう', 'Dig with a loop'], ['「したへ」を 4かい くりかえす。', 'Repeat “down” 4 times.'], ['3かい だと 火山灰の しまに とどかない。', 'Three times doesn’t reach the ash layer.']),
+  (['もようの くりかえし', 'A repeating pattern'], ['「みぎへ → うえへ → おく」を 4かい。', 'Repeat “right → up → put a shell” 4 times.'], ['おく を さきに すると、もようで ない ところに おいて しまう。', 'Putting the shell first puts it where the pattern isn’t.'])],
+ 'pyreinan': [
+  (['forward() で すすむ', 'Move with forward()'], ['forward() 5ぎょう → turn_left() → forward() 4ぎょう。', 'Five forward(), turn_left(), four forward().'], ['() を わすれると エラー。', 'Forgetting () gives an error.']),
+  (['for で くりかえす', 'Repeat with for'], ['for の なかに forward()・forward()・read_sign()。さいごの forward() は じさげ しない。', 'forward(), forward(), read_sign() inside for; the last forward() is not indented.'], ['read_sign() を じさげ しないと 1かいしか よまない。', 'Without indenting, read_sign() runs once.']),
+  (['for 〜 in リスト:', 'for … in a list:'], ['for lake in lakes: で lake に みずうみの なまえが 1つずつ はいる。go_to(lake) → check_salt()。', 'for lake in lakes: puts each lake name into lake. go_to(lake) → check_salt().'], ['go_to(lake) を for の そとに かくと NameError（lake が まだ ない）。', 'Writing go_to(lake) outside the for gives a NameError (lake doesn’t exist yet).']),
+  (['break で ぬける', 'Leave with break'], ['if is_ash(): の なかに break。break は いちばん ちかい for を ぬける。さいごに report(years)。', 'Put break inside if is_ash():. break leaves the nearest for loop. Then report(years).'], ['report(years) を for の なかに じさげ すると、まいかい ほうこく して しまう。', 'Indenting report(years) inside for reports every time.']),
+  (['range(1, 5) と range(i)', 'range(1, 5) and range(i)'], ['range(1, 5) は 1・2・3・4（5 は はいらない）。なかの for j in range(i): は i かい。next_row() は なかの for の そと。', 'range(1, 5) is 1, 2, 3, 4 (not 5). The inner for j in range(i): runs i times. next_row() is outside the inner for.'], ['range(1, 4) に すると 3だんめで おわる。range(5) だと i が 0 から はじまる。', 'range(1, 4) stops at row 3. range(5) starts i at 0.']),
+  (['ならべかえ（バブルソート）', 'Sorting (bubble sort)'], ['for i in range(4): の なかで go_home() と、for j in range(4): の なかの if is_heavier(): swap() → forward()。', 'Inside for i in range(4): go_home(), then for j in range(4): if is_heavier(): swap() → forward().'], ['forward() を if の なかに じさげ すると、おもく ない ときに すすまない。', 'Indenting forward() inside the if means it doesn’t move when the box isn’t heavier.']),
+  (['== で もじを くらべる', 'Compare words with =='], ["if part == 'やま': → elif part == 'かわ': → else:。= は いれる、== は くらべる。", "if part == 'mountain': → elif part == 'river': → else:. = puts a value in, == compares."], ["= を 1つに すると SyntaxError。'やま' の ' を わすれると NameError。", "A single = gives a SyntaxError. Forgetting the quotes around 'mountain' gives a NameError."])],
  'pykushiro': [
   (['forward() で すすむ', 'Move with forward()'], ['forward() 4ぎょう → turn_left() → forward() 3ぎょう。', 'Four forward(), turn_left(), three forward().'], ['() を わすれると エラー。', 'Forgetting () gives an error.']),
   (['for で くりかえす', 'Repeat with for'], ['for の なかに forward()・forward()・put()。さいごの forward() は じさげ しない。', 'forward(), forward(), put() inside for; the last forward() is not indented.'], ['put() を じさげ しないと 1かいしか のせない。', 'Without indenting, put() runs once.']),
@@ -203,6 +231,9 @@ TAGS['pytokachi'] = [t + ['py'] for t in TAGS['tokachi']]
 TAGS['kushiro'] = [['seq', 'dir'], ['loop'], ['sense', 'elif', 'until', 'algo'], ['var', 'count', 'if'], ['or', 'if', 'until'], ['max', 'var', 'cmp', 'algo'], ['func', 'decomp', 'pattern']]
 TAGS['kushirojr'] = [['seq'], ['loop'], ['seq', 'dir'], ['loop'], ['seq', 'dir']]
 TAGS['pykushiro'] = [t + ['py'] for t in TAGS['kushiro']]
+TAGS['reinan'] = [['seq', 'dir'], ['loop', 'pattern'], ['list', 'loop'], ['brk', 'var', 'count', 'if'], ['nest', 'var', 'loop', 'pattern'], ['algo', 'cmp', 'if', 'nest'], ['list', 'elif', 'if', 'algo']]
+TAGS['reinanjr'] = [['seq', 'dir'], ['loop'], ['seq', 'dir'], ['loop'], ['loop', 'pattern']]
+TAGS['pyreinan'] = [t + ['py'] for t in TAGS['reinan']]
 TAGS['pymaizuru'] = [t + ['py'] for t in TAGS['maizuru']]
 TAGS['pymiyazu'] = [t + ['py'] for t in TAGS['miyazu']]
 
@@ -235,6 +266,12 @@ APPS = [
   ['北海道 釧路地方を めぐります。えきから 幣舞橋へ、和商市場で 勝手丼、きりの 釧路湿原を 木道で たんけん、鶴居村で タンチョウを かぞえ、阿寒湖では マリモを よけて、摩周湖で とうめいどを はかり、さいごは タンチョウの ダンス。「まわりを しらべて すすむ（センサー）」「へんすうで かぞえる」「または」「いちばん おおきい あたいを さがす」「じぶんの ブロックを くみあわせる」を まなびます。', 'Explore the Kushiro region of Hokkaido: walk to Nusamai Bridge, build a katte-don at Washō Market, cross the foggy Kushiro Marsh on the boardwalk, count red-crowned cranes in Tsurui, steer around the marimo of Lake Akan, measure the clearness of Lake Mashū, and dance like a crane. Learn moving by sensing, counting with a variable, “or”, finding the biggest value, and combining your own blocks.']),
  ('kushirojr', 'kushiro-jr', 'kushiro-junior.html', '🧭', 'jr',
   ['やじるしで うごく、ていがくねん むけの くしろ。幣舞橋・勝手丼・湿原の 木道・タンチョウ・阿寒湖の マリモ。', 'Kushiro for younger kids, with arrows: Nusamai Bridge, katte-don, the marsh boardwalk, red-crowned cranes and the marimo of Lake Akan.']),
+ ('reinan', 'reinan-sr', 'reinan.html', '⛩️', 'sr',
+  ['福井県 嶺南地方を めぐります。新幹線で 敦賀へ ついて 氣比神宮の 大鳥居、敦賀港の 人道の港で あんないばんを よみ、三方五湖の しおからさを しらべ、水月湖の 年縞を かぞえ、小浜で 若狭塗箸の もようを つくり、いちばで はこを ならべかえ、さいごは 鯖街道で 京都へ。「いちらん（リスト）を じゅんばんに つかう」「みつけたら くりかえしを ぬける」「くりかえしの かいすうを へんすう i で かえる」「となりと くらべて ならべかえる」「いちらん ＋ もし」を まなびます。', 'Explore the Reinan region of Fukui: arrive at Tsuruga by Shinkansen and walk to the great torii of Kehi Shrine, read the signs at the Port of Humanity, check the saltiness of the Five Lakes of Mikata, count the varves of Lake Suigetsu, make a Wakasa chopstick pattern in Obama, sort boxes at the market, and travel the Saba Kaidō to Kyoto. Learn using a list in order, leaving a loop when you find something, changing how many times a loop runs with i, sorting by comparing neighbours, and lists with “if”.']),
+ ('reinanjr', 'reinan-jr', 'reinan-junior.html', '🧭', 'jr',
+  ['やじるしで うごく、ていがくねん むけの れいなん。大鳥居・あんないばん・三方五湖の 水路・年縞・貝がらの もよう。', 'Reinan for younger kids, with arrows: the great torii, the signs, the waterway of the Five Lakes, the varves and a pattern of shells.']),
+ ('pyreinan', 'reinan-sr', 'python-reinan.html', '🐍', 'py',
+  ["れいなんを Python で。for lake in lakes:（リスト）、break、range(1, 5) と range(i)、is_heavier() と swap() の ならべかえ、part == 'やま' の もじの くらべ を かきます。", "Reinan in Python: for lake in lakes: (lists), break, range(1, 5) and range(i), sorting with is_heavier() and swap(), and comparing words with part == 'mountain'."]),
  ('pykushiro', 'kushiro-sr', 'python-kushiro.html', '🐍', 'py',
   ['くしろを Python で。is_path_ahead() などの しらべる めいれい、count += 1 と report(count)、or、d = measure() と さいだい、def step(): を かきます。', 'Kushiro in Python: sensor commands such as is_path_ahead(), count += 1 and report(count), or, d = measure() and the maximum, and def step():.']),
 ]
@@ -248,6 +285,8 @@ g['concepts']['sense'] = {'ja': 'まわりを しらべる（センサー）', '
 g['concepts']['or'] = {'ja': 'または', 'en': 'Or'}
 g['concepts']['max'] = {'ja': 'いちばん おおきい ものを さがす', 'en': 'Finding the biggest'}
 g['concepts']['and'] = {'ja': 'かつ（2つの じょうけん）', 'en': 'And (two conditions)'}
+g['concepts']['list'] = {'ja': 'いちらん（リスト）', 'en': 'Lists'}
+g['concepts']['brk'] = {'ja': 'くりかえしを ぬける（break）', 'en': 'Leaving a loop (break)'}
 g['apps'] = [a for a in g['apps'] if a['key'] not in [x[0] for x in APPS]]
 for key, src, file, icon, kind, intro in APPS:
     town = src.split('-')[0]
@@ -266,7 +305,9 @@ for key, src, file, icon, kind, intro in APPS:
               'img': None if kind == 'py' or TK else {'ja': f'images/answers/{key}{i+1}.png', 'en': f'images/answers/en/{key}{i+1}.png'}}
         if kind == 'py':
             sr = D['levels']['sr'][i]
-            it['code'] = spec_to_py(sr['spec'], sr.get('def'), D['pyDef'])
+            if town == 'reinan':   # ステージ7は もじの くらべ（'やま' ／ 'mountain'）なので ことばごとに
+                it['code'] = {'ja': spec_to_py(sr['spec'], sr.get('def'), D['pyDef'], D, D['pyCond']), 'en': spec_to_py(sr['spec'], sr.get('def'), D['pyDef'], D, T[src + '-en']['pyCond'])}
+            else: it['code'] = spec_to_py(sr['spec'], sr.get('def'), D['pyDef'])
         elif TK:
             it['blocksText'] = {'ja': spec_to_text(lv['spec'], lv.get('def'), D['str']['ja'], 0, lv.get('defp')),
                                 'en': spec_to_text(lv['spec'], lv.get('def'), D['str']['en'], 1, lv.get('defp'))}

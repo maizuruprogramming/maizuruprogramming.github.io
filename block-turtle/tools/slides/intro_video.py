@@ -6,7 +6,7 @@ import os, subprocess, sys, shutil, re
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 from pptx import Presentation
-sys.path.insert(0, '/tmp/vid')
+sys.path.insert(0, os.environ.get('VIDKIT', str(Path(__file__).resolve().parents[1] / 'videos')))
 import make_videos as MV  # 効果音・wav（解説動画と おなじ もの）
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -57,7 +57,7 @@ def main(lang, pptx, pdf):
     with open(lst, 'w') as fp:
         for p, dur in shots: fp.write(f"file '{p}'\nduration {dur:.3f}\n")
         fp.write(f"file '{shots[-1][0]}'\n")
-    MV.write_wav(str(work / 'a.wav'), MV.mix(sounds, t))
+    MV.build_audio([(at, {'tick': 'place', 'end': 'clear'}.get(k, k)) for at, k in sounds], t, work / 'a.wav')
     out = ROOT / 'videos' / lang / 'intro.mp4'
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', str(lst), '-vf', 'fps=30,format=yuv420p',
                     '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', '-r', '30', str(work / 'v.mp4')], check=True)

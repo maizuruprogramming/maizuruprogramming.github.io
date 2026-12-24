@@ -61,7 +61,7 @@ const STR = {
 Object.assign(STR.ja, TOWN.str.ja); Object.assign(STR.en, TOWN.str.en);
 const t = makeT(STR);
 const L = (item, k) => (LANG === 'en' && item.en && item.en[k] !== undefined) ? item.en[k] : item[k];
-const COL = { move: '#2a7fbd', arrow: '#2a7fbd', town: TOWN.colour, loop: '#b56d12', iff: '#1f7480', vari: '#b0402e', func: '#7a3fa8', time: '#2f7d5a' };
+const COL = { move: '#2a7fbd', arrow: '#2a7fbd', town: TOWN.colour, loop: '#b56d12', iff: '#1f7480', vari: '#b0402e', func: '#7a3fa8', time: '#2f7d5a', list: '#a8437f' };
 
 /* ========== 1. ちずの じょうたい ========== */
 const DR = [-1, 0, 1, 0], DC = [0, 1, 0, -1];   // 0:うえ 1:みぎ 2:した 3:ひだり
@@ -81,7 +81,7 @@ function loadTown(stage, map) {
 const walking = () => !!(ST && ST.walk);
 // まちごとの うごきの きろく（とかち・くしろ）。もじれつに して おくと フレームごとに コピー しやすい
 const tkInit = (startKey) => ({ p: ST.power || 0, rests: 0, day: 0, armed: false, counted: false, launched: false,
-  seen: ',' + startKey + ',', reported: null, best: null, last: null, measured: ',', poses: '', pose: '' });
+  seen: ',' + startKey + ',', reported: null, best: null, last: null, measured: ',', poses: '', pose: '', ...(TOWN.tk0 ? TOWN.tk0() : {}) });
 // よこから みた やまの ステージ（side）：すすむ は みぎへ。のぼる・くだる で 1だん うごく
 const sideView = () => !!(ST && ST.side);
 const cellsOf = (map) => map.join('').replace('S', walking() ? 'w' : (ST && ST.floor) || TOWN.floor).split('');
@@ -264,6 +264,8 @@ function simulateOne(code, map, close) {
     reportBest: () => api.report(tk.best),
     bow: () => dance('b'), jump: () => dance('j'), flap: () => dance('f')
   };
+  // まちごとの めいれい（れいなん：いちらん・年縞・塗箸・ならべかえ・鯖街道）
+  if (TOWN.api) Object.assign(api, TOWN.api({ s, cells, orig, tk, map, rec, miss, step, cellAt, here, api }));
   let result;
   try {
     new Function(...Object.keys(api), code)(...Object.values(api));
@@ -446,6 +448,10 @@ function applyFrame(f, prevDir) {
   if (f.event === 'put' || f.event === 'look' || f.event === 'measure') Sound.pick();
   if (f.event === 'report') Sound.stamp();
   if (f.event === 'pose') Sound.check();
+  if (f.event === 'salt' || f.event === 'shell') Sound.pick();
+  if (f.event === 'swap') Sound.stamp();
+  if (f.event === 'cross') Sound.step();
+  if (f.event === 'item' || f.event === 'ivar') Sound.count();
   if (f.event === 'turn') { if ((prevDir + 1) % 4 === f.dir) Sound.turnRight(); else Sound.turnLeft(); }
   if (f.event === 'stamp' || f.event === 'pray') Sound.stamp();
   if (f.event === 'climb') Sound.step();
@@ -536,13 +542,16 @@ Object.assign(JS_COND, TOWN.jsCond || {});
 function specToPy(spec, def) {
   const out = [];
   const walk = (list, pad) => list.forEach((x) => {
-    if (typeof x === 'string') { out.push(pad + (x === 'call' ? TOWN.pyDef + '()' : PY_CMD[x])); return; }
+    if (typeof x === 'string') { out.push(pad + (x === 'call' ? TOWN.pyDef + '()' : x === 'brk' ? 'break' : PY_CMD[x])); return; }
     const [k] = x;
     if (k === 'ifelse') { out.push(`${pad}if ${PY_COND[x[1]]}:`); walk(x[2], pad + '    '); out.push(`${pad}else:`); walk(x[3], pad + '    '); }
     if (k === 'top') { out.push(`${pad}while not at_top():`); walk(x[1], pad + '    '); }
     if (k === 'callp') out.push(`${pad}${TOWN.pyDef}(${x[1]})`);
     if (k === 'repn') { out.push(`${pad}for i in range(n):`); walk(x[1], pad + '    '); }
-    if (k === 'rep') { out.push(`${pad}for i in range(${x[1]}):`); walk(x[2], pad + '    '); }
+    if (k === 'rep') {   // れいなん：いれこの for は i → j → k
+      const nm = TOWN.nestNames ? 'ijk'[Math.min(2, (pad.match(/ {4}/g) || []).length)] : 'i';
+      out.push(`${pad}for ${nm} in range(${x[1]}):`); walk(x[2], pad + '    ');
+    }
     if (k === 'if') { out.push(`${pad}if is_trash():`); walk(x[1], pad + '    '); }
     if (k === 'while') { out.push(`${pad}while count < ${x[1]}:`); walk(x[2], pad + '    '); }
     if (k === 'until') { out.push(`${pad}while not bridge_closed():`); walk(x[1], pad + '    '); }
@@ -558,6 +567,10 @@ function specToPy(spec, def) {
     if (k === 'ifn') { out.push(`${pad}if ${PY_COND[x[1]]}:`); walk(x[2], pad + '    '); }
     if (k === 'untilc') { out.push(`${pad}while not ${PY_COND[x[1]]}:`); walk(x[2], pad + '    '); }
     if (k === 'wgt0') { out.push(`${pad}while count > 0:`); walk(x[1], pad + '    '); }
+    // れいなん：いちらんを 1つずつ・i を 1〜n で かえる・i かい・ぬける
+    if (k === 'each') { out.push(`${pad}for ${TOWN.lists[x[1]]} in ${x[1]}:`); walk(x[2], pad + '    '); }
+    if (k === 'fori') { out.push(`${pad}for i in range(1, ${x[1] + 1}):`); walk(x[2], pad + '    '); }
+    if (k === 'repi') { out.push(`${pad}for j in range(i):`); walk(x[1], pad + '    '); }
   });
   if (def) { out.push(`def ${TOWN.pyDef}(${def.some((x) => Array.isArray(x) && x[0] === 'repn') ? 'n' : ''}):`); walk(def, '    '); out.push(''); }
   walk(spec, '');
@@ -570,7 +583,7 @@ const JS_CMD = { f: 'forward()', r: 'turnRight()', l: 'turnLeft()', U: 'go(0)', 
 Object.assign(JS_CMD, TOWN.jsCmd || {});
 function specToJs(spec, def) {
   const walk = (list) => list.map((x) => {
-    if (typeof x === 'string') return x === 'call' ? 'callBlock("d");' : JS_CMD[x] + ';';
+    if (typeof x === 'string') return x === 'call' ? 'callBlock("d");' : x === 'brk' ? 'break;' : JS_CMD[x] + ';';
     const [k] = x;
     if (k === 'rep') return `for (let i=0;i<${x[1]};i++){loopGuard();${walk(x[2])}}`;
     if (k === 'if') return `if (isTrash()){${walk(x[1])}}`;
@@ -584,6 +597,9 @@ function specToJs(spec, def) {
     if (k === 'ifn') return `if (${JS_COND[x[1]]}){${walk(x[2])}}`;
     if (k === 'untilc') return `while (!${JS_COND[x[1]]}){loopGuard();${walk(x[2])}}`;
     if (k === 'wgt0') return `while (countGt0()){loopGuard();${walk(x[1])}}`;
+    if (k === 'each') return `for (const __it of getList("${x[1]}")){loopGuard();setItem(__it);${walk(x[2])}}`;
+    if (k === 'fori') return `for (let __i=1;__i<=${x[1]};__i++){loopGuard();setI(__i);${walk(x[2])}}`;
+    if (k === 'repi') return `for (let __j=0;__j<__i;__j++){loopGuard();${walk(x[1])}}`;
     return '';
   }).join('');
   return (def ? `defBlock("d", (n) => {${walk(def)}});` : '') + walk(spec);

@@ -76,8 +76,8 @@
 | 🧭 やじるしで まいづるこう／あまのはしだて | `maizuru-junior.html`／`miyazu-junior.html` | 低学年向け。矢印で動く | 各5ステージ |
 | 🧱 こわして つくる ぼうけん | `craft.html` | 石をこわして持ち、水に置いて橋をかける（こわす・おく版） | 7ステージ＋じゆう |
 | 🐟 おさかな すいぞくかん | `aquarium.html` | 描いた魚がみんなの水族館で泳ぐ | 自由制作 |
-| 🎬 かいせつ どうが | `videos.html` | 各ステージの解説動画の一覧・再生 | 138ステージ × 日英 = 276本（＋あそびかた・システム紹介の動画 各日英） |
-| 📖 かいせつしょ | `guide.html` | 全課題の解説書（めあて・ヒント・こたえ・つまずき・学びのつながり） | 全138課題（22アプリ） |
+| 🎬 かいせつ どうが | `videos.html` | 各ステージの解説動画の一覧・再生（さがす・テーマで とぶ・プレーヤー・つづけて みる） | 214ステージ × 日英 = 428本（＋あそびかた・システム紹介の動画 各日英） |
+| 📖 かいせつしょ | `guide.html` | 全課題の解説書（めあて・ヒント・こたえ・つまずき・学びのつながり・さがす・考え方で しぼる） | 全214課題（34アプリ） |
 | 🎮 あそびかた・べんきょうの しかた | `howto.html` | 子ども向けの遊び方・勉強の仕方の紹介（1分の紹介動画つき） | – |
 | 📝 リリースノート | `releases.html` | これまでの変更をバージョンごとに表示（新しいものが上） | – |
 | 🐍 Pythonで おえかき | `python-draw.html` | おえかきを Python で描く（数・変数・計算を使う） | おだい 9 |
@@ -555,6 +555,18 @@ releases.html         📝 リリースノート（変更の一覧。データ�
 - Python：`put()` `go_around()` `bow()` `jump()` `flap()`、`is_path_ahead()` `is_path_right()` `is_tancho()` `is_marimo()` `is_shallow()`、決まった形の条件 `is_marimo() or is_shallow()`、`while not at_goal():`、`report(count)`（命令の `arg: 'var'`：へんすうの名前を渡す）、値を返す `measure()`（WORLD の `vals`。式の中で使える。単独で書くと「d = measure() の ように」と案内）、`best = d`・`if d > best:`（`w_setcall`・`w_copy`・`w_if_cmp` ブロック）、`def step():`。
 - 解説書：3アプリと考え方「まわりを しらべる」「または」「いちばん おおきい ものを さがす」を追加。こたえの画像（日英 24枚）、解説動画（ふつう 7・やじるし 5・Python 7 × 日英 = 38本）、ワークシート⑭（日英）、学習指導案 `lp-kushiro.pdf`（4時間、本時3）、本 `book/furusato-book.pdf` に「やじるしで くしろ」「くしろ きりの なかの たんけん」「Python で くしろ」の3章と、まめちしき・指導編を追加。
 
+### 5.3.6 ⛩️ れいなん みずうみと みちの たび（reinan.html）
+
+- 福井県嶺南地方を題材にする。ふつう版（7）、やじるし版（5、低学年）、Python版（7、ふつう版と同じ問題）を日本語・英語で用意する。クリアで「📖 まめちしき」（氣比神宮の大鳥居と北陸新幹線・人道の港 敦賀・三方五湖・水月湖の年縞・若狭塗箸・御食国若狭・鯖街道と熊川宿）。高浜町は たかはま版で扱っているので、敦賀市・美浜町・若狭町・小浜市を中心にする。
+- 1：順序、2：くりかえし（あんないばんを よむ：n → N）。人道の港はゲームの課題にせず、案内板を読むだけにする。
+- 3：いちらん（リスト）。湖は f=三方湖・g=水月湖・h=菅湖・i=久々子湖・j=日向湖、==水路、v=陸。「いちらん「みずうみ」から 1つずつ とりだして くりかえす」（`getList('lakes')`・`setItem`）、「その みずうみへ いく」（水路と湖のマスを通る最短の道を1マスずつ進む）、「しおからさを しらべる」。いちらんの順に調べないと失敗（`check: 'lakes'`）。順番を変えて20通りでテスト。水の種類（淡水・汽水・海水）は単純化している。
+- 4：年縞の行（Y=しま、A=火山灰）。「ねんすう を 0 に する」「ねんすう を 1 ふやす」「もし 火山灰の しま なら」「くりかえしを ぬける」（JavaScript の break）「ねんすうを ほうこく する」。報告が火山灰の列と違うと失敗（`check: 'ash'`）。場所を変えて20通りでテスト。
+- 5：u=貝がらを置く所（置くと U）、b=うるし（置くと失敗）。「i を 1 から ○ まで かえて くりかえす」（`setI`）、「i かい くりかえす」、「つぎの だんへ」（下へ1段、左端まで戻る）。
+- 6：1〜5=箱（数字が重さ）。「はじめの はこへ もどる」「もし みぎの はこより おもかったら」「みぎの はこと いれかえる」。軽い順に並んでいないと失敗（`check: 'sort'`）。重さを変えて20通りでテスト。
+- 7：y=とうげ、k=かわ、K=熊川宿、G=京都。「いちらん「みち」から 1つずつ とりだして くりかえす」「もし とりだした ものが やま なら」「もし … かわ なら」「とうげを こえる」「かわを わたる」。とうげ・かわに「すすむ」とぶつかる。並びを変えて20通りでテスト。
+- Python：`read_sign()` `go_to(lake)` `check_salt()` `report(years)` `put_shell()` `next_row()` `go_home()` `swap()` `climb()` `cross()`、`is_ash()` `is_heavier()`、`for lake in lakes:`・`for part in route:`（WORLD の `lists`。ほかの名前は NameError、ステージに無いいちらんは失敗）、`break`（for・while の外は SyntaxError）、`for i in range(1, 5):`・`for j in range(i):`、もじれつと `==`（`if part == 'やま':`、英語は `'mountain'`）。ブロック：`w_foreach`・`w_break`・`w_if_eq`・`w_ifelse_eq`、`controls_for`。`for i in range(…)` は内部のカウンターで回し、中で i を書きかえても回数は変わらない（Python と同じ）。
+- 解説書：3アプリと考え方「いちらん（リスト）」「くりかえしを ぬける（break）」を追加。Python の答えはことばごと（日本語 'やま'・英語 'mountain'）。こたえの画像（日英 24枚）、解説動画（ふつう 7・やじるし 5・Python 7 × 日英 = 38本）、ワークシート⑮（日英、1ページ）、学習指導案 `lp-reinan.pdf`（4時間、本時2）、本 `book/furusato-book.pdf` に「やじるしで れいなん」「れいなん みずうみと みちの たび」「Python で れいなん」の3章と、まめちしき・指導編を追加。
+
 ### 5.4 🧱 こわして つくる ぼうけん（craft.html）
 
 **基本ルール**
@@ -1011,6 +1023,8 @@ rooms/
 | 60 | 高浜版の解説動画、こたえの画像、ワークシート、学習指導案、「ほん」の章を作成 | 動画 38本（videos/{ja,en}/takahama-01〜07・takahamajr-01〜05・pytakahama-01〜07）、images/answers/takahama1〜7・takahamajr1〜5（日英）、ワークシート⑫ ws12-takahama（日英）、lp-takahama、本 furusato-book.pdf（日英、160ページ）に3章。かいせつしょから シート・指導案・本・動画を開けるようにした。videos.html・VIDEOS.md・ANSWERS.md・リリースノート 1.24 |
 | 61 | 北海道十勝地方版のモック（ばんえい競馬を十勝川のサケと魚道に変更）と、十勝版（英語版・低学年版・Python版）、解説動画・こたえの画像・ワークシート・学習指導案・「ほん」の章 | tokachi.js、tokachi.html・tokachi-junior.html・python-tokachi.html（各日英）。town-world.js・town-block.js・town-python.js・python-core.js を拡張（Uターン・輪作・ちから・かつ・日づけ・カウントダウン・決まった形の条件・-=）。動画 38本、こたえの画像 24枚、ワークシート⑬、lp-tokachi、本 furusato-book.pdf（日本語 206・英語 207ページ）に3章。かいせつしょ・videos.html・VIDEOS.md・ANSWERS.md・howto・リリースノート 1.25 |
 | 62 | 北海道釧路地方版のモックと、釧路版（英語版・低学年版・Python版）、解説動画・こたえの画像・ワークシート・学習指導案・「ほん」の章 | kushiro.js、kushiro.html・kushiro-junior.html・python-kushiro.html。town-world.js に霧・センサー・報告・最大・ダンス・`TOWN.check`、python-core.js に値を返す命令（`vals`）・`report(count)`・`w_setcall`／`w_copy`／`w_if_cmp`。動画 38本、こたえの画像 24枚、ワークシート⑭、`lp-kushiro.pdf`、furusato-book に3章 |
+| 63 | 「⚙ きのう」メニューの並び替え、かいせつしょ・どうがの ページの改善、すべての動画の作り直し | i18n.js の FnMenu（やじるし版→めいろ→Python→あそびかた→どうが→かいせつしょ→English→ナイト→おちついた いろ→ドットもじ→おと→つぎの ひとへ→リリースノート→この アプリに ついて）。app-groups.js（テーマわけ）、guide.html（テーマ見出し・アプリごとに ひらく・さがす・考え方で しぼる）、videos.html（guide-data から一覧、サムネイル・ながさ・プレーヤー・つづけて みる・さがす）。動画 390本＋あそびかた・紹介を作り直し（tools/videos/build_meta.py） |
+| 64 | 福井県嶺南版のモック（内容の提案）と、嶺南版（英語版・低学年版・Python版）、解説動画・こたえの画像・ワークシート・学習指導案・「ほん」の章 | reinan.js、reinan.html・reinan-junior.html・python-reinan.html（tools/towns/build.py）。共通部品に TOWN.api・TOWN.tk0、いちらん・i・ぬける・ならべかえのブロック。python-core.js に for 〜 in リスト・break・もじれつと ==。動画 38本、こたえの画像 24枚、ワークシート⑮、lp-reinan.pdf、本の3章。モックは Design のキャンバス「れいなん みずうみと みちの たび モック」 |
 
 ---
 
