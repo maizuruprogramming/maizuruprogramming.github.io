@@ -2637,10 +2637,45 @@ function bkScript(local, remote){
     add(local, () => add(remote));
   });
 }
+// + − 🗑 の え(sprites.png)は、blockly/media/ に あれば そこから、なければ インターネットから よむ
+let bkMedia = BK_CDN + '/media/';
+function bkMediaProbe(){
+  return new Promise(res => { const im = new Image(); im.onload = () => { bkMedia = 'blockly/media/'; res(); }; im.onerror = () => res(); im.src = 'blockly/media/sprites.png'; setTimeout(res, 3000); });
+}
+// sprites.png と おなじ ならびで、ゴミばこ・＋・−・まと を じぶんで かく(ネットや ファイルが なくても でる)
+let bkSpriteUrl = '';
+function bkSprite(){
+  if (bkSpriteUrl) return bkSpriteUrl;
+  const k = 3, c = document.createElement('canvas'); c.width = 96 * k; c.height = 124 * k;
+  const g = c.getContext('2d'); g.scale(k, k); g.lineCap = 'round'; g.lineJoin = 'round';
+  const ink = '#5b6b7a', fill = '#eef2f6';
+  // ふた (x0–47, y32–48)
+  g.fillStyle = ink; g.beginPath(); g.roundRect(17, 34, 13, 5, 2); g.fill();
+  g.beginPath(); g.roundRect(4, 39, 39, 7, 3); g.fill();
+  // からだ (x0–47, y48–92)
+  g.fillStyle = fill; g.strokeStyle = ink; g.lineWidth = 3;
+  g.beginPath(); g.moveTo(7, 50); g.lineTo(40, 50); g.lineTo(37, 89); g.lineTo(10, 89); g.closePath(); g.fill(); g.stroke();
+  g.lineWidth = 2.5; [16, 23.5, 31].forEach(x => { g.beginPath(); g.moveTo(x, 56); g.lineTo(x + (x - 23.5) * 0.08, 83); g.stroke(); });
+  // まと・＋・− (y92–124: x0 まと, x32 ＋, x64 −)
+  const btn = x => { g.fillStyle = '#ffffff'; g.strokeStyle = ink; g.lineWidth = 2; g.beginPath(); g.arc(x + 16, 108, 14, 0, Math.PI * 2); g.fill(); g.stroke(); };
+  btn(0); g.fillStyle = ink; g.beginPath(); g.arc(16, 108, 6, 0, Math.PI * 2); g.fill(); g.fillStyle = '#fff'; g.beginPath(); g.arc(16, 108, 2.5, 0, Math.PI * 2); g.fill();
+  btn(32); g.strokeStyle = ink; g.lineWidth = 3.5; g.beginPath(); g.moveTo(40, 108); g.lineTo(56, 108); g.moveTo(48, 100); g.lineTo(48, 116); g.stroke();
+  btn(64); g.beginPath(); g.moveTo(72, 108); g.lineTo(88, 108); g.stroke();
+  return bkSpriteUrl = c.toDataURL('image/png');
+}
+function bkFixIcons(){
+  if (!bkWs) return;
+  const url = bkSprite(), XL = 'http://www.w3.org/1999/xlink';
+  bkWs.getParentSvg().querySelectorAll('image').forEach(im => {
+    const h = im.getAttribute('href') || im.getAttributeNS(XL, 'href') || '';
+    if (h.indexOf('sprites.png') >= 0 || im.dataset.bkIcon) { im.dataset.bkIcon = '1'; im.setAttribute('href', url); im.setAttributeNS(XL, 'xlink:href', url); }
+  });
+}
 function bkLoad(){
   if (window.Blockly) return Promise.resolve();
   if (!bkLoadP) bkLoadP = bkScript('blockly/blockly_compressed.js', BK_CDN + '/blockly_compressed.js')
     .then(() => bkScript('blockly/msg/' + (cfg.lang === 'en' ? 'en' : 'ja') + '.js', BK_CDN + '/msg/' + (cfg.lang === 'en' ? 'en' : 'ja') + '.js').catch(() => {}))
+    .then(() => bkMediaProbe())
     .catch(e => { bkLoadP = null; throw e; });
   return bkLoadP;
 }
@@ -2751,9 +2786,10 @@ async function bkInit(){
   if (cfg.mode !== 'blockly') return;
   if (!bkWs) {
     bkDefine();
-    bkWs = window.Blockly.inject($('bkDiv'), { toolbox: bkToolboxJson(), renderer:'zelos', trashcan:true, sounds:false, media:'blockly/media/',
-      move:{ scrollbars:true, drag:true, wheel:false }, zoom:{ controls:false, startScale:0.8 }, maxBlocks: S.limit ? S.limit + 1 : Infinity, grid:{ spacing:24, length:2, colour:'#e4e4e4', snap:true } });
+    bkWs = window.Blockly.inject($('bkDiv'), { toolbox: bkToolboxJson(), renderer:'zelos', trashcan:true, sounds:false, media:bkMedia,
+      move:{ scrollbars:true, drag:true, wheel:false }, zoom:{ controls:true, startScale:0.8, minScale:0.4, maxScale:2, scaleSpeed:1.2 }, maxBlocks: S.limit ? S.limit + 1 : Infinity, grid:{ spacing:24, length:2, colour:'#e4e4e4', snap:true } });
     bkWs.addChangeListener(bkChanged);
+    bkFixIcons();
     window.addEventListener('resize', () => { if (bkWs && cfg.mode === 'blockly') window.Blockly.svgResize(bkWs); });
   }
   bkToolbox(); bkSynced = '';
