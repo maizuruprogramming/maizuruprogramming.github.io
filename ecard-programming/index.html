@@ -330,6 +330,41 @@
   @media (max-width:860px){#bkDiv{height:360px}}
   footer{text-align:center;color:var(--sub);font-size:12px;padding:0 0 20px}
 
+  /* ---------- 🐍 Python ---------- */
+  #pyWrap,#pyPeek{display:none}
+  body.mode-python #pyWrap{display:block}
+  body.mode-python #prog{display:none}
+  body.py-peek:not(.mode-python) #pyPeek{display:block}
+  body.mode-python #pyPeekBtn{display:none}
+  .pyed{position:relative;height:340px;border:3px solid var(--line);border-radius:12px;overflow:hidden;background:#1F2430;resize:vertical;min-height:200px}
+  .pycode,#pyTa{margin:0;font:16px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;padding:10px 12px 10px 50px;white-space:pre;tab-size:4;letter-spacing:0;box-sizing:border-box}
+  #pyView{position:absolute;inset:0;overflow:hidden;color:#E8EAF0;pointer-events:none}
+  #pyTa{position:absolute;inset:0;width:100%;height:100%;border:0;outline:0;resize:none;background:transparent;color:transparent;caret-color:#fff;overflow:auto;-webkit-text-fill-color:transparent}
+  #pyTa::placeholder{color:#8A93A6;-webkit-text-fill-color:#8A93A6}
+  #pyTa::selection{background:rgba(120,160,255,.4)}
+  .pyed:focus-within{border-color:#FFD600}
+  .pycode .pl{position:relative;min-height:1.6em;margin-right:-12px;padding-right:12px}
+  .pycode .pl::before{content:attr(data-n);position:absolute;left:-46px;width:34px;text-align:right;color:#6C7486}
+  .pycode .pl.pend::before{content:''}
+  .pycode .pl.on{background:rgba(255,214,0,.28);box-shadow:inset 4px 0 0 #FFD600}
+  .pycode .pl.on::before{content:'▶';color:#FFD600}
+  .pycode .pl.bad,.pycode .pl.err{background:rgba(255,80,80,.28);box-shadow:inset 4px 0 0 #FF6B6B}
+  .pycode .pl.bad::before,.pycode .pl.err::before{content:'✕';color:#FF8A8A;font-weight:900}
+  .pycode .pk{color:#C792EA;font-weight:700} .pycode .pc{color:#82AAFF;font-weight:700} .pycode .pf{color:#89DDFF}
+  .pycode .pn{color:#F9A66C} .pycode .ps{color:#C3E88D} .pycode .pm{color:#8F99B0;font-style:italic}
+  .pystat{margin-top:8px;font-weight:800;font-size:14px;padding:7px 12px;border-radius:10px;background:var(--soft);color:var(--sub)}
+  .pystat.err{background:#FFE3E3;color:#9A0000} .pystat.ok{background:#E3F7E8;color:#16602A}
+  #pyPeek .pycode{background:#1F2430;color:#E8EAF0;border-radius:12px;max-height:240px;overflow:auto;margin-top:10px;font-size:14px}
+  .pypeek-btn{margin-left:8px;font-size:13px;padding:3px 10px;border-radius:999px;border:2px solid var(--line);background:var(--panel);color:var(--ink);font-weight:800;cursor:pointer;vertical-align:middle}
+  body.py-peek .pypeek-btn{background:#1F2430;color:#fff;border-color:#1F2430}
+  body.mode-python .palette{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px}
+  body.mode-python .pal.pypal{aspect-ratio:auto!important;height:auto;min-height:46px;padding:8px 6px;border-radius:12px;flex-direction:row!important;white-space:normal}
+  body.mode-python .pal.pypal code{font:700 15px/1.3 ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;word-break:break-all}
+  body.mode-python .pal.pypal.loop-pal,body.mode-python .pal.pypal.if-pal{grid-column:span 2}
+  body.mode-python .pal.pypal.ded{background:#6B7280;font-weight:900;font-size:15px;grid-column:span 2}
+  .pyhelp{border-collapse:collapse;margin:8px 0} .pyhelp td,.pyhelp th{border:1px solid var(--line);padding:4px 10px;text-align:left}
+  .pyhelp code{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700}
+  @media (max-width:860px){.pyed{height:280px}}
   /* ---------- ブロックの せかい:カクカク ---------- */
   body:is(.theme-forest,.theme-space,.theme-block,.theme-aqua,.theme-kyoto,.theme-maizuru,.theme-park,.theme-arashi,.theme-kiyo,.theme-ine,.theme-paris,.theme-nz,.theme-uji,.theme-sapporo,.theme-tokyo,.theme-osaka,.theme-expo,.theme-kobe,.theme-ny,.theme-sydney,.theme-morocco,.theme-london,.theme-barcelona,.theme-berlin,.theme-shanghai,.theme-singapore,.theme-hongkong,.theme-cambodia,.theme-bangkok) :is(.panel,.bubble,.pcard,.pal,.run,.sub,.board,.sbtn,.icon-btn,.mbox,.menu,.worlds,.wbtn,.prog,.seg,.seg button,.tg,.tg::after,.stage-title .tag,.pcard .num,.pcard .del,.pcard .count){border-radius:3px}
   body:is(.theme-forest,.theme-space,.theme-block,.theme-aqua,.theme-kyoto,.theme-maizuru,.theme-park,.theme-arashi,.theme-kiyo,.theme-ine,.theme-paris,.theme-nz,.theme-uji,.theme-sapporo,.theme-tokyo,.theme-osaka,.theme-expo,.theme-kobe,.theme-ny,.theme-sydney,.theme-morocco,.theme-london,.theme-barcelona,.theme-berlin,.theme-shanghai,.theme-singapore,.theme-hongkong,.theme-cambodia,.theme-bangkok) :is(.panel,.bubble){border:3px solid var(--line);box-shadow:4px 4px 0 rgba(0,0,0,.25)}
@@ -726,7 +761,7 @@
       <button class="sub help-open" id="aboutBtn"></button>
       <button class="sub help-open" id="senseiBtn"></button>
       <div class="locknote" id="lockNote"></div>
-      <div class="opt stack"><div><div class="t" id="oMode"></div><div class="d" id="dMode"></div></div><div class="seg" id="modeSeg"><button data-m="card"></button><button data-m="block"></button><button data-m="blockly"></button></div></div>
+      <div class="opt stack"><div><div class="t" id="oMode"></div><div class="d" id="dMode"></div></div><div class="seg" id="modeSeg"><button data-m="card"></button><button data-m="block"></button><button data-m="blockly"></button><button data-m="python"></button></div></div>
       <div class="opt stack"><div><div class="t" id="oGrade"></div><div class="d" id="dGrade"></div></div><div class="seg" id="gradeSeg"><button data-g="low"></button><button data-g="high"></button></div></div>
       <div class="opt"><div><div class="t" id="oNight"></div><div class="d" id="dNight"></div></div><button class="tg" role="switch" data-k="night" aria-checked="false"></button></div>
       <div class="opt"><div><div class="t" id="oCb"></div><div class="d" id="dCb"></div></div><button class="tg" role="switch" data-k="cb" aria-checked="false"></button></div>
@@ -1631,7 +1666,7 @@ let cfg = Object.assign({ mode:'card', theme:'forest', grade:'low', font:'ud', c
 if (!STAGESETS[cfg.grade]) cfg.grade = 'low';
 if (!WORLDS.includes(cfg.theme)) cfg.theme = 'forest';
 if (cfg.fontV !== 2) { cfg.font = 'ud'; cfg.fontV = 2; } // よみやすい もじを ひょうじゅんに
-try { const m = new URLSearchParams(location.search).get('mode'); if (m === 'block' || m === 'card' || m === 'blockly') cfg.mode = m; } catch (e) {}
+try { const m = new URLSearchParams(location.search).get('mode'); if (m === 'block' || m === 'card' || m === 'blockly' || m === 'python') cfg.mode = m; } catch (e) {}
 let progress = store.get('ecard-progress3', {});
 let S = null, program = [], running = false, runId = 0, fast = false, sound = true, ac = null, angle = 45, downloads = null;
 const setOf = (th = cfg.theme, g = cfg.grade) => (THEMES[th].stages || STAGESETS)[g];
@@ -2195,7 +2230,7 @@ async function run(){
       document.querySelector(`[data-apple="${e.key}"]`)?.classList.add('got');
       melody([784, 1047], 80);
     } else if (e.t === 'wrong' || e.t === 'endless') {
-      elOf(e.ci, e.sub)?.classList.add('bad'); $('char').className = 'char dizzy'; tone(220, .2);
+      elOf(e.ci, e.sub)?.classList.add('bad'); pyBad(e.ci, e.sub); $('char').className = 'char dizzy'; tone(220, .2);
       say(e.t === 'wrong' ? t.wrong(e.ci + 1, e.num, e.want) : t.endless, 'oops');
       running = false; updateUI(); return;
     } else if (e.t === 'bump') {
@@ -2204,7 +2239,7 @@ async function run(){
       await sleep(stepMs() * 0.6);
       if (id !== runId) return;
       place(e.p); ch.className = 'char dizzy';
-      elOf(e.ci, e.sub)?.classList.add('bad');
+      elOf(e.ci, e.sub)?.classList.add('bad'); pyBad(e.ci, e.sub);
       say(e.why === 'out' ? t.out(e.ci + 1) : e.why === 'sea' ? t.sea(e.ci + 1, t.water[cfg.theme]) : e.why === 'land' ? t.land(e.ci + 1) : t.hit(e.ci + 1, icon(e.why)), 'oops');
       running = false; updateUI(); return;
     }
@@ -2804,6 +2839,428 @@ function bkSize(){
   if (bkWs) try { window.Blockly.svgResize(bkWs); } catch (e) {}
 }
 window.addEventListener('resize', () => setTimeout(bkSize, 30));
+/* ================= 🐍 Python ================= */
+// めいろの プログラムを Python で かく・みる。うごきは えカードと おなじ(simulate を そのまま つかう)
+const PY_DIR = { U:'up', D:'down', L:'left', R:'right' };
+const PY_NAME = { up:'U', down:'D', left:'L', right:'R' };
+const PYT = {
+  ja: {
+    mode:'🐍 Python', modeD:'えカードを ならべるか、ブロックを つなげるか、Python で かくか えらべます',
+    cmds:'めいれい', tap:'おすと コードが はいるよ', foot:'Python の めいれいを かいて ▶ うごかす！ うえの ボタンを おしても コードが はいるよ',
+    dedent:'⇤ もどす', dedentT:'ぎょうの はじめの スペースを 4つ へらす',
+    ok:n => `✅ よめたよ(めいれい ${n}こ)`, empty:'まだ なにも かいて いないよ',
+    line:n => `${n}ぎょうめ`, place:'# ここに Python を かこう(れい: right())',
+    peek:'🐍 Python', peekT:'Python で かくと こうなるよ',
+    e:{
+      paren:w => `「${w}」の あとに ( ) を つけてね → ${w}()`,
+      lower:(w, r) => `「${w}」は こもじで かくよ → ${r}`,
+      colon:w => `${w} の ぎょうの さいごに「:」を つけてね`,
+      unknown:w => `「${w}」という めいれいは ないよ。up() down() left() right() を つかってね`,
+      bad:'この ぎょうは よめなかったよ。かきかたを みなおしてね',
+      indentTop:'ぎょうの はじめに よけいな スペースが あるよ',
+      indentMore:'スペースの かずが そろって いないよ',
+      needBody:w => `${w} の したの ぎょうは、スペース 4つ ぶん さげて かいてね`,
+      nested:'くりかえしの なかに くりかえしは いれられないよ',
+      ifOne:'if や else の なかには めいれいを 1つだけ かけるよ',
+      elseAlone:'else の まえに if が ないよ',
+      noLoop:'この ステージでは まだ for や while は つかえないよ',
+      noIf:'この ステージでは まだ if は つかえないよ',
+      noNum:'この ステージでは ( ) の なかに かずは いれられないよ。1マスずつ かいてね',
+      num:'( ) の なかの かずは 1〜9 だよ',
+      range:'range( ) の なかの かずは 2〜9 だよ',
+      limit:n => `この ステージの めいれいは ${n}こ までだよ。for を つかってみて！`,
+      forForm:'for の かきかたは「for i in range(3):」だよ',
+      whileForm:'while の かきかたは「while not at_goal():」だよ',
+      ifForm:"if の かきかたは「if is_blocked('right'):」だよ",
+    },
+    back:'Python に まちがいが あったので、さいごに よめた かたちに もどしたよ',
+    help:{ tab:'🐍 Python', html:`<h3>🐍 Python で かこう</h3>
+<p>せってい(⚙)の「プログラムの かたち」で <b>🐍 Python</b> を えらぶと、めいろの プログラムを Python で かけます。うごきかたは えカードと おなじです。</p>
+<table class="pyhelp"><tr><th>えカード</th><th>Python</th></tr>
+<tr><td>➡ みぎ</td><td><code>right()</code></td></tr><tr><td>⬅ ひだり</td><td><code>left()</code></td></tr>
+<tr><td>⬆ うえ</td><td><code>up()</code></td></tr><tr><td>⬇ した</td><td><code>down()</code></td></tr>
+<tr><td>➡ ×3</td><td><code>right(3)</code></td></tr>
+<tr><td>🔁 ×4</td><td><code>for i in range(4):</code><br>　　<code>right()</code></td></tr>
+<tr><td>🔁 ゴールまで</td><td><code>while not at_goal():</code></td></tr>
+<tr><td>❓ もし みぎに すすめない なら</td><td><code>if is_blocked('right'):</code><br>　　<code>down()</code><br><code>else:</code><br>　　<code>right()</code></td></tr></table>
+<ul><li>for・while・if の したの ぎょうは、スペース 4つ ぶん さげて かきます(Tab キーでも さがります)。</li>
+<li>みぎの ボタンを おすと、カーソルの ところに コードが はいります。「⇤ もどす」で さげた ぶんを もどせます。</li>
+<li>うごいて いる ぎょうは きいろく ひかり、ぶつかった ぎょうには ✕ が つきます。</li>
+<li>えカード・ブロックの ときも、「🐍 Python」ボタンで おなじ プログラムを Python で みられます。</li></ul>` },
+  },
+  en: {
+    mode:'🐍 Python', modeD:'Line up picture cards, snap blocks together, or write Python',
+    cmds:'Commands', tap:'tap to add code', foot:'Write Python commands and press ▶ Run! The buttons above add code for you.',
+    dedent:'⇤ Outdent', dedentT:'Remove 4 spaces from the start of the line',
+    ok:n => `✅ Looks good (${n} command${n === 1 ? '' : 's'})`, empty:'Nothing written yet',
+    line:n => `Line ${n}`, place:'# Write Python here (e.g. right())',
+    peek:'🐍 Python', peekT:'This is your program in Python',
+    e:{
+      paren:w => `Add ( ) after "${w}" → ${w}()`,
+      lower:(w, r) => `"${w}" is written in lowercase → ${r}`,
+      colon:w => `Put ":" at the end of the ${w} line`,
+      unknown:w => `There is no command "${w}". Use up() down() left() right()`,
+      bad:'This line could not be read. Check how it is written',
+      indentTop:'There are extra spaces at the start of the line',
+      indentMore:'The number of spaces does not line up',
+      needBody:w => `Indent the line under ${w} by 4 spaces`,
+      nested:'You cannot put a loop inside a loop',
+      ifOne:'Put just one command inside if or else',
+      elseAlone:'There is no if before this else',
+      noLoop:'You cannot use for or while in this stage yet',
+      noIf:'You cannot use if in this stage yet',
+      noNum:'In this stage, do not put a number in ( ). Write one step at a time',
+      num:'The number in ( ) must be 1–9',
+      range:'The number in range( ) must be 2–9',
+      limit:n => `This stage allows only ${n} commands. Try using for!`,
+      forForm:'Write for like this: "for i in range(3):"',
+      whileForm:'Write while like this: "while not at_goal():"',
+      ifForm:"Write if like this: \"if is_blocked('right'):\"",
+    },
+    back:'Your Python had a mistake, so it went back to the last version that worked',
+    help:{ tab:'🐍 Python', html:`<h3>🐍 Write it in Python</h3>
+<p>Choose <b>🐍 Python</b> under "Program style" in Settings (⚙) to write the maze program in Python. It moves just like the cards.</p>
+<table class="pyhelp"><tr><th>Cards</th><th>Python</th></tr>
+<tr><td>➡ right</td><td><code>right()</code></td></tr><tr><td>⬅ left</td><td><code>left()</code></td></tr>
+<tr><td>⬆ up</td><td><code>up()</code></td></tr><tr><td>⬇ down</td><td><code>down()</code></td></tr>
+<tr><td>➡ ×3</td><td><code>right(3)</code></td></tr>
+<tr><td>🔁 ×4</td><td><code>for i in range(4):</code><br>　　<code>right()</code></td></tr>
+<tr><td>🔁 until goal</td><td><code>while not at_goal():</code></td></tr>
+<tr><td>❓ if right is blocked</td><td><code>if is_blocked('right'):</code><br>　　<code>down()</code><br><code>else:</code><br>　　<code>right()</code></td></tr></table>
+<ul><li>Indent the lines under for, while and if by 4 spaces (the Tab key works too).</li>
+<li>The buttons on the right add code where the cursor is. "⇤ Outdent" removes the indent.</li>
+<li>The running line lights up yellow, and the line that bumped gets a ✕.</li>
+<li>In Cards and Blocks, the "🐍 Python" button shows the same program in Python.</li></ul>` },
+  },
+};
+const PL = () => PYT[cfg.lang] || PYT.ja;
+T.ja.modes.python = PYT.ja.mode; T.en.modes.python = PYT.en.mode;
+T.ja.modeD = PYT.ja.modeD; T.en.modeD = PYT.en.modeD;
+T.ja.help.push(PYT.ja.help); T.en.help.push(PYT.en.help);
+
+let pyLastBad = null, pyText = '', pyKey = null, pyErr = null, pyMap = {}, pyCaret = 0, pyMarks = { on:[], bad:[] };
+const pyIsMode = () => cfg.mode === 'python' && !(cfg.act && cfg.act !== 'maze');
+
+// プログラム → Python(map: "ci" や "ci:sub" → ぎょう)
+function pyGen(prog){
+  const out = [], map = {};
+  const mv = (c, ind) => out.push(ind + PY_DIR[c.d] + '(' + (c.n > 1 ? c.n : '') + ')');
+  const one = (c, ind, key) => {
+    map[key] = out.length;
+    if (c.type === 'if') {
+      out.push(`${ind}if is_blocked('${PY_DIR[c.look]}'):`);
+      if (c.then.d) mv(c.then, ind + '    '); else out.push(ind + '    pass');
+      if (c.else.d) { out.push(ind + 'else:'); mv(c.else, ind + '    '); }
+    } else if (c.type === 'loop') {
+      out.push(ind + (c.n === 'goal' ? 'while not at_goal():' : `for i in range(${c.n}):`));
+      if (!c.body.length) out.push(ind + '    pass');
+      c.body.forEach((b, j) => one(b, ind + '    ', key + ':' + j));
+    } else mv(c, ind);
+  };
+  prog.forEach((c, i) => one(c, '', String(i)));
+  return { text: out.join('\n'), map };
+}
+
+// Python → プログラム(まちがいが あれば err:{line, msg})
+function pyParse(src){
+  const E = PL().e, lines = [];
+  src.replace(/\t/g, '    ').split('\n').forEach((l, no) => {
+    const s = l.replace(/#.*$/, '').replace(/\s+$/, '');
+    if (s.trim()) lines.push({ no, ind: s.match(/^ */)[0].length, s: s.trim() });
+  });
+  const fail = (ln, msg) => ({ err:{ line: ln.no, msg } });
+  const map = {}, prog = [];
+  const RE = {
+    move: /^(up|down|left|right)\s*\(\s*(\d*)\s*\)$/,
+    fr: /^for\s+[A-Za-z_]\w*\s+in\s+range\s*\(\s*(\d+)\s*\)\s*:$/,
+    wh: /^while\s+not\s+at_goal\s*\(\s*\)\s*:$/,
+    iff: /^if\s+is_blocked\s*\(\s*(['"])(up|down|left|right)\1\s*\)\s*:$/,
+  };
+  const why = ln => {   // よめない ぎょうの わけを さがす
+    const s = ln.s, w = (s.match(/^[A-Za-z_]\w*/) || [''])[0];
+    if (/^(for|while|if|else)\b/.test(s)) {
+      if (!/:$/.test(s) && w !== 'else') return E.colon(w);
+      if (w === 'else') return E.colon('else');
+      return w === 'for' ? E.forForm : w === 'while' ? E.whileForm : E.ifForm;
+    }
+    if (PY_NAME[w.toLowerCase()] && w !== w.toLowerCase()) return E.lower(w, s.replace(w, w.toLowerCase()));
+    if (PY_NAME[w] && !/\(/.test(s)) return E.paren(w);
+    if (PY_NAME[w]) return /\d{2,}|\(\s*0\s*\)/.test(s) ? E.num : E.bad;
+    if (/^(For|While|If|Else)\b/.test(s)) return E.lower(w, s.replace(w, w.toLowerCase()));
+    if (w && /^\w+\s*\(/.test(s)) return E.unknown(w);
+    return E.bad;
+  };
+  const move = ln => {
+    const m = ln.s.match(RE.move); if (!m) return null;
+    const n = m[2] === '' ? 1 : +m[2];
+    if (n < 1 || n > 9) return { err: E.num };
+    if (!S.repeat && n !== 1) return { err: E.noNum };
+    return { d: PY_NAME[m[1]], n };
+  };
+  // ind の ふかさの ぎょうを i から よむ。ctx: 'top' | 'loop'
+  const block = (i, ind, ctx, out, keyOf) => {
+    while (i < lines.length && lines[i].ind >= ind) {
+      const ln = lines[i];
+      if (ln.ind > ind) return { r: fail(ln, ind === 0 ? E.indentTop : E.indentMore) };
+      const key = keyOf(out.length);
+      if (ln.s === 'pass') { i++; continue; }
+      const mv = move(ln);
+      if (mv) { if (mv.err) return { r: fail(ln, mv.err) }; map[key] = ln.no; out.push(mv); i++; continue; }
+      const fm = ln.s.match(RE.fr), wm = RE.wh.test(ln.s);
+      if (fm || wm) {
+        if (!S.loopc) return { r: fail(ln, E.noLoop) };
+        if (ctx === 'loop') return { r: fail(ln, E.nested) };
+        let n = 'goal';
+        if (fm) { n = +fm[1]; if (n < 2 || n > 9) return { r: fail(ln, E.range) }; }
+        const nx = lines[i + 1];
+        if (!nx || nx.ind <= ln.ind) return { r: fail(ln, E.needBody(fm ? 'for' : 'while')) };
+        const body = []; map[key] = ln.no;
+        const b = block(i + 1, nx.ind, 'loop', body, j => key + ':' + j);
+        if (b.r) return b;
+        out.push({ type:'loop', n, body }); i = b.i; continue;
+      }
+      const im = ln.s.match(RE.iff);
+      if (im) {
+        if (!S.ifc) return { r: fail(ln, E.noIf) };
+        const arm = (j, w) => {   // if / else の なかの 1ぎょう
+          const a = lines[j];
+          if (!a || a.ind <= lines[j - 1].ind) return { r: fail(lines[j - 1], E.needBody(w)) };
+          if (lines[j + 1] && lines[j + 1].ind > lines[j - 1].ind) return { r: fail(lines[j + 1], E.ifOne) };
+          if (a.s === 'pass') return { v: { d:null, n:1 } };
+          const m = move(a);
+          if (!m) return { r: fail(a, why(a)) };
+          if (m.err) return { r: fail(a, m.err) };
+          return { v: m };
+        };
+        const th = arm(i + 1, 'if'); if (th.r) return th;
+        let el = { d:null, n:1 }, j = i + 2;
+        if (lines[j] && lines[j].ind === ln.ind && /^else\b/.test(lines[j].s)) {
+          if (!/^else\s*:$/.test(lines[j].s)) return { r: fail(lines[j], E.colon('else')) };
+          const e2 = arm(j + 1, 'else'); if (e2.r) return e2;
+          el = e2.v; j += 2;
+        }
+        map[key] = ln.no;
+        out.push({ type:'if', look: PY_NAME[im[2]], then: th.v, else: el }); i = j; continue;
+      }
+      if (/^else\b/.test(ln.s)) return { r: fail(ln, E.elseAlone) };
+      return { r: fail(ln, why(ln)) };
+    }
+    return { i };
+  };
+  if (lines.length && lines[0].ind > 0) return fail(lines[0], E.indentTop);
+  const r = block(0, 0, 'top', prog, k => String(k));
+  if (r.r) return r.r;
+  if (r.i < lines.length) return fail(lines[r.i], E.indentMore);
+  if (S.limit && countCards(prog) > S.limit) return fail(lines[lines.length - 1], E.limit(S.limit));
+  return { prog, map };
+}
+
+// いろを つけた コード(ぎょうごとの div)
+const pyEsc = s => s.replace(/[&<>]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;' })[c]);
+function pyColor(line){
+  const m = line.match(/^([^#]*)(#.*)?$/), code = m[1], com = m[2] || '';
+  const html = pyEsc(code).replace(/('[^']*'?|"[^"]*"?)|\b(for|in|range|while|not|if|else|pass)\b|\b(up|down|left|right)\b|\b(is_blocked|at_goal)\b|\b(\d+)\b/g,
+    (all, str, kw, cmd, fn, num) => str ? `<span class="ps">${str}</span>` : kw ? `<span class="pk">${kw}</span>` : cmd ? `<span class="pc">${cmd}</span>` : fn ? `<span class="pf">${fn}</span>` : `<span class="pn">${num}</span>`);
+  return html + (com ? `<span class="pm">${pyEsc(com)}</span>` : '');
+}
+function pyDraw(pre, text){
+  if (!pre) return;
+  const ls = text.split('\n');
+  pre.innerHTML = ls.map((l, i) => `<div class="pl" data-n="${i + 1}">${pyColor(l) || ' '}</div>`).join('') + '<div class="pl pend"> </div>';
+  pyApplyMarks();
+}
+function pyApplyMarks(){
+  [$('pyView'), $('pyPeekCode')].forEach(pre => {
+    if (!pre) return;
+    const ls = pre.querySelectorAll('.pl');
+    ls.forEach(l => l.classList.remove('on', 'bad', 'err'));
+    pyMarks.on.forEach(n => ls[n]?.classList.add('on'));
+    pyMarks.bad.forEach(n => ls[n]?.classList.add('bad'));
+    if (pre.id === 'pyView' && pyErr) ls[pyErr.line]?.classList.add('err');
+  });
+  const on = $('pyView')?.querySelector('.pl.on, .pl.bad');
+  if (on && running) { const ta = $('pyTa'), top = on.offsetTop; if (top < ta.scrollTop || top > ta.scrollTop + ta.clientHeight - 40) { ta.scrollTop = top - 40; pySync(); } }
+}
+function pyLine(ci, sub){ const k = sub == null ? String(ci) : ci + ':' + sub; return pyMap[k]; }
+function pyHi(ci, sub){
+  pyMarks = { on:[], bad:[] };
+  if (ci != null && ci >= 0) { const a = pyLine(ci, null), b = sub == null ? null : pyLine(ci, sub); [a, b].forEach(n => n != null && pyMarks.on.push(n)); }
+  pyApplyMarks();
+}
+function pyBad(ci, sub){
+  const n = sub == null ? pyLine(ci, null) : pyLine(ci, sub);
+  if (n != null) pyMarks.bad.push(n);
+  pyLastBad = n != null ? n + 1 : null;
+  pyApplyMarks();
+}
+
+// へんしゅうする ところ
+function pyStatus(){
+  const st = $('pyStat'); if (!st) return;
+  const t = PL();
+  if (pyErr) { st.className = 'pystat err'; st.textContent = `⚠ ${t.line(pyErr.line + 1)}: ${pyErr.msg}`; }
+  else if (!pyText.trim()) { st.className = 'pystat'; st.textContent = t.empty; }
+  else { st.className = 'pystat ok'; st.textContent = t.ok(countCards(program)); }
+}
+function pyFromText(){
+  const r = pyParse(pyText);
+  if (r.err) { pyErr = r.err; }
+  else { pyErr = null; program = r.prog; pyMap = r.map; openLoop = -1; }
+  pyKey = JSON.stringify(program);
+}
+function pySetText(text, keepCaret){
+  pyText = text;
+  const ta = $('pyTa');
+  if (ta && ta.value !== text) ta.value = text;
+  if (!keepCaret) pyCaret = text.length;
+  pyFromText(); pyDraw($('pyView'), pyText); pyStatus();
+}
+function pyEdited(){
+  pyMarks = { on:[], bad:[] };
+  pySetText($('pyTa').value, true);
+  if (!running) { resetChar(); updateUI(); }
+}
+function pySync(){ const ta = $('pyTa'), v = $('pyView'); if (ta && v) { v.scrollTop = ta.scrollTop; v.scrollLeft = ta.scrollLeft; } }
+function pyLineAt(text, pos){ const s = text.lastIndexOf('\n', pos - 1) + 1; let e = text.indexOf('\n', pos); if (e < 0) e = text.length; return { s, e, l: text.slice(s, e) }; }
+// カーソルの ところに コードを いれる
+function pyInsert(snip){
+  if (running) return;
+  let text = pyText, pos = Math.min(pyCaret, text.length);
+  const cur = pyLineAt(text, pos), ind = cur.l.match(/^ */)[0], blank = !cur.l.trim();
+  const base = blank ? ind : ind + (/:\s*$/.test(cur.l) ? '    ' : '');
+  const body = snip.split('\n').map((l, i) => (l.trim() ? base + l : (i ? base + l : ''))).join('\n');
+  let at;
+  if (blank) { text = text.slice(0, cur.s) + body + text.slice(cur.e); at = cur.s + body.length; }
+  else { text = text.slice(0, cur.e) + '\n' + body + text.slice(cur.e); at = cur.e + 1 + body.length; }
+  pySetText(text, true); pyCaret = at;
+  const ta = $('pyTa'); try { ta.setSelectionRange(at, at); } catch (e) {}
+  tone(snip.startsWith('for') || snip.startsWith('while') ? 990 : snip.startsWith('if') ? 880 : 600);
+  resetChar(); updateUI();
+}
+function pyDedent(){
+  if (running) return;
+  const text = pyText, cur = pyLineAt(text, Math.min(pyCaret, text.length));
+  const cut = Math.min(4, cur.l.match(/^ */)[0].length);
+  if (!cut) { tone(220, .08); return; }
+  pySetText(text.slice(0, cur.s) + cur.l.slice(cut) + text.slice(cur.e), true);
+  pyCaret = Math.max(cur.s, pyCaret - cut);
+  try { $('pyTa').setSelectionRange(pyCaret, pyCaret); } catch (e) {}
+  tone(500); resetChar(); updateUI();
+}
+function pyUndo(){
+  const ls = pyText.replace(/\s+$/, '').split('\n');
+  ls.pop();
+  pySetText(ls.join('\n') + (ls.length && /:\s*$/.test(ls[ls.length - 1]) ? '\n    ' : ''));
+  resetChar(); updateUI();
+}
+
+// がめんの ぶひん
+(() => {
+  const pcol = $('prog').parentElement;
+  $('bkWrap').insertAdjacentHTML('afterend',
+    `<div id="pyWrap"><div class="pyed"><pre class="pycode" id="pyView" aria-hidden="true"></pre>` +
+    `<textarea id="pyTa" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off" aria-label="Python"></textarea></div>` +
+    `<div class="pystat" id="pyStat"></div></div>` +
+    `<div id="pyPeek"><pre class="pycode" id="pyPeekCode"></pre></div>`);
+  pcol.querySelector('h2').insertAdjacentHTML('beforeend', '<button class="pypeek-btn" id="pyPeekBtn" type="button"></button>');
+  const ta = $('pyTa');
+  const caret = () => { pyCaret = ta.selectionStart; };
+  ta.addEventListener('input', () => { caret(); pyEdited(); });
+  ['keyup', 'click', 'select', 'focus'].forEach(ev => ta.addEventListener(ev, caret));
+  ta.addEventListener('scroll', pySync);
+  ta.addEventListener('keydown', e => {
+    if (e.isComposing || running) return;
+    const v = ta.value, a = ta.selectionStart, b = ta.selectionEnd;
+    const put = (s, from = a, to = b) => { ta.setRangeText(s, from, to, 'end'); caret(); pyEdited(); };
+    if (e.key === 'Tab' && !e.shiftKey) { e.preventDefault(); put('    '); }
+    else if (e.key === 'Tab' && e.shiftKey) { e.preventDefault(); pyCaret = a; pyDedent(); }
+    else if (e.key === 'Enter') {
+      e.preventDefault();
+      const cur = pyLineAt(v, a), head = v.slice(cur.s, a);
+      put('\n' + head.match(/^ */)[0] + (/:\s*$/.test(head) ? '    ' : ''));
+    } else if (e.key === 'Backspace' && a === b && a > 0) {
+      const cur = pyLineAt(v, a), head = v.slice(cur.s, a);
+      if (head.length && !head.trim() && head.length % 4 === 0) { e.preventDefault(); put('', a - 4, a); }
+    }
+  });
+  $('pyPeekBtn').onclick = () => { cfg.pyPeek = !cfg.pyPeek; saveCfg(); tone(cfg.pyPeek ? 760 : 520); pyPeekRender(); };
+})();
+function pyPeekRender(){
+  const on = !!cfg.pyPeek && !pyIsMode();
+  document.body.classList.toggle('py-peek', on);
+  const b = $('pyPeekBtn'); b.textContent = PL().peek; b.title = PL().peekT; b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  if (!on || pyIsMode() || !S) return;
+  const g = pyGen(program); pyMap = g.map;
+  pyDraw($('pyPeekCode'), g.text || ' ');
+}
+
+// いまある しくみに つなぐ
+applyCfg = (orig => function(){ orig(); if (pyIsMode()) document.body.classList.add('mode-python'); })(applyCfg);
+renderTexts = (orig => function(){
+  orig();
+  if (!pyIsMode()) { pyPeekRender(); return; }
+  const t = PL();
+  $('hCards').textContent = t.cmds; $('hTap').textContent = t.tap; $('foot').textContent = t.foot;
+  $('pyTa').placeholder = t.place; pyStatus(); pyPeekRender();
+})(renderTexts);
+renderPalette = (orig => function(){
+  if (!pyIsMode()) return orig();
+  const pal = $('palette'); pal.innerHTML = '';
+  const add = (cls, html, snip, fn) => { const b = document.createElement('button'); b.className = 'pal pypal ' + cls; b.innerHTML = html; b.onclick = fn || (() => pyInsert(snip)); pal.appendChild(b); };
+  ['R','D','L','U'].forEach(d => add('d-' + d, `<code>${PY_DIR[d]}()</code>`, PY_DIR[d] + '()'));
+  if (S.loopc) { add('loop-pal', '<code>for i in range(2):</code>', 'for i in range(2):\n    '); add('loop-pal', '<code>while not at_goal():</code>', 'while not at_goal():\n    '); }
+  if (S.ifc) add('if-pal', "<code>if is_blocked('right'):</code>", "if is_blocked('right'):\n    down()\nelse:\n    right()");
+  if (S.loopc || S.ifc) { add('ded', PL().dedent, '', pyDedent); pal.lastChild.title = PL().dedentT; }
+})(renderPalette);
+renderProgram = (orig => function(popLast){
+  if (!pyIsMode()) { orig(popLast); pyPeekRender(); return; }
+  const key = JSON.stringify(program);
+  if (key !== pyKey) { const g = pyGen(program); pySetText(g.text); }
+  else { pyDraw($('pyView'), pyText); pyStatus(); }
+  updatePreview();
+})(renderProgram);
+updatePreview = (orig => function(){
+  if (pyIsMode() && pyErr) { const f = $('feet'); if (f) f.innerHTML = ''; return; }
+  orig();
+  if (!pyIsMode() && cfg.pyPeek && !running) pyPeekRender();
+})(updatePreview);
+updateUI = (orig => function(){
+  orig();
+  if (!pyIsMode()) return;
+  $('undoBtn').disabled = $('clearBtn').disabled = running || !pyText.trim();
+  $('pyTa').readOnly = running;
+  document.querySelectorAll('.pal').forEach(b => b.disabled = running);
+})(updateUI);
+resetChar = (orig => function(){ orig(); if (!running) { pyMarks = { on:[], bad:[] }; pyApplyMarks(); } })(resetChar);
+bkHi = (orig => function(ci, sub){ orig(ci, sub); pyHi(ci, sub); })(bkHi);
+run = (orig => async function(){
+  if (!running && pyIsMode()) {
+    pySetText($('pyTa').value, true);
+    if (pyErr) { say(`⚠ ${PL().line(pyErr.line + 1)}: ${pyEsc(pyErr.msg)}`, 'oops'); tone(220, .15); pyApplyMarks(); return; }
+    if (!program.length) { say(L().need, 'oops'); return; }
+  }
+  if (!running) pyLastBad = null;
+  if (false) {} else if (!running && cfg.pyPeek) pyPeekRender();
+  return orig();
+})(run);
+applyCfg = (orig => function(){ orig(); if (cfg.pyPeek && !pyIsMode()) document.body.classList.add('py-peek'); })(applyCfg);
+setMode = (orig => function(m, quiet){
+  if (running) return;
+  const had = pyIsMode() && pyErr;
+  if (had && m !== 'python') { pyErr = null; }
+  orig(m, quiet);
+  if (had && m !== 'python') say(PL().back, 'oops');
+  if (m === 'python') { pyKey = pyKey === JSON.stringify(program) ? pyKey : null; renderProgram(); }
+})(setMode);
+
+// Python の ときは「カード ○まい」を「めいれい ○こ」と いう
+const pyWords = s => typeof s !== 'string' ? s : cfg.lang === 'en'
+  ? s.replace(/Card (\d+)\b/g, (a, n) => pyLastBad ? `Line ${pyLastBad}` : `Command ${n}`).replace(/(\d+) cards?\b/g, (_, n) => `${n} command${n === '1' ? '' : 's'}`).replace(/\bfewer cards\b/g, 'fewer commands')
+  : s.replace(/(\d+)ばんめの カード/g, (a, n) => pyLastBad ? `${pyLastBad}ぎょうめ` : `${n}ばんめの めいれい`).replace(/カード\s*(\d+)\s*まい/g, 'めいれい $1こ').replace(/のこり\s*(\d+)\s*まい/g, 'のこり $1こ').replace(/すくない まいすう/g, 'すくない めいれい');
+say = (orig => function(html, mood){ return orig(pyIsMode() ? pyWords(html) : html, mood); })(say);
+win = (orig => function(){ orig(); if (pyIsMode()) $('mText').textContent = pyWords($('mText').textContent); })(win);
+updateUI = (orig => function(){ orig(); if (pyIsMode()) { const n = countCards(); $('leftCount').textContent = S.limit ? (cfg.lang === 'en' ? `${Math.max(0, S.limit - n)} left` : `のこり ${Math.max(0, S.limit - n)}こ`) : (cfg.lang === 'en' ? `${n} command${n === 1 ? '' : 's'}` : `めいれい ${n}こ`); } })(updateUI);
+
 function setMode(m, quiet){
   if (running) return;
   cfg.mode = m; applyCfg(); renderTexts(); renderPalette(); renderProgram(); updateUI();
@@ -2841,6 +3298,9 @@ $('undoBtn').onclick = () => {
   resetChar(); renderProgram(); updateUI();
 };
 $('clearBtn').onclick = () => { program = []; openLoop = -1; resetChar(); renderProgram(); updateUI(); say(L().cleared); };
+{ const u = $('undoBtn').onclick, c = $('clearBtn').onclick;
+  $('undoBtn').onclick = () => { if (running) return; if (pyIsMode()) { pyUndo(); tone(300); } else u(); };
+  $('clearBtn').onclick = () => { if (running) return; if (pyIsMode()) { pySetText(''); resetChar(); updateUI(); say(cfg.lang === 'en' ? 'All clear! Write your program again.' : 'まっさらに なったよ。もういちど かいてみよう！'); } else c(); }; }
 $('againBtn').onclick = () => { $('modal').classList.remove('show'); resetChar(); say(L().retry); };
 $('nextBtn').onclick = () => loadStage((stageIdx + 1) % SET().length);
 $('speedBtn').onclick = () => { fast = !fast; $('speedBtn').textContent = fast ? '🐇' : '🐢'; };
