@@ -328,8 +328,13 @@
   };
 
   // 📝 リリースノート：あたらしい バージョンを だしたら、ここと releases.html の いちばん うえを そろえる
+<<<<<<< HEAD
   var RELEASE_VERSION = '1.29';
   var RELEASE_DATE = '2026-12-25';   // リリースノートの ひづけ（「この アプリに ついて」に だす）
+=======
+  var RELEASE_VERSION = '1.28';
+  var RELEASE_DATE = '2026-12-24';   // リリースノートの ひづけ（「この アプリに ついて」に だす）
+>>>>>>> a9afb6304f6f1078b84b9dec93468015ac082f10
   window.RELEASE_DATE = RELEASE_DATE;
   window.RELEASE_VERSION = RELEASE_VERSION;
   function releaseSeen() { try { return localStorage.getItem('block-release-seen') === RELEASE_VERSION; } catch (e) { return true; } }

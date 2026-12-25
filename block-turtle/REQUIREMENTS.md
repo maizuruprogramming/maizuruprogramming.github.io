@@ -1025,7 +1025,10 @@ rooms/
 | 62 | 北海道釧路地方版のモックと、釧路版（英語版・低学年版・Python版）、解説動画・こたえの画像・ワークシート・学習指導案・「ほん」の章 | kushiro.js、kushiro.html・kushiro-junior.html・python-kushiro.html。town-world.js に霧・センサー・報告・最大・ダンス・`TOWN.check`、python-core.js に値を返す命令（`vals`）・`report(count)`・`w_setcall`／`w_copy`／`w_if_cmp`。動画 38本、こたえの画像 24枚、ワークシート⑭、`lp-kushiro.pdf`、furusato-book に3章 |
 | 63 | 「⚙ きのう」メニューの並び替え、かいせつしょ・どうがの ページの改善、すべての動画の作り直し | i18n.js の FnMenu（やじるし版→めいろ→Python→あそびかた→どうが→かいせつしょ→English→ナイト→おちついた いろ→ドットもじ→おと→つぎの ひとへ→リリースノート→この アプリに ついて）。app-groups.js（テーマわけ）、guide.html（テーマ見出し・アプリごとに ひらく・さがす・考え方で しぼる）、videos.html（guide-data から一覧、サムネイル・ながさ・プレーヤー・つづけて みる・さがす）。動画 390本＋あそびかた・紹介を作り直し（tools/videos/build_meta.py） |
 | 64 | 福井県嶺南版のモック（内容の提案）と、嶺南版（英語版・低学年版・Python版）、解説動画・こたえの画像・ワークシート・学習指導案・「ほん」の章 | reinan.js、reinan.html・reinan-junior.html・python-reinan.html（tools/towns/build.py）。共通部品に TOWN.api・TOWN.tk0、いちらん・i・ぬける・ならべかえのブロック。python-core.js に for 〜 in リスト・break・もじれつと ==。動画 38本、こたえの画像 24枚、ワークシート⑮、lp-reinan.pdf、本の3章。モックは Design のキャンバス「れいなん みずうみと みちの たび モック」 |
+<<<<<<< HEAD
 | 65 | 「ほん」の新学習指導要領（案）に 2026年12月24日の中教審答申を追記、かいせつしょに まとめ PDF の ボタン | tools/book/curriculum.py に「3. 中央教育審議会の答申（2026年12月24日）」（日英）と参考資料を追加し、6冊の本と all-books を作り直し。tools/book/curriculum_pdf.py で book/curriculum.pdf・book/en/curriculum.pdf（学習指導要領の3章）を作る。guide.html の ボタン「📑 新しい学習指導要領（案）と中教審答申のまとめ（PDF）」 |
+=======
+>>>>>>> a9afb6304f6f1078b84b9dec93468015ac082f10
 
 ---
 

@@ -197,8 +197,13 @@ const S = {
           'Use 🔎 to search, or press a concept chip (e.g. Loops) to filter. Press “Open tasks” under an app to see its stages.'],
   lead2: ['「ヒントを みる」「こたえと ポイントを みる」を おすと、ヒントや こたえが ひらきます。まずは じぶんで かんがえてから ひらいてみよう！',
           'Press “Show hint” or “Show answer and key point” to open them. Try to think by yourself first!'],
+<<<<<<< HEAD
   teacher: ['先生・保護者の方へ：各課題の「めあて」「学べること」「つまずきやすいところ」を授業の導入やふりかえりにお使いください。すべてのアプリの解説動画へのリンクもあります（🎬 から、その課題の動画がひらきます）。「🖨 いんさつ」で、こたえを開いた状態で印刷できます。各課題の「📝 ワークシート（PDF）」から、児童・生徒用の記入シートを開いて印刷できます（一式：worksheets/worksheets-all.pdf）。「📋 学習指導案」から、45分の授業の学習指導案（原案）を開けます（一式：lesson-plans/lesson-plans-all.pdf）。「📑 新しい学習指導要領（案）と中教審答申のまとめ」では、次期学習指導要領と2026年12月24日の中央教育審議会答申の情報教育・プログラミング教育の内容と、この教材との対応を確かめられます。',
             'For teachers and parents: use the goal, concepts, and common mistakes for each task to start and review lessons. Every task links to its explanation video (🎬 opens it in the video player). “🖨 Print” prints with all answers open. “📝 Worksheet (PDF)” under each task opens a printable student sheet (full set: worksheets/en/worksheets-all.pdf). “📑 Next Course of Study and CCE report” summarizes the next Course of Study and the Central Council for Education report of 24 December 2026 for information and programming education, and how this curriculum fits.'],
+=======
+  teacher: ['先生・保護者の方へ：各課題の「めあて」「学べること」「つまずきやすいところ」を授業の導入やふりかえりにお使いください。すべてのアプリの解説動画へのリンクもあります（🎬 から、その課題の動画がひらきます）。「🖨 いんさつ」で、こたえを開いた状態で印刷できます。各課題の「📝 ワークシート（PDF）」から、児童・生徒用の記入シートを開いて印刷できます（一式：worksheets/worksheets-all.pdf）。「📋 学習指導案」から、45分の授業の学習指導案（原案）を開けます（一式：lesson-plans/lesson-plans-all.pdf）。',
+            'For teachers and parents: use the goal, concepts, and common mistakes for each task to start and review lessons. Every task links to its explanation video (🎬 opens it in the video player). “🖨 Print” prints with all answers open. “📝 Worksheet (PDF)” under each task opens a printable student sheet (full set: worksheets/en/worksheets-all.pdf).'],
+>>>>>>> a9afb6304f6f1078b84b9dec93468015ac082f10
   openAll: ['こたえを ぜんぶ ひらく', 'Open all answers'], closeAll: ['ぜんぶ とじる', 'Close all'], print: ['🖨 いんさつ（こたえ つき）', '🖨 Print (with answers)'], book: ['📘 ほん ぜんぶ（PDF）', '📘 All books (PDF)'],
   cos: ['📑 新しい学習指導要領（案）と中教審答申のまとめ（PDF）', '📑 Next Course of Study and CCE report (PDF)'],
   cosTip: ['次期学習指導要領の審議まとめと、2026年12月24日の中央教育審議会の答申、情報教育・プログラミング教育の内容をまとめた PDF（先生向け）', 'A PDF summary (for teachers) of the next Course of Study, the Central Council for Education report of 24 December 2026, and information and programming education'],
@@ -228,7 +233,11 @@ document.title = s('title'); document.getElementById('title').textContent = s('t
 // はじめに
 document.getElementById('intro').innerHTML =
   `<p>${esc(s('lead1'))}</p><p>${esc(s('lead2'))}</p><p>${esc(s('lead3'))}</p><div class="teacher">${esc(s('teacher'))}</div>
+<<<<<<< HEAD
    <div class="bar"><button id="appsOpen" style="background:#306998">${esc(s('appsOpen'))}</button><button id="appsClose" style="background:#306998">${esc(s('appsClose'))}</button><button id="openAll">${esc(s('openAll'))}</button><button id="closeAll">${esc(s('closeAll'))}</button><button id="printBtn" style="background:var(--run)">${esc(s('print'))}</button><a class="bookBtn" href="${J ? 'book/all-books.pdf' : 'book/en/all-books.pdf'}" target="_blank" rel="noopener">${esc(s('book'))}</a><a class="bookBtn cosBtn" href="${J ? 'book/curriculum.pdf' : 'book/en/curriculum.pdf'}" target="_blank" rel="noopener" title="${esc(s('cosTip'))}">${esc(s('cos'))}</a></div>
+=======
+   <div class="bar"><button id="appsOpen" style="background:#306998">${esc(s('appsOpen'))}</button><button id="appsClose" style="background:#306998">${esc(s('appsClose'))}</button><button id="openAll">${esc(s('openAll'))}</button><button id="closeAll">${esc(s('closeAll'))}</button><button id="printBtn" style="background:var(--run)">${esc(s('print'))}</button><a class="bookBtn" href="${J ? 'book/all-books.pdf' : 'book/en/all-books.pdf'}" target="_blank" rel="noopener">${esc(s('book'))}</a></div>
+>>>>>>> a9afb6304f6f1078b84b9dec93468015ac082f10
    <details class="introVid"><summary>${esc(s('introVid'))}</summary><video src="videos/${J ? 'ja' : 'en'}/intro.mp4" controls preload="none" playsinline></video></details>`;
 
 // もくじ
