@@ -1,10 +1,11 @@
 """指導編に いれる「学習指導要領と プログラミング教育（現行と次期）」の章。すべての 本で きょうつう。
-2026年11月 時点の 情報で 書いて いる（次期学習指導要領は 審議まとめ の 段階）。告示が 出たら 見直す。
+2026年12月 時点の 情報で 書いて いる（12月24日に 中教審が 答申。小中の 告示は 2026年度末、高校は 2027年度内の 予定）。告示が 出たら 見直す。
+かいせつしょ の ボタンから ひらく まとめ PDF（book/curriculum.pdf）も この ファイルから つくる（tools/book/curriculum_pdf.py）。
 """
 
 TITLE = ('学習指導要領とプログラミング教育（現行と次期）', 'Programming in the national curriculum (current and next)')
 
-JA = '''<p class="note">この章は 2026年11月時点の情報でまとめています。次期学習指導要領は中央教育審議会の「審議まとめ」の段階で、名称や時数は仮のものを含みます。告示後に内容を見直してください。</p>
+JA = '''<p class="note">この章は 2026年12月25日時点の情報でまとめています。中央教育審議会は2026年12月24日に次期学習指導要領について答申しました。学習指導要領の告示（小学校・中学校は2026年度末、高等学校は2027年度内の予定）までは、名称や時数に仮のものを含みます。告示後に内容を見直してください。</p>
 
 <h3>1. 現行の学習指導要領（平成29・30年告示）</h3>
 <table class="t"><tr><th style="width:22mm">学校段階</th><th style="width:30mm">主な位置付け</th><th>プログラミングの扱い</th></tr>
@@ -15,7 +16,7 @@ JA = '''<p class="note">この章は 2026年11月時点の情報でまとめて�
 <p>小学校の実践については、文部科学省「小学校プログラミング教育の手引（第三版）」が、学習活動を A（学習指導要領に例示された単元等）〜 F（学校外の学習機会）に分類して示しています。</p>
 
 <h3 style="break-before: page">2. 次期学習指導要領に向けた審議まとめ（2026年10月）</h3>
-<p>中央教育審議会初等中等教育分科会教育課程部会は、2026年10月5日に「次期学習指導要領等に向けた審議まとめ」を取りまとめました。パブリック・コメント（10月6日〜11月5日）を経て、令和8年度中に答申、その後に告示される予定です。</p>
+<p>中央教育審議会初等中等教育分科会教育課程部会は、2026年10月5日に「次期学習指導要領等に向けた審議まとめ」を取りまとめました。パブリック・コメント（10月6日〜11月5日、17,757件）を経て、12月7日に答申（案）が示され、12月24日に答申されました（次の節）。この節は審議まとめの内容で、答申でも大きな方向は変わっていません。</p>
 <h4>(1) 現行の課題として示されたこと</h4>
 <ul><li><b>指導内容の不足：</b>小学校ではコンピュータやネットワークの仕組みを扱っておらず、中学校でも仕組みやデータ活用が十分ではない。生成AIなどの先端技術も明確に位置付けられていない。情報モラル・メディアリテラシーは学校による差が大きい。</li>
 <li><b>小中高を通じた体系が不明確：</b>小学校のプログラミング教育は教科等に明確な位置付けがなく、時数や内容が示されていないため、地域や学校による差が大きい。小学校・中学校技術分野・高校情報科のつながりが整理されていない。</li>
@@ -39,8 +40,21 @@ JA = '''<p class="note">この章は 2026年11月時点の情報でまとめて�
 <p><b>実施の予定（今後変わる可能性あり）：</b>全面実施は小学校 2030年度（令和12年度）、中学校 2031年度（令和13年度）、高等学校 2032年度入学生から。小学校の「情報の領域」は2028年度（令和10年度）、中学校の「情報・技術科」は2029年度（令和11年度）から段階的に先行実施する方向です。</p>
 <p><b>条件整備（指導体制改善プラン）：</b>国は、小学校向けの研修コンテンツを令和9年度末まで、中学校向けを令和10年度末までに作成・提供し、授業動画を含む学習者用教材の開発や、中学校技術・高校情報の免許法認定講習のオンライン化（令和8年度〜）を進める。生成AIの利活用ガイドラインも令和8年度中に改定する予定です。</p>
 
-<div style="break-inside: avoid"><h3>3. この教材との対応</h3>
-<table class="t" style="break-inside: avoid"><tr><th style="width:40mm">この教材</th><th>現行の学習指導要領</th><th>次期（審議まとめ）</th></tr>
+<h3 style="break-before: page">3. 中央教育審議会の答申（2026年12月24日）</h3>
+<p>中央教育審議会は、2026年12月24日の第146回総会で「<b>次期学習指導要領等の在り方及びその実現を支える方策等について（答申）</b>」（中教審第266号）を取りまとめ、橋本雅博会長から関芳弘文部科学大臣に手渡しました。2024年12月の諮問から約2年の審議の結果で、資料編を除いても約400ページあります。12月7日に教育課程企画特別部会で示された答申（案）を、教育課程部会（12月11日）・初等中等教育分科会（12月18日）で審議して取りまとめたものです。</p>
+<table class="t"><tr><th style="width:30mm">項目</th><th>答申の主な内容</th></tr>
+<tr><td>改訂の3つの方向性</td><td>① 「深い学び」の実装（学習指導要領の構造化・表形式化、Webで使う「デジタル学習指導要領」、情報活用能力の抜本的向上、質の高い探究的な学び）　② 多様な子供たちを包摂する柔軟な教育課程　③ 実現可能性の確保（内容や教科書の精選、授業づくりの「余白」、週当たりコマ数の適正化・平準化）</td></tr>
+<tr><td>情報活用能力</td><td>「活用」「適切な取扱い」（情報モラル・メディアリテラシー）「特性の理解」（AI・アルゴリズムなど）の3つの柱で育てる。小学校は総合的な探究の時間（総合的な学習の時間から改称予定）に<b>「情報の領域」</b>、中学校は技術・家庭科を再編して<b>「情報・技術科」</b>と家庭科、高等学校は情報科を充実させる。</td></tr>
+<tr><td>情報の時数</td><td>小学校3・4年 各30コマ、5・6年 各35コマ、中学校1・2年 各70コマ、3年 35コマ。年間の標準総授業時数は増やさず、一部を除く各教科等から3〜4%程度（年1〜9コマ）を減らして確保する。動画教材の開発・研修・人材確保などの条件整備は国が責任をもって進める。</td></tr>
+<tr><td>プログラミングに関わる内容（答申（案）の例）</td><td>小5：プログラムの条件分岐・繰り返し、小6：アルゴリズムの工夫・生成AIの特性、中2：センサーを使った計測・制御のプログラミング、AIの補助的な利用、中3：API連携・IoT、技術を統合した設計。算数（正多角形）・理科（センサーを使った制御）の例示は情報の領域へ移す。プログラミング的思考を、AIが生成したコードを評価・改善することまで含めて捉え直す。</td></tr>
+<tr><td>調整授業時数制度（新設）</td><td>義務教育で、対象教科等の時数を標準より最大15%減らし、生み出した時間を他の教科等への上乗せや「裁量的な時間」（児童生徒向けの学習枠 最大70コマ＝週2コマ、教師の研究・研修等枠 最大35コマ＝週1コマ）に充てられる。不登校の児童生徒や特定分野に特異な才能のある児童生徒のための特別の教育課程も新設・拡充する。高等学校は単位制を大幅に柔軟化する。</td></tr>
+<tr><td>学習評価</td><td>「学びに向かう力、人間性等」をABCで評定に入れる運用を見直し、所見欄に一人一人の成長を書く。評定などの総括的な評価は学年に1回とし、学習の途中の形成的な評価を充実させる。</td></tr>
+<tr><td>今後の予定</td><td>文部科学省は答申を受け、幼稚園・小学校・中学校の学習指導要領を2026年度末に、高等学校を2027年度内に告示する予定。全面実施は小学校2030年度（令和12年度）、中学校2031年度（令和13年度）、高等学校2032年度入学生から。2028年度（令和10年度）から先行実施を始める（調整授業時数制度も2028年度に先行実施）。教科・領域ごとの先行実施の時期と内容は審議まとめに示されたとおりで、今後変わる可能性がある。</td></tr></table>
+<p><b>この教材にとっての意味：</b>小学校5年の「条件分岐・繰り返し」、6年の「アルゴリズムの工夫」（例：れいなんの並べかえ）、中学校2年の「センサー・計測・制御」（例：くしろのセンサー）など、この教材で扱っている考え方が、情報の領域・情報・技術科の内容として時数をもって位置付けられます。🐍 Python版で答えのコードを読み、実行結果から直す活動は、「AIが生成したコードを評価・改善する」力の土台にもなります。</p>
+
+<div style="break-inside: avoid"><h3>4. この教材との対応</h3>
+
+<table class="t" style="break-inside: avoid"><tr><th style="width:40mm">この教材</th><th>現行の学習指導要領</th><th>次期（審議まとめ・答申）</th></tr>
 <tr><td>ブロックでおえかき</td><td>算数 第5学年「正多角形」（例示単元）</td><td>情報の領域「情報技術の特性の理解」（情報ブロック）。算数の例示は情報の領域へ移る方向</td></tr>
 <tr><td>めいろ・めいろの なかま・うちゅう・はたけ・こわす おく</td><td>総合的な学習の時間（情報に関する探究的な学習）、総則の学習活動</td><td>情報の領域の「情報ブロック」（順次・反復・条件分岐・関数・変数）。各アプリの最後の時間を、身の回りの仕組みと結びつける「ミニ探究ユニット」の入り口にする</td></tr>
 <tr><td>Python版（8つ）</td><td>中学校 技術分野 D(1)〜(3) の導入、高校「情報Ⅰ」(3) への橋渡し</td><td>情報・技術科「プログラミングと自動化」、高校「情報Ⅰ」の「アルゴリズムとシステム開発」</td></tr>
@@ -55,9 +69,13 @@ JA = '''<p class="note">この章は 2026年11月時点の情報でまとめて�
 <li>文部科学省 初等中等教育局教育課程課「『次期学習指導要領等に向けた審議まとめ』について」（令和8年10月15日、抜粋資料）https://www.mext.go.jp/content/20261015-mxt_syokyo-000052429_2.pdf</li>
 <li>文部科学省「次期学習指導要領に向けた検討状況について」（改訂スケジュールのイメージ）https://www.mext.go.jp/content/20260414-mxt_kyokasyo02-000049010_7.pdf</li>
 <li>教育課程部会 情報・技術WG 資料1「中学校 情報・技術科（仮称）及び高等学校 情報科における目標、内容と高次の資質・能力について」（令和8年4月16日）https://www.mext.go.jp/content/20260416-mxt_kyoiku01-000049956-3.pdf</li>
-<li>デジタル学習基盤特別委員会（第11回）資料2「次期学習指導要領に向けた審議における情報活用能力の抜本的向上に係る検討の状況について」（令和8年10月1日）https://www.mext.go.jp/content/20260930-mxt_shuukyo01-000052309_3.pdf</li></ul>'''
+<li>デジタル学習基盤特別委員会（第11回）資料2「次期学習指導要領に向けた審議における情報活用能力の抜本的向上に係る検討の状況について」（令和8年10月1日）https://www.mext.go.jp/content/20260930-mxt_shuukyo01-000052309_3.pdf</li>
+<li>教育課程企画特別部会（第24回）配付資料「次期学習指導要領等の在り方及びその実現を支える方策等について（答申（案））」第1・2部・概要ほか（令和8年12月7日）https://www.mext.go.jp/b_menu/shingi/chukyo/chukyo3/101/siryo/mext_00067.html</li>
+<li>中央教育審議会「次期学習指導要領等の在り方及びその実現を支える方策等について（答申）」（中教審第266号、令和8年12月24日）https://www.mext.go.jp/b_menu/shingi/chukyo/chukyo0/toushin/1420275_00019.htm</li>
+<li>同 答申の概要 https://www.mext.go.jp/content/20261224-mxt_kyoiku01-000054339_06.pdf</li>
+<li>中央教育審議会（第146回）配付資料（令和8年12月24日）https://www.mext.go.jp/b_menu/shingi/chukyo/chukyo0/gijiroku/1415607_00032.html</li></ul>'''
 
-EN = '''<p class="note">This chapter reflects information as of November 2026. The next Course of Study is still at the “summary of deliberations” stage of the Central Council for Education; names and lesson hours may change. Please review this chapter after the official notification.</p>
+EN = '''<p class="note">This chapter reflects information as of 25 December 2026. On 24 December 2026 the Central Council for Education submitted its report on the next Course of Study. Until the official notification (end of fiscal 2026 for elementary and junior high schools, within fiscal 2027 for high schools), some names and lesson hours are tentative. Please review this chapter after the notification.</p>
 
 <h3>1. The current Course of Study (notified 2017–2018)</h3>
 <table class="t"><tr><th style="width:26mm">School level</th><th style="width:36mm">Where it sits</th><th>Programming</th></tr>
@@ -68,7 +86,7 @@ EN = '''<p class="note">This chapter reflects information as of November 2026. T
 <p>For elementary schools, MEXT’s “Guide to Programming Education in Elementary Schools (3rd ed.)” classifies activities from A (units given as examples) to F (learning outside school).</p>
 
 <h3 style="break-before: page">2. Summary of deliberations for the next Course of Study (October 2026)</h3>
-<p>On 5 October 2026 the Curriculum Subcommittee of the Central Council for Education compiled its summary of deliberations. After public comment (6 October – 5 November), a report is expected within fiscal 2026, followed by the official notification.</p>
+<p>On 5 October 2026 the Curriculum Subcommittee of the Central Council for Education compiled its summary of deliberations. After public comment (6 October – 5 November, 17,757 comments), a draft report was presented on 7 December and the report was submitted on 24 December (next section). This section describes the summary; the report keeps the same overall direction.</p>
 <h4>(1) Issues identified in the current curriculum</h4>
 <ul><li><b>Not enough content:</b> elementary schools do not cover how computers and networks work, and junior high does not cover mechanisms and data enough. Generative AI is not clearly positioned. Information ethics and media literacy vary greatly by school.</li>
 <li><b>No clear K–12 system:</b> elementary programming has no clear place in a subject and no set hours or content, so practice differs by region and school. Links between elementary, junior high technology and high school Information are not organized.</li>
@@ -92,8 +110,21 @@ EN = '''<p class="note">This chapter reflects information as of November 2026. T
 <p><b>Timeline (may change):</b> full implementation from fiscal 2030 (elementary), 2031 (junior high) and students entering high school in 2032. The information area (elementary) is to start gradually from 2028 and Information and Technology (junior high) from 2029.</p>
 <p><b>Support (teaching system plan):</b> the government will provide training content for elementary teachers by the end of fiscal 2027 and for junior high by the end of fiscal 2028, develop learner materials including lesson videos, and offer online licence courses for junior high technology and high school Information (from fiscal 2026). Guidelines on generative AI in schools are to be revised within fiscal 2026.</p>
 
-<div style="break-inside: avoid"><h3>3. How this curriculum fits</h3>
-<table class="t" style="break-inside: avoid"><tr><th style="width:40mm">This curriculum</th><th>Current Course of Study</th><th>Next (summary of deliberations)</th></tr>
+<h3 style="break-before: page">3. The Central Council for Education report (24 December 2026)</h3>
+<p>At its 146th general meeting on 24 December 2026, the Central Council for Education adopted the report <b>“On the next Course of Study and the measures to realize it”</b> (CCE No. 266). Council chair Masahiro Hashimoto handed it to Yoshihiro Seki, Minister of Education. It is the result of about two years of deliberation since the December 2024 request, and runs to about 400 pages excluding the appendices. The draft presented to the Special Committee on Curriculum Planning on 7 December was discussed by the Curriculum Subcommittee (11 December) and the Elementary and Secondary Education Subdivision (18 December).</p>
+<table class="t"><tr><th style="width:32mm">Topic</th><th>Main points of the report</th></tr>
+<tr><td>Three directions</td><td>① Make “deep learning” real (a structured, table-based, web-based “digital Course of Study”, a fundamental boost to information literacy, high-quality inquiry) ② A flexible curriculum that includes diverse children ③ Feasibility (slimming content and textbooks, “room” for lesson design, evening out weekly lesson numbers)</td></tr>
+<tr><td>Information literacy</td><td>Three pillars: using, handling properly (ethics, media literacy) and understanding characteristics (AI, algorithms, etc.). Elementary: a new <b>“information area”</b> in the Period for Integrated Inquiry (to be renamed); junior high: Technology and Home Economics is split into <b>“Information and Technology”</b> and Home Economics; high school: Information is enriched.</td></tr>
+<tr><td>Lesson hours</td><td>30 lessons a year in grades 3–4, 35 in grades 5–6, 70 in junior high grades 1–2 and 35 in grade 3. Total hours stay the same; most other subjects are trimmed by about 3–4% (1–9 lessons a year). The government is responsible for video materials, training and staffing.</td></tr>
+<tr><td>Programming (examples in the draft)</td><td>Grade 5: conditions and loops; grade 6: improving algorithms, characteristics of generative AI; junior high 2: measurement and control with sensors, using AI as a helper; junior high 3: APIs, IoT and integrated design. The math (polygons) and science (sensor control) examples move to the information area. Computational thinking is redefined to include evaluating and improving AI-generated code.</td></tr>
+<tr><td>Adjusted lesson hours (new)</td><td>In compulsory education, schools may cut up to 15% from the standard hours of target subjects and use the time for other subjects or “discretionary time” (a learning slot of up to 70 lessons = 2 a week, or a research and training slot of up to 35 = 1 a week). Special curricula for children not attending school and for children with exceptional talents are created or expanded. High school credit rules become much more flexible.</td></tr>
+<tr><td>Assessment</td><td>“Motivation to learn and humanity” is no longer graded A–B–C into the overall grade; growth is described in comments. Summative grading happens once a year, with more formative assessment during learning.</td></tr>
+<tr><td>Next steps</td><td>MEXT plans to notify the new Course of Study for kindergarten, elementary and junior high schools by the end of fiscal 2026, and for high schools within fiscal 2027. Full implementation: elementary from fiscal 2030, junior high from 2031, high school for students entering in 2032. Early implementation starts in fiscal 2028 (including adjusted lesson hours). The timing and content of early implementation for each subject or area follow the summary of deliberations and may change.</td></tr></table>
+<p><b>What this means for this curriculum:</b> ideas used here — conditions and loops (grade 5), improving algorithms (grade 6, e.g. sorting in Reinan), sensing and control (junior high 2, e.g. Kushiro’s sensors) — now have a place, with lesson hours, in the information area and in Information and Technology. Reading answer code in the 🐍 Python versions and fixing programs from their results also builds the ability to evaluate and improve AI-generated code.</p>
+
+<div style="break-inside: avoid"><h3>4. How this curriculum fits</h3>
+
+<table class="t" style="break-inside: avoid"><tr><th style="width:40mm">This curriculum</th><th>Current Course of Study</th><th>Next (summary and report)</th></tr>
 <tr><td>Block Drawing</td><td>Math grade 5 “regular polygons” (example unit)</td><td>Information area: understanding characteristics (information blocks); the math example is shown as moving here</td></tr>
 <tr><td>Mazes, maze family, Space, Farm, Break & Build</td><td>Period for Integrated Studies; General Provisions</td><td>Information blocks (sequence, loops, conditions, functions, variables); the last lesson of each app can lead into a mini inquiry unit about real-world systems</td></tr>
 <tr><td>Python versions (8)</td><td>Introduction to junior high Technology D(1)–(3); bridge to high school Information I (3)</td><td>Information and Technology: “programming and automation”; Information I “algorithms and system development”</td></tr>
@@ -108,7 +139,11 @@ EN = '''<p class="note">This chapter reflects information as of November 2026. T
 <li>MEXT, Excerpts from the summary of deliberations (15 Oct 2026) https://www.mext.go.jp/content/20261015-mxt_syokyo-000052429_2.pdf</li>
 <li>MEXT, Revision schedule (image) https://www.mext.go.jp/content/20260414-mxt_kyokasyo02-000049010_7.pdf</li>
 <li>Information and Technology WG, Material 1: goals and content of junior high Information and Technology and high school Information (16 Apr 2026) https://www.mext.go.jp/content/20260416-mxt_kyoiku01-000049956-3.pdf</li>
-<li>Special Committee on Digital Learning Infrastructure (11th), Material 2 (1 Oct 2026) https://www.mext.go.jp/content/20260930-mxt_shuukyo01-000052309_3.pdf</li></ul>'''
+<li>Special Committee on Digital Learning Infrastructure (11th), Material 2 (1 Oct 2026) https://www.mext.go.jp/content/20260930-mxt_shuukyo01-000052309_3.pdf</li>
+<li>Special Committee on Curriculum Planning (24th), draft report, parts 1–2 and summary (7 Dec 2026) https://www.mext.go.jp/b_menu/shingi/chukyo/chukyo3/101/siryo/mext_00067.html</li>
+<li>Central Council for Education, report “On the next Course of Study and the measures to realize it” (CCE No. 266, 24 Dec 2026) https://www.mext.go.jp/b_menu/shingi/chukyo/chukyo0/toushin/1420275_00019.htm</li>
+<li>Summary of the report https://www.mext.go.jp/content/20261224-mxt_kyoiku01-000054339_06.pdf</li>
+<li>Central Council for Education (146th meeting) materials (24 Dec 2026) https://www.mext.go.jp/b_menu/shingi/chukyo/chukyo0/gijiroku/1415607_00032.html</li></ul>'''
 
 CHAPTER = (TITLE, JA, EN)
 

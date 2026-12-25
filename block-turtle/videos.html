@@ -4,7 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>かいせつ どうが / Explanation Videos</title>
-<script src="i18n.js"></script>  <!-- にほんご／English（ここでは Blockly は つかわない） -->
+<script src="i18n.js"></script>          <!-- にほんご／English（ここでは Blockly は つかわない） -->
+<script src="guide-data.js"></script>    <!-- アプリと ステージの いちらん（かいせつしょと おなじ データ） -->
+<script src="app-groups.js"></script>    <!-- テーマわけ -->
+<script src="videos/videos-meta.js"></script>  <!-- どうがの ながさ（tools/videos/build_meta.py で つくる） -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="common.css">
@@ -16,21 +19,60 @@
     --hdr-border: #0c0c10; --title-shadow: #000; --link: #ffd966; --fn: #6a4a8a;
   }
   html, body { height: auto; min-height: 100%; }
-  #wrap { max-width: 1240px; margin: 0 auto; padding: 16px; }
-  .app { margin-bottom: 26px; }
-  .app h2 { color: #fff; font-weight: normal; font-size: 24px; text-shadow: 2px 2px 0 #000; margin: 10px 0 12px; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
-  .card { width: auto; padding: 8px; }
-  .card video { width: 100%; display: block; background: #000; aspect-ratio: 16 / 9; }
-  .card .t { margin-top: 6px; font-size: 15px; line-height: 1.4; }
-  .card a { color: inherit; }
-  .viewBar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 0 0 22px; }
-  .viewBar .vl { color: #fff; text-shadow: 2px 2px 0 #000; font-size: 15px; }
-  .viewBar button { font-size: 15px; padding: 6px 12px; background: #3d4352; display: inline-flex; align-items: center; justify-content: center; gap: 4px; }
-  .viewBar button small { font-size: 12px; opacity: .85; }
-  .viewBar button[aria-pressed="true"] { background: #306998; border-color: #ffd43b; outline: 3px solid #ffd43b; }
-  body.view-blk section.app[data-kind="py"], body.view-py section.app[data-kind="blk"] { display: none; }
+  #wrap { max-width: 1240px; margin: 0 auto; padding: 16px 16px 60px; }
   #note { color: #ddd; text-shadow: 1px 1px 0 #000; line-height: 1.7; margin: 4px 0 12px; }
+  /* さがす・えらぶ */
+  .tools { position: sticky; top: 0; z-index: 20; background: rgba(20,20,28,.94); border: 3px solid #000; padding: 10px 12px; margin: 0 0 18px; display: flex; flex-direction: column; gap: 8px; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .row .vl { color: #fff; text-shadow: 2px 2px 0 #000; font-size: 15px; }
+  .row button { font-size: 15px; padding: 6px 12px; background: #3d4352; display: inline-flex; align-items: center; gap: 4px; }
+  .row button small { font-size: 12px; opacity: .85; }
+  .row button[aria-pressed="true"] { background: #306998; border-color: #ffd43b; outline: 3px solid #ffd43b; }
+  #q { flex: 1; min-width: 200px; font: inherit; font-size: 16px; padding: 7px 10px; border: 3px solid #000; background: #fff; color: #222; }
+  #hits { color: #ffd966; font-size: 14px; text-shadow: 1px 1px 0 #000; }
+  .jump { display: flex; gap: 6px; flex-wrap: wrap; }
+  .jump a { color: #fff; text-decoration: none; background: #3d4352; border: 2px solid #000; padding: 3px 9px; font-size: 14px; text-shadow: 1px 1px 0 #000; }
+  .jump a:hover { outline: 2px solid #ffd43b; }
+  /* テーマ・アプリ */
+  h2.fam { color: #ffd966; font-weight: normal; font-size: 22px; text-shadow: 2px 2px 0 #000; margin: 26px 0 4px; border-bottom: 3px solid rgba(255,217,102,.35); padding-bottom: 4px; }
+  h3.grp { color: #fff; font-weight: normal; font-size: 22px; text-shadow: 2px 2px 0 #000; margin: 18px 0 6px; scroll-margin-top: 150px; }
+  .app { margin: 0 0 16px; scroll-margin-top: 150px; }
+  .app h4 { color: #fff; font-weight: normal; font-size: 18px; text-shadow: 2px 2px 0 #000; margin: 8px 0; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .app h4 a { color: inherit; }
+  .app h4 .kind { font-size: 12px; padding: 1px 7px; border: 2px solid #000; background: #4e8f32; }
+  .app h4 .kind.py { background: #306998; }
+  .app h4 .sum { font-size: 13px; color: #ccc; }
+  .app h4 button.all { font-size: 13px; padding: 3px 10px; background: #8e2f2c; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+  .card { width: auto; padding: 0 !important; cursor: pointer; align-items: stretch; text-align: left; font: inherit; color: inherit; display: flex; flex-direction: column; overflow: hidden; }
+  .card:focus-visible { outline: 4px solid #ffd43b; }
+  .thumb { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #111 center / cover no-repeat; display: flex; align-items: center; justify-content: center; font-size: 42px; }
+  .thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .thumb .play { position: relative; width: 54px; height: 54px; border-radius: 50%; background: rgba(0,0,0,.55); border: 3px solid #fff; display: flex; align-items: center; justify-content: center; font-size: 24px; color: #fff; opacity: .9; }
+  .card:hover .play { background: #c0504d; }
+  .thumb .dur { position: absolute; right: 6px; bottom: 6px; background: rgba(0,0,0,.75); color: #fff; font-size: 12px; padding: 1px 6px; }
+  .thumb .no { position: absolute; left: 6px; top: 6px; background: #ffd966; color: #222; font-size: 13px; font-weight: bold; padding: 0 7px; border: 2px solid #000; }
+  .thumb .seen { position: absolute; right: 6px; top: 6px; background: #2e7d32; color: #fff; font-size: 12px; padding: 0 6px; border: 2px solid #000; }
+  .card .t { padding: 7px 9px 9px; font-size: 14px; line-height: 1.4; }
+  .empty { color: #ddd; text-align: center; padding: 30px; }
+  .hide { display: none !important; }
+  body.view-blk [data-kind="py"], body.view-py [data-kind="blk"] { display: none !important; }
+  /* プレーヤー */
+  #player { position: fixed; inset: 0; z-index: 1000; background: rgba(0,0,0,.86); display: none; align-items: center; justify-content: center; padding: 12px; }
+  #player.show { display: flex; }
+  #player .box { width: min(1100px, 100%); background: #1e2028; border: 4px solid #000; outline: 3px solid #e0b64a; color: #fff; display: flex; flex-direction: column; max-height: 100%; }
+  #player .ph { display: flex; align-items: center; gap: 10px; padding: 8px 12px; background: #3a3040; }
+  #player .ph .pt { flex: 1; font-size: 17px; line-height: 1.4; }
+  #player .ph .pa { font-size: 13px; color: #ffd966; display: block; }
+  #player video { width: 100%; aspect-ratio: 16 / 9; background: #000; display: block; max-height: calc(100vh - 150px); }
+  #player .pf { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; padding: 8px 12px; }
+  #player .pf button, #player .pf a { font-size: 14px; padding: 5px 12px; }
+  #player .pf a { color: #fff; text-decoration: none; background: #4f6a9a; border: 3px solid; border-color: #9fb5dd #22314f #22314f #9fb5dd; outline: 2px solid #000; text-shadow: 1px 1px 0 #000; }
+  #player .pf a.g { background: #8e2f2c; border-color: #d48a87 #4a1311 #4a1311 #d48a87; }
+  #player .pf label { font-size: 14px; display: inline-flex; gap: 6px; align-items: center; margin-left: auto; }
+  #player .pf .pos { font-size: 13px; color: #ccc; }
+  #toTop { position: fixed; right: 14px; bottom: 14px; z-index: 30; font-size: 15px; padding: 8px 12px; display: none; }
+  @media (max-width: 600px) { .grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); } .tools { position: static; } }
 </style>
 </head>
 <body>
@@ -41,153 +83,192 @@
 </header>
 <div id="wrap">
   <div id="note"></div>
+  <div class="tools" id="tools">
+    <div class="row"><input id="q" type="search" autocomplete="off"><span id="hits"></span></div>
+    <div class="row" id="viewBar" role="group"></div>
+    <div class="jump" id="jump"></div>
+  </div>
   <div id="list"></div>
 </div>
+<div id="player" role="dialog" aria-modal="true">
+  <div class="box">
+    <div class="ph"><div class="pt"><span class="pa" id="pApp"></span><span id="pTitle"></span></div><button id="pClose" class="sub2" aria-label="close">✕</button></div>
+    <video id="pVideo" controls playsinline preload="auto"></video>
+    <div class="pf">
+      <button id="pPrev"></button><button id="pNext"></button><span class="pos" id="pPos"></span>
+      <a id="pApp2" href="#"></a><a id="pGuide" class="g" href="#"></a>
+      <label><input type="checkbox" id="pAuto"> <span id="pAutoL"></span></label>
+    </div>
+  </div>
+</div>
+<button id="toTop" class="sub2"></button>
 <script>
-// 動画の いちらん（videos/ja/〜.mp4、videos/en/〜.mp4）
-const APPS = [
-  { key: 'draw', icon: '🐢', ja: 'ブロックでおえかき', en: 'Block Drawing', page: 'index.html', odai: true, titles: {
-      ja: ['① 六角形（ろっかくけい） ★', '② ほし ★★', '③ まる ★★', '④ まど ★★★', '⑤ はな ★★★', '⑥ しかくい うずまき ★★★★', '⑦ ならんだ たかくけい ★★★★', '⑧ ゆきの けっしょう ★★★★★', '⑨ ほしの うずまき ★★★★★'],
-      en: ['① Hexagon ★', '② Star ★★', '③ Circle ★★', '④ Window ★★★', '⑤ Flower ★★★', '⑥ Square spiral ★★★★', '⑦ Polygons in a row ★★★★', '⑧ Snowflake ★★★★★', '⑨ Star spiral ★★★★★'] } },
-  { key: 'maze',  icon: '⛏', ja: 'ブロックでめいろ', en: 'Block Maze', page: 'maze.html', titles: {
-      ja: ['まっすぐ すすもう', 'まがってみよう', 'ながい みち', 'くりかえしを つかおう', 'かいだんを のぼろう', 'もし〜なら', 'みぎ？ ひだり？', 'どんな めいろでも ゴール！'],
-      en: ['Go straight', "Let's turn", 'A long path', 'Use a loop', 'Climb the stairs', 'If…', 'Right? Left?', 'Any maze!'] } },
-  { key: 'mazejr', icon: '🧭', ja: 'やじるしの めいろ', en: 'Arrow Maze', page: 'maze-junior.html', titles: {
-      ja: ["みぎへ すすもう", "したへ まがろう", "かいだん", "うえへ のぼろう", "ぐるっと まわろう", "くりかえしを つかおう"],
-      en: ["Go right", "Go down", "Stairs", "Go up", "Go around", "Use repeat"] } },
-  { key: 'mazekey', icon: '🗝', ja: 'かぎと とびらの めいろ', en: 'Keys & Doors Maze', page: 'maze-key.html', titles: {
-      ja: ["かぎを ひろって とびらを あけよう", "かぎは どこ？", "とびらが 2つ", "じぶんで かんがえる たんけんか"],
-      en: ["Pick up the key, open the door", "Where is the key?", "Two doors", "A thinking explorer"] } },
-  { key: 'mazeenemy', icon: '👾', ja: 'てきを よける めいろ', en: 'Dodge the Slime Maze', page: 'maze-enemy.html', titles: {
-      ja: ["まって よけよう", "あぶなかったら まつ", "おおきな めいろ", "うずまきの めいろ"],
-      en: ["Wait and dodge", "Wait if it is dangerous", "A bigger maze", "The spiral maze"] } },
-  { key: 'space', icon: '🚀', ja: 'うちゅうで ほしあつめ', en: 'Space Star Hunt', page: 'space.html', titles: {
-      ja: ['ほしを ひろおう', 'まがって あつめよう', 'くりかえしで あつめよう', 'ほしの かいだん', 'もし ほしが あったら', 'ミッション クリアまで', 'どんな うちゅうでも！'],
-      en: ['Pick up a star', 'Turn and collect', 'Collect with a loop', 'Star stairs', 'If there is a star', 'Until mission complete', 'Any space!'] } },
-  { key: 'farm', icon: '🌱', ja: 'はたけで そだてよう', en: 'Block Farm', page: 'farm.html', titles: {
-      ja: ['たねを まこう', 'みずも やろう', 'くりかえしで 1れつ', '2れつの はたけ', 'じぶんの ブロック', 'みのったら とる', '5こ とったら おわり'],
-      en: ['Plant seeds', 'Water them too', 'One row with a loop', 'Two rows', 'Make your own block', 'Harvest when ripe', 'Stop at 5'] } },
-  { key: 'craft', icon: '🧱', ja: 'こわして つくる ぼうけん', en: 'Break & Build Quest', page: 'craft.html', titles: {
-      ja: ['こわして すすもう', 'はしを かけよう', 'くりかえして こわそう', 'ながい はし', 'もし いしが あったら', 'いしと みず', 'うずまきの どうくつ'],
-      en: ['Break and go', 'Build a bridge', 'Break with a loop', 'A long bridge', 'If there is stone', 'Stone and water', 'Spiral cave'] } },
-  { key: 'maizuru', icon: '🚢', ja: 'ふねで めぐろう まいづるこう', en: 'Maizuru Port Boat Tour', page: 'maizuru.html', titles: {
-      ja: ["赤れんがパークへ", "3つの みなとを めぐろう", "かきいかだを みまわろう", "2れつの いかだ", "じぶんの ブロック", "うみの ゴミひろい", "ふくろが いっぱいに なるまで"],
-      en: ["To the Red Brick Park", "Three stops", "Check the oyster rafts", "Two rows of rafts", "Make your own block", "Beach clean-up at sea", "Until the bag is full"] } },
-  { key: 'maizurujr', icon: '🧭', ja: 'やじるしで まいづるこう', en: 'Maizuru Port with Arrows', page: 'maizuru-junior.html', titles: {
-      ja: ["みぎへ すすもう", "したへも いこう", "スタンプを 3つ", "くりかえしで しらべよう", "ゴミを ひろおう"],
-      en: ["Go right", "Go down too", "Three stamps", "Check with a loop", "Pick up trash"] } },
-  { key: 'miyazu', icon: '🌉', ja: 'あるいて わたろう あまのはしだて', en: 'Walk Across Amanohashidate', page: 'miyazu.html', titles: {
-      ja: ["天橋立の 入口へ", "廻旋橋が とじるまで まとう", "なまえの ついた 松", "ななめに のびる みち", "じぶんの ブロック", "いつ とじるか わからない", "股のぞきで かえりみち"],
-      en: ["To the entrance", "Wait for the swing bridge", "Named pines", "The diagonal path", "Make your own block", "When will it close?", "Back the other way"] } },
-  { key: 'miyazujr', icon: '🧭', ja: 'やじるしで あまのはしだて', en: 'Amanohashidate with Arrows', page: 'miyazu-junior.html', titles: {
-      ja: ["はたまで あるこう", "はしが とじるまで まとう", "松の なまえを しらべよう", "かいだんの みち", "かえりみち"],
-      en: ["Walk to the flag", "Wait for the bridge", "Read the pines", "Stairs", "The way back"] } },
-  { key: 'takahama', icon: '⛰️', ja: 'たかはま ぐるっと たんけん', en: 'Takahama Explorer', page: 'takahama.html', titles: {
-      ja: ["佐伎治神社へ おまいり", "七年祭の おたびしょ めぐり", "和田海岸の ビーチクリーン", "ハーバルビレッジの はたけ", "青葉山を のぼろう", "ふたつの ピーク", "どんな やまでも さんちょうへ"],
-      en: ["Visit Sakichi Shrine", "The festival stops", "Beach clean-up at Wada", "The herb garden", "Climb Mt. Aoba", "Two peaks", "Any mountain"] } },
-  { key: 'takahamajr', icon: '🧭', ja: 'やじるしで たかはま', en: 'Takahama with Arrows', page: 'takahama-junior.html', titles: {
-      ja: ["じんじゃへ いこう", "おまつりの みち", "はまべの ゴミひろい", "ハーブを つもう", "やまに のぼろう"],
-      en: ["To the shrine", "The festival road", "Beach clean-up", "Pick the herbs", "Up the mountain"] } },
-  { key: 'pydraw', icon: '🐍', ja: 'Pythonで おえかき', en: 'Python Drawing', page: 'python-draw.html', odai: true, titles: {
-      ja: ["① 六角形（ろっかくけい） ★", "② ほし ★★", "③ まる ★★", "④ まど ★★★", "⑤ はな ★★★", "⑥ しかくい うずまき ★★★★", "⑦ ならんだ たかくけい ★★★★", "⑧ ゆきの けっしょう ★★★★★", "⑨ ほしの うずまき ★★★★★"],
-      en: ["① Hexagon ★", "② Star ★★", "③ Circle ★★", "④ Window ★★★", "⑤ Flower ★★★", "⑥ Square spiral ★★★★", "⑦ Polygons in a row ★★★★", "⑧ Snowflake ★★★★★", "⑨ Star spiral ★★★★★"] } },
-  { key: 'pymaze', icon: '🐍', ja: 'Pythonで めいろ', en: 'Python Maze', page: 'python.html', titles: {
-      ja: ["まっすぐ すすもう", "まがってみよう", "for で くりかえそう", "while と if", "elif で 3つに わけよう"],
-      en: ["Go straight", "Let's turn", "Repeat with for", "while and if", "Three choices with elif"] } },
-  { key: 'pyspace', icon: '🐍', ja: 'Pythonで うちゅう', en: 'Python Space', page: 'python-space.html', titles: {
-      ja: ["ほしを ひろおう", "まがって あつめよう", "for で あつめよう", "ほしの かいだん", "if has_star():", "while not mission_done():"],
-      en: ["Pick up a star", "Turn and collect", "Collect with for", "Star stairs", "if has_star():", "while not mission_done():"] } },
-  { key: 'pyfarm', icon: '🐍', ja: 'Pythonで はたけ', en: 'Python Farm', page: 'python-farm.html', titles: {
-      ja: ["plant() で たねまき", "water() で みずやり", "for で 1れつ", "2れつの はたけ", "def で じぶんの めいれい", "if is_ripe(): と else:", "while count < 5:"],
-      en: ["Planting with plant()", "Watering with water()", "One row with for", "Two rows", "Your own command with def", "if is_ripe(): and else:", "while count < 5:"] } },
-  { key: 'pycraft', icon: '🐍', ja: 'Pythonで こわす・おく', en: 'Python Break & Build', page: 'python-craft.html', titles: {
-      ja: ["こわして すすもう", "はしを かけよう", "for で こわそう", "ながい はし", "if front_is('stone'):", "elif で いしと みず", "うずまきの どうくつ"],
-      en: ["Break and go", "Build a bridge", "Break with for", "A long bridge", "if front_is('stone'):", "Stone and water with elif", "Spiral cave"] } },
-  { key: 'pymazejr', icon: '🐍', ja: 'Pythonで やじるし めいろ', en: 'Python Arrow Maze', page: 'python-maze-junior.html', titles: {
-      ja: ["right() で すすもう", "down() で したへ", "かいだん", "up() で うえへ", "left() も つかおう", "for で くりかえそう"],
-      en: ["Go with right()", "Go down with down()", "Stairs", "Go up with up()", "Use left() too", "Repeat with for"] } },
-  { key: 'pymazekey', icon: '🐍', ja: 'Pythonで かぎと とびら', en: 'Python Keys & Doors', page: 'python-maze-key.html', titles: {
-      ja: ["pick_up() と open_door()", "かぎは どこ？", "for で とびら 2つ", "key_here() と door_ahead()"],
-      en: ["pick_up() and open_door()", "Where is the key?", "Two doors with for", "key_here() and door_ahead()"] } },
-  { key: 'pymazeenemy', icon: '🐍', ja: 'Pythonで てきを よける', en: 'Python Slime Maze', page: 'python-maze-enemy.html', titles: {
-      ja: ["wait() で まとう", "if danger_ahead():", "elif で おおきな めいろ", "うずまきの めいろ"],
-      en: ["wait()", "if danger_ahead():", "A bigger maze with elif", "The spiral maze"] } },
-  { key: 'pymaizuru', icon: '🐍', ja: 'Pythonで まいづるこう', en: 'Python Maizuru Port', page: 'python-maizuru.html', titles: {
-      ja: ["forward() と stamp()", "turn_right() で まがる", "for で みまわり", "2れつの いかだ", "def で じぶんの めいれい", "if is_trash():", "while count < 5:"],
-      en: ["forward() and stamp()", "Turning with turn_right()", "Patrol with for", "Two rows", "Your own command with def", "if is_trash():", "while count < 5:"] } },
-  { key: 'pymiyazu', icon: '🐍', ja: 'Pythonで あまのはしだて', en: 'Python Amanohashidate', page: 'python-miyazu.html', titles: {
-      ja: ["forward() と turn_right()", "wait() で まつ", "for と read_sign()", "for で かいだん", "def step_up():", "while not bridge_closed():", "ぎゃくに たどる"],
-      en: ["forward() and turn_right()", "wait()", "for and read_sign()", "Stairs with for", "def step_up():", "while not bridge_closed():", "Trace it backwards"] } },
-  { key: 'pytakahama', icon: '🐍', ja: 'Pythonで たかはま', en: 'Python Takahama', page: 'python-takahama.html', titles: {
-      ja: ["forward() と pray()", "for で おたびしょ", "if is_trash():", "if ・ else", "def climb(n):", "ふたつの ピーク", "while not at_top():"],
-      en: ["forward() and pray()", "for and the festival stops", "if is_trash():", "if / else", "def climb(n):", "Two peaks", "while not at_top():"] } }
-];
 const J = LANG === 'ja';
-document.getElementById('title').textContent = J ? 'かいせつ どうが' : 'Explanation Videos';
-document.title = J ? 'かいせつ どうが' : 'Explanation Videos';
-document.getElementById('note').textContent = J
-  ? 'ステージごとの かいせつ どうがです（じまく＋こうかおん、1ぽん 30〜90びょう）。🐍 Python版は、こたえの コードと うごいている ぎょうを みせます。▶ を おすと はじまります。'
-  : 'One short video for each stage (captions + sound effects, 30–90 seconds). 🐍 Python videos show the answer code and the line that is running. Press ▶ to play.';
+const G = window.GUIDE;
+const T = (o) => o == null ? '' : (typeof o === 'string' ? o : (o[LANG] ?? o.ja));
+const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const META = (window.VIDEO_META || {})[LANG] || {};
+const S = (ja, en) => J ? ja : en;
+document.getElementById('title').textContent = S('かいせつ どうが', 'Explanation Videos');
+document.title = S('かいせつ どうが', 'Explanation Videos');
+document.getElementById('note').textContent = S(
+  'ステージごとの かいせつ どうがです（じまく＋こうかおん、1ぽん 30〜60びょう）。カードを おすと おおきく ひらきます。「つづけて みる」に すると、つぎの どうがが じどうで はじまります。🐍 Python版は、こたえの コードと うごいている ぎょうを みせます。',
+  'One short video for each stage (captions + sound effects, 30–60 seconds). Press a card to open it. Turn on “Play next” to keep watching. 🐍 Python videos show the answer code and the line that is running.');
+document.getElementById('q').placeholder = S('🔎 さがす（れい：くりかえし、for、まいづる、ステージ3）', '🔎 Search (e.g. loop, for, Maizuru, stage 3)');
+document.getElementById('toTop').textContent = S('⬆ うえへ', '⬆ Top');
+
+const kindOf = (k) => (/^py/.test(k) || k === 'python' ? 'py' : 'blk');
+const APPK = Object.fromEntries(G.apps.map((a) => [a.key, a]));
+const vname = (a, n) => `${videoKey(a.key)}-${String(n).padStart(2, '0')}`;
+const fmt = (sec) => sec ? `${Math.floor(sec / 60)}:${String(Math.round(sec % 60)).padStart(2, '0')}` : '';
+const stageLabel = (a, it) => T(it.title).replace(/^ステージ\d+\s*/, '').replace(/^Stage \d+:\s*/, '');
+let seen = {}; try { seen = JSON.parse(localStorage.getItem('videos-seen') || '{}'); } catch (e) {}
+
+// ならび：テーマ（なかま）→ アプリ → ステージ。プレーヤーの まえ／つぎ も この じゅん
+const LIST = [];   // { a, it, name, el }
 const list = document.getElementById('list');
-// はじめに：あそびかたの しょうかい どうが
+const famDone = {};
+// はじめに：あそびかた・システムの しょうかい
 {
-  const sec = document.createElement('section'); sec.className = 'app';
-  const h = document.createElement('h2'); h.innerHTML = `🎮 <a href="howto.html" style="color:inherit">${J ? 'あそびかた・べんきょうの しかた' : 'How to play and learn'}</a>`;
+  const h = document.createElement('h2'); h.className = 'fam'; h.textContent = S('🎮 はじめに', '🎮 Start here');
   const grid = document.createElement('div'); grid.className = 'grid';
-  const card = document.createElement('div'); card.className = 'panel card';
-  const v = document.createElement('video'); v.src = `videos/${LANG}/howto.mp4`; v.controls = true; v.preload = 'metadata'; v.playsInline = true;
-  const cap = document.createElement('div'); cap.className = 't'; cap.textContent = J ? 'はじめに：1ぷんで わかる あそびかた' : 'Start here: how to play in 1 minute';
-  card.append(v, cap); grid.append(card);
-  // 🎬 この システムの しょうかい（先生・保護者 むけ、スライドから つくった 2ふんの どうが）
-  const card2 = document.createElement('div'); card2.className = 'panel card';
-  const v2 = document.createElement('video'); v2.src = `videos/${LANG}/intro.mp4`; v2.controls = true; v2.preload = 'metadata'; v2.playsInline = true;
-  const cap2 = document.createElement('div'); cap2.className = 't'; cap2.textContent = J ? 'この システムの しょうかい（先生・保護者むけ、2ふん）' : 'System overview (for teachers and parents, 2 min)';
-  card2.append(v2, cap2); grid.append(card2);
-  sec.append(h, grid); list.append(sec);
+  [['howto', S('1ぷんで わかる あそびかた', 'How to play in 1 minute'), 'howto.html'], ['intro', S('この システムの しょうかい（先生・保護者むけ）', 'System overview (for teachers and parents)'), 'index.html']].forEach(([f, cap, page]) => {
+    const it = { title: { ja: cap, en: cap }, n: 0 };
+    const a = { key: f, icon: '🎮', name: { ja: S('はじめに', 'Start here'), en: 'Start here' }, file: page };
+    grid.append(card(a, it, f, 'top'));
+  });
+  list.append(h, grid);
 }
-// 📚 すべて ／ 🧩 Blockly版 ／ 🐍 Python版 の きりかえ（かいせつしょと おなじ。えらんだ ものは おぼえておく）
-const kindOf = (k) => (/^py/.test(k) ? 'py' : 'blk');
-{
-  const cnt = (k) => APPS.filter((a) => !k || kindOf(a.key) === k).reduce((n, a) => n + a.titles[LANG].length, 0);
-  const apps = (k) => APPS.filter((a) => !k || kindOf(a.key) === k).length;
-  const unit = (k) => J ? `（${apps(k)}アプリ・${cnt(k)}ほん）` : ` (${apps(k)} apps, ${cnt(k)} videos)`;
-  const bar = document.createElement('div'); bar.id = 'viewBar'; bar.className = 'viewBar'; bar.setAttribute('role', 'group');
-  bar.innerHTML = `<span class="vl">${J ? 'みる ものを えらぶ：' : 'Show:'}</span>` +
-    [['all', '📚 すべてを みる', '📚 Show all', ''], ['blk', '🧩 Blockly版を みる', '🧩 Show Blockly', 'blk'], ['py', '🐍 Python版を みる', '🐍 Show Python', 'py']]
-      .map(([v, ja, en, k]) => `<button type="button" data-view="${v}" aria-pressed="false">${J ? ja : en}<small>${unit(k)}</small></button>`).join('');
-  list.append(bar);
+for (const [ic, nm, b, p, fam] of APP_GROUPS) {
+  if (!famDone[fam]) { famDone[fam] = 1; const h = document.createElement('h2'); h.className = 'fam'; h.id = 'fam-' + fam; h.textContent = APP_FAMILIES[fam][J ? 0 : 1]; list.append(h); }
+  const g = document.createElement('section'); g.className = 'grpSec'; g.id = 'grp-' + b[0];
+  const h3 = document.createElement('h3'); h3.className = 'grp'; h3.textContent = `${ic} ${nm[J ? 0 : 1]}`; g.append(h3);
+  for (const k of [...b, ...p]) {
+    const a = APPK[k]; if (!a) continue;
+    const sec = document.createElement('div'); sec.className = 'app'; sec.dataset.kind = kindOf(k); sec.id = 'app-' + k;
+    const total = a.items.reduce((s2, it) => s2 + (META[vname(a, it.n)] || 0), 0);
+    sec.innerHTML = `<h4>${a.icon} <a href="${a.file}">${esc(T(a.name))}</a><span class="kind ${kindOf(k)}">${kindOf(k) === 'py' ? 'Python' : (J ? 'ブロック' : 'Blocks')}</span>
+      <span class="sum">${a.items.length}${S('ほん', ' videos')}${total ? ' ・ ' + fmt(total) : ''}</span><button type="button" class="all">${S('▶ つづけて みる', '▶ Play all')}</button></h4>`;
+    sec.querySelector('button.all').addEventListener('click', () => { auto.checked = true; saveAuto(); open(LIST.findIndex((x) => x.a === a)); });
+    const grid = document.createElement('div'); grid.className = 'grid';
+    a.items.forEach((it) => grid.append(card(a, it, vname(a, it.n))));
+    sec.append(grid); g.append(sec);
+  }
+  list.append(g);
+}
+const empty = document.createElement('div'); empty.className = 'empty hide'; empty.textContent = S('みつかりませんでした', 'No videos found'); list.append(empty);
+
+function card(a, it, name, top) {
+  const el = document.createElement('button'); el.type = 'button'; el.className = 'panel card';
+  const dur = META[name], th = `videos/thumbs/${LANG}/${name}.jpg`;
+  const no = it.n ? (a.key.includes('draw') ? `${S('おだい', 'No.')}${it.n}` : `${S('ステージ', 'Stage ')}${it.n}`) : '';
+  el.innerHTML = `<div class="thumb">${a.icon}<img loading="lazy" alt="" src="${th}" onerror="this.remove()"><span class="play">▶</span>${no ? `<span class="no">${esc(no)}</span>` : ''}${dur ? `<span class="dur">${fmt(dur)}</span>` : ''}${seen[LANG + '/' + name] ? `<span class="seen">✓ ${S('みた', 'seen')}</span>` : ''}</div>
+    <div class="t">${esc(top ? T(it.title) : stageLabel(a, it))}</div>`;
+  const idx = LIST.length;
+  LIST.push({ a, it, name, el, top: !!top, text: [T(a.name), T(it.title), T(it.goal), T(it.point), ...(it.tags || []).map((c) => T(G.concepts[c]))].join(' ').toLowerCase() });
+  el.addEventListener('click', () => open(idx));
+  return el;
 }
 
-for (const a of APPS) {
-  const sec = document.createElement('section'); sec.className = 'app'; sec.dataset.kind = kindOf(a.key);
-  const h = document.createElement('h2'); h.innerHTML = `${a.icon} <a href="${a.page}" style="color:inherit">${J ? a.ja : a.en}</a>`;
-  const grid = document.createElement('div'); grid.className = 'grid';
-  a.titles[LANG].forEach((t, i) => {
-    const n = String(i + 1).padStart(2, '0');
-    const card = document.createElement('div'); card.className = 'panel card';
-    const v = document.createElement('video');
-    v.src = `videos/${LANG}/${a.key}-${n}.mp4`; v.controls = true; v.preload = 'metadata'; v.playsInline = true;
-    const cap = document.createElement('div'); cap.className = 't';
-    cap.textContent = (a.odai ? '' : (J ? `ステージ${i + 1}　` : `Stage ${i + 1}: `)) + t;
-    card.append(v, cap); grid.append(card);
+// 🔎 さがす と 🧩／🐍 の きりかえ
+const q = document.getElementById('q'), hits = document.getElementById('hits');
+const visible = (x) => x.el.offsetParent !== null && !x.el.classList.contains('hide');
+function filter() {
+  const words = q.value.trim().toLowerCase().replace(/ステージ\s*/g, 'ステージ').split(/\s+/).filter(Boolean);
+  let n = 0;
+  LIST.forEach((x) => {
+    const txt = x.text + ' ' + (x.it.n ? `ステージ${x.it.n} stage ${x.it.n}` : '');
+    const ok = !words.length || words.every((w) => txt.includes(w));
+    x.el.classList.toggle('hide', !ok);
   });
-  sec.append(h, grid); list.append(sec);
+  document.querySelectorAll('.app').forEach((s2) => s2.classList.toggle('hide', !s2.querySelector('.card:not(.hide)')));
+  document.querySelectorAll('.grpSec').forEach((s2) => s2.classList.toggle('hide', ![...s2.querySelectorAll('.app')].some((a) => !a.classList.contains('hide') && a.offsetParent !== null)));
+  document.querySelectorAll('h2.fam').forEach((h) => { let e = h.nextElementSibling, any = false; while (e && !e.matches('h2.fam')) { if (e.matches('.grpSec:not(.hide), .grid')) any = true; e = e.nextElementSibling; } h.classList.toggle('hide', !any); });
+  n = LIST.filter((x) => !x.top && visible(x)).length;
+  hits.textContent = words.length ? S(`${n}ほん みつかった`, `${n} found`) : '';
+  empty.classList.toggle('hide', !!LIST.some(visible));
 }
+q.addEventListener('input', filter);
 {
   const bar = document.getElementById('viewBar');
+  const cnt = (k) => G.apps.filter((a) => !k || kindOf(a.key) === k).reduce((s2, a) => s2 + a.items.length, 0);
+  const apps = (k) => G.apps.filter((a) => !k || kindOf(a.key) === k).length;
+  const unit = (k) => J ? `（${apps(k)}アプリ・${cnt(k)}ほん）` : ` (${apps(k)} apps, ${cnt(k)} videos)`;
+  bar.innerHTML = `<span class="vl">${S('みる ものを えらぶ：', 'Show:')}</span>` +
+    [['all', '📚 すべて', '📚 All', ''], ['blk', '🧩 Blockly版', '🧩 Blockly', 'blk'], ['py', '🐍 Python版', '🐍 Python', 'py']]
+      .map(([v, ja, en, k]) => `<button type="button" data-view="${v}" aria-pressed="false">${J ? ja : en}<small>${unit(k)}</small></button>`).join('');
   const setView = (v, save) => {
     if (!['all', 'blk', 'py'].includes(v)) v = 'all';
     document.body.classList.remove('view-all', 'view-blk', 'view-py'); document.body.classList.add('view-' + v);
-    bar.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === v)));
-    // かくれた どうがは とめる
-    document.querySelectorAll('section.app video').forEach((vd) => { if (!vd.offsetParent && !vd.paused) vd.pause(); });
+    bar.querySelectorAll('button').forEach((b2) => b2.setAttribute('aria-pressed', String(b2.dataset.view === v)));
     if (save) { try { localStorage.setItem('videos-view', v); } catch (e) {} }
+    filter();
   };
   let v = new URLSearchParams(location.search).get('view');
   if (!v) { try { v = localStorage.getItem('videos-view'); } catch (e) {} }
   setView(v || 'all', false);
-  bar.addEventListener('click', (e) => { const b = e.target.closest('button[data-view]'); if (b) setView(b.dataset.view, true); });
+  bar.addEventListener('click', (e) => { const b2 = e.target.closest('button[data-view]'); if (b2) setView(b2.dataset.view, true); });
 }
+// テーマへ とぶ
+document.getElementById('jump').innerHTML = APP_GROUPS.map(([ic, nm, b]) => `<a href="#grp-${b[0]}">${ic} ${esc(nm[J ? 0 : 1])}</a>`).join('');
+
+// ▶ プレーヤー（まえ・つぎ・つづけて みる）
+const P = document.getElementById('player'), V = document.getElementById('pVideo');
+const auto = document.getElementById('pAuto');
+const saveAuto = () => { try { localStorage.setItem('videos-auto', auto.checked ? '1' : ''); } catch (e) {} };
+try { auto.checked = localStorage.getItem('videos-auto') === '1'; } catch (e) {}
+auto.addEventListener('change', saveAuto);
+document.getElementById('pAutoL').textContent = S('つづけて みる', 'Play next');
+document.getElementById('pPrev').textContent = S('◀ まえ', '◀ Prev');
+document.getElementById('pNext').textContent = S('つぎ ▶', 'Next ▶');
+let cur = -1, lastFocus = null;
+const vis = () => LIST.map((x, i) => i).filter((i) => visible(LIST[i]) || i === cur);
+function open(i) {
+  if (i < 0 || !LIST[i]) return;
+  if (!P.classList.contains('show')) lastFocus = document.activeElement;
+  cur = i; const x = LIST[i];
+  document.getElementById('pApp').textContent = `${x.a.icon} ${T(x.a.name)}`;
+  document.getElementById('pTitle').textContent = T(x.it.title);
+  V.src = `videos/${LANG}/${x.name}.mp4`; V.play().catch(() => {});
+  const a2 = document.getElementById('pApp2'); a2.href = x.a.file; a2.textContent = S('▶ アプリで ためす', '▶ Try it');
+  const gd = document.getElementById('pGuide'); gd.classList.toggle('hide', x.top); gd.href = `guide.html#${x.a.key}-${x.it.n}`; gd.textContent = S('📖 かいせつしょ', '📖 Guide');
+  const order = vis(), k = order.indexOf(i);
+  document.getElementById('pPos').textContent = `${k + 1} / ${order.length}`;
+  document.getElementById('pPrev').disabled = k <= 0; document.getElementById('pNext').disabled = k >= order.length - 1;
+  P.classList.add('show'); document.getElementById('pClose').focus();
+  try { history.replaceState(null, '', '#play=' + x.name); } catch (e) {}
+}
+const step = (d) => { const order = vis(), k = order.indexOf(cur); if (order[k + d] != null) open(order[k + d]); };
+function close() {
+  V.pause(); V.removeAttribute('src'); V.load(); P.classList.remove('show');
+  try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+  if (lastFocus) lastFocus.focus();
+}
+V.addEventListener('ended', () => {
+  const x = LIST[cur]; seen[LANG + '/' + x.name] = 1; try { localStorage.setItem('videos-seen', JSON.stringify(seen)); } catch (e) {}
+  if (!x.el.querySelector('.seen')) x.el.querySelector('.thumb').insertAdjacentHTML('beforeend', `<span class="seen">✓ ${S('みた', 'seen')}</span>`);
+  if (auto.checked) step(1);
+});
+document.getElementById('pPrev').addEventListener('click', () => step(-1));
+document.getElementById('pNext').addEventListener('click', () => step(1));
+document.getElementById('pClose').addEventListener('click', close);
+P.addEventListener('click', (e) => { if (e.target === P) close(); });
+document.addEventListener('keydown', (e) => {
+  if (!P.classList.contains('show')) return;
+  if (e.key === 'Escape') close();
+  else if (e.key === 'ArrowRight' && e.target.tagName !== 'VIDEO') step(1);
+  else if (e.key === 'ArrowLeft' && e.target.tagName !== 'VIDEO') step(-1);
+});
+// videos.html#play=maze-03 で ひらく（かいせつしょ から くる とき）
+{
+  const m = location.hash.match(/^#play=([\w-]+)/);
+  if (m) { const i = LIST.findIndex((x) => x.name === m[1]); if (i >= 0) { const x = LIST[i]; if (!visible(x)) { document.querySelector('#viewBar [data-view="all"]').click(); } x.el.scrollIntoView({ block: 'center' }); open(i); } }
+}
+// ⬆ うえへ
+const toTopBtn = document.getElementById('toTop');
+window.addEventListener('scroll', () => { toTopBtn.style.display = window.scrollY > 600 ? 'block' : 'none'; }, { passive: true });
+toTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
 buildNav(document.getElementById('nav'));
 FnMenu(document.getElementById('fnBtn'), [langMenuItem(), nightMenuItem(), calmMenuItem()]);
 </script>
